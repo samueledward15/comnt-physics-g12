@@ -424,3 +424,4 @@ section[data-step] p:last-child, section[data-step] .ar > :last-child { margin-b
   .cl-videos .cl-video { width: 84%; margin-inline: auto; border-radius: 14px; }
   .cl-videos figcaption { font-size: 12.5px; margin-top: 3px; line-height: 1.45; }
 }
+.cl-videos:has(> figure:only-child) { grid-template-columns: minmax(0, 560px); justify-content: center; }
