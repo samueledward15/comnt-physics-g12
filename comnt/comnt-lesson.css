@@ -271,3 +271,156 @@ html[lang="en"] .cl-goals li, html[lang="en"] .cl-steps > li { text-align: left;
 .cl-lab .cl-toggle { margin-top: 10px; }
 
 [dir] .cl-formula small.ar { direction: rtl; }
+
+/* ============================================================
+   Study mode — one step = one screen (phone and desktop)
+   ============================================================ */
+.cl-ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--cl-latin); }
+html[lang="en"] body { line-height: 1.6; }
+.ar, [lang="ar"] { line-height: 1.75; }
+html.cn-has-bar .cl-foot { display: none; }
+html.cn-has-bar #course { padding-bottom: 88px; }
+section[data-step] { padding: 18px 22px 20px; }
+section[data-step] h2 { font-size: clamp(22px, 2.6vw, 28px); margin-bottom: 10px; }
+section[data-step] h3 { font-size: 18px; margin: 10px 0 4px; }
+section[data-step] ul, section[data-step] ol { margin: 0 0 .5em; }
+section[data-step] li { margin-bottom: 2px; }
+.cl-tag { margin-bottom: 8px; padding: 5px 10px; font-size: 12.5px; }
+.cl-formula, .cl-warn, .cl-check, .cl-trapbox { padding: 10px 16px; margin: 10px 0; }
+.cl-formula { font-size: 21px; line-height: 1.4; }
+.cl-steps { gap: 10px; }
+.cl-steps > li { padding-block: 10px; }
+.cl-steps > li::before { top: 10px; }
+.cl-next-step { margin-top: 10px; }
+.cl-question { padding: 12px 18px; font-size: 17.5px; }
+.cl-goals { gap: 8px; }
+.cl-goals li { padding-block: 9px; min-height: 52px; }
+.cl-goals li::before { top: 9px; }
+.cl-opts { gap: 8px; }
+.cl-opt { padding: 9px 14px; }
+.cl-mint { margin: 4px 0 10px; }
+.cl-table { margin: 8px 0; }
+.cl-table th, .cl-table td { padding: 7px 10px; line-height: 1.45; }
+.cl-summary { margin: 8px 0 0; }
+details.cl-reveal { margin-top: 8px; }
+
+/* Quiz: one question at a time */
+.cl-q[hidden] { display: none; }
+.cl-q > p { margin-bottom: 10px; }
+.cl-q .cl-why { margin-top: 10px; }
+.cl-qnav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.cl-qdots { display: flex; gap: 7px; flex-wrap: wrap; }
+.cl-qdots button { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 2px solid currentColor; background: transparent; opacity: .55; cursor: pointer; }
+.cl-qdots button.is-cur { opacity: 1; transform: scale(1.25); }
+.cl-qdots button.is-ok { background: var(--pen-check); border-color: var(--pen-check); opacity: 1; }
+.cl-qdots button.is-bad { background: var(--pen-warn); border-color: var(--pen-warn); opacity: 1; }
+.cl-qnext[hidden] { display: none; }
+
+/* Videos */
+.cl-videos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.cl-videos .cl-video { margin: 0; }
+.cl-videos figcaption, .cl-vnote { font-size: 14px; line-height: 1.5; margin-top: 6px; color: var(--k-board-muted); }
+.cl-videos figure { margin: 0; }
+
+/* Wide screens: a long step flows into two columns; labs sit beside their controls */
+@media (min-width: 900px) {
+  section.cl-cols { column-count: 2; column-gap: 32px; }
+  section.cl-cols > .cl-tag, section.cl-cols > h1, section.cl-cols > h2, section.cl-cols > .cl-num { column-span: all; }
+  section.cl-cols > :not(.ar):not(ul):not(ol):not(p) { break-inside: avoid; }
+  section.cl-cols > .cl-tag { display: inline-flex; }
+  .cl-lab [data-pane]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 4px 20px; align-items: start; }
+  .cl-lab [data-pane] > svg, .cl-lab [data-pane] > canvas { grid-column: 1; grid-row: 1 / span 6; }
+  .cl-lab [data-pane] > :not(svg):not(canvas) { grid-column: 2; }
+  .cl-lab [data-pane] .cl-controls { grid-template-columns: 1fr 1fr; gap: 4px 14px; margin-top: 0; }
+  .cl-lab svg { max-height: 430px; }
+  [data-step="explore"] > p { margin-bottom: 4px; }
+  .cl-lab { margin: 8px 0 0; padding: 12px 16px; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  [data-step="hook"] .cl-mint img { width: 70px; }
+  [data-step="hook"] h1 { margin-bottom: 10px; }
+}
+
+/* Phones: tighter boards so each step fits the screen */
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  html[lang="en"] body { line-height: 1.55; }
+  .ar, [lang="ar"] { line-height: 1.7; }
+  #course { padding: 2px 8px 40px; }
+  html.cn-has-bar #course { padding-bottom: 84px; }
+  section[data-step] { padding: 14px 14px 14px; border-radius: 20px; }
+  section[data-step] h2 { font-size: 21px; margin-bottom: 8px; }
+  section[data-step] h3 { font-size: 16.5px; }
+  section[data-step] ul, section[data-step] ol { padding-inline-start: 18px; }
+  [data-step="hook"] .cl-num { font-size: 44px; }
+  [data-step="hook"] h1 { font-size: 30px; margin-bottom: 10px; }
+  .cl-question { font-size: 16px; padding: 10px 14px; border-radius: 18px; }
+  .cl-formula { font-size: 17.5px; padding: 8px 12px; }
+  .cl-formula small { font-size: 13px; }
+  .cl-formula, .cl-warn, .cl-check, .cl-trapbox { border-radius: 16px; padding: 8px 12px; margin: 8px 0; font-size: 14.5px; line-height: 1.55; }
+  .cl-goals li { padding: 8px 10px; padding-inline-start: 50px; min-height: 46px; font-size: 14.5px; line-height: 1.5; }
+  .cl-goals li::before { width: 28px; height: 28px; inset-inline-start: 11px; top: 9px; font-size: 13px; }
+  .cl-steps > li { padding: 8px 10px; padding-inline-start: 46px; font-size: 14.5px; line-height: 1.55; }
+  .cl-steps > li::before { width: 26px; height: 26px; inset-inline-start: 10px; top: 9px; font-size: 13px; }
+  .cl-opt { padding: 8px 12px; gap: 10px; font-size: 14.5px; line-height: 1.45; border-radius: 14px; }
+  .cl-opt .cl-letter { width: 26px; height: 26px; font-size: 12.5px; }
+  .cl-q { padding: 12px; }
+  .cl-mint img { width: 56px; }
+  .cl-mint .cl-bubble { font-size: 14.5px; padding: 8px 12px; margin-bottom: 18px; }
+  .cl-table th, .cl-table td { padding: 6px 8px; font-size: 13.5px; }
+  .cl-btn { min-height: 42px; padding: 0 16px; }
+  .cl-lab { padding: 10px; margin: 8px 0 0; border-radius: 18px; }
+  .cl-tabs { gap: 6px; margin-bottom: 8px; flex-wrap: nowrap; }
+  .cl-tabs button { min-height: 34px; padding: 0 10px; font-size: 13px; flex: 1 1 auto; }
+  .cl-controls { grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-top: 8px; }
+  .cl-lab label { font-size: 13px; line-height: 1.35; }
+  .cl-readout { margin-top: 6px; padding: 6px 10px; font-size: 13px; line-height: 1.45; }
+  .cl-lab .cl-muted { font-size: 12px !important; line-height: 1.45; margin-top: 4px !important; }
+  [data-step="explore"] > p { font-size: 14px; margin-bottom: 4px; }
+  [data-step="irl"] .cl-irl-pic { font-size: 40px; }
+}
+html.cn-has-bar .cl-top__in { min-height: 50px; padding-block: 4px; }
+html.cn-has-bar .cl-top .cl-logo { height: 32px; }
+@media (max-width: 640px) { html.cn-has-bar .cl-top__in { min-height: 46px; } html.cn-has-bar .cl-top .cl-logo { height: 28px; } html.cn-has-bar .cl-iconbtn { width: 38px; height: 38px; } }
+/* labs: the step heading already names the lab */
+[data-step="explore"] .cl-lab__head { display: none; }
+[data-step="hook"] .cl-num { display: block; }
+[data-step="comment"] .cl-mint img { width: 60px; }
+.cl-comment textarea { min-height: 96px; }
+@media (min-width: 900px) {
+  .cl-lab [data-pane] > svg { height: clamp(210px, calc(100vh - 515px), 420px); width: 100%; }
+  .cl-lab .cl-readout { font-size: 14px; line-height: 1.55; padding: 8px 12px; }
+  .cl-lab label { font-size: 14px; }
+  [data-step="explore"] > p, .cl-howto p { font-size: 14.5px; line-height: 1.55; }
+  .cl-q .cl-opts { grid-template-columns: 1fr 1fr; }
+  [data-step="hook"] .cl-num { font-size: 52px; }
+  [data-step="hook"] h1 { font-size: clamp(30px, 3.4vw, 40px); }
+}
+@media (max-width: 640px) {
+  .cl-lab [data-pane] > svg { height: clamp(160px, 22vh, 230px); width: 100%; }
+  .cl-lab .cl-readout { font-size: 12.5px; }
+  .cl-table table { min-width: 0; }
+  [data-step="comment"] .cl-mint img { width: 48px; }
+}
+[data-step="quiz"] > h2 { display: none; }
+.cl-howto { margin: 0 0 6px; }
+.cl-howto summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--pen-formula); list-style: none; }
+.cl-howto summary::-webkit-details-marker { display: none; }
+.cl-howto summary::before { content: "ℹ️ "; }
+.cl-howto[open] summary { margin-bottom: 4px; }
+.cl-howto p { margin: 0; font-size: 14px; line-height: 1.6; }
+.cl-lab svg text { font-family: var(--cl-latin); }
+.cl-video span { unicode-bidi: plaintext; text-align: start; }
+section[data-step] p:last-child, section[data-step] .ar > :last-child { margin-bottom: 0; }
+.cl-lab .cl-btn { min-height: 38px; padding: 0 14px; font-size: 14.5px; margin: 8px 6px 0 0; }
+@media (max-width: 640px) { .cl-lab .cl-btn { min-height: 34px; padding: 0 12px; font-size: 13.5px; margin: 6px 4px 0 0; } }
+@media (max-width: 640px) { [data-step="explore"] h2 { margin-bottom: 2px; } .cl-howto { margin-bottom: 4px; } }
+.cl-q.is-done .cl-hint, .cl-q.is-done .cl-hinttext { display: none; }
+.cl-q .cl-why { font-size: .95em; line-height: 1.6; }
+@media (max-width: 640px) { .cl-q > p { font-size: 15px; line-height: 1.5; margin-bottom: 8px; } .cl-qnav { margin-top: 8px; } .cl-q__n { margin-bottom: 4px; } }
+@media (min-width: 641px) and (max-width: 899px) { .cl-lab [data-pane] > svg { height: clamp(200px, 30vh, 340px); width: 100%; } }
+@media (max-width: 640px) and (max-height: 780px) {
+  .cl-videos { gap: 8px; }
+  .cl-videos .cl-video { width: 84%; margin-inline: auto; border-radius: 14px; }
+  .cl-videos figcaption { font-size: 12.5px; margin-top: 3px; line-height: 1.45; }
+}

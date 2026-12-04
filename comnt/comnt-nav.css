@@ -139,3 +139,18 @@ html.cn-has-bar #cn-fab { bottom: calc(var(--cn-bar-h) + 30px + env(safe-area-in
   .cn-num { min-width: 46px; height: 46px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .cn-folder, .cn-row, #cn-fab, .cn-progress i { transition: none; } .cn-sheet__box { animation: none; } }
+
+/* Study mode: compact header so a step fits one screen */
+.cn-stephead__t { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.cn-stephead__t b { -webkit-line-clamp: 1; }
+.cn-stephead__t .cn-progress { grid-column: 1 / -1; margin-top: 5px; }
+.cn-stephead { padding-block: 2px 8px; }
+.cn-crumbs { padding-block: 8px 0; }
+@media (max-width: 640px) {
+  .cn-crumbs { padding-block: 6px 0; font-size: 13px; }
+  .cn-crumbs a.cn-back { padding-block: 2px; }
+  .cn-stephead { padding-block: 0 6px; gap: 8px; }
+  .cn-stephead__t small { font-size: 12px; }
+  .cn-stephead__t b { font-size: 14.5px; }
+  .cn-idxbtn { min-height: 34px; padding: 0 10px; }
+}

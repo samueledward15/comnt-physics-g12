@@ -36,8 +36,8 @@
   };
   const stepName = k => (STEP[k] || ['', k, k])[AR ? 1 : 2];
   const T = AR
-    ? { next: 'الخطوة الجاية', hint: 'محتاج تلميح؟', score: 'نتيجتك', retry: 'حل تاني', copy: 'انسخ الكومنت', copied: 'اتنسخ ✓', saved: 'متحفظ على جهازك', commentQ: 'إيه أكتر حاجة فهمتها؟ وإيه اللي لسه مش واضح؟ اكتب سؤالك هنا.', best: 'أحسن نتيجة', right: 'صح!', wrong: 'مش دي' }
-    : { next: 'Next step', hint: 'Need a hint?', score: 'Your score', retry: 'Try again', copy: 'Copy comment', copied: 'Copied ✓', saved: 'Saved on this device', commentQ: 'What clicked? What is still unclear? Write your question here.', best: 'Best', right: 'Right!', wrong: 'Not this one' };
+    ? { next: 'الخطوة الجاية', hint: 'محتاج تلميح؟', score: 'نتيجتك', retry: 'حل تاني', copy: 'انسخ الكومنت', copied: 'اتنسخ ✓', saved: 'متحفظ على جهازك', commentQ: 'إيه أكتر حاجة فهمتها؟ وإيه اللي لسه مش واضح؟ اكتب سؤالك هنا.', best: 'أحسن نتيجة', right: 'صح!', wrong: 'مش دي', nextQ: 'السؤال الجاي ←', seeScore: 'شوف نتيجتك' }
+    : { next: 'Next step', hint: 'Need a hint?', score: 'Your score', retry: 'Try again', copy: 'Copy comment', copied: 'Copied ✓', saved: 'Saved on this device', commentQ: 'What clicked? What is still unclear? Write your question here.', best: 'Best', right: 'Right!', wrong: 'Not this one', nextQ: 'Next question →', seeScore: 'See your score' };
   let S; try { S = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { S = {}; }
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
 
@@ -61,6 +61,59 @@
         sec.prepend(tag);
       }
     });
+  });
+
+  // ---------- Mixed Arabic + English/maths: keep each Latin run in reading order ----------
+  // Inside Arabic text, "5 × 10⁻⁵ T" or "R<sub>g</sub> = 50 Ω" would otherwise be flipped by the bidi algorithm.
+  const ARB = /[؀-ۿ]/;
+  const LAT = /[A-Za-z0-9Ͱ-Ͽ⁰-₟°²³¹½¼¾⅐-⅟∞⊙⊗]/;
+  const RUN = /[A-Za-z0-9Ͱ-Ͽ⁰-₟°²³¹¼-¾⅐-⅟←-⇿∀-⋿⟹×·−\-+=\/().,:;%'’"~^*|\[\] ]+/g;
+  const INLINE = /^(SUB|SUP|B|STRONG|I|EM|SPAN|CODE|SMALL|A|U)$/;
+  function fixBidi(block) {
+    if (block.closest('.cl-formula') && !block.matches('.cl-formula small, .cl-formula small *')) return;
+    const nodes = Array.from(block.childNodes), out = [];
+    nodes.forEach(n => {
+      if (n.nodeType === 3) {
+        const t = n.nodeValue; let last = 0; RUN.lastIndex = 0; let m;
+        while ((m = RUN.exec(t))) {
+          if (!LAT.test(m[0])) continue;
+          const lead = m[0].match(/^[\s.,:;]*/)[0], trail = m[0].match(/[\s.,:;]*$/)[0];
+          const st = m.index + lead.length, en = m.index + m[0].length - trail.length;
+          if (st > last) out.push({ t: t.slice(last, st) });
+          out.push({ t: t.slice(st, en), lat: true });
+          last = en;
+        }
+        if (last < t.length) out.push({ t: t.slice(last) });
+      } else if (n.nodeType === 1) {
+        if (n.matches('.cl-math, .en, .cl-term, [dir], bdi, br, img, svg, button, input')) out.push({ el: n, lat: !n.matches('br, img, svg, button, input') && !ARB.test(n.textContent) });
+        else if (INLINE.test(n.tagName) && !ARB.test(n.textContent)) out.push({ el: n, lat: LAT.test(n.textContent) });
+        else { if (INLINE.test(n.tagName)) fixBidi(n); else fixBidi(n); out.push({ el: n }); }
+      } else out.push({ el: n });
+    });
+    if (!out.some(o => o.lat)) return;
+    const frag = document.createDocumentFragment(); let grp = null;
+    out.forEach((o, i) => {
+      const joinable = o.lat || (grp && o.t != null && !o.t.trim() && out[i + 1] && out[i + 1].lat);
+      if (joinable) {
+        if (!grp) { grp = document.createElement('span'); grp.className = 'cl-ltr'; grp.dir = 'ltr'; }
+        grp.appendChild(o.el || document.createTextNode(o.t));
+      } else {
+        if (grp) { frag.appendChild(grp); grp = null; }
+        frag.appendChild(o.el || document.createTextNode(o.t));
+      }
+    });
+    if (grp) frag.appendChild(grp);
+    block.textContent = ''; block.appendChild(frag);
+  }
+  $$('.ar, [lang="ar"]', course).forEach(el => { if (!el.parentElement.closest('.ar, [lang="ar"]')) fixBidi(el); });
+
+  // Lab instructions fold away on phones so the lab fits the screen
+  $$('section[data-step="explore"]', course).forEach(sec => {
+    const ps = $$(':scope > p', sec); if (!ps.length) return;
+    const d = document.createElement('details'); d.className = 'cl-howto'; if (innerWidth >= 900 && innerHeight >= 1000) d.open = true;
+    d.innerHTML = `<summary>${AR ? 'إزاي تستخدم المعمل؟' : 'How to use this lab'}</summary>`;
+    const arab = ps.every(p => p.classList.contains('ar')); if (arab) { d.classList.add('ar'); d.querySelector('summary').textContent = 'إزاي تستخدم المعمل؟'; }
+    ps[0].before(d); ps.forEach(p => d.appendChild(p));
   });
 
   // ---------- Components ----------
@@ -114,6 +167,7 @@
   });
 
   // Quiz: <div class="cl-quiz"><div class="cl-q" data-hint="…"><p>Q</p><div class="cl-opts"><button class="cl-opt" data-right>…</button>…</div><div class="cl-why">…</div></div></div>
+  // One question on screen at a time (so the quiz fits one screen); dots show progress.
   $$('.cl-quiz').forEach((quiz, qi) => {
     const key = 'quiz:' + (quiz.closest('.cl-unit') || {}).id + ':' + qi;
     const qs = $$('.cl-q', quiz);
@@ -124,28 +178,47 @@
         opts.insertAdjacentHTML('beforebegin', `<button type="button" class="cl-hint">${T.hint}</button><div class="cl-hinttext">${q.dataset.hint}</div>`);
       }
     });
+    const nav = document.createElement('div'); nav.className = 'cl-qnav';
+    nav.innerHTML = `<div class="cl-qdots">${qs.map((_, i) => `<button type="button" aria-label="${i + 1}"></button>`).join('')}</div><button type="button" class="cl-btn cl-qnext" hidden></button>`;
+    quiz.appendChild(nav);
+    const dots = $$('.cl-qdots button', nav), nextBtn = $('.cl-qnext', nav);
     const score = document.createElement('div'); score.className = 'cl-score'; score.hidden = true; quiz.appendChild(score);
-    const update = () => {
-      const done = qs.filter(q => q.classList.contains('is-done'));
-      if (done.length < qs.length) return;
+    let cur = 0;
+    const show = i => {
+      cur = i; score.hidden = true;
+      qs.forEach((q, j) => { q.hidden = j !== i; });
+      dots.forEach((d, j) => { d.className = (j === i ? 'is-cur ' : '') + (qs[j].dataset.ok === '1' ? 'is-ok' : qs[j].dataset.ok === '0' ? 'is-bad' : ''); });
+      const done = qs[i].classList.contains('is-done'), last = i === qs.length - 1, all = qs.every(q => q.classList.contains('is-done'));
+      nextBtn.hidden = !done || (last && !all);
+      nextBtn.textContent = last ? T.seeScore : T.nextQ;
+    };
+    const finish = () => {
       const right = qs.filter(q => q.dataset.ok === '1').length;
       S[key] = Math.max(S[key] || 0, right); save();
+      qs.forEach(q => { q.hidden = true; }); nextBtn.hidden = true;
       score.hidden = false;
       score.innerHTML = `<span>${T.score}</span><b>${right} / ${qs.length}</b><span>· ${T.best}: ${S[key]}</span><button type="button" class="cl-btn cl-btn--ghost" data-retry>${T.retry}</button>`;
     };
     quiz.addEventListener('click', e => {
       const h = e.target.closest('.cl-hint'); if (h) { h.nextElementSibling.classList.toggle('is-open'); return; }
+      const d = e.target.closest('.cl-qdots button'); if (d) { show(dots.indexOf(d)); return; }
+      if (e.target.closest('.cl-qnext')) {
+        const nx = qs.findIndex((q, j) => j > cur && !q.classList.contains('is-done'));
+        if (cur === qs.length - 1 || (nx < 0 && qs.every(q => q.classList.contains('is-done')) && cur === qs.length - 1)) finish(); else show(cur + 1);
+        return;
+      }
       if (e.target.closest('[data-retry]')) {
         qs.forEach(q => { q.classList.remove('is-done'); delete q.dataset.ok; $$('.cl-opt', q).forEach(x => { x.disabled = false; x.classList.remove('is-right', 'is-wrong', 'is-picked'); }); });
-        score.hidden = true; qs[0].scrollIntoView({ block: 'start', behavior: 'smooth' }); return;
+        show(0); return;
       }
       const b = e.target.closest('.cl-opt'); if (!b) return;
       const q = b.closest('.cl-q'); if (!q || q.classList.contains('is-done')) return;
       q.classList.add('is-done'); q.dataset.ok = b.hasAttribute('data-right') ? '1' : '0';
       $$('.cl-opt', q).forEach(x => { x.disabled = true; if (x.hasAttribute('data-right')) x.classList.add('is-right'); });
       b.classList.add('is-picked'); if (!b.hasAttribute('data-right')) b.classList.add('is-wrong');
-      update();
+      show(cur);
     });
+    show(0);
   });
 
   // Light YouTube: <div class="cl-video" data-yt="VIDEO_ID" data-title="…"></div>
@@ -154,7 +227,7 @@
     v.setAttribute('role', 'button'); v.tabIndex = 0;
     v.style.backgroundImage = `url(https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg)`;
     if (v.dataset.title && !$('span', v)) v.insertAdjacentHTML('beforeend', `<span>${v.dataset.title}</span>`);
-    const play = () => { if (v.classList.contains('is-playing')) return; v.classList.add('is-playing'); v.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="${v.dataset.title || 'YouTube'}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`); };
+    const play = () => { if (v.classList.contains('is-playing')) return; v.classList.add('is-playing'); v.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0${v.dataset.start ? '&start=' + parseInt(v.dataset.start, 10) : ''}" title="${v.dataset.title || 'YouTube'}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`); };
     v.addEventListener('click', play); v.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
   });
 
@@ -219,8 +292,29 @@
     titles,
     text: AR ? {} : { home: 'Home', resume: 'Continue where you stopped', index: 'Contents', prev: 'Back', next: 'Next', nextUnit: 'Next lesson', backTo: 'Back to', done: 'Done', soon: 'Soon', close: 'Close', of: 'of', hub: 'All Comnt apps', steps: 'Step' },
     // Labs can listen for this to start/redraw only when their step is on screen
-    onShow: (u, s) => document.dispatchEvent(new CustomEvent('comnt:step', { detail: { unit: u.id, step: s && s.id } })),
+    onShow: (u, s) => { document.dispatchEvent(new CustomEvent('comnt:step', { detail: { unit: u.id, step: s && s.id } })); if (s && s.el) fitStep(s.el); },
   };
+
+  // One step = one screen: on wide screens a tall step flows into two columns; if it is still
+  // a little too tall (small phones, short laptops) it is scaled down slightly (never below 82%).
+  const roomFor = sec => { const bar = document.getElementById('cn-bar'); return innerHeight - (bar ? bar.offsetHeight : 0) - (sec.getBoundingClientRect().top + scrollY) - 10; };
+  function shrink(sec) {
+    sec.style.zoom = '';
+    const h = sec.getBoundingClientRect().height, room = roomFor(sec);
+    if (h > room) sec.style.zoom = Math.max(0.82, room / h).toFixed(3);
+  }
+  function fitStep(sec) {
+    sec.classList.remove('cl-cols'); sec.style.zoom = '';
+    requestAnimationFrame(() => {
+      if (innerWidth >= 900 && !sec.matches('[data-step="explore"], [data-step="quiz"], [data-step="hook"], [data-step="video"]') && sec.offsetHeight > roomFor(sec)) sec.classList.add('cl-cols');
+      requestAnimationFrame(() => shrink(sec));
+    });
+  }
+  const current = () => $('.cl-unit:not(.cn-off) > section[data-step]:not(.cn-off)', course);
+  addEventListener('resize', () => { const s = current(); if (s) fitStep(s); });
+  // Revealing an answer or a worked step can make the step taller: fit again
+  course.addEventListener('click', () => setTimeout(() => { const s = current(); if (s) shrink(s); }, 60));
+  course.addEventListener('toggle', () => { const s = current(); if (s) shrink(s); }, true);
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 })();

@@ -33,7 +33,7 @@
       el('line', { x1: a, y1: b, x2: c, y2: d, stroke: SKY, 'stroke-width': 2 }, svg);
       if (t.label != null) { const [lx, ly] = pt(t.f, R - 26); txt(svg, lx, ly + 4, t.label, t.color || SKY, 11); }
     });
-    txt(svg, CX, CY - 34, unitLabel, YEL, 13);
+    txt(svg, CX - R + 6, CY + 22, unitLabel, YEL, 14);
     const over = frac > 1.001, f = Math.max(-0.02, Math.min(frac, 1.08));
     const [nx, ny] = pt(f, R - 6);
     el('line', { x1: CX, y1: CY, x2: nx, y2: ny, stroke: over ? ORANGE : CORAL, 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
@@ -60,7 +60,7 @@
     wire(sA, [[95, 210], [125, 210]]); zig(sA, 125, 195, 210, MINT); wire(sA, [[195, 210], [225, 210]]);
     txt(sA, 160, 228, 'Rs (shunt) in parallel', MINT, 11);
     txt(sA, 40, 178, 'I', CORAL, 12); txt(sA, 255, 160, 'Ig = ' + fmt(Ig, 'A'), CORAL, 11);
-    $('#ma-out').innerHTML = `Rs = I<sub>g</sub>R<sub>g</sub> / (I − I<sub>g</sub>) = (5×10<sup>-3</sup> × 50) / (${Imax} − 0.005) = <b>${fmt(Rs, 'Ω')}</b><br>R<sub>ammeter</sub> = R<sub>g</sub>R<sub>s</sub>/(R<sub>g</sub>+R<sub>s</sub>) = <b>${fmt(Ram, 'Ω')}</b> · the shunt carries <b>${(100 * Is / (I || 1)).toFixed(1)}%</b> of the current<br>Sensitivity ÷ ${+(Imax / IG_A).toPrecision(3)} (I<sub>g</sub>/I = ${+(IG_A / Imax).toPrecision(2)})`;
+    $('#ma-out').innerHTML = `Rs = I<sub>g</sub>R<sub>g</sub> / (I − I<sub>g</sub>) = (5×10<sup>-3</sup> × 50) / (${Imax} − 0.005) = <b>${fmt(Rs, 'Ω')}</b><br>R<sub>ammeter</sub> = R<sub>g</sub>R<sub>s</sub>/(R<sub>g</sub>+R<sub>s</sub>) = <b>${fmt(Ram, 'Ω')}</b> · shunt takes <b>${(100 * Is / (I || 1)).toFixed(1)}%</b> · sensitivity ÷ ${+(Imax / IG_A).toPrecision(3)}`;
   }
   [aR, aI].forEach(x => x.addEventListener('input', drawAmm));
 

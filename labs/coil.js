@@ -25,7 +25,7 @@
     const N = +N1.value, I = +I1.value, rcm = +R1.value;
     $('#cl-nv').textContent = N; $('#cl-iv').textContent = I; $('#cl-rv').textContent = rcm;
     sL.innerHTML = '';
-    const cx = 160, cy = 115, R = 30 + rcm * 7;
+    const cx = 160, cy = 113, R = 22 + rcm * 5.5;
     for (let k = 0; k < Math.min(N, 6); k++) el('circle', { cx, cy, r: R + k * 2.2, fill: 'none', stroke: '#EFD349', 'stroke-width': 2.2, opacity: 1 - k * .12 }, sL);
     // current arrows on the loop
     [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2].forEach(a => {
@@ -37,7 +37,7 @@
     el('circle', { cx, cy, r: 16, fill: '#FFFFFF', stroke: '#7FE0A8', 'stroke-width': 3 }, sL);
     if (!clockwise) el('circle', { cx, cy, r: 4.5, fill: '#013869' }, sL);
     else el('path', { d: `M${cx - 7} ${cy - 7}L${cx + 7} ${cy + 7}M${cx + 7} ${cy - 7}L${cx - 7} ${cy + 7}`, stroke: '#013869', 'stroke-width': 3 }, sL);
-    el('text', { x: 14, y: 26, fill: '#FFFFFF', 'font-size': 14, 'font-family': 'DM Sans', 'font-weight': 800 }, sL, `Face you see = ${clockwise ? 'SOUTH pole (S)' : 'NORTH pole (N)'}`);
+    el('text', { x: 8, y: 226, fill: '#FFFFFF', 'font-size': 12, 'font-family': 'DM Sans', 'font-weight': 800 }, sL, `Face you see = ${clockwise ? 'SOUTH pole (S)' : 'NORTH pole (N)'}`);
     const B = MU * N * I / (2 * rcm / 100);
     $('#cl-out1').innerHTML = `B = μNI / 2r = 4π×10<sup>-7</sup> × ${N} × ${I} / (2 × ${(rcm / 100).toFixed(2)}) = <b>${fmt(B)} T</b> · ${clockwise ? 'into the page ⊗' : 'out of the page ⊙'}`;
   }

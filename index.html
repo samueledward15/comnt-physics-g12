@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="comnt/comnt-lesson.css?v=1">
-  <link rel="stylesheet" href="comnt/comnt-nav.css?v=1">
+  <link rel="stylesheet" href="comnt/comnt-lesson.css?v=3">
+  <link rel="stylesheet" href="comnt/comnt-nav.css?v=3">
 </head>
 <body data-kit="physics">
 
@@ -99,6 +99,10 @@
           </ul>
         </div>
         <div class="cl-check"><b>Magnetic flux density (B):</b> the number of magnetic flux lines that pass perpendicularly through a unit area surrounding that point. Unit: <b>tesla (T) = Wb/m²</b>.</div>
+      </section>
+
+      <section data-step="concept" data-title="Magnetic flux">
+        <h2>Magnetic flux φ<sub>m</sub></h2>
         <div class="cl-formula">φ<sub>m</sub> = B A cos θ<small class="ar">θ = الزاوية بين المجال و<b>العمودي</b> على السطح · الوحدة: weber (Wb)</small></div>
         <div class="cl-grid2">
           <div class="ar"><b>السطح عمودي على الخطوط</b> (θ = 0): الفيض أكبر حاجة، φ<sub>m</sub> = BA.</div>
@@ -126,6 +130,10 @@
         </div>
         <div class="cl-formula">B = μ I / 2π d<small class="ar">قانون أمبير الدائري · d = البعد العمودي عن محور السلك</small></div>
         <div class="cl-formula" style="font-size:18px">μ<sub>air</sub> = 4π × 10⁻⁷ Wb/A·m  ⟹  B = 2 × 10⁻⁷ I / d<small class="ar">في الهوا</small></div>
+      </section>
+
+      <section data-step="concept" data-title="Permeability & the right hand rule">
+        <h2>Permeability & the right hand rule</h2>
         <div class="ar">
           <p><span class="cl-term" data-say="magnetic permeability">Magnetic permeability (μ)</span>: قدرة الوسط إنه يسمح للفيض المغناطيسي يعدّي فيه. وحدتها Wb/A·m.</p>
           <h3>Ampere's right hand rule ✋</h3>
@@ -161,7 +169,7 @@
             </div>
             <button type="button" class="cl-btn cl-btn--ghost cl-toggle" id="wl-same">Currents: same direction ⊙ ⊙</button>
             <div class="cl-readout" id="wl-out2"></div>
-            <p class="ar cl-muted" style="font-size:14px;margin-top:8px">الخط الأصفر = المجال المحصّل على الخط اللي بيعدّي بالسلكين. النقطة N هي المكان اللي المجال فيه بيبقى صفر.</p>
+            <p class="ar cl-muted" style="font-size:14px;margin-top:8px">الأصفر = المجال المحصّل بين وحوالين السلكين، وN = نقطة التعادل (B = 0).</p>
           </div>
         </div>
       </section>
@@ -187,6 +195,10 @@
             <li>متعامدين: <span class="cl-math">B<sub>t</sub> = √(B<sub>wire</sub>² + B<sub>Earth</sub>²)</span></li>
           </ul>
         </div>
+      </section>
+
+      <section data-step="concept" data-title="Two wires & the neutral point">
+        <h2>Two wires & the neutral point</h2>
         <div class="cl-table"><table>
           <tr><th>Two parallel wires</th><th>Currents in the <b>same</b> direction</th><th>Currents in <b>opposite</b> directions</th></tr>
           <tr><td>Between the wires</td><td>B<sub>t</sub> = B₁ − B₂</td><td>B<sub>t</sub> = B₁ + B₂</td></tr>
@@ -210,9 +222,9 @@
           <li data-label="Idea">At the neutral point B₁ = B₂ ⟹ I₁/d₁ = I₂/d₂ <span class="ar">— وهتبقى أقرب لسلك الـ 2 A.</span></li>
           <li data-label="(a) same">Between the wires: 2/d = 3/(0.3 − d) ⟹ 3d = 0.6 − 2d ⟹ d = 0.12 m</li>
           <li data-label="(b) opposite">Outside, beside the 2 A wire: 2/d = 3/(0.3 + d) ⟹ 2(0.3 + d) = 3d ⟹ d = 0.6 m</li>
-          <li data-label="Answer">(a) <span class="cl-answer">0.12 m from the 2 A wire, 0.18 m from the 3 A wire</span> · (b) <span class="cl-answer">0.6 m from the 2 A wire, 0.9 m from the 3 A wire</span></li>
+          <li data-label="Answer">(a) <span class="cl-answer">0.12 m / 0.18 m</span> · (b) <span class="cl-answer">0.6 m / 0.9 m</span> from the 2 A / 3 A wires</li>
         </ol>
-        <p class="ar cl-muted" style="margin-top:10px">جرّب نفس الأرقام في المعمل (Two parallel wires) وشوف النقطة N بنفسك.</p>
+        <p class="ar cl-muted" style="margin-top:6px">جرّب نفس الأرقام في المعمل (Two parallel wires) وشوف النقطة N بنفسك.</p>
       </section>
 
       <section data-step="try">
@@ -238,13 +250,33 @@
         </div>
       </section>
 
+      <section data-step="video" data-title="Watch (1/2)">
+        <h2>Watch &amp; get it · 1</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="aLe1W6xOsXA" data-start="282" data-title="رشدي · التأثير المغناطيسي للتيار"></div><figcaption class="ar">عربي · يبدأ من تجربة أورستد والسلك المستقيم (حوالي 9 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="s94suB5uLWw" data-title="Crash Course Physics · Magnetism"></div><figcaption class="ar">إنجليزي · مقدمة سريعة عن المغناطيس والمجال (10 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch (2/2)">
+        <h2>Watch &amp; get it · 2</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="5fqwJyt4Lus" data-title="Crash Course Physics · Ampère's Law"></div><figcaption class="ar">إنجليزي · المجال حوالين سلك فيه تيار وقاعدة اليد اليمنى (9 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="ROb7HDoMQlA" data-title="رشدي · المجال حول سلك كهربي"></div><figcaption class="ar">عربي · شورت دقيقة ونص للمراجعة السريعة</figcaption></figure>
+        </div>
+      </section>
+
       <section data-step="trap">
         <h2>Exam trap!</h2>
         <div class="cl-wrongright">
           <div class="ar"><b>✗ الفخ</b>«الملف عامل زاوية 30° مع المجال» ⟸ تحط cos 30 على طول.</div>
           <div class="ar"><b>✓ الصح</b>θ في القانون بين المجال و<b>العمودي</b> على الملف. لو الملف نفسه عامل 30° مع المجال، يبقى θ = 60° ونحط cos 60.</div>
         </div>
-        <div class="cl-wrongright" style="margin-top:12px">
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: neutral point">
+        <h2>Exam trap! · the neutral point</h2>
+        <div class="cl-wrongright">
           <div class="ar"><b>✗ الفخ</b>«نقطة التعادل لتيارين عكس بعض بتبقى بين السلكين.»</div>
           <div class="ar"><b>✓ الصح</b>بتبقى <b>برّه</b> السلكين، جنب التيار الأقل. ولو التيارين متساويين وعكس بعض، مفيش نقطة تعادل أصلًا.</div>
         </div>
@@ -253,7 +285,11 @@
       <section data-step="summary">
         <h2>Summary & the lesson question</h2>
         <div class="cl-question"><b>Why build power towers away from homes?</b><span class="ar" style="display:block">لأن المجال حوالين السلك <span class="cl-math">B = μI/2πd</span> بيقل كل ما المسافة d تزيد. يعني البُعد بيقلل تأثير المجال المغناطيسي الضار.</span></div>
-        <ul class="cl-summary" style="margin-top:14px">
+      </section>
+
+      <section data-step="summary" data-title="Key formulas">
+        <h2>Key formulas</h2>
+        <ul class="cl-summary">
           <li>φ<sub>m</sub> = BA cos θ (θ with the <b>normal</b>) · Wb · B in T = Wb/m²</li>
           <li>Straight wire: B = μI/2πd · B ∝ I · B ∝ 1/d · μ<sub>air</sub> = 4π × 10⁻⁷ Wb/A·m</li>
           <li>Direction: Ampere's right hand rule (thumb = current, fingers = field)</li>
@@ -395,6 +431,10 @@
           <p>المجال ده شبه مجال <b>قرص ممغنط</b> ليه وشين: واحد N وواحد S. ومفيش مغناطيس بقطب واحد في الطبيعة، عشان كده الملف الدائري اللي فيه تيار بنعتبره <span class="cl-term" data-say="magnetic dipole">magnetic dipole</span>.</p>
         </div>
         <div class="cl-formula">B = μ N I / 2r<small class="ar">عند مركز الملف · B ∝ N · B ∝ I · B ∝ 1/r</small></div>
+      </section>
+
+      <section data-step="concept" data-title="Turns & the right hand screw">
+        <h2>Turns, poles & direction</h2>
         <div class="ar">
           <h3>📏 عدد اللفات من طول السلك</h3>
           <p><span class="cl-math">N = L<sub>wire</sub> / 2πr</span>، ولو قوس بس: <span class="cl-math">N = θ / 360°</span>.</p>
@@ -463,6 +503,10 @@
           <tr><td>Two concentric coils in perpendicular planes</td><td>√(B₁² + B₂²)</td></tr>
         </table></div>
         <div class="cl-check"><b>Wire tangent to a loop, B at the centre = 0:</b> d = r ⟹ μI<sub>w</sub>/2πr = μNI/2r ⟹ <span class="cl-math">I<sub>wire</sub> = π N I<sub>coil</sub></span></div>
+      </section>
+
+      <section data-step="concept" data-title="A ring fed at two points">
+        <h2>A ring fed at two points</h2>
         <div class="cl-warn ar"><b>حلقة مقفولة والتيار داخل من نقطتين على محيطها:</b> لو السلك منتظم، مجال الجزئين بيلغي بعضه وB عند المركز = صفر. ولو الجزئين مختلفين في المقطع أو المادة، المحصّلة = |B₁ − B₂|.</div>
       </section>
 
@@ -486,6 +530,14 @@
         <div class="ar">
           <ul>
             <li>B ∝ N · B ∝ I · B ∝ 1/L · B ∝ μ.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Solenoid: special cases">
+        <h2>Solenoid: special cases</h2>
+        <div class="ar">
+          <ul>
             <li>لو دخّلت <b>قلب حديد</b> جوّه الملف، B بتزيد جدًا لأن نفاذية الحديد أكبر بكتير من الهوا. وده هو <b>المغناطيس الكهربي</b>.</li>
             <li>لو اللفات <b>لازقة في بعض</b>: <span class="cl-math">L = N × 2r<sub>wire</sub></span>، يعني B = μI / 2r<sub>wire</sub>.</li>
             <li>لو السلك <b>متطبّق نصين</b> قبل ما يتلف، التيار رايح وجاي في نفس اللفة، فالمجالين بيلغوا بعض وB = 0.</li>
@@ -527,6 +579,22 @@
         </div>
       </section>
 
+      <section data-step="video" data-title="Watch (1/2)">
+        <h2>Watch &amp; get it · 1</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="aLe1W6xOsXA" data-start="473" data-title="رشدي · الملف الدائري والملف اللولبي"></div><figcaption class="ar">عربي · يبدأ من الملف الدائري لحد الملف اللولبي (حوالي 6 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="BbmocfETTFo" data-title="The Engineering Mindset · Solenoid basics"></div><figcaption class="ar">إنجليزي · أنيميشن للملف اللولبي واستخدامه في الصمامات (9 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch (2/2)">
+        <h2>Watch &amp; get it · 2</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="T8FTaEOAeR4" data-title="رشدي · المجال المغناطيسي للملف الدائري"></div><figcaption class="ar">عربي · شورت أقل من 3 دقايق</figcaption></figure>
+          <figure><div class="cl-video" data-yt="j_AcW6Lk1wU" data-title="رشدي · المجال المغناطيسي للملف اللولبي"></div><figcaption class="ar">عربي · شورت أقل من 3 دقايق</figcaption></figure>
+        </div>
+      </section>
+
       <section data-step="trap">
         <h2>Exam trap!</h2>
         <div class="cl-wrongright">
@@ -539,7 +607,11 @@
       <section data-step="summary">
         <h2>Summary & the lesson question</h2>
         <div class="cl-question"><b>How does the scrap crane work?</b><span class="ar" style="display:block">الونش فيه ملف لولبي بقلب حديد. التيار بيعمل مجال قوي <span class="cl-math">B = μnI</span>، والحديد بيكبّره جدًا لأن μ<sub>iron</sub> كبيرة. ولما التيار يتقطع، B تبقى صفر والحمولة بتقع.</span></div>
-        <ul class="cl-summary" style="margin-top:14px">
+      </section>
+
+      <section data-step="summary" data-title="Key formulas">
+        <h2>Key formulas</h2>
+        <ul class="cl-summary">
           <li>Loop: B = μNI/2r at the centre · behaves as a magnetic dipole</li>
           <li>N = L<sub>wire</sub>/2πr · arc: N = θ/360°</li>
           <li>Right hand screw rule (direction) · clockwise face = S, anticlockwise face = N</li>
@@ -675,12 +747,16 @@
       </section>
 
       <section data-step="concept" data-title="Force on a wire">
-        <h2>The force on a current-carrying wire</h2>
+        <h2>Force on a current-carrying wire</h2>
         <div class="ar">
           <p>لو سلك فيه تيار اتحط عمودي على مجال منتظم، بيتأثر بـ <b>قوة</b> عمودية على التيار وعلى المجال. والسبب إن مجال السلك بيتجمع مع المجال الخارجي في ناحية ويطرح منه في الناحية التانية، فالسلك بيتزق من المنطقة اللي فيضها <b>أكبر</b> للمنطقة اللي فيضها <b>أقل</b>.</p>
           <h3>✋ Fleming's left hand rule</h3>
           <p>افرد إيدك <b>الشمال</b>: <b>السبابة = اتجاه الفيض (B)</b>، و<b>الوسطى = اتجاه التيار (I)</b>، والثلاثة متعامدين، يبقى <b>الإبهام = اتجاه القوة والحركة</b>.</p>
         </div>
+      </section>
+
+      <section data-step="concept" data-title="F = BIL sin θ & the tesla">
+        <h2>F = BIL sin θ and the tesla</h2>
         <div class="cl-formula">F = B I L sin θ<small class="ar">θ = الزاوية بين <b>السلك</b> والمجال · F ∝ B · F ∝ I · F ∝ L</small></div>
         <div class="cl-grid2">
           <div class="ar"><b>السلك موازي للمجال</b> (θ = 0): F = 0.</div>
@@ -733,7 +809,7 @@
       </section>
 
       <section data-step="concept" data-title="Two parallel wires">
-        <h2>The mutual force between two parallel wires</h2>
+        <h2>Force between parallel wires</h2>
         <div class="ar"><p>كل سلك واقف جوّه مجال التاني. فالسلك التاني بيتأثر بقوة <span class="cl-math">F = B₁ I₂ L</span>، و<span class="cl-math">B₁ = μI₁/2πd</span>:</p></div>
         <div class="cl-formula">F = μ I₁ I₂ L / 2π d<small class="ar">نفس القوة على السلكين (فعل ورد فعل) · F/L ∝ I₁I₂ · F/L ∝ 1/d</small></div>
         <div class="cl-grid2">
@@ -758,7 +834,7 @@
       </section>
 
       <section data-step="concept" data-title="Torque & dipole moment">
-        <h2>Torque on a coil & the magnetic dipole moment</h2>
+        <h2>Torque on a coil</h2>
         <div class="ar">
           <p>ملف مستطيل فيه تيار، ومستواه <b>موازي</b> للمجال: الضلعين الموازيين للمجال مبيتأثروش بقوة، والضلعين العموديين بيتأثروا بقوتين متساويتين ومتضادتين (<b>ازدواج</b>)، فالملف بيلف حوالين محوره.</p>
         </div>
@@ -767,6 +843,10 @@
           <div class="ar"><b>مستوى الملف موازي للمجال</b> (θ = 90°): τ = BIAN، أكبر قيمة.</div>
           <div class="ar"><b>مستوى الملف عمودي على المجال</b> (θ = 0): τ = 0، والقوى كلها على خط واحد وبتلغي بعض.</div>
         </div>
+      </section>
+
+      <section data-step="concept" data-title="Magnetic dipole moment">
+        <h2>Magnetic dipole moment</h2>
         <div class="cl-check"><b>Magnetic dipole moment:</b> <span class="cl-math">|m<sub>d</sub>| = IAN</span> (A·m² = N·m/T) — a vector perpendicular to the coil's plane (right hand screw rule) and a measure of how strongly the coil turns to align with the field. So <span class="cl-math">τ = B |m<sub>d</sub>| sin θ</span>.</div>
         <p class="ar">الضلع الموازي لمحور الدوران عليه قوة ثابتة BIL في كل الأوضاع، واللي بيتغير هو المسافة العمودية بين القوتين. وده تطبيقه في <b>أجهزة القياس ذات المؤشر</b> و<b>الموتور الكهربي</b>.</p>
       </section>
@@ -803,6 +883,22 @@
         </div>
       </section>
 
+      <section data-step="video" data-title="Watch (1/2)">
+        <h2>Watch &amp; get it · 1</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="CWulQ1ZSE3c" data-title="Jared Owen · How does an electric motor work?"></div><figcaption class="ar">أنيميشن 3D للموتور (9 دقايق) · متدبلج لأكتر من 20 لغة من إعدادات الصوت ⚙️</figcaption></figure>
+          <figure><div class="cl-video" data-yt="evWpDrRAyCc" data-title="Cognito · The motor effect"></div><figcaption class="ar">إنجليزي · قاعدة فلمنج وعزم الملف والمبدّل (5 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch (2/2)">
+        <h2>Watch &amp; get it · 2</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="SC8utehqd6I" data-title="رشدي · القوة المغناطيسية على سلك"></div><figcaption class="ar">عربي · شورت أقل من دقيقتين</figcaption></figure>
+          <figure><div class="cl-video" data-yt="DUFusJscPMw" data-start="696" data-title="رشدي · الفصل التاني كله في 10 دقايق"></div><figcaption class="ar">عربي · مراجعة مفاهيم الفصل كله، يبدأ من أول الفصل التاني</figcaption></figure>
+        </div>
+      </section>
+
       <section data-step="trap">
         <h2>Exam trap!</h2>
         <div class="cl-wrongright">
@@ -815,7 +911,11 @@
       <section data-step="summary">
         <h2>Summary & the lesson question</h2>
         <div class="cl-question"><b>What keeps the motor coil turning?</b><span class="ar" style="display:block">الضلعين العموديين على المجال عليهم قوتين متساويتين ومتضادتين (ازدواج)، وده بيعمل عزم <span class="cl-math">τ = BIAN sin θ</span> بيلف الملف. والمبدّل بيعكس التيار كل نص لفة عشان العزم يفضل في نفس الاتجاه.</span></div>
-        <ul class="cl-summary" style="margin-top:14px">
+      </section>
+
+      <section data-step="summary" data-title="Key formulas">
+        <h2>Key formulas</h2>
+        <ul class="cl-summary">
           <li>F = BIL sin θ (θ between wire and B) · direction: Fleming's left hand rule</li>
           <li>1 T = 1 N/A·m</li>
           <li>Parallel wires: F = μI₁I₂L/2πd · same direction attract, opposite repel</li>
@@ -964,6 +1064,12 @@
             <li><b>زوج من الملفات الزنبركية</b>: بيوصّلوا التيار للملف، وبيعملوا عزم مضاد يرجّع المؤشر للصفر لما التيار يقف.</li>
             <li><b>مؤشر</b> متركب على الملف، و<b>الصفر في نص التدريج</b> عشان المؤشر يقدر ينحرف يمين أو شمال حسب اتجاه التيار.</li>
           </ul>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Sensitivity & the scale">
+        <h2>Sensitivity and the scale</h2>
+        <div class="ar">
           <p>المؤشر بيقف لما عزم القوى المغناطيسية يتساوى مع عزم الملفات الزنبركية. وعشان العزم ∝ I، يبقى زاوية الانحراف θ ∝ I، و<b>التدريج منتظم</b>.</p>
         </div>
         <div class="cl-formula">Sensitivity = θ / I<small class="ar">الحساسية = زاوية الانحراف لما يعدّي في الملف تيار قيمته وحدة واحدة · الوحدة: deg/μA</small></div>
@@ -982,13 +1088,18 @@
       </section>
 
       <section data-step="concept" data-title="The ammeter (shunt)">
-        <h2>From galvanometer to ammeter · the shunt</h2>
+        <h2>Ammeter · the shunt</h2>
         <div class="ar">
           <p>بنوصّل بملف الجلفانومتر <b>مقاومة صغيرة جدًا على التوازي</b> اسمها <b>Shunt (R<sub>s</sub>)</b>. والأميتر نفسه بيتوصّل في الدايرة <b>على التوالي</b> عشان نفس التيار يعدّي فيه.</p>
           <p>وأهمية الـ Shunt تلات حاجات: <b>بيحمي</b> الملف لأنه بياخد معظم التيار، و<b>بيكبّر مدى</b> القياس، و<b>بيقلّل مقاومة الجهاز</b> فما يغيّرش التيار اللي بيقيسه، يعني <b>بيزوّد الدقة</b>.</p>
           <p>R<sub>g</sub> وR<sub>s</sub> على التوازي، يعني عليهم نفس فرق الجهد:</p>
         </div>
         <div class="cl-formula">I<sub>g</sub>R<sub>g</sub> = I<sub>s</sub>R<sub>s</sub> ⟹ R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / (I − I<sub>g</sub>)<small class="ar">I = أقصى تيار يقيسه الأميتر · I<sub>s</sub> = I − I<sub>g</sub></small></div>
+      </section>
+
+      <section data-step="concept" data-title="Ammeter resistance & sensitivity">
+        <h2>Ammeter resistance & sensitivity</h2>
+        <p class="ar">الـ Shunt والملف على التوازي، فمقاومة الأميتر كله بتطلع <b>أصغر من R<sub>s</sub> نفسها</b>، وده اللي بيخليه ما يغيّرش التيار اللي بيقيسه. وكل ما R<sub>s</sub> تصغر، المدى بيكبر والحساسية بتقل.</p>
         <div class="cl-grid2">
           <div class="cl-check"><b>Ammeter resistance:</b> R = R<sub>g</sub>R<sub>s</sub> / (R<sub>g</sub> + R<sub>s</sub>), smaller than R<sub>s</sub> itself.</div>
           <div class="cl-check"><b>Sensitivity:</b> ammeter / galvanometer = I<sub>g</sub> / I. Smaller shunt ⟹ bigger range ⟹ lower sensitivity.</div>
@@ -1037,7 +1148,7 @@
           <div data-pane="ohm" hidden>
             <svg id="mo-svg" viewBox="0 0 320 236" role="img" aria-label="Ohmmeter dial with a reversed scale and its series circuit"></svg>
             <div class="cl-controls">
-              <label>Variable resistance R<sub>v</sub> = <b id="mo-vv">0</b> Ω <input id="mo-v" type="range" min="0" max="1500" step="50" value="0"></label>
+              <label>R<sub>v</sub> (variable) = <b id="mo-vv">0</b> Ω <input id="mo-v" type="range" min="0" max="1500" step="50" value="0"></label>
               <label>Unknown R<sub>x</sub> = <b id="mo-xv">0</b> <input id="mo-x" type="range" min="0" max="11" value="0"></label>
             </div>
             <div class="cl-readout" id="mo-out"></div>
@@ -1047,7 +1158,7 @@
       </section>
 
       <section data-step="concept" data-title="The voltmeter (multiplier)">
-        <h2>From galvanometer to voltmeter · the multiplier</h2>
+        <h2>Voltmeter · the multiplier</h2>
         <div class="ar">
           <p>الجلفانومتر أصلًا ينفع يقيس جهد صغير، لأن V<sub>g</sub> = I<sub>g</sub>R<sub>g</sub> وR<sub>g</sub> ثابتة. عشان نكبّر المدى بنوصّل <b>مقاومة كبيرة جدًا على التوالي</b> اسمها <b>Multiplier (R<sub>m</sub>)</b>. والفولتميتر بيتوصّل <b>على التوازي</b> مع الجزء اللي عايزين نقيس فرق الجهد عليه.</p>
           <p>المقاومة الكبيرة بتكبّر المدى، وبتخلّي الجهاز يسحب تيار مهمل فما يغيّرش الجهد اللي بيقيسه، يعني <b>بتزوّد الدقة</b>. وكل ما مقاومة الفولتميتر تكبر كل ما يبقى أدق.</p>
@@ -1078,6 +1189,10 @@
             <li>نحط مقاومات معروفة ونكتب قيمتها مكان ما المؤشر يقف.</li>
           </ol>
         </div>
+      </section>
+
+      <section data-step="concept" data-title="Ohmmeter calibration">
+        <h2>Calibrating the ohmmeter</h2>
         <div class="cl-formula">I = V<sub>B</sub> / (R + R<sub>x</sub>)<small class="ar">R = R<sub>g</sub> + R<sub>c</sub> + R<sub>v</sub> + r = مقاومة الأوميتر = V<sub>B</sub> / I<sub>g</sub></small></div>
         <div class="cl-table">
           <table>
@@ -1128,6 +1243,14 @@
         </div>
       </section>
 
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="eZmkgs97tCo" data-title="Physics and animation · The moving coil galvanometer"></div><figcaption class="ar">إنجليزي · أنيميشن 3D لتركيب الجلفانومتر والمجال القطري (6 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="LdAb3hUDTRY" data-title="Galvanometer → ammeter, voltmeter & ohmmeter"></div><figcaption class="ar">أنيميشن من غير كلام (دقيقة ونص) بيوري التحويل للتلات أجهزة</figcaption></figure>
+        </div>
+      </section>
+
       <section data-step="trap">
         <h2>Exam trap!</h2>
         <div class="cl-wrongright">
@@ -1140,6 +1263,10 @@
       <section data-step="summary">
         <h2>Summary & the lesson question</h2>
         <div class="cl-question"><b>One galvanometer, three meters: how?</b><span class="ar" style="display:block">بتغيّر المقاومة اللي حواليه بس: <b>Shunt صغيرة على التوازي</b> تخليه أميتر، و<b>Multiplier كبيرة على التوالي</b> تخليه فولتميتر، و<b>بطارية + مقاومة معايرة على التوالي</b> تخليه أوميتر. وده بالظبط اللي بيحصل جوّه الملتيميتر لما بتلف المفتاح.</span></div>
+      </section>
+
+      <section data-step="summary" data-title="Compare the meters">
+        <h2>Compare the three meters</h2>
         <div class="cl-table">
           <table>
             <thead><tr><th></th><th>Ammeter</th><th>Voltmeter</th><th>Ohmmeter</th></tr></thead>
@@ -1151,6 +1278,10 @@
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section data-step="summary" data-title="Key formulas">
+        <h2>Key formulas</h2>
         <ul class="cl-summary">
           <li>Galvanometer: torque on a coil in a radial field · θ ∝ I · sensitivity = θ / I</li>
           <li>Ammeter resistance R<sub>g</sub>R<sub>s</sub>/(R<sub>g</sub> + R<sub>s</sub>) · sensitivity ratio = I<sub>g</sub>/I</li>
@@ -1274,11 +1405,11 @@
 
 <footer class="cl-foot">© Comnt Academy · Learn with your hands, not just your eyes.</footer>
 
-<script src="comnt/comnt-lesson.js?v=1"></script>
-<script src="comnt/comnt-nav.js?v=1"></script>
-<script src="labs/wire.js?v=2"></script>
-<script src="labs/coil.js?v=2"></script>
-<script src="labs/force.js?v=2"></script>
-<script src="labs/meter.js?v=2"></script>
+<script src="comnt/comnt-lesson.js?v=3"></script>
+<script src="comnt/comnt-nav.js?v=3"></script>
+<script src="labs/wire.js?v=3"></script>
+<script src="labs/coil.js?v=3"></script>
+<script src="labs/force.js?v=3"></script>
+<script src="labs/meter.js?v=3"></script>
 </body>
 </html>
