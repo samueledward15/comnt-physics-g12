@@ -1,0 +1,1284 @@
+<!doctype html>
+<!-- Comnt Physics G12 (Thanaweya Amma · languages). Built on comnt-template.
+     Course tree: .cl-folder → .cl-unit → section[data-step]. See HOW-TO-ADD-A-LESSON.md -->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Physics G12 · Comnt Academy</title>
+  <meta name="description" content="Interactive Grade 12 physics for Thanaweya Amma (languages): magnetic effects of the electric current and measuring instruments, explained in Egyptian Arabic with labs and exam-style quizzes.">
+  <meta name="theme-color" content="#013869">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Physics G12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="comnt/comnt-lesson.css?v=1">
+  <link rel="stylesheet" href="comnt/comnt-nav.css?v=1">
+</head>
+<body data-kit="physics">
+
+<header class="cl-top">
+  <div class="cl-top__in">
+    <a class="cl-brand" href="#home" aria-label="Home">
+      <img class="cl-logo" src="comnt/logo.svg" alt="Comnt Academy" width="150" height="40">
+      <img class="cl-logo cl-logo--rev" src="comnt/logo-reverse.svg" alt="Comnt Academy" width="150" height="40">
+    </a>
+    <span class="cl-app">Physics G12</span>
+    <span class="cl-spacer"></span>
+    <button class="cl-iconbtn" type="button" data-cl-fullscreen aria-label="Full screen">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="course"
+      data-title="Physics · Grade 12"
+      data-eyebrow="Thanaweya Amma · Languages · Unit One"
+      data-lead="Dynamic electricity and electromagnetism, one step at a time. Explained in Egyptian Arabic, with labs you move yourself and exam-style questions."
+      data-folders-title="Pick a chapter"
+      data-store="comnt:physics-g12"
+      data-hub="https://comnt-academy.vercel.app/">
+
+  <section class="cl-folder" data-id="ch1" data-soon data-icon="🔋" data-title="Ch 1 · Electric Current & Ohm's Law" data-sub="Soon"></section>
+
+  <section class="cl-folder" data-id="ch2" data-big data-icon="🧲"
+           data-title="Ch 2 · Magnetic Effects of the Electric Current"
+           data-sub="& Measuring Instruments · 4 lessons, each with a lab and a quiz"
+           data-lead="كل درس بيمشي خطوة خطوة. الشرح بالعامية، والأسئلة والمصطلحات بالإنجليزي زي الامتحان.">
+
+    <!-- ===================== LESSON 2-1 · book p.87–105 ===================== -->
+    <article class="cl-unit" data-id="l21" data-num="2-1" data-title="Magnetic Effect of the Electric Current"
+             data-teaser="Why must high-voltage towers stay away from homes?">
+
+      <section data-step="hook">
+        <span class="cl-num">2-1</span>
+        <h1>Magnetic Effect of the Electric Current</h1>
+        <div class="cl-mint ar" data-pose="wave">تعالى نشوف إزاي سلك عادي فيه كهربا بيتحوّل لمغناطيس!</div>
+        <div class="cl-question"><b>Lesson question</b>Why should high-voltage power towers be built away from homes?</div>
+        <p class="ar cl-muted" style="margin-top:14px">خلّي السؤال في دماغك. هنرجعله في آخر الدرس، وهتلاقي إجابته في قانون واحد.</p>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Define magnetic flux (φ<sub>m</sub>) and magnetic flux density (B), and calculate <span class="cl-math">φ<sub>m</sub> = BA cos θ</span>.</li>
+          <li>Describe Oersted's experiment and find the direction of the field around a wire using <b>Ampere's right hand rule</b>.</li>
+          <li>Calculate <span class="cl-math">B = μI / 2πd</span> for a long straight wire.</li>
+          <li>Find the net field of two wires and locate the <b>neutral point</b>.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A compass rests under a wire that runs parallel to its needle. We switch the current ON. What happens?</p>
+          <div class="cl-opts">
+            <button class="cl-opt">Nothing — copper is not magnetic.</button>
+            <button class="cl-opt" data-right>The needle deflects, and returns when the current is switched off.</button>
+            <button class="cl-opt">The needle deflects and stays deflected forever.</button>
+          </div>
+          <div class="cl-why ar">ده بالظبط اللي لاحظه العالم الدنماركي <b>أورستد</b>: الإبرة بتنحرف أول ما التيار يعدّي، وترجع مكانها لما التيار يتقطع. يعني <b>التيار الكهربي بيعمل مجال مغناطيسي حواليه</b>، والنحاس نفسه ملوش دعوة.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Field, flux & flux density">
+        <h2>Magnetic field, flux and flux density</h2>
+        <div class="ar">
+          <p>أي مغناطيس ليه قطبين: <b>شمالي N</b> و<b>جنوبي S</b>. الأقطاب المتشابهة بتتنافر، والمختلفة بتتجاذب. والمنطقة اللي حوالين المغناطيس وبيظهر فيها تأثيره اسمها <span class="cl-term" data-say="magnetic field">magnetic field</span>.</p>
+          <p>لو رشّيت برادة حديد على كرتونة فوق مغناطيس، هتترتب في خطوط اسمها <span class="cl-term" data-say="magnetic flux lines">magnetic flux lines</span>. وخصايصها:</p>
+          <ul>
+            <li>بتعمل مسارات مقفولة: <b>برّه</b> المغناطيس من N لـ S، و<b>جوّه</b> من S لـ N.</li>
+            <li>مبتتقاطعش أبدًا.</li>
+            <li>متزاحمة جنب الأقطاب، وبتتباعد كل ما نبعد.</li>
+            <li>اتجاه المجال عند أي نقطة = المماس للخط عند النقطة دي.</li>
+          </ul>
+        </div>
+        <div class="cl-check"><b>Magnetic flux density (B):</b> the number of magnetic flux lines that pass perpendicularly through a unit area surrounding that point. Unit: <b>tesla (T) = Wb/m²</b>.</div>
+        <div class="cl-formula">φ<sub>m</sub> = B A cos θ<small class="ar">θ = الزاوية بين المجال و<b>العمودي</b> على السطح · الوحدة: weber (Wb)</small></div>
+        <div class="cl-grid2">
+          <div class="ar"><b>السطح عمودي على الخطوط</b> (θ = 0): الفيض أكبر حاجة، φ<sub>m</sub> = BA.</div>
+          <div class="ar"><b>السطح موازي للخطوط</b> (θ = 90°): مفيش خط بيعدّي، φ<sub>m</sub> = 0.</div>
+        </div>
+        <p class="ar cl-muted" style="margin-top:10px">ملحوظة: magnetic field strength و magnetic flux density هما نفس الكمية (B). والمجال <b>منتظم</b> لو B ليها نفس المقدار والاتجاه في كل نقطة. ⊗ = داخل الصفحة، ⊙ = خارج الصفحة.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: flux through a coil">
+        <h2>Worked example · flux through a coil</h2>
+        <p>A coil of cross-sectional area <b>0.3 m²</b> is in a uniform field of <b>0.05 T</b>. Find the flux when the coil is (a) perpendicular to the flux, (b) parallel to it, (c) making 30° with the flux.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given">A = 0.3 m², B = 0.05 T. <span class="ar">المهم نعرف θ بين المجال و<b>العمودي</b> على الملف.</span></li>
+          <li data-label="(a)">Perpendicular → θ = 0: φ<sub>m</sub> = 0.05 × 0.3 × cos 0 = <span class="cl-answer">0.015 Wb</span></li>
+          <li data-label="(b)">Parallel → θ = 90°: φ<sub>m</sub> = BA cos 90 = <span class="cl-answer">0</span></li>
+          <li data-label="(c)">Plane makes 30° with B → normal makes 90 − 30 = 60°: φ<sub>m</sub> = 0.05 × 0.3 × cos 60 = <span class="cl-answer">7.5 × 10⁻³ Wb</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Oersted & the straight wire">
+        <h2>The field of a long straight wire</h2>
+        <div class="ar">
+          <p>أورستد قرّب بوصلة من سلك فيه تيار، فالإبرة انحرفت. يعني <b>التيار الكهربي بيعمل مجال مغناطيسي حوالين السلك</b>. ولو رشّيت برادة حول سلك رأسي هتلاقيها <b>دواير متحدة المركز</b>، متزاحمة جنب السلك ومتباعدة بعيد عنه.</p>
+          <p>ومن التجربة: كل ما التيار يزيد، الخطوط بتتزاحم أكتر <span class="cl-math">(B ∝ I)</span>. وكل ما تبعد عن السلك، المجال بيضعف <span class="cl-math">(B ∝ 1/d)</span>.</p>
+        </div>
+        <div class="cl-formula">B = μ I / 2π d<small class="ar">قانون أمبير الدائري · d = البعد العمودي عن محور السلك</small></div>
+        <div class="cl-formula" style="font-size:18px">μ<sub>air</sub> = 4π × 10⁻⁷ Wb/A·m  ⟹  B = 2 × 10⁻⁷ I / d<small class="ar">في الهوا</small></div>
+        <div class="ar">
+          <p><span class="cl-term" data-say="magnetic permeability">Magnetic permeability (μ)</span>: قدرة الوسط إنه يسمح للفيض المغناطيسي يعدّي فيه. وحدتها Wb/A·m.</p>
+          <h3>Ampere's right hand rule ✋</h3>
+          <p>امسك السلك بإيدك <b>اليمين</b> بحيث <b>الإبهام</b> يشاور على اتجاه التيار، هتلاقي <b>باقي الصوابع</b> بتلف في اتجاه خطوط المجال.</p>
+        </div>
+        <div class="cl-warn ar"><b>خلّي بالك:</b> لو الكلام عن حركة <b>الإلكترونات</b>، يبقى التيار الاصطلاحي عكسها.</div>
+      </section>
+
+      <section data-step="explore" data-title="Wire Field Lab">
+        <h2>Explore · Wire Field Lab</h2>
+        <p class="ar">زوّد التيار وشوف الدواير بتتزاحم إزاي. بعّد النقطة P وشوف B بتقل. وجرّب تقلب اتجاه التيار.</p>
+        <div class="cl-lab" id="wire-lab">
+          <div class="cl-lab__head">Wire Field Lab</div>
+          <div class="cl-tabs" role="group" aria-label="Lab mode">
+            <button type="button" data-tab="one" aria-pressed="true">One wire</button>
+            <button type="button" data-tab="two" aria-pressed="false">Two parallel wires</button>
+          </div>
+          <div data-pane="one">
+            <svg id="wl-svg1" viewBox="0 0 320 240" role="img" aria-label="Field lines around a straight wire seen from above"></svg>
+            <div class="cl-controls">
+              <label>Current I = <b id="wl-iv">10</b> A <input id="wl-i" type="range" min="1" max="20" value="10"></label>
+              <label>Distance d = <b id="wl-dv">5</b> cm <input id="wl-d" type="range" min="1" max="12" value="5"></label>
+            </div>
+            <button type="button" class="cl-btn cl-btn--ghost cl-toggle" id="wl-dir">Current: out of page ⊙</button>
+            <div class="cl-readout" id="wl-out1"></div>
+          </div>
+          <div data-pane="two" hidden>
+            <svg id="wl-svg2" viewBox="0 0 320 220" role="img" aria-label="Net field along the line through two wires"></svg>
+            <div class="cl-controls">
+              <label>I₁ = <b id="wl-av">2</b> A <input id="wl-a" type="range" min="1" max="10" value="2"></label>
+              <label>I₂ = <b id="wl-bv">3</b> A <input id="wl-b" type="range" min="1" max="10" value="3"></label>
+              <label>Separation = <b id="wl-sv">30</b> cm <input id="wl-s" type="range" min="10" max="50" step="5" value="30"></label>
+            </div>
+            <button type="button" class="cl-btn cl-btn--ghost cl-toggle" id="wl-same">Currents: same direction ⊙ ⊙</button>
+            <div class="cl-readout" id="wl-out2"></div>
+            <p class="ar cl-muted" style="font-size:14px;margin-top:8px">الخط الأصفر = المجال المحصّل على الخط اللي بيعدّي بالسلكين. النقطة N هي المكان اللي المجال فيه بيبقى صفر.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="Example: B near a wire">
+        <h2>Worked example · B near a straight wire</h2>
+        <p>Find the magnetic flux density in air 10 cm from the axis of a long straight wire carrying 10 A. (μ = 4π × 10⁻⁷ Wb/A·m)</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given">I = 10 A, d = 10 cm = <b>0.1 m</b> <span class="ar">(حوّل للمتر الأول!)</span></li>
+          <li data-label="Law">B = μI / 2πd</li>
+          <li data-label="Substitute">B = (4π × 10⁻⁷ × 10) / (2π × 0.1)</li>
+          <li data-label="Answer">B = <span class="cl-answer">2 × 10⁻⁵ T</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Net field & the neutral point">
+        <h2>Net field and the neutral point</h2>
+        <div class="ar">
+          <p><b>إبرة البوصلة</b> بتاخد اتجاه المجال اللي هي فيه. لو في مجال الأرض ومجال السلك مع بعض، بتشاور على اتجاه <b>المحصّلة</b>:</p>
+          <ul>
+            <li>المجالين في نفس الاتجاه: <span class="cl-math">B<sub>t</sub> = B<sub>wire</sub> + B<sub>Earth</sub></span></li>
+            <li>عكس بعض: <span class="cl-math">B<sub>t</sub> = B<sub>wire</sub> − B<sub>Earth</sub></span></li>
+            <li>متعامدين: <span class="cl-math">B<sub>t</sub> = √(B<sub>wire</sub>² + B<sub>Earth</sub>²)</span></li>
+          </ul>
+        </div>
+        <div class="cl-table"><table>
+          <tr><th>Two parallel wires</th><th>Currents in the <b>same</b> direction</th><th>Currents in <b>opposite</b> directions</th></tr>
+          <tr><td>Between the wires</td><td>B<sub>t</sub> = B₁ − B₂</td><td>B<sub>t</sub> = B₁ + B₂</td></tr>
+          <tr><td>Outside the wires</td><td>B<sub>t</sub> = B₁ + B₂</td><td>B<sub>t</sub> = B₁ − B₂</td></tr>
+          <tr><td>Neutral point</td><td>Between them</td><td>Outside them</td></tr>
+        </table></div>
+        <div class="cl-check"><b>Neutral point:</b> the point where the net magnetic field is zero (a compass there is not affected). At it B₁ = B₂ → <span class="cl-math">I₁/d₁ = I₂/d₂</span>.</div>
+        <div class="ar">
+          <ul>
+            <li>دايمًا <b>أقرب للسلك اللي تياره أقل</b>.</li>
+            <li>تيارين متساويين في نفس الاتجاه: في <b>النص بالظبط</b>.</li>
+            <li>تيارين متساويين وعكس بعض: <b>مفيش</b> نقطة تعادل.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="Example: the neutral point">
+        <h2>Worked example · locate the neutral point</h2>
+        <p>Two parallel wires 0.3 m apart carry 2 A and 3 A. Find the neutral point when the currents are (a) in the same direction, (b) in opposite directions.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Idea">At the neutral point B₁ = B₂ ⟹ I₁/d₁ = I₂/d₂ <span class="ar">— وهتبقى أقرب لسلك الـ 2 A.</span></li>
+          <li data-label="(a) same">Between the wires: 2/d = 3/(0.3 − d) ⟹ 3d = 0.6 − 2d ⟹ d = 0.12 m</li>
+          <li data-label="(b) opposite">Outside, beside the 2 A wire: 2/d = 3/(0.3 + d) ⟹ 2(0.3 + d) = 3d ⟹ d = 0.6 m</li>
+          <li data-label="Answer">(a) <span class="cl-answer">0.12 m from the 2 A wire, 0.18 m from the 3 A wire</span> · (b) <span class="cl-answer">0.6 m from the 2 A wire, 0.9 m from the 3 A wire</span></li>
+        </ol>
+        <p class="ar cl-muted" style="margin-top:10px">جرّب نفس الأرقام في المعمل (Two parallel wires) وشوف النقطة N بنفسك.</p>
+      </section>
+
+      <section data-step="try">
+        <h2>Try this!</h2>
+        <p>A long straight wire carries <b>3 A</b>. Find B at a point <b>6 cm</b> from its axis in air.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary>
+          <p>B = 2 × 10⁻⁷ × 3 / 0.06 = <b>1 × 10⁻⁵ T</b>. <span class="ar">لو طلعلك 1 × 10⁻⁷ يبقى نسيت تحوّل الـ cm لـ m.</span></p>
+        </details>
+        <p style="margin-top:14px">Now double the distance. What happens to B?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>It becomes half (5 × 10⁻⁶ T) because <b>B ∝ 1/d</b>.</p></details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🗼</div>
+        <h2>Physics IRL · power lines</h2>
+        <p class="ar">الكابلات الضغط العالي بيعدّي فيها تيارات كبيرة جدًا، فبتعمل مجال مغناطيسي حواليها. وعشان <span class="cl-math">B ∝ 1/d</span>، أحسن حماية إننا نبعد عنها. عشان كده الأبراج بتتبني بعيد عن البيوت. وكمان البوصلة بتلخبط لو حطيتها جنب سلك فيه تيار عالي.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">اكتشاف أورستد اتعمل تقريبًا بالصدفة: كان بيعمل تجربة قدام طلبته ولاحظ البوصلة اللي على الترابيزة بتتحرك كل ما التيار يشتغل. الملاحظة الصغيرة دي كانت أول خيط ربط الكهربا بالمغناطيسية، وهي اللي وصّلتنا للموتور والمولّد بعد كده.</p>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap!</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الملف عامل زاوية 30° مع المجال» ⟸ تحط cos 30 على طول.</div>
+          <div class="ar"><b>✓ الصح</b>θ في القانون بين المجال و<b>العمودي</b> على الملف. لو الملف نفسه عامل 30° مع المجال، يبقى θ = 60° ونحط cos 60.</div>
+        </div>
+        <div class="cl-wrongright" style="margin-top:12px">
+          <div class="ar"><b>✗ الفخ</b>«نقطة التعادل لتيارين عكس بعض بتبقى بين السلكين.»</div>
+          <div class="ar"><b>✓ الصح</b>بتبقى <b>برّه</b> السلكين، جنب التيار الأقل. ولو التيارين متساويين وعكس بعض، مفيش نقطة تعادل أصلًا.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary & the lesson question</h2>
+        <div class="cl-question"><b>Why build power towers away from homes?</b><span class="ar" style="display:block">لأن المجال حوالين السلك <span class="cl-math">B = μI/2πd</span> بيقل كل ما المسافة d تزيد. يعني البُعد بيقلل تأثير المجال المغناطيسي الضار.</span></div>
+        <ul class="cl-summary" style="margin-top:14px">
+          <li>φ<sub>m</sub> = BA cos θ (θ with the <b>normal</b>) · Wb · B in T = Wb/m²</li>
+          <li>Straight wire: B = μI/2πd · B ∝ I · B ∝ 1/d · μ<sub>air</sub> = 4π × 10⁻⁷ Wb/A·m</li>
+          <li>Direction: Ampere's right hand rule (thumb = current, fingers = field)</li>
+          <li>Neutral point: B₁ = B₂ · nearer the smaller current · between wires (same direction) / outside (opposite)</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge · perpendicular wires</h2>
+        <p>Two long insulated wires are perpendicular. Point X lies 20 cm from wire 1 (40 A) and 20 cm from wire 2 (22.5 A), and the two fields at X are perpendicular to each other. Find the net B at X.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>B₁ = 2 × 10⁻⁷ × 40 / 0.2 = 4 × 10⁻⁵ T · B₂ = 2 × 10⁻⁷ × 22.5 / 0.2 = 2.25 × 10⁻⁵ T</p>
+          <p>B<sub>t</sub> = √(B₁² + B₂²) = <b>≈ 4.6 × 10⁻⁵ T</b>. <span class="ar">ولاحظ إن في المستوى ده مفيش نقطة تعادل خالص، لأن المجالين دايمًا متعامدين.</span></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q" data-hint="θ is measured from the normal to the coil.">
+            <p>A coil of area 2 m² is in a uniform field of 0.05 T. It is rotated 30° from the position perpendicular to the field. The flux through it is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">0.05 Wb</button>
+              <button class="cl-opt" data-right>0.087 Wb</button>
+              <button class="cl-opt">0.1 Wb</button>
+              <button class="cl-opt">0 Wb</button>
+            </div>
+            <div class="cl-why ar">من الوضع العمودي، العمودي على الملف بيعمل 30° مع المجال: φ = 0.05 × 2 × cos 30 ≈ 0.087 Wb.</div>
+          </div>
+          <div class="cl-q">
+            <p>The magnetic flux through a coil is zero when the plane of the coil is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">perpendicular to the field</button>
+              <button class="cl-opt" data-right>parallel to the field</button>
+              <button class="cl-opt">at 45° to the field</button>
+            </div>
+            <div class="cl-why ar">لما الملف موازي للخطوط، العمودي عليه بيعمل 90° مع المجال، وcos 90 = 0، فمفيش ولا خط بيعدّي.</div>
+          </div>
+          <div class="cl-q">
+            <p>The tesla (T) is equivalent to:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">Wb·m²</button>
+              <button class="cl-opt" data-right>Wb/m²</button>
+              <button class="cl-opt">Wb/A·m</button>
+              <button class="cl-opt">A/m</button>
+            </div>
+            <div class="cl-why ar">B = φ/A، يعني الوحدة Wb/m². أما Wb/A·m فدي وحدة النفاذية μ.</div>
+          </div>
+          <div class="cl-q" data-hint="Convert cm to m first.">
+            <p>The magnetic flux density at 4 cm from a long straight wire carrying 8 A in air is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">4 × 10⁻⁷ T</button>
+              <button class="cl-opt">2 × 10⁻⁵ T</button>
+              <button class="cl-opt" data-right>4 × 10⁻⁵ T</button>
+              <button class="cl-opt">8 × 10⁻⁵ T</button>
+            </div>
+            <div class="cl-why ar">B = 2 × 10⁻⁷ × 8 / 0.04 = 4 × 10⁻⁵ T.</div>
+          </div>
+          <div class="cl-q">
+            <p>If the current in a straight wire is doubled and the distance from it is halved, the magnetic flux density becomes:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">the same</button>
+              <button class="cl-opt">double</button>
+              <button class="cl-opt" data-right>four times</button>
+              <button class="cl-opt">half</button>
+            </div>
+            <div class="cl-why ar">B ∝ I/d: التيار ×2 والمسافة ÷2، يعني B × 2 × 2 = 4 أضعاف.</div>
+          </div>
+          <div class="cl-q">
+            <p>Two parallel wires carry equal currents in opposite directions. The neutral point is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">midway between them</button>
+              <button class="cl-opt">outside, near either wire</button>
+              <button class="cl-opt" data-right>not found</button>
+            </div>
+            <div class="cl-why ar">برّه السلكين المجالين عكس بعض، لكن نقطة على بُعد d من سلك بتبقى على بُعد d + x من التاني، فالمجالين عمرهم ما يتساووا بتيارين متساويين.</div>
+          </div>
+          <div class="cl-q" data-hint="Neutral point → I₁/d₁ = I₂/d₂, and it lies between the wires.">
+            <p>Two parallel wires 30 cm apart carry 20 A and 40 A in the same direction. The neutral point is at a distance from the 20 A wire of:</p>
+            <div class="cl-opts">
+              <button class="cl-opt" data-right>10 cm</button>
+              <button class="cl-opt">15 cm</button>
+              <button class="cl-opt">20 cm</button>
+              <button class="cl-opt">30 cm</button>
+            </div>
+            <div class="cl-why ar">20/d = 40/(30 − d) ⟹ 20(30 − d) = 40d ⟹ 600 = 60d ⟹ d = 10 cm من سلك الـ 20 A، وده أقرب للتيار الأقل.</div>
+          </div>
+          <div class="cl-q">
+            <p>The direction of the magnetic field around a straight current-carrying wire is determined by:</p>
+            <div class="cl-opts">
+              <button class="cl-opt" data-right>Ampere's right hand rule</button>
+              <button class="cl-opt">Fleming's left hand rule</button>
+              <button class="cl-opt">the right hand screw rule</button>
+            </div>
+            <div class="cl-why ar">قاعدة اليد اليمنى لأمبير للسلك المستقيم. قاعدة فلمنج لليد الشمال بتاعة القوة (الدرس 2-3)، وقاعدة البريمة للملف الدائري (الدرس 2-2).</div>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ===================== LESSON 2-2 · book p.106–127 ===================== -->
+    <article class="cl-unit" data-id="l22" data-num="2-2" data-title="Following the Magnetic Effect: Loop & Solenoid"
+             data-teaser="How does a crane lift tons of scrap iron — and drop it on command?">
+
+      <section data-step="hook">
+        <span class="cl-num">2-2</span>
+        <h1>Following the Magnetic Effect: Loop & Solenoid</h1>
+        <div class="cl-mint ar" data-pose="explain">السلك المستقيم مجاله ضعيف. طب لو لفّيناه؟ هنا السحر بيبدأ.</div>
+        <div class="cl-question"><b>Lesson question</b>How does a crane in a scrap yard lift tons of iron with a coil of wire — and drop it whenever the driver wants?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Describe the field of a circular loop and show it behaves like a <b>magnetic dipole</b>.</li>
+          <li>Calculate <span class="cl-math">B = μNI / 2r</span> at the centre of a coil, and find N from the wire length.</li>
+          <li>Use the <b>right hand screw rule</b> and the <b>clockwise rule</b> to find the field direction and the poles.</li>
+          <li>Calculate <span class="cl-math">B = μNI / L = μnI</span> for a solenoid and combine fields of coils and wires.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>You look at a circular loop and the current flows <b>clockwise</b> as you see it. The face in front of you is:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">a north pole</button>
+            <button class="cl-opt" data-right>a south pole</button>
+            <button class="cl-opt">not a pole — loops have no poles</button>
+          </div>
+          <div class="cl-why ar">الوش اللي التيار فيه ماشي <b>مع عقارب الساعة</b> بيبقى <b>قطب جنوبي S</b>، واللي ماشي <b>عكس عقارب الساعة</b> بيبقى <b>شمالي N</b>. يعني الملف الدائري اللي فيه تيار بيبقى مغناطيس صغير ليه قطبين (dipole).</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="The circular loop">
+        <h2>The field of a circular loop</h2>
+        <div class="ar">
+          <p>لو رشّيت برادة حول ملف دائري فيه تيار، هتلاقي الخطوط دواير بتفقد شكلها الدائري كل ما تقرّب من محور الملف. و<b>عند المركز</b> الخطوط بتبقى <b>مستقيمة ومتوازية</b>، عمودية على مستوى الملف.</p>
+          <p>المجال ده شبه مجال <b>قرص ممغنط</b> ليه وشين: واحد N وواحد S. ومفيش مغناطيس بقطب واحد في الطبيعة، عشان كده الملف الدائري اللي فيه تيار بنعتبره <span class="cl-term" data-say="magnetic dipole">magnetic dipole</span>.</p>
+        </div>
+        <div class="cl-formula">B = μ N I / 2r<small class="ar">عند مركز الملف · B ∝ N · B ∝ I · B ∝ 1/r</small></div>
+        <div class="ar">
+          <h3>📏 عدد اللفات من طول السلك</h3>
+          <p><span class="cl-math">N = L<sub>wire</sub> / 2πr</span>، ولو قوس بس: <span class="cl-math">N = θ / 360°</span>.</p>
+          <h3>🔩 Right hand screw rule</h3>
+          <p>تخيّل بريمة بتلف في اتجاه التيار في الملف. الاتجاه اللي البريمة بتتقدّم فيه هو اتجاه المجال عند المركز. (أو بقاعدة أمبير: صوابع اليمين مع التيار، والإبهام يشاور على المجال.)</p>
+          <h3>🕐 The clockwise rule</h3>
+          <p>الوش اللي التيار فيه <b>مع عقارب الساعة = S</b>، و<b>عكسها = N</b>. والخطوط برّه الملف بتخرج من N وتدخل في S.</p>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="Example: B at a coil's centre">
+        <h2>Worked example · B at the centre of a coil</h2>
+        <p>A circular coil of radius 11 cm has 20 turns and carries 1.4 A. Find B at its centre. (μ = 4π × 10⁻⁷ Wb/A·m)</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given">r = 11 cm = <b>0.11 m</b>, N = 20, I = 1.4 A</li>
+          <li data-label="Law">B = μNI / 2r</li>
+          <li data-label="Substitute">B = (4π × 10⁻⁷ × 20 × 1.4) / (2 × 0.11)</li>
+          <li data-label="Answer">B ≈ <span class="cl-answer">1.6 × 10⁻⁴ T</span></li>
+        </ol>
+      </section>
+
+      <section data-step="explore" data-title="Coil & Solenoid Builder">
+        <h2>Explore · Coil & Solenoid Builder</h2>
+        <p class="ar">في الملف الدائري غيّر N و I و r واقلب اتجاه التيار، وشوف الوش بقى N ولا S. وفي الملف اللولبي مطّ الطول ودخّل قلب حديد.</p>
+        <div class="cl-lab" id="coil-lab">
+          <div class="cl-lab__head">Coil & Solenoid Builder</div>
+          <div class="cl-tabs" role="group" aria-label="Lab mode">
+            <button type="button" data-tab="loop" aria-pressed="true">Circular coil</button>
+            <button type="button" data-tab="sol" aria-pressed="false">Solenoid</button>
+          </div>
+          <div data-pane="loop">
+            <svg id="cl-svg1" viewBox="0 0 320 230" role="img" aria-label="A circular coil seen face-on with the field at its centre"></svg>
+            <div class="cl-controls">
+              <label>Turns N = <b id="cl-nv">20</b> <input id="cl-n" type="range" min="1" max="100" value="20"></label>
+              <label>Current I = <b id="cl-iv">2</b> A <input id="cl-i" type="range" min="1" max="10" value="2"></label>
+              <label>Radius r = <b id="cl-rv">10</b> cm <input id="cl-r" type="range" min="2" max="12" value="10"></label>
+            </div>
+            <button type="button" class="cl-btn cl-btn--ghost cl-toggle" id="cl-cw">Current: anticlockwise ↺</button>
+            <div class="cl-readout" id="cl-out1"></div>
+          </div>
+          <div data-pane="sol" hidden>
+            <svg id="cl-svg2" viewBox="0 0 320 230" role="img" aria-label="A solenoid seen from the side with field lines inside"></svg>
+            <div class="cl-controls">
+              <label>Turns N = <b id="cs-nv">800</b> <input id="cs-n" type="range" min="100" max="2000" step="100" value="800"></label>
+              <label>Current I = <b id="cs-iv">1</b> A <input id="cs-i" type="range" min="0.5" max="5" step="0.5" value="1"></label>
+              <label>Length L = <b id="cs-lv">20</b> cm <input id="cs-l" type="range" min="10" max="50" step="5" value="20"></label>
+            </div>
+            <div class="cl-row" style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="cl-btn cl-btn--ghost cl-toggle" id="cs-core">Iron core: out</button>
+              <button type="button" class="cl-btn cl-btn--ghost cl-toggle" id="cs-dir">Reverse the current ⇄</button>
+            </div>
+            <div class="cl-readout" id="cl-out2"></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Coils with wires & other coils">
+        <h2>Combining a coil with a wire or another coil</h2>
+        <div class="ar"><p>نفس الفكرة بتاعة الدرس اللي فات: نجيب اتجاه كل مجال عند المركز، وبعدين:</p></div>
+        <div class="cl-table"><table>
+          <tr><th>Case</th><th>Net B at the centre</th></tr>
+          <tr><td>Coil + straight wire, same plane, fields in the same direction</td><td>B<sub>coil</sub> + B<sub>wire</sub></td></tr>
+          <tr><td>… fields in opposite directions</td><td>|B<sub>coil</sub> − B<sub>wire</sub>|</td></tr>
+          <tr><td>Wire touching the loop, parallel to its axis (fields ⟂)</td><td>√(B<sub>coil</sub>² + B<sub>wire</sub>²)</td></tr>
+          <tr><td>Two concentric coils, same plane, same / opposite currents</td><td>B₁ + B₂ / |B₁ − B₂|</td></tr>
+          <tr><td>Two concentric coils in perpendicular planes</td><td>√(B₁² + B₂²)</td></tr>
+        </table></div>
+        <div class="cl-check"><b>Wire tangent to a loop, B at the centre = 0:</b> d = r ⟹ μI<sub>w</sub>/2πr = μNI/2r ⟹ <span class="cl-math">I<sub>wire</sub> = π N I<sub>coil</sub></span></div>
+        <div class="cl-warn ar"><b>حلقة مقفولة والتيار داخل من نقطتين على محيطها:</b> لو السلك منتظم، مجال الجزئين بيلغي بعضه وB عند المركز = صفر. ولو الجزئين مختلفين في المقطع أو المادة، المحصّلة = |B₁ − B₂|.</div>
+      </section>
+
+      <section data-step="example" data-title="Example: two concentric coils">
+        <h2>Worked example · two concentric coils</h2>
+        <p>Two concentric coils in the same plane: coil 1 has r = 40 cm, 300 turns, 10 A; coil 2 has r = 30 cm, 400 turns, 6 A in the same direction. Find B at the centre (a) as they are, (b) after rotating one coil 90°.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Coil 1">B₁ = (4π × 10⁻⁷ × 300 × 10) / (2 × 0.4) ≈ 4.71 × 10⁻³ T</li>
+          <li data-label="Coil 2">B₂ = (4π × 10⁻⁷ × 400 × 6) / (2 × 0.3) ≈ 5.03 × 10⁻³ T</li>
+          <li data-label="(a) same plane">Same direction ⟹ B<sub>t</sub> = B₁ + B₂ ≈ <span class="cl-answer">9.74 × 10⁻³ T</span></li>
+          <li data-label="(b) ⟂ planes">Fields ⟂ ⟹ B<sub>t</sub> = √(B₁² + B₂²) ≈ <span class="cl-answer">6.89 × 10⁻³ T</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="The solenoid">
+        <h2>The solenoid</h2>
+        <div class="ar">
+          <p>الملف اللولبي (<span class="cl-term" data-say="solenoid">solenoid</span>) هو مجموعة لفات دائرية على نفس المحور. مجاله <b>شبه مجال المغناطيس المستقيم بالظبط</b>: الخطوط مسارات مقفولة، وجوّه الملف مستقيمة ومتوازية تقريبًا.</p>
+        </div>
+        <div class="cl-formula">B = μ N I / L = μ n I<small class="ar">عند نص محور الملف · n = N/L عدد اللفات في وحدة الأطوال</small></div>
+        <div class="ar">
+          <ul>
+            <li>B ∝ N · B ∝ I · B ∝ 1/L · B ∝ μ.</li>
+            <li>لو دخّلت <b>قلب حديد</b> جوّه الملف، B بتزيد جدًا لأن نفاذية الحديد أكبر بكتير من الهوا. وده هو <b>المغناطيس الكهربي</b>.</li>
+            <li>لو اللفات <b>لازقة في بعض</b>: <span class="cl-math">L = N × 2r<sub>wire</sub></span>، يعني B = μI / 2r<sub>wire</sub>.</li>
+            <li>لو السلك <b>متطبّق نصين</b> قبل ما يتلف، التيار رايح وجاي في نفس اللفة، فالمجالين بيلغوا بعض وB = 0.</li>
+            <li>الاتجاه والأقطاب بنفس قواعد الملف الدائري: البريمة، وعقارب الساعة، وقبضة اليد اليمين.</li>
+          </ul>
+        </div>
+        <div class="cl-warn ar"><b>لو قصّيت ملف لولبي</b> ووصّلت جزء منه بنفس البطارية (r = 0): n ثابتة، لكن المقاومة قلّت فالتيار زاد، يعني <b>B زادت</b> بنفس نسبة ما الطول قل.</div>
+      </section>
+
+      <section data-step="example" data-title="Example: solenoid">
+        <h2>Worked example · B inside a solenoid</h2>
+        <p>A solenoid of 800 turns and length 20 cm carries 0.7 A. Find B at the middle of its axis.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given">N = 800, L = 20 cm = <b>0.2 m</b>, I = 0.7 A</li>
+          <li data-label="Law">B = μNI / L</li>
+          <li data-label="Substitute">B = (4π × 10⁻⁷ × 800 × 0.7) / 0.2</li>
+          <li data-label="Answer">B ≈ <span class="cl-answer">3.52 × 10⁻³ T</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try">
+        <h2>Try this!</h2>
+        <p>A coil of 3 turns and radius 5 cm carries 1 A. A long straight wire lies in the same plane, 15 cm from the coil's centre. What current in the wire makes B at the centre zero?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary>
+          <p>B<sub>coil</sub> = 4π × 10⁻⁷ × 3 × 1 / (2 × 0.05) ≈ 3.77 × 10⁻⁵ T. Set B<sub>wire</sub> = B<sub>coil</sub>: I = B × 2πd / μ = 3.77 × 10⁻⁵ × 2π × 0.15 / (4π × 10⁻⁷) ≈ <b>28.3 A</b> <span class="ar">(والمجالين لازم يكونوا عكس بعض). ولو قلبت تيار السلك: B<sub>t</sub> = 2 × 3.77 × 10⁻⁵ ≈ 7.54 × 10⁻⁵ T.</span></p>
+        </details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🏗️</div>
+        <h2>Physics IRL · electromagnets</h2>
+        <p class="ar">الونش اللي بيشيل الخردة فيه ملف لولبي ضخم وجوّاه قلب حديد. لما التيار يشتغل بيبقى مغناطيس قوي جدًا، ولما السواق يقطع التيار المجال بيختفي والحديد بيقع. ونفس الفكرة في جرس الباب، والسماعة، وأجهزة الرنين المغناطيسي MRI.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">مجال الأرض حوالي 50 ميكروتسلا بس، يعني 5 × 10⁻⁵ T تقريبًا. أما جهاز الـ MRI في المستشفى فمجاله 1.5 أو 3 تسلا، يعني عشرات الآلاف من المرات قد مجال الأرض. وكل ده جاي من ملف لولبي فيه تيار.</p>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap!</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«لفّينا نفس السلك عشان N تبقى الضعف، يبقى B هتبقى الضعف.»</div>
+          <div class="ar"><b>✓ الصح</b>طول السلك ثابت: <span class="cl-math">2πr₁N₁ = 2πr₂N₂</span>، فلو N اتضاعفت نصف القطر بيقل للنص. وB ∝ N/r يعني <b>B بتبقى 4 أضعاف</b> (B ∝ N²).</div>
+        </div>
+        <div class="cl-trapbox"><b>Units:</b> <span class="ar">في B = μNI/2r حط نصف القطر بالمتر، مش القطر! وفي الملف اللولبي حط الطول L بالمتر.</span></div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary & the lesson question</h2>
+        <div class="cl-question"><b>How does the scrap crane work?</b><span class="ar" style="display:block">الونش فيه ملف لولبي بقلب حديد. التيار بيعمل مجال قوي <span class="cl-math">B = μnI</span>، والحديد بيكبّره جدًا لأن μ<sub>iron</sub> كبيرة. ولما التيار يتقطع، B تبقى صفر والحمولة بتقع.</span></div>
+        <ul class="cl-summary" style="margin-top:14px">
+          <li>Loop: B = μNI/2r at the centre · behaves as a magnetic dipole</li>
+          <li>N = L<sub>wire</sub>/2πr · arc: N = θ/360°</li>
+          <li>Right hand screw rule (direction) · clockwise face = S, anticlockwise face = N</li>
+          <li>Solenoid: B = μNI/L = μnI · iron core ⟹ strong electromagnet</li>
+          <li>Same wire rewound with k× the turns ⟹ B × k²</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge · coaxial solenoids</h2>
+        <p>Two long coaxial solenoids: the inner one has 10 turns per metre and carries 2 A, the outer one has 20 turns per metre and carries 4 A. Find B at their common centre when the currents are (a) in the same direction, (b) in opposite directions.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>B₁ = 4π × 10⁻⁷ × 10 × 2 ≈ 2.51 × 10⁻⁵ T · B₂ = 4π × 10⁻⁷ × 20 × 4 ≈ 1.01 × 10⁻⁴ T</p>
+          <p>(a) B₁ + B₂ ≈ <b>1.26 × 10⁻⁴ T</b> · (b) B₂ − B₁ ≈ <b>7.54 × 10⁻⁵ T</b></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q" data-hint="Use the radius in metres.">
+            <p>A circular coil of 50 turns and radius 10 cm carries 2 A. The magnetic flux density at its centre is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">3.14 × 10⁻⁴ T</button>
+              <button class="cl-opt" data-right>6.28 × 10⁻⁴ T</button>
+              <button class="cl-opt">1.26 × 10⁻³ T</button>
+              <button class="cl-opt">6.28 × 10⁻⁶ T</button>
+            </div>
+            <div class="cl-why ar">B = 4π × 10⁻⁷ × 50 × 2 / (2 × 0.1) ≈ 6.28 × 10⁻⁴ T.</div>
+          </div>
+          <div class="cl-q">
+            <p>The face of a current loop in which the current flows anticlockwise (as you look at it) is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt" data-right>a north pole</button>
+              <button class="cl-opt">a south pole</button>
+              <button class="cl-opt">neutral</button>
+            </div>
+            <div class="cl-why ar">عكس عقارب الساعة = N، ومع عقارب الساعة = S.</div>
+          </div>
+          <div class="cl-q" data-hint="The wire length stays the same, so the radius changes too.">
+            <p>The same wire is rewound so that a coil of N turns becomes a coil of 2N turns carrying the same current. B at the centre becomes:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">2 B</button>
+              <button class="cl-opt" data-right>4 B</button>
+              <button class="cl-opt">B / 2</button>
+              <button class="cl-opt">B</button>
+            </div>
+            <div class="cl-why ar">N بتتضاعف وr بتقل للنص، فB ∝ N/r بتتضرب في 2 × 2 = 4.</div>
+          </div>
+          <div class="cl-q">
+            <p>A solenoid has 1000 turns per metre and carries 0.5 A. B at the middle of its axis is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt" data-right>6.28 × 10⁻⁴ T</button>
+              <button class="cl-opt">3.14 × 10⁻⁴ T</button>
+              <button class="cl-opt">1.26 × 10⁻³ T</button>
+              <button class="cl-opt">5 × 10⁻⁴ T</button>
+            </div>
+            <div class="cl-why ar">B = μnI = 4π × 10⁻⁷ × 1000 × 0.5 ≈ 6.28 × 10⁻⁴ T.</div>
+          </div>
+          <div class="cl-q">
+            <p>Inserting a soft iron core inside a current-carrying solenoid makes the magnetic flux density:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">decrease</button>
+              <button class="cl-opt">stay the same</button>
+              <button class="cl-opt" data-right>increase</button>
+            </div>
+            <div class="cl-why ar">نفاذية الحديد أكبر بكتير من الهوا، وB ∝ μ.</div>
+          </div>
+          <div class="cl-q" data-hint="d = r, so I_wire = πNI.">
+            <p>A one-turn loop carries 0.21 A. A long straight wire is tangent to it in the same plane. The wire current that makes B at the loop's centre zero is about:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">0.22 A</button>
+              <button class="cl-opt">0.33 A</button>
+              <button class="cl-opt" data-right>0.66 A</button>
+              <button class="cl-opt">0.99 A</button>
+            </div>
+            <div class="cl-why ar">I<sub>wire</sub> = πNI = 3.14 × 1 × 0.21 ≈ 0.66 A.</div>
+          </div>
+          <div class="cl-q">
+            <p>A wire is folded in half and then wound into a coil. When a current passes, B at the centre is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">doubled</button>
+              <button class="cl-opt" data-right>zero</button>
+              <button class="cl-opt">halved</button>
+            </div>
+            <div class="cl-why ar">التيار بيعدّي في الاتجاهين في نفس اللفات، فالمجالين بيلغوا بعض.</div>
+          </div>
+          <div class="cl-q">
+            <p>The direction of the magnetic field at the centre of a current loop is found by:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">Fleming's left hand rule</button>
+              <button class="cl-opt" data-right>the right hand screw rule</button>
+              <button class="cl-opt">Lenz's rule</button>
+            </div>
+            <div class="cl-why ar">البريمة اليمنى بتلف مع التيار، واتجاه تقدّمها هو اتجاه المجال عند المركز.</div>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ===================== LESSON 2-3 · book p.128–147 ===================== -->
+    <article class="cl-unit" data-id="l23" data-num="2-3" data-title="Magnetic Force & Torque"
+             data-teaser="What actually makes an electric motor spin?">
+
+      <section data-step="hook">
+        <span class="cl-num">2-3</span>
+        <h1>The Magnetic Force & the Torque</h1>
+        <div class="cl-mint ar" data-pose="wow">لحد دلوقتي التيار كان بيعمل مجال. النهارده المجال هيزقّ التيار!</div>
+        <div class="cl-question"><b>Lesson question</b>What actually makes the coil inside an electric motor (or a fan) keep turning?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Find the direction of the magnetic force using <b>Fleming's left hand rule</b>.</li>
+          <li>Calculate <span class="cl-math">F = BIL sin θ</span> and define the tesla from it.</li>
+          <li>Calculate the mutual force between two parallel wires and tell whether it attracts or repels.</li>
+          <li>Calculate the torque <span class="cl-math">τ = BIAN sin θ</span> and the magnetic dipole moment <span class="cl-math">|m<sub>d</sub>| = IAN</span>.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>Two long parallel wires carry currents in the <b>same direction</b>. The wires will:</p>
+          <div class="cl-opts">
+            <button class="cl-opt" data-right>attract each other</button>
+            <button class="cl-opt">repel each other</button>
+            <button class="cl-opt">not affect each other</button>
+          </div>
+          <div class="cl-why ar">عكس اللي ممكن تتوقعه من «المتشابه بيتنافر»: التيارات اللي في <b>نفس الاتجاه بتتجاذب</b>، والتيارات العكس <b>بتتنافر</b>. والسبب إن المجال المحصّل برّه السلكين أكبر من اللي بينهم، فكل سلك بيتزقّ ناحية المنطقة اللي فيضها أقل، يعني ناحية التاني.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Force on a wire">
+        <h2>The force on a current-carrying wire</h2>
+        <div class="ar">
+          <p>لو سلك فيه تيار اتحط عمودي على مجال منتظم، بيتأثر بـ <b>قوة</b> عمودية على التيار وعلى المجال. والسبب إن مجال السلك بيتجمع مع المجال الخارجي في ناحية ويطرح منه في الناحية التانية، فالسلك بيتزق من المنطقة اللي فيضها <b>أكبر</b> للمنطقة اللي فيضها <b>أقل</b>.</p>
+          <h3>✋ Fleming's left hand rule</h3>
+          <p>افرد إيدك <b>الشمال</b>: <b>السبابة = اتجاه الفيض (B)</b>، و<b>الوسطى = اتجاه التيار (I)</b>، والثلاثة متعامدين، يبقى <b>الإبهام = اتجاه القوة والحركة</b>.</p>
+        </div>
+        <div class="cl-formula">F = B I L sin θ<small class="ar">θ = الزاوية بين <b>السلك</b> والمجال · F ∝ B · F ∝ I · F ∝ L</small></div>
+        <div class="cl-grid2">
+          <div class="ar"><b>السلك موازي للمجال</b> (θ = 0): F = 0.</div>
+          <div class="ar"><b>السلك عمودي على المجال</b> (θ = 90°): F = BIL، أكبر قيمة.</div>
+        </div>
+        <div class="cl-check"><b>Tesla:</b> the magnetic flux density that exerts a force of 1 N on a wire 1 m long carrying 1 A perpendicular to the field. 1 T = 1 N/A·m.</div>
+        <p class="ar cl-muted">ملحوظة: سلك ماشي على <b>محور</b> ملف لولبي أو ملف دائري مبيتأثرش بقوة، لأنه موازي للخطوط هناك (θ = 0).</p>
+      </section>
+
+      <section data-step="example" data-title="Example: F at different angles">
+        <h2>Worked example · force at different angles</h2>
+        <p>A wire 20 cm long carries 3 A in a field of 2 × 10⁻² T. Find the force when the wire is (a) parallel, (b) perpendicular, (c) at 30° to the field.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given">L = 0.2 m, I = 3 A, B = 2 × 10⁻² T · F = BIL sin θ</li>
+          <li data-label="(a)">θ = 0 ⟹ <span class="cl-answer">F = 0</span></li>
+          <li data-label="(b)">θ = 90° ⟹ F = 2 × 10⁻² × 3 × 0.2 = <span class="cl-answer">1.2 × 10⁻² N</span></li>
+          <li data-label="(c)">θ = 30° ⟹ F = 1.2 × 10⁻² × sin 30 = <span class="cl-answer">6 × 10⁻³ N</span></li>
+        </ol>
+      </section>
+
+      <section data-step="explore" data-title="Force & Torque Lab">
+        <h2>Explore · Force & Torque Lab</h2>
+        <p class="ar">في الأول لِف السلك وشوف القوة بتتغير إزاي مع sin θ. وفي التاني سيب الملف حر وشوف العزم بيلفّه لحد ما مستواه يبقى عمودي على المجال.</p>
+        <div class="cl-lab" id="force-lab">
+          <div class="cl-lab__head">Force & Torque Lab</div>
+          <div class="cl-tabs" role="group" aria-label="Lab mode">
+            <button type="button" data-tab="wire" aria-pressed="true">Wire in a field</button>
+            <button type="button" data-tab="coil" aria-pressed="false">Coil torque</button>
+          </div>
+          <div data-pane="wire">
+            <svg id="fl-svg1" viewBox="0 0 320 210" role="img" aria-label="A wire at an angle to a uniform field"></svg>
+            <div class="cl-controls">
+              <label>Angle θ = <b id="fl-tv">90</b>° <input id="fl-t" type="range" min="0" max="90" value="90"></label>
+              <label>Current I = <b id="fl-iv">3</b> A <input id="fl-i" type="range" min="1" max="10" value="3"></label>
+              <label>B = <b id="fl-bv">0.02</b> T <input id="fl-b" type="range" min="1" max="20" value="2"></label>
+            </div>
+            <div class="cl-readout" id="fl-out1"></div>
+          </div>
+          <div data-pane="coil" hidden>
+            <svg id="fl-svg2" viewBox="0 0 320 220" role="img" aria-label="A rectangular coil seen edge-on, turning in a field"></svg>
+            <div class="cl-controls">
+              <label>Angle between normal & B = <b id="ft-tv">90</b>° <input id="ft-t" type="range" min="0" max="180" value="90"></label>
+              <label>Turns N = <b id="ft-nv">100</b> <input id="ft-n" type="range" min="10" max="200" step="10" value="100"></label>
+            </div>
+            <button type="button" class="cl-btn cl-btn--ghost cl-toggle" id="ft-play">Release the coil ▶</button>
+            <div class="cl-readout" id="fl-out2"></div>
+            <p class="ar cl-muted" style="font-size:14px;margin-top:8px">الملف شايفينه من فوق: الخط الأصفر هو مستواه، والسهم المتقطع هو العمودي عليه (اتجاه m<sub>d</sub>). B = 0.5 T، I = 1.2 A، A = 50 cm².</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Two parallel wires">
+        <h2>The mutual force between two parallel wires</h2>
+        <div class="ar"><p>كل سلك واقف جوّه مجال التاني. فالسلك التاني بيتأثر بقوة <span class="cl-math">F = B₁ I₂ L</span>، و<span class="cl-math">B₁ = μI₁/2πd</span>:</p></div>
+        <div class="cl-formula">F = μ I₁ I₂ L / 2π d<small class="ar">نفس القوة على السلكين (فعل ورد فعل) · F/L ∝ I₁I₂ · F/L ∝ 1/d</small></div>
+        <div class="cl-grid2">
+          <div class="cl-check"><b>Same direction → attraction.</b> <span class="ar">المحصّل برّه أكبر، فالسلكين بيتزقّوا لجوّه.</span></div>
+          <div class="cl-warn"><b>Opposite directions → repulsion.</b> <span class="ar">المحصّل بينهم أكبر، فالسلكين بيتزقّوا لبرّه.</span></div>
+        </div>
+        <div class="ar">
+          <h3>⚖️ سلك متعلّق في الهوا</h3>
+          <p>عشان سلك يفضل متزن أفقي في مجال، لازم القوة المغناطيسية لفوق تساوي وزنه: <span class="cl-math">BIL = mg = ρALg</span>. ولو قلبت التيار أو المجال، القوتين بيبقوا لتحت ويتجمعوا.</p>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="Example: the floating wire">
+        <h2>Worked example · keep a wire floating</h2>
+        <p>An aluminium wire of cross-section 0.2 cm² carries 15 A horizontally. What field keeps it hanging with no support? (ρ<sub>Al</sub> = 2700 kg/m³, g = 10 m/s²)</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Condition">Magnetic force up = weight down ⟹ BIL = mg</li>
+          <li data-label="Mass">m = ρ V = ρ A L ⟹ BIL = ρ A L g <span class="ar">— الطول بيروح من الناحيتين!</span></li>
+          <li data-label="Rearrange">B = ρ A g / I = 2700 × 0.2 × 10⁻⁴ × 10 / 15</li>
+          <li data-label="Answer">B = <span class="cl-answer">3.6 × 10⁻² T</span> <span class="ar">واتجاهه بقاعدة فلمنج يخلّي القوة لفوق.</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Torque & dipole moment">
+        <h2>Torque on a coil & the magnetic dipole moment</h2>
+        <div class="ar">
+          <p>ملف مستطيل فيه تيار، ومستواه <b>موازي</b> للمجال: الضلعين الموازيين للمجال مبيتأثروش بقوة، والضلعين العموديين بيتأثروا بقوتين متساويتين ومتضادتين (<b>ازدواج</b>)، فالملف بيلف حوالين محوره.</p>
+        </div>
+        <div class="cl-formula">τ = B I A N sin θ<small class="ar">θ = الزاوية بين <b>العمودي على الملف</b> والمجال · الوحدة N·m = T·A·m²</small></div>
+        <div class="cl-grid2">
+          <div class="ar"><b>مستوى الملف موازي للمجال</b> (θ = 90°): τ = BIAN، أكبر قيمة.</div>
+          <div class="ar"><b>مستوى الملف عمودي على المجال</b> (θ = 0): τ = 0، والقوى كلها على خط واحد وبتلغي بعض.</div>
+        </div>
+        <div class="cl-check"><b>Magnetic dipole moment:</b> <span class="cl-math">|m<sub>d</sub>| = IAN</span> (A·m² = N·m/T) — a vector perpendicular to the coil's plane (right hand screw rule) and a measure of how strongly the coil turns to align with the field. So <span class="cl-math">τ = B |m<sub>d</sub>| sin θ</span>.</div>
+        <p class="ar">الضلع الموازي لمحور الدوران عليه قوة ثابتة BIL في كل الأوضاع، واللي بيتغير هو المسافة العمودية بين القوتين. وده تطبيقه في <b>أجهزة القياس ذات المؤشر</b> و<b>الموتور الكهربي</b>.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: torque on a coil">
+        <h2>Worked example · torque on a coil</h2>
+        <p>A rectangular coil of area 50 cm², 100 turns, carries 1.2 A in a 5 T field. Find τ when the coil's plane is (a) parallel to the field, (b) perpendicular, (c) at 20° to the field lines.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="BIAN">BIAN = 5 × 1.2 × 50 × 10⁻⁴ × 100 = 3 N·m</li>
+          <li data-label="(a)">Plane ∥ B ⟹ normal ⟂ B, θ = 90° ⟹ <span class="cl-answer">τ = 3 N·m</span> (max)</li>
+          <li data-label="(b)">Plane ⟂ B ⟹ θ = 0 ⟹ <span class="cl-answer">τ = 0</span></li>
+          <li data-label="(c)">Plane at 20° ⟹ normal at 90 − 20 = 70° ⟹ τ = 3 × sin 70 ≈ <span class="cl-answer">2.82 N·m</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try">
+        <h2>Try this!</h2>
+        <p>Two long parallel wires 10 cm apart each carry 10 A in the same direction. Find the force per metre between them and say whether it attracts or repels.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary>
+          <p>F/L = μI₁I₂ / 2πd = 4π × 10⁻⁷ × 10 × 10 / (2π × 0.1) = <b>2 × 10⁻⁴ N/m</b>, <b>attraction</b> <span class="ar">(نفس الاتجاه).</span></p>
+        </details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🌀</div>
+        <h2>Physics IRL · the motor in your fan</h2>
+        <p class="ar">جوّه أي مروحة أو خلّاط فيه ملف بيعدّي فيه تيار وسط مجال مغناطيس. العزم τ = BIAN sin θ بيلفّه، وحتة اسمها المبدّل (commutator) بتعكس التيار كل نص لفة عشان العزم يفضل في نفس الاتجاه والملف ما يقفش. هتشوف ده بالتفصيل في الفصل التالت.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">القوة بين سلكين متوازيين كانت لسنين طويلة هي الأساس اللي بيتعرّف بيه الأمبير: «التيار اللي لو عدّى في سلكين متوازيين بينهم متر واحد، يعمل قوة 2 × 10⁻⁷ N على كل متر». جرّب تعوّض في القانون بـ I = 1 A وd = 1 m وهتطلعلك نفس الرقم بالظبط.</p>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap!</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>تستخدم نفس الزاوية في القانونين.</div>
+          <div class="ar"><b>✓ الصح</b>في F = BIL sin θ: θ بين <b>السلك</b> والمجال. وفي τ = BIAN sin θ: θ بين <b>العمودي على الملف</b> والمجال. يعني «مستوى الملف موازي للمجال» معناها θ = 90° والعزم أكبر حاجة.</div>
+        </div>
+        <div class="cl-trapbox"><b>Hands:</b> <span class="ar">اليمين (أمبير والبريمة) = اتجاه المجال. الشمال (فلمنج) = اتجاه القوة. ما تخلطش بينهم!</span></div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary & the lesson question</h2>
+        <div class="cl-question"><b>What keeps the motor coil turning?</b><span class="ar" style="display:block">الضلعين العموديين على المجال عليهم قوتين متساويتين ومتضادتين (ازدواج)، وده بيعمل عزم <span class="cl-math">τ = BIAN sin θ</span> بيلف الملف. والمبدّل بيعكس التيار كل نص لفة عشان العزم يفضل في نفس الاتجاه.</span></div>
+        <ul class="cl-summary" style="margin-top:14px">
+          <li>F = BIL sin θ (θ between wire and B) · direction: Fleming's left hand rule</li>
+          <li>1 T = 1 N/A·m</li>
+          <li>Parallel wires: F = μI₁I₂L/2πd · same direction attract, opposite repel</li>
+          <li>τ = BIAN sin θ (θ between normal and B) · max when plane ∥ B, zero when plane ⟂ B</li>
+          <li>|m<sub>d</sub>| = IAN (A·m²) · τ = B|m<sub>d</sub>| sin θ</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge · three parallel wires</h2>
+        <p>Three long parallel wires a, b, c lie in one plane, each carrying 5 A. Wire b is 40 cm from a and 20 cm from c. Find the force per metre on b when the currents in a and c are (a) parallel, (b) anti-parallel to each other.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>At b: B<sub>a</sub> = 2 × 10⁻⁷ × 5 / 0.4 = 2.5 × 10⁻⁶ T · B<sub>c</sub> = 2 × 10⁻⁷ × 5 / 0.2 = 5 × 10⁻⁶ T</p>
+          <p>(a) Opposite at b: B<sub>t</sub> = 2.5 × 10⁻⁶ T ⟹ F/L = B<sub>t</sub> I = <b>1.25 × 10⁻⁵ N/m</b> · (b) Same direction at b: B<sub>t</sub> = 7.5 × 10⁻⁶ T ⟹ F/L = <b>3.75 × 10⁻⁵ N/m</b></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>A wire 0.3 m long carries 4 A at 60° to a uniform field of 0.5 T. The magnetic force on it is about:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">0.3 N</button>
+              <button class="cl-opt" data-right>0.52 N</button>
+              <button class="cl-opt">0.6 N</button>
+              <button class="cl-opt">0.26 N</button>
+            </div>
+            <div class="cl-why ar">F = 0.5 × 4 × 0.3 × sin 60 ≈ 0.52 N.</div>
+          </div>
+          <div class="cl-q">
+            <p>In Fleming's left hand rule, the forefinger points to the direction of:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">the current</button>
+              <button class="cl-opt" data-right>the magnetic flux</button>
+              <button class="cl-opt">the force</button>
+            </div>
+            <div class="cl-why ar">السبابة = الفيض، والوسطى = التيار، والإبهام = القوة والحركة.</div>
+          </div>
+          <div class="cl-q">
+            <p>A current-carrying wire lies along the axis of a current-carrying solenoid. The force on the wire is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">maximum</button>
+              <button class="cl-opt" data-right>zero</button>
+              <button class="cl-opt">half the maximum</button>
+            </div>
+            <div class="cl-why ar">على المحور السلك موازي للخطوط، يعني θ = 0 وsin 0 = 0.</div>
+          </div>
+          <div class="cl-q">
+            <p>Two parallel wires carry currents in opposite directions. If the distance between them is doubled, the force between them:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">doubles, and they attract</button>
+              <button class="cl-opt" data-right>halves, and they repel</button>
+              <button class="cl-opt">halves, and they attract</button>
+              <button class="cl-opt">stays the same</button>
+            </div>
+            <div class="cl-why ar">F ∝ 1/d فبتقل للنص، والتيارات العكس بتتنافر.</div>
+          </div>
+          <div class="cl-q" data-hint="Use F/L = μI₁I₂ / 2πd.">
+            <p>Two long parallel wires 7 cm apart, common length 35 m, each carry 25 A in the same direction. The force between them is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">6.25 × 10⁻² N, repulsive</button>
+              <button class="cl-opt" data-right>6.25 × 10⁻² N, attractive</button>
+              <button class="cl-opt">2.19 × 10⁻³ N, attractive</button>
+              <button class="cl-opt">2.19 × 10⁻³ N, repulsive</button>
+            </div>
+            <div class="cl-why ar">F = 4π × 10⁻⁷ × 25 × 25 × 35 / (2π × 0.07) = 6.25 × 10⁻² N، وتجاذب عشان التيارين في نفس الاتجاه.</div>
+          </div>
+          <div class="cl-q">
+            <p>The torque on a current-carrying coil in a uniform field is zero when:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">the plane of the coil is parallel to the field</button>
+              <button class="cl-opt" data-right>the plane of the coil is perpendicular to the field</button>
+              <button class="cl-opt">the coil plane makes 45° with the field</button>
+            </div>
+            <div class="cl-why ar">لما المستوى عمودي على المجال، العمودي على الملف بيبقى موازي للمجال، يعني θ = 0 وτ = 0.</div>
+          </div>
+          <div class="cl-q">
+            <p>A coil of 50 turns, area 0.01 m², carries 2 A. Its magnetic dipole moment is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">0.1 A·m²</button>
+              <button class="cl-opt" data-right>1 A·m²</button>
+              <button class="cl-opt">10 A·m²</button>
+              <button class="cl-opt">100 A·m²</button>
+            </div>
+            <div class="cl-why ar">|m<sub>d</sub>| = IAN = 2 × 0.01 × 50 = 1 A·m².</div>
+          </div>
+          <div class="cl-q">
+            <p>The unit N·m/T is equivalent to:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">N/A·m</button>
+              <button class="cl-opt" data-right>A·m²</button>
+              <button class="cl-opt">Wb/m²</button>
+              <button class="cl-opt">T·A·m²</button>
+            </div>
+            <div class="cl-why ar">دي وحدة عزم ثنائي القطب، وبتساوي A·m². أما T·A·m² فدي وحدة العزم نفسه (N·m).</div>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ===================== LESSON 2-4 · book p.148–171 ===================== -->
+    <article class="cl-unit" data-id="l24" data-num="2-4" data-title="Measuring Instruments"
+             data-teaser="One tiny galvanometer, three different meters.">
+
+      <section data-step="hook">
+        <span class="cl-num">2-4</span>
+        <h1>Measuring Instruments</h1>
+        <div class="cl-mint ar" data-pose="wow">الجلفانومتر ده بيتحرق لو عدّى فيه 5 مللي أمبير بس… إزاي نخليه يقيس 10 أمبير؟!</div>
+        <div class="cl-question"><b>Lesson question</b>How can the same sensitive galvanometer become an ammeter, a voltmeter and an ohmmeter, like the multimeter in any workshop?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Explain how the <b>moving coil galvanometer</b> works and calculate its <b>sensitivity</b>.</li>
+          <li>Convert a galvanometer into an <b>ammeter</b> using a shunt: <span class="cl-math">R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / (I − I<sub>g</sub>)</span>.</li>
+          <li>Convert it into a <b>voltmeter</b> using a multiplier: <span class="cl-math">R<sub>m</sub> = (V − I<sub>g</sub>R<sub>g</sub>) / I<sub>g</sub></span>.</li>
+          <li>Calibrate an <b>ohmmeter</b> and explain why its scale is reversed and non-uniform.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>To let a galvanometer measure a <b>large current</b> without burning, we should connect to its coil:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">a large resistance in series</button>
+            <button class="cl-opt" data-right>a small resistance in parallel</button>
+            <button class="cl-opt">a large resistance in parallel</button>
+            <button class="cl-opt">a small resistance in series</button>
+          </div>
+          <div class="cl-why ar">التيار بيحب الطريق الأسهل. لو حطينا جنب الملف مقاومة <b>صغيرة جدًا على التوازي</b>، معظم التيار هيعدّي فيها، ويعدّي في الملف حتة صغيرة بس يقدر يستحملها. المقاومة دي اسمها <b>Shunt</b>.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="The galvanometer">
+        <h2>The moving coil galvanometer</h2>
+        <div class="ar">
+          <p>بيكشف ويقيس <b>تيارات مستمرة ضعيفة جدًا</b> وبيحدد اتجاهها. وفكرته هي نفس اللي أخدناها في الدرس اللي فات: <b>عزم الازدواج</b> على ملف فيه تيار وموضوع في مجال مغناطيسي.</p>
+          <h3>جوّاه إيه؟</h3>
+          <ul>
+            <li><b>ملف</b> سلك رفيع معزول ملفوف على إطار ألومنيوم بيلف حوالين محوره.</li>
+            <li><b>قلب حديد مطاوع</b> ثابت جوّه الإطار، بيركّز خطوط المجال.</li>
+            <li><b>مغناطيس على شكل حدوة</b> قطبيه مقعّرين، عشان المجال يبقى <b>قطري (radial)</b>: دايمًا موازي لمستوى الملف مهما لف، فالعزم بيفضل أكبر حاجة.</li>
+            <li><b>زوج من الملفات الزنبركية</b>: بيوصّلوا التيار للملف، وبيعملوا عزم مضاد يرجّع المؤشر للصفر لما التيار يقف.</li>
+            <li><b>مؤشر</b> متركب على الملف، و<b>الصفر في نص التدريج</b> عشان المؤشر يقدر ينحرف يمين أو شمال حسب اتجاه التيار.</li>
+          </ul>
+          <p>المؤشر بيقف لما عزم القوى المغناطيسية يتساوى مع عزم الملفات الزنبركية. وعشان العزم ∝ I، يبقى زاوية الانحراف θ ∝ I، و<b>التدريج منتظم</b>.</p>
+        </div>
+        <div class="cl-formula">Sensitivity = θ / I<small class="ar">الحساسية = زاوية الانحراف لما يعدّي في الملف تيار قيمته وحدة واحدة · الوحدة: deg/μA</small></div>
+        <div class="cl-warn ar"><b>ما ينفعش يقيس تيار كبير:</b> الانحراف المفاجئ بيبوّظ مرونة الملفات الزنبركية (خطأ في الصفر)، وسلك الملف ممكن يسخن ويتحرق.</div>
+      </section>
+
+      <section data-step="example" data-title="Example: sensitivity & divisions">
+        <h2>Worked example · sensitivity & scale divisions</h2>
+        <p>(a) The pointer of a galvanometer deflects 60° when 30 μA passes. Find its sensitivity.<br>(b) A galvanometer scale has 50 divisions, each indicating 0.1 mA. Find the maximum current it measures.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given">θ = 60°, I = 30 μA · 50 divisions × 0.1 mA each</li>
+          <li data-label="Law">Sensitivity = θ / I · I = number of divisions × value of one division</li>
+          <li data-label="(a)">Sensitivity = 60 / 30 = <span class="cl-answer">2 deg/μA</span></li>
+          <li data-label="(b)">I<sub>g</sub> = 50 × 0.1 = <span class="cl-answer">5 mA</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="The ammeter (shunt)">
+        <h2>From galvanometer to ammeter · the shunt</h2>
+        <div class="ar">
+          <p>بنوصّل بملف الجلفانومتر <b>مقاومة صغيرة جدًا على التوازي</b> اسمها <b>Shunt (R<sub>s</sub>)</b>. والأميتر نفسه بيتوصّل في الدايرة <b>على التوالي</b> عشان نفس التيار يعدّي فيه.</p>
+          <p>وأهمية الـ Shunt تلات حاجات: <b>بيحمي</b> الملف لأنه بياخد معظم التيار، و<b>بيكبّر مدى</b> القياس، و<b>بيقلّل مقاومة الجهاز</b> فما يغيّرش التيار اللي بيقيسه، يعني <b>بيزوّد الدقة</b>.</p>
+          <p>R<sub>g</sub> وR<sub>s</sub> على التوازي، يعني عليهم نفس فرق الجهد:</p>
+        </div>
+        <div class="cl-formula">I<sub>g</sub>R<sub>g</sub> = I<sub>s</sub>R<sub>s</sub> ⟹ R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / (I − I<sub>g</sub>)<small class="ar">I = أقصى تيار يقيسه الأميتر · I<sub>s</sub> = I − I<sub>g</sub></small></div>
+        <div class="cl-grid2">
+          <div class="cl-check"><b>Ammeter resistance:</b> R = R<sub>g</sub>R<sub>s</sub> / (R<sub>g</sub> + R<sub>s</sub>), smaller than R<sub>s</sub> itself.</div>
+          <div class="cl-check"><b>Sensitivity:</b> ammeter / galvanometer = I<sub>g</sub> / I. Smaller shunt ⟹ bigger range ⟹ lower sensitivity.</div>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="Example: designing a shunt">
+        <h2>Worked example · designing the shunt</h2>
+        <p>A galvanometer of resistance 40 Ω has a scale of 10 divisions, each indicating 10 mA. (a) Find the shunt that converts it into an ammeter reading up to 10 A. (b) What does each division read now? (c) Find the ammeter resistance.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given">R<sub>g</sub> = 40 Ω · I<sub>g</sub> = 10 × 10 mA = 0.1 A · I = 10 A</li>
+          <li data-label="(a)">R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / (I − I<sub>g</sub>) = (0.1 × 40) / (10 − 0.1) = <span class="cl-answer">0.404 Ω</span>, connected in parallel</li>
+          <li data-label="(b)">Each division = 10 A / 10 divisions = <span class="cl-answer">1 A</span></li>
+          <li data-label="(c)">R = (40 × 0.404) / (40 + 0.404) = <span class="cl-answer">0.4 Ω</span></li>
+        </ol>
+      </section>
+
+      <section data-step="explore" data-title="Build-a-Meter Lab">
+        <h2>Explore · Build-a-Meter Lab</h2>
+        <p class="ar">نفس الجلفانومتر في التلات حالات. اختار المدى وشوف المقاومة اللي محتاجها بتتحسب لوحدها، وحرّك التيار أو الجهد وشوف المؤشر. وفي الأوميتر: قرّب الطرفين من بعض (R<sub>x</sub> = 0) وظبّط R<sub>v</sub> لحد ما المؤشر يوصل لآخر التدريج.</p>
+        <div class="cl-lab" id="meter-lab">
+          <div class="cl-lab__head">Build-a-Meter Lab</div>
+          <div class="cl-tabs" role="group" aria-label="Meter type">
+            <button type="button" data-tab="amm" aria-pressed="true">Ammeter</button>
+            <button type="button" data-tab="volt" aria-pressed="false">Voltmeter</button>
+            <button type="button" data-tab="ohm" aria-pressed="false">Ohmmeter</button>
+          </div>
+          <div data-pane="amm">
+            <svg id="ma-svg" viewBox="0 0 320 236" role="img" aria-label="Ammeter dial and circuit: galvanometer with a shunt in parallel"></svg>
+            <div class="cl-controls">
+              <label>Range I = <b id="ma-rv">1</b> A <input id="ma-r" type="range" min="0" max="5" value="3"></label>
+              <label>Current measured = <b id="ma-iv">0.6</b> A <input id="ma-i" type="range" min="0" max="110" value="60"></label>
+            </div>
+            <div class="cl-readout" id="ma-out"></div>
+            <p class="ar cl-muted" style="font-size:14px;margin-top:8px">الجلفانومتر: R<sub>g</sub> = 50 Ω، I<sub>g</sub> = 5 mA. جرّب تعدّي المدى وشوف إيه اللي بيحصل.</p>
+          </div>
+          <div data-pane="volt" hidden>
+            <svg id="mv-svg" viewBox="0 0 320 236" role="img" aria-label="Voltmeter dial and circuit: galvanometer with a multiplier in series"></svg>
+            <div class="cl-controls">
+              <label>Range V = <b id="mv-rv">50</b> V <input id="mv-r" type="range" min="0" max="4" value="3"></label>
+              <label>Voltage measured = <b id="mv-vv">30</b> V <input id="mv-v" type="range" min="0" max="110" value="60"></label>
+            </div>
+            <div class="cl-readout" id="mv-out"></div>
+            <p class="ar cl-muted" style="font-size:14px;margin-top:8px">الجلفانومتر: R<sub>g</sub> = 50 Ω، I<sub>g</sub> = 1 mA (زي مثال الكتاب).</p>
+          </div>
+          <div data-pane="ohm" hidden>
+            <svg id="mo-svg" viewBox="0 0 320 236" role="img" aria-label="Ohmmeter dial with a reversed scale and its series circuit"></svg>
+            <div class="cl-controls">
+              <label>Variable resistance R<sub>v</sub> = <b id="mo-vv">0</b> Ω <input id="mo-v" type="range" min="0" max="1500" step="50" value="0"></label>
+              <label>Unknown R<sub>x</sub> = <b id="mo-xv">0</b> <input id="mo-x" type="range" min="0" max="11" value="0"></label>
+            </div>
+            <div class="cl-readout" id="mo-out"></div>
+            <p class="ar cl-muted" style="font-size:14px;margin-top:8px">زي مثال المعايرة في الكتاب: V<sub>B</sub> = 1.5 V، R<sub>g</sub> = 250 Ω، I<sub>g</sub> = 400 μA، R<sub>c</sub> = 3000 Ω.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="The voltmeter (multiplier)">
+        <h2>From galvanometer to voltmeter · the multiplier</h2>
+        <div class="ar">
+          <p>الجلفانومتر أصلًا ينفع يقيس جهد صغير، لأن V<sub>g</sub> = I<sub>g</sub>R<sub>g</sub> وR<sub>g</sub> ثابتة. عشان نكبّر المدى بنوصّل <b>مقاومة كبيرة جدًا على التوالي</b> اسمها <b>Multiplier (R<sub>m</sub>)</b>. والفولتميتر بيتوصّل <b>على التوازي</b> مع الجزء اللي عايزين نقيس فرق الجهد عليه.</p>
+          <p>المقاومة الكبيرة بتكبّر المدى، وبتخلّي الجهاز يسحب تيار مهمل فما يغيّرش الجهد اللي بيقيسه، يعني <b>بتزوّد الدقة</b>. وكل ما مقاومة الفولتميتر تكبر كل ما يبقى أدق.</p>
+        </div>
+        <div class="cl-formula">V = I<sub>g</sub>(R<sub>g</sub> + R<sub>m</sub>) ⟹ R<sub>m</sub> = (V − I<sub>g</sub>R<sub>g</sub>) / I<sub>g</sub><small class="ar">V = أقصى جهد يقيسه الفولتميتر · R<sub>voltmeter</sub> = R<sub>g</sub> + R<sub>m</sub> = V / I<sub>g</sub></small></div>
+        <div class="cl-check"><b>Graphs:</b> V against R<sub>m</sub> (or against the total R) is a straight line whose <b>slope = I<sub>g</sub></b>. For the ammeter, I against 1/R<sub>s</sub> has slope = I<sub>g</sub>R<sub>g</sub>.</div>
+      </section>
+
+      <section data-step="example" data-title="Example: designing a multiplier">
+        <h2>Worked example · designing the multiplier</h2>
+        <p>A voltmeter made of a galvanometer of resistance 250 Ω and a multiplier measures up to 75 V. The maximum galvanometer current is 0.02 A. (a) Find the multiplier. (b) Find the new range if 3750 Ω is added in series with the multiplier.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given">R<sub>g</sub> = 250 Ω · I<sub>g</sub> = 0.02 A · V = 75 V</li>
+          <li data-label="Voltmeter R">R<sub>voltmeter</sub> = V / I<sub>g</sub> = 75 / 0.02 = 3750 Ω</li>
+          <li data-label="(a)">R<sub>m</sub> = 3750 − 250 = <span class="cl-answer">3500 Ω</span></li>
+          <li data-label="(b)">V = I<sub>g</sub>(R<sub>g</sub> + R<sub>m</sub> + 3750) = 0.02 × (250 + 3500 + 3750) = <span class="cl-answer">150 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="The ohmmeter">
+        <h2>The ohmmeter</h2>
+        <div class="ar">
+          <p>بيقيس <b>مقاومة مجهولة</b>. فيه <b>ميكروأميتر</b> على التوالي مع <b>مقاومة ثابتة R<sub>c</sub></b> (بتحمي الملف)، و<b>مقاومة متغيرة R<sub>v</sub></b> (بنظبط بيها التيار)، و<b>عمود جاف</b> جهده ثابت ومقاومته الداخلية مهملة.</p>
+          <p>فكرته: عند جهد ثابت، التيار بيقل كل ما المقاومة الكلية تزيد (قانون أوم للدايرة المقفولة). فنقدر نكتب على تدريج التيار قيم المقاومة على طول.</p>
+          <h3>المعايرة خطوة بخطوة</h3>
+          <ol>
+            <li>نوصّل الطرفين ببعض (R<sub>x</sub> = 0) ونظبّط R<sub>v</sub> لحد ما المؤشر ينحرف لآخر التدريج (I<sub>g</sub>). المكان ده هو <b>صفر الأوميتر</b>.</li>
+            <li>نحط مقاومات معروفة ونكتب قيمتها مكان ما المؤشر يقف.</li>
+          </ol>
+        </div>
+        <div class="cl-formula">I = V<sub>B</sub> / (R + R<sub>x</sub>)<small class="ar">R = R<sub>g</sub> + R<sub>c</sub> + R<sub>v</sub> + r = مقاومة الأوميتر = V<sub>B</sub> / I<sub>g</sub></small></div>
+        <div class="cl-table">
+          <table>
+            <thead><tr><th>R<sub>x</sub></th><th>Total resistance</th><th>Current</th></tr></thead>
+            <tbody>
+              <tr><td>0 (probes touching)</td><td>R</td><td>I<sub>g</sub> (full scale)</td></tr>
+              <tr><td>R</td><td>2R</td><td>½ I<sub>g</sub></td></tr>
+              <tr><td>2R</td><td>3R</td><td>⅓ I<sub>g</sub></td></tr>
+              <tr><td>3R</td><td>4R</td><td>¼ I<sub>g</sub></td></tr>
+              <tr><td>∞ (open circuit)</td><td>∞</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cl-warn ar"><b>تدريج الأوميتر مقلوب:</b> الصفر عند آخر التدريج (أقصى تيار) واللانهاية عند الصفر. و<b>مش منتظم</b>، لأن التيار ∝ 1 / (R + R<sub>x</sub>) مش ∝ 1 / R<sub>x</sub> بس.</div>
+      </section>
+
+      <section data-step="example" data-title="Example: ohmmeter fractions">
+        <h2>Worked example · reading an ohmmeter</h2>
+        <p>When 600 Ω is connected between the leads of an ohmmeter, its pointer deflects to ⅓ of the current scale. Find (a) the resistance that deflects it to ¾ of the scale, and (b) the emf of the cell if the full-scale current is 10 mA.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Ohmmeter R">⅓ I<sub>g</sub> ⟹ R + 600 = 3R ⟹ R = 300 Ω</li>
+          <li data-label="Law">I / I<sub>g</sub> = R / (R + R<sub>x</sub>)</li>
+          <li data-label="(a)">¾ = 300 / (300 + R<sub>x</sub>) ⟹ 300 + R<sub>x</sub> = 400 ⟹ <span class="cl-answer">R<sub>x</sub> = 100 Ω</span></li>
+          <li data-label="(b)">V<sub>B</sub> = I<sub>g</sub>R = 10 × 10⁻³ × 300 = <span class="cl-answer">3 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try">
+        <h2>Try this!</h2>
+        <p>(1) A galvanometer of resistance 50 Ω gives full-scale deflection at 1 mA. Find the multiplier needed to measure up to 50 V.</p>
+        <p>(2) The same galvanometer is turned into an ohmmeter with a 2 V cell of negligible internal resistance. Find the standard resistance that must be added.</p>
+        <details class="cl-reveal"><summary>Show the answers</summary>
+          <p>(1) R<sub>m</sub> = (50 − 10⁻³ × 50) / 10⁻³ = <b>49 950 Ω</b></p>
+          <p>(2) R = V<sub>B</sub> / I<sub>g</sub> = 2 / 10⁻³ = 2000 Ω ⟹ standard resistance = 2000 − 50 = <b>1950 Ω</b></p>
+        </details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🔧</div>
+        <h2>Physics IRL · the workshop multimeter</h2>
+        <p class="ar">الملتيميتر اللي في إيد أي كهربائي هو الدرس ده كله في جهاز واحد. لما بتلف المفتاح من A لـ V لـ Ω، إنت فعليًا بتوصّل جوّه الجهاز Shunt أو Multiplier أو بطارية ومقاومة معايرة. وعشان كده لو قِست تيار والمفتاح على وضع الأوم أو العكس، ممكن الجهاز يتحرق أو الفيوز بتاعه يضرب.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">ليه الأميتر <b>مقاومته صغيرة</b> والفولتميتر <b>مقاومته كبيرة</b>؟ الجهاز المثالي هو اللي ما يحسّش بيه حد. الأميتر بيقعد في طريق التيار على التوالي، فلو مقاومته كبيرة هيقلّل التيار اللي بيقيسه. والفولتميتر بيقعد جنب المقاومة على التوازي، فلو مقاومته صغيرة هيسرق تيار ويغيّر الجهد. يعني الاتنين بيحاولوا يختفوا من الدايرة، كل واحد بطريقته.</p>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap!</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>تعوّض بأقصى تيار الأميتر I مكان I<sub>g</sub>، أو تنسى تطرح: R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / I.</div>
+          <div class="ar"><b>✓ الصح</b>الـ Shunt بيعدّي فيه <b>الفرق</b> بس: I<sub>s</sub> = I − I<sub>g</sub>. وفي الفولتميتر الـ Multiplier عليه <b>الفرق</b> في الجهد: V<sub>m</sub> = V − I<sub>g</sub>R<sub>g</sub>.</div>
+        </div>
+        <div class="cl-trapbox"><b>Scales:</b> <span class="ar">الجلفانومتر والأميتر والفولتميتر تدريجهم <b>منتظم</b>. الأوميتر تدريجه <b>مقلوب ومش منتظم</b>. وصفر الجلفانومتر في <b>النص</b>.</span></div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary & the lesson question</h2>
+        <div class="cl-question"><b>One galvanometer, three meters: how?</b><span class="ar" style="display:block">بتغيّر المقاومة اللي حواليه بس: <b>Shunt صغيرة على التوازي</b> تخليه أميتر، و<b>Multiplier كبيرة على التوالي</b> تخليه فولتميتر، و<b>بطارية + مقاومة معايرة على التوالي</b> تخليه أوميتر. وده بالظبط اللي بيحصل جوّه الملتيميتر لما بتلف المفتاح.</span></div>
+        <div class="cl-table">
+          <table>
+            <thead><tr><th></th><th>Ammeter</th><th>Voltmeter</th><th>Ohmmeter</th></tr></thead>
+            <tbody>
+              <tr><td><b>Added to coil</b></td><td>small R<sub>s</sub> in parallel</td><td>large R<sub>m</sub> in series</td><td>R<sub>c</sub> + R<sub>v</sub> + cell in series</td></tr>
+              <tr><td><b>Connected</b></td><td>in series</td><td>in parallel</td><td>across R<sub>x</sub></td></tr>
+              <tr><td><b>Law</b></td><td>R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub>/(I − I<sub>g</sub>)</td><td>R<sub>m</sub> = (V − I<sub>g</sub>R<sub>g</sub>)/I<sub>g</sub></td><td>I = V<sub>B</sub>/(R + R<sub>x</sub>)</td></tr>
+              <tr><td><b>Scale</b></td><td>uniform</td><td>uniform</td><td>reversed, non-uniform</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="cl-summary">
+          <li>Galvanometer: torque on a coil in a radial field · θ ∝ I · sensitivity = θ / I</li>
+          <li>Ammeter resistance R<sub>g</sub>R<sub>s</sub>/(R<sub>g</sub> + R<sub>s</sub>) · sensitivity ratio = I<sub>g</sub>/I</li>
+          <li>Voltmeter resistance = R<sub>g</sub> + R<sub>m</sub> = V/I<sub>g</sub> · higher resistance = more accurate</li>
+          <li>Ohmmeter: R<sub>x</sub> = R ⟹ ½ scale · 2R ⟹ ⅓ · 3R ⟹ ¼</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge!</h2>
+        <p>A galvanometer of resistance 150 Ω bears a maximum current of 10 mA. It is connected in parallel with a 10 Ω resistor to form one device, and this device is then connected in series with 1000 Ω to form a voltmeter. Find the maximum voltage it can measure.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>The 10 Ω is a shunt: I = I<sub>g</sub> + I<sub>g</sub>R<sub>g</sub>/R<sub>s</sub> = 0.01 + (0.01 × 150)/10 = 0.16 A</p>
+          <p>Device resistance = (150 × 10)/(150 + 10) = 9.375 Ω</p>
+          <p>V = I (9.375 + 1000) = 0.16 × 1009.375 = <b>161.5 V</b></p>
+          <p class="ar cl-muted">الفكرة: «الجهاز» ده بقى أميتر أقصى تيار له 0.16 A، وبعدين عملناه فولتميتر بالـ 1000 Ω.</p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quick quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>The pointer of a moving coil galvanometer deflects 60° when 30 μA passes through its coil. Its sensitivity is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">0.5 deg/μA</button>
+              <button class="cl-opt">1 deg/μA</button>
+              <button class="cl-opt" data-right>2 deg/μA</button>
+              <button class="cl-opt">4 deg/μA</button>
+            </div>
+            <div class="cl-why ar">الحساسية = θ / I = 60 / 30 = 2 deg/μA.</div>
+          </div>
+          <div class="cl-q">
+            <p>The magnet poles of a moving coil galvanometer are concave in order to:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">increase the resistance of the coil</button>
+              <button class="cl-opt" data-right>make the field radial, always parallel to the coil plane</button>
+              <button class="cl-opt">reduce the friction of the coil</button>
+              <button class="cl-opt">return the pointer to zero</button>
+            </div>
+            <div class="cl-why ar">المجال القطري بيخلّي مستوى الملف موازي للمجال في أي وضع، فالعزم ∝ I والتدريج منتظم.</div>
+          </div>
+          <div class="cl-q" data-hint="The shunt reduces the sensitivity in the ratio Ig / I.">
+            <p>A galvanometer has a coil of resistance R<sub>g</sub>. The shunt that reduces its sensitivity to one fifth is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">R<sub>g</sub> / 5</button>
+              <button class="cl-opt" data-right>R<sub>g</sub> / 4</button>
+              <button class="cl-opt">4 R<sub>g</sub></button>
+              <button class="cl-opt">5 R<sub>g</sub></button>
+            </div>
+            <div class="cl-why ar">I = 5I<sub>g</sub> ⟹ R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / (5I<sub>g</sub> − I<sub>g</sub>) = R<sub>g</sub> / 4.</div>
+          </div>
+          <div class="cl-q">
+            <p>If the resistance of an ammeter is ¼ the resistance of its galvanometer, then R<sub>s</sub> / R<sub>g</sub> equals:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">¼</button>
+              <button class="cl-opt" data-right>⅓</button>
+              <button class="cl-opt">½</button>
+              <button class="cl-opt">3</button>
+            </div>
+            <div class="cl-why ar">R<sub>g</sub>R<sub>s</sub>/(R<sub>g</sub> + R<sub>s</sub>) = R<sub>g</sub>/4 ⟹ 4R<sub>s</sub> = R<sub>g</sub> + R<sub>s</sub> ⟹ R<sub>s</sub> = R<sub>g</sub>/3.</div>
+          </div>
+          <div class="cl-q">
+            <p>A galvanometer of resistance 50 Ω and maximum current 0.05 A is converted into a voltmeter reading up to 10 V. The multiplier is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">100 Ω</button>
+              <button class="cl-opt" data-right>150 Ω</button>
+              <button class="cl-opt">200 Ω</button>
+              <button class="cl-opt">250 Ω</button>
+            </div>
+            <div class="cl-why ar">R<sub>m</sub> = V/I<sub>g</sub> − R<sub>g</sub> = 10/0.05 − 50 = 150 Ω.</div>
+          </div>
+          <div class="cl-q">
+            <p>Three voltmeters of the same range have resistances 500 Ω, 5000 Ω and 10 000 Ω. The most accurate is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">500 Ω</button>
+              <button class="cl-opt">5000 Ω</button>
+              <button class="cl-opt" data-right>10 000 Ω</button>
+              <button class="cl-opt">all are equally accurate</button>
+            </div>
+            <div class="cl-why ar">كل ما مقاومة الفولتميتر تكبر، التيار اللي بيسحبه يقل وما يغيّرش الجهد اللي بيقيسه.</div>
+          </div>
+          <div class="cl-q">
+            <p>A graph of the maximum voltage of a voltmeter (V) against its total resistance (R) is a straight line through the origin. Its slope represents:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">R<sub>g</sub></button>
+              <button class="cl-opt" data-right>I<sub>g</sub></button>
+              <button class="cl-opt">1 / I<sub>g</sub></button>
+              <button class="cl-opt">the sensitivity</button>
+            </div>
+            <div class="cl-why ar">V = I<sub>g</sub>(R<sub>g</sub> + R<sub>m</sub>) = I<sub>g</sub>R، فالميل = I<sub>g</sub>.</div>
+          </div>
+          <div class="cl-q" data-hint="Use I / Ig = R / (R + Rx).">
+            <p>An ohmmeter pointer deflects to ¼ of the current scale with 300 Ω between its leads. The resistance that deflects it to ½ of the scale is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt" data-right>100 Ω</button>
+              <button class="cl-opt">150 Ω</button>
+              <button class="cl-opt">200 Ω</button>
+              <button class="cl-opt">600 Ω</button>
+            </div>
+            <div class="cl-why ar">¼: R + 300 = 4R ⟹ R = 100 Ω. ونص التدريج لما R<sub>x</sub> = R = 100 Ω.</div>
+          </div>
+          <div class="cl-q">
+            <p>The ohmmeter scale is non-uniform because the current is inversely proportional to:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">the unknown resistance only</button>
+              <button class="cl-opt" data-right>the total resistance inside and outside the ohmmeter</button>
+              <button class="cl-opt">the emf of the cell</button>
+              <button class="cl-opt">the galvanometer sensitivity</button>
+            </div>
+            <div class="cl-why ar">I = V<sub>B</sub> / (R + R<sub>x</sub>): التيار مش متناسب عكسيًا مع R<sub>x</sub> لوحدها.</div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </section>
+
+  <section class="cl-folder" data-id="ch3" data-soon data-icon="⚡" data-title="Ch 3 · Electromagnetic Induction" data-sub="Soon"></section>
+  <section class="cl-folder" data-id="ch4" data-soon data-icon="〰️" data-title="Ch 4 · Alternating Current Circuits" data-sub="Soon"></section>
+</main>
+
+<footer class="cl-foot">© Comnt Academy · Learn with your hands, not just your eyes.</footer>
+
+<script src="comnt/comnt-lesson.js?v=1"></script>
+<script src="comnt/comnt-nav.js?v=1"></script>
+<script src="labs/wire.js?v=2"></script>
+<script src="labs/coil.js?v=2"></script>
+<script src="labs/force.js?v=2"></script>
+<script src="labs/meter.js?v=2"></script>
+</body>
+</html>

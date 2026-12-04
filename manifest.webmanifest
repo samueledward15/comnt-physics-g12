@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Comnt Physics G12 · فيزياء 3 ث",
+  "short_name": "Physics G12",
+  "description": "Interactive Grade 12 physics (Thanaweya Amma, languages) by Comnt Academy.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF6E8",
+  "theme_color": "#013869",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

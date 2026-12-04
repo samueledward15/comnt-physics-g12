@@ -1,0 +1,141 @@
+/* Comnt Nav v1 — shared navigation layer for Comnt apps.
+   Home folders → folder list → step-by-step lesson, breadcrumb, index sheet,
+   bottom prev/next bar, floating Comnt button. Colours come from each app via --cn-* vars. */
+:root {
+  --cn-bg: #FFFBF3; --cn-surface: #FFFFFF; --cn-ink: #22375C; --cn-muted: #4A5D80;
+  --cn-accent: #7BB526; --cn-accent-ink: #22375C; --cn-line: #22375C;
+  --cn-head: #22375C; --cn-head-ink: #FFFBF3; --cn-soft: #F0F7E1; --cn-done: #2C9B5E;
+  --cn-font: "IBM Plex Sans Arabic", "DM Sans", system-ui, sans-serif;
+  --cn-brand: "Baloo Bhaijaan 2", "IBM Plex Sans Arabic", "DM Sans", system-ui, sans-serif;
+  --cn-bar-h: 66px;
+}
+.cn-off { display: none !important; }
+#cn { font-family: var(--cn-font); color: var(--cn-ink); }
+#cn *, #cn-bar *, #cn-sheet * { box-sizing: border-box; }
+.cn-wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+
+/* Breadcrumb */
+.cn-crumbs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-block: 14px 4px; font: 700 14px/1.4 var(--cn-font); }
+.cn-crumbs a { color: var(--cn-muted); text-decoration: none; padding: 4px 10px; border-radius: 999px; }
+.cn-crumbs a:hover { background: var(--cn-soft); color: var(--cn-ink); }
+.cn-crumbs span[aria-current] { color: var(--cn-ink); padding: 4px 6px; }
+.cn-crumbs i { font-style: normal; color: var(--cn-muted); opacity: .6; }
+.cn-back { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid var(--cn-line); background: var(--cn-surface); color: var(--cn-ink); text-decoration: none; margin-inline-end: 4px; flex: none; }
+.cn-back svg, .cn-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .cn-flip { transform: scaleX(-1); }
+
+/* Views */
+.cn-view { padding-block: 10px 40px; }
+.cn-view:empty { display: none; }
+.cn-hero { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; background: var(--cn-head); color: var(--cn-head-ink); border: 3px solid var(--cn-line); border-radius: 30px; padding: 26px 28px 0; overflow: hidden; }
+.cn-hero__t { padding-bottom: 26px; }
+.cn-hero small { font: 700 13.5px/1.4 var(--cn-font); opacity: .85; }
+.cn-hero h1 { font: 800 clamp(30px, 5vw, 46px)/1.15 var(--cn-brand); margin: 6px 0 8px; color: inherit; }
+.cn-hero p { margin: 0; opacity: .9; max-width: 52ch; }
+.cn-hero__art { width: 120px; align-self: end; }
+.cn-hero__art img { width: 100%; height: auto; display: block; }
+.cn-h2 { font: 800 22px/1.3 var(--cn-brand); margin: 30px 0 14px; }
+.cn-sub { color: var(--cn-muted); margin: -6px 0 16px; }
+
+.cn-resume { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 18px; border: 3px solid var(--cn-line); border-radius: 22px; background: var(--cn-accent); color: var(--cn-accent-ink); text-decoration: none; font-weight: 800; }
+.cn-resume b { display: block; font: 800 17px/1.3 var(--cn-brand); }
+.cn-resume small { font-weight: 600; opacity: .85; }
+.cn-resume .cn-ico { margin-inline-start: auto; width: 24px; height: 24px; }
+
+.cn-folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.cn-folder { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 150px; padding: 18px; border: 3px solid var(--cn-line); border-radius: 26px; background: var(--cn-surface); color: var(--cn-ink); text-decoration: none; transition: transform .12s ease; }
+.cn-folder:hover { transform: translateY(-3px); }
+.cn-folder--big { grid-column: 1 / -1; min-height: 0; }
+.cn-folder__icon { width: 52px; height: 52px; border-radius: 16px; border: 2.5px solid var(--cn-line); display: grid; place-items: center; font-size: 26px; line-height: 1; background: var(--cn-soft); }
+.cn-folder b { font: 800 20px/1.25 var(--cn-brand); margin-top: 4px; }
+.cn-folder small { color: var(--cn-muted); font-size: 14.5px; line-height: 1.5; }
+.cn-folder .cn-meter { margin-top: auto; }
+.cn-folder--soon { border-style: dashed; opacity: .7; pointer-events: none; }
+.cn-tag { position: absolute; top: 14px; inset-inline-end: 14px; font: 800 12px/1 var(--cn-font); padding: 6px 10px; border-radius: 999px; border: 2px solid var(--cn-line); background: var(--cn-surface); }
+
+.cn-meter { display: flex; align-items: center; gap: 10px; font: 700 13px/1 var(--cn-font); color: var(--cn-muted); }
+.cn-meter__bar { flex: 1; height: 10px; border-radius: 999px; border: 2px solid var(--cn-line); background: var(--cn-surface); overflow: hidden; }
+.cn-meter__bar i { display: block; height: 100%; background: var(--cn-done); border-radius: 999px; }
+
+/* Lists (lessons / steps / games) */
+.cn-list { display: flex; flex-direction: column; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.cn-row { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border: 3px solid var(--cn-line); border-radius: 22px; background: var(--cn-surface); color: var(--cn-ink); text-decoration: none; transition: transform .12s ease; }
+.cn-row:hover { transform: translateX(-3px); }
+[dir="ltr"] .cn-row:hover { transform: translateX(3px); }
+.cn-num { min-width: 52px; height: 52px; padding: 0 8px; border-radius: 16px; border: 2.5px solid var(--cn-line); display: grid; place-items: center; font: 800 17px/1 "DM Sans", var(--cn-font); direction: ltr; background: var(--cn-soft); }
+.cn-row b { display: block; font: 800 17.5px/1.35 var(--cn-brand); }
+.cn-row small { display: block; color: var(--cn-muted); font-size: 14px; line-height: 1.5; margin-top: 2px; }
+.cn-row .cn-meter { margin-top: 8px; max-width: 280px; }
+.cn-state { width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--cn-line); display: grid; place-items: center; }
+.cn-state--done { background: var(--cn-done); color: #fff; }
+.cn-state--go { background: var(--cn-accent); color: var(--cn-accent-ink); }
+.cn-row--soon { border-style: dashed; opacity: .6; pointer-events: none; }
+
+/* Step header (inside lessons) */
+.cn-stephead { display: flex; align-items: center; gap: 12px; padding-block: 6px 14px; }
+.cn-stephead__t { flex: 1; min-width: 0; }
+.cn-stephead__t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: 800 16px/1.35 var(--cn-brand); }
+.cn-stephead__t small { color: var(--cn-muted); font: 700 13px/1.3 var(--cn-font); }
+.cn-progress { height: 8px; border-radius: 999px; background: var(--cn-soft); border: 2px solid var(--cn-line); overflow: hidden; margin-top: 6px; }
+.cn-progress i { display: block; height: 100%; background: var(--cn-accent); transition: width .25s ease; }
+.cn-idxbtn { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 14px; border-radius: 999px; border: 2.5px solid var(--cn-line); background: var(--cn-surface); color: var(--cn-ink); font: 800 14px/1 var(--cn-font); cursor: pointer; flex: none; }
+
+/* Bottom bar */
+html.cn-has-bar body { padding-bottom: calc(var(--cn-bar-h) + 24px + env(safe-area-inset-bottom, 0px)); }
+#cn-bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 50; background: var(--cn-bg); border-top: 3px solid var(--cn-line); padding: 10px max(12px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); font-family: var(--cn-font); }
+#cn-bar .cn-wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; padding: 0; }
+.cn-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 3px solid var(--cn-line); background: var(--cn-surface); color: var(--cn-ink); font: 800 15.5px/1 var(--cn-font); cursor: pointer; text-decoration: none; }
+.cn-btn--go { background: var(--cn-accent); color: var(--cn-accent-ink); }
+.cn-btn[disabled] { opacity: .35; cursor: default; }
+#cn-bar .cn-prev { justify-self: start; }
+#cn-bar .cn-next { justify-self: end; }
+.cn-count { font: 800 14px/1 "DM Sans", var(--cn-font); color: var(--cn-muted); direction: ltr; background: none; border: 0; cursor: pointer; padding: 8px; }
+@media (max-width: 520px) { .cn-btn { padding: 0 14px; font-size: 14.5px; } .cn-btn .cn-lbl-long { display: none; } }
+
+/* Index sheet */
+#cn-sheet { position: fixed; inset: 0; z-index: 70; background: rgba(1, 20, 40, .5); display: grid; place-items: end center; padding: 12px; font-family: var(--cn-font); }
+#cn-sheet[hidden] { display: none; }
+.cn-sheet__box { width: min(560px, 100%); max-height: 80vh; overflow: auto; background: var(--cn-bg); color: var(--cn-ink); border: 3px solid var(--cn-line); border-radius: 28px; padding: 18px; margin-bottom: env(safe-area-inset-bottom, 0px); animation: cn-up .22s ease both; }
+@keyframes cn-up { from { transform: translateY(30px); opacity: 0 } to { transform: none; opacity: 1 } }
+.cn-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.cn-sheet__head b { font: 800 19px/1.3 var(--cn-brand); }
+.cn-sheet ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cn-sheet a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; color: var(--cn-ink); text-decoration: none; font-weight: 700; border: 2px solid transparent; }
+.cn-sheet a:hover { background: var(--cn-soft); }
+.cn-sheet a[aria-current] { border-color: var(--cn-line); background: var(--cn-accent); color: var(--cn-accent-ink); }
+.cn-sheet a .cn-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--cn-line); display: grid; place-items: center; font: 800 12px/1 "DM Sans"; flex: none; background: var(--cn-surface); color: var(--cn-ink); }
+.cn-sheet a .cn-dot.on { background: var(--cn-done); color: #fff; }
+
+/* Floating Comnt button */
+#cn-fab { position: fixed; z-index: 60; inset-inline-end: 16px; bottom: calc(var(--cn-fab-bottom, 16px) + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; border-radius: 18px; border: 3px solid var(--cn-line); background: #22375C; display: grid; place-items: center; box-sizing: border-box; text-decoration: none; transition: transform .15s ease; }
+#cn-fab:hover { transform: scale(1.06); }
+#cn-fab { transition: transform .2s ease, opacity .2s ease; }
+#cn-fab.cn-fab--away { opacity: 0; transform: translateY(24px) scale(.8); pointer-events: none; }
+#cn-fab img { width: 100%; height: 100%; border-radius: 14px; display: block; }
+#cn-fab .cn-fab__tip { position: absolute; inset-inline-end: calc(100% + 8px); white-space: nowrap; background: #22375C; color: #FFFBF3; font: 700 13px/1 var(--cn-font); padding: 8px 12px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+#cn-fab:hover .cn-fab__tip, #cn-fab:focus-visible .cn-fab__tip { opacity: 1; }
+html.cn-has-bar #cn-fab { bottom: calc(var(--cn-bar-h) + 30px + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; border-radius: 15px; }
+
+@media (max-width: 640px) {
+  .cn-crumbs { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; padding-block: 10px 2px; font-size: 13.5px; }
+  .cn-crumbs .cn-mid { display: none; }
+  .cn-crumbs a, .cn-crumbs span[aria-current] { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .cn-crumbs a { flex: 0 1 auto; max-width: 45%; }
+  .cn-crumbs a.cn-back { flex: none; max-width: none; }
+  .cn-crumbs span[aria-current] { flex: 1 1 auto; }
+  .cn-back { width: 34px; height: 34px; }
+  .cn-stephead { padding-block: 4px 10px; gap: 10px; }
+  .cn-idxbtn { height: 40px; padding: 0 12px; }
+  html.cn-has-bar #cn-fab { display: none; }
+  html:not(.cn-has-bar) body { padding-bottom: 84px; }
+  .cn-hero { grid-template-columns: 1fr 84px; padding: 20px 18px 0; border-radius: 24px; }
+  .cn-hero__t { padding-bottom: 20px; }
+  .cn-folders { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cn-folder { min-height: 128px; padding: 14px; border-radius: 22px; }
+  .cn-folder b { font-size: 17px; }
+  .cn-folder small { font-size: 13px; }
+  .cn-folder__icon { width: 44px; height: 44px; font-size: 22px; }
+  .cn-row { padding: 12px; gap: 12px; }
+  .cn-num { min-width: 46px; height: 46px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .cn-folder, .cn-row, #cn-fab, .cn-progress i { transition: none; } .cn-sheet__box { animation: none; } }
