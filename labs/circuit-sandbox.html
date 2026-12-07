@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Engine · test page · Comnt Physics</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#013869; --yel:#EFD349; --sky:#C9E6FF; --red:#D82B35; --green:#2C9B5E; --cur:#FF8A7A; --mint:#7FE0A8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'DM Sans', sans-serif; background: #F4F8FC; color: var(--navy); }
+  header { padding: 18px 20px 6px; max-width: 1100px; margin: auto; }
+  h1 { margin: 0; font-size: 22px; }
+  .ar { font-family: 'IBM Plex Sans Arabic', sans-serif; direction: rtl; text-align: right; }
+  header p { margin: 6px 0 0; font-size: 15px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; max-width: 1100px; margin: 12px auto 0; padding: 0 20px; }
+  .tabs button, .tog button { font: 700 14px 'DM Sans'; border: 2px solid var(--navy); background: #fff; color: var(--navy); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .tabs button[aria-pressed=true], .tog button[aria-pressed=true] { background: var(--navy); color: #fff; }
+  main { max-width: 1100px; margin: 14px auto 40px; padding: 0 20px; display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .board { background-color: var(--navy); background-image: linear-gradient(rgba(201,230,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(201,230,255,.07) 1px, transparent 1px); background-size: 60px 60px; border-radius: 16px; padding: 10px; }
+  .board svg { width: 100%; height: auto; display: block; max-height: 62vh; }
+  .ctrl { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 8px 6px 4px; color: var(--sky); font-weight: 700; font-size: 14px; }
+  .ctrl input[type=range] { accent-color: var(--yel); width: 160px; }
+  .tog { display: inline-flex; gap: 6px; }
+  .tog button { border-color: var(--sky); background: transparent; color: var(--sky); padding: 6px 10px; font-size: 13px; }
+  .tog button[aria-pressed=true] { background: var(--sky); color: var(--navy); }
+  aside { background: #fff; border-radius: 16px; padding: 14px; border: 2px solid #DCE9F5; }
+  aside h2 { font-size: 16px; margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { padding: 5px 4px; border-bottom: 1px solid #E5EEF7; text-align: left; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #4A6B8A; }
+  .check { margin-top: 12px; font-size: 14px; }
+  .ok { color: var(--green); font-weight: 800; }
+  .bad { color: var(--red); font-weight: 800; }
+  .note { font-size: 14px; margin-top: 10px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Comnt Circuit Engine · test page</h1>
+  <p class="ar">دي صفحة تجربة للمحرك اللي هيشغّل كل رسومات ولابات الشابتر. دوس على المفتاح يفتح ويقفل، حرّك الريوستات، وبدّل بين اتجاه التيار الاصطلاحي وحركة الإلكترونات. الأرقام كلها بتتحسب لايف ومتقارنة بإجابة الكتاب.</p>
+</header>
+<div class="tabs" id="tabs"></div>
+<main>
+  <section class="board">
+    <svg id="c" role="img" aria-label="Circuit diagram"></svg>
+    <div class="ctrl">
+      <span class="tog" id="flow"><button data-f="conv" aria-pressed="true">Current I</button><button data-f="electron" aria-pressed="false">Electrons e⁻</button><button data-f="off" aria-pressed="false">Off</button></span>
+      <span class="tog"><button id="nv" aria-pressed="false">Node V</button></span>
+      <label id="rhw" hidden>Rheostat <b id="rhv"></b> <input id="rh" type="range" min="0" max="50" step="1"></label>
+    </div>
+  </section>
+  <aside>
+    <h2 id="ttl"></h2>
+    <table><thead><tr><th>Part</th><th>I</th><th>V</th><th>P</th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="check" id="chk"></div>
+    <div class="note ar" id="note"></div>
+  </aside>
+</main>
+<script src="circuit-engine.js"></script>
+<script src="circuit-draw.js"></script>
+<script>
+const W = (id, a, b) => ({ id, type: 'wire', a, b });
+const PRESETS = [
+  { name: "Ohm's law experiment (p. 22)", note: 'نفس دائرة تجربة قانون أوم في الكتاب: الأميتر توالي، والفولتميتر توازي على المقاومة R، والريوستات بيتحكم في التيار. حرّك الريوستات وشوف V و I بيتغيروا مع بعض، والنسبة V/I ثابتة = R.',
+    rh: 'Rh', arrows: ['R'],
+    parts: () => [
+      { id: 'B', type: 'battery', a: [0, 2], b: [0, 0], emf: 12, r: 0 },
+      { id: 'K', type: 'switch', a: [0, 0], b: [2, 0], closed: true },
+      { id: 'A', type: 'ammeter', a: [2, 0], b: [4, 0] },
+      { id: 'R', type: 'resistor', a: [4, 0], b: [4, 2], R: 6, side: '-' },
+      { id: 'V', type: 'voltmeter', a: [5.5, 0], b: [5.5, 2] },
+      W('v1', [4, 0], [5.5, 0]), W('v2', [4, 2], [5.5, 2]),
+      { id: 'Rh', type: 'rheostat', a: [4, 2], b: [0, 2], R: 6, max: 50 } ],
+    check: r => [['V / I = R', r.parts.V.reading / r.parts.A.reading, 6]] },
+  { name: 'Closed circuit, internal r (p. 67)', note: 'مثال الكتاب: عمود emf = 2 V ومقاومته الداخلية 0.1 Ω متوصل بمقاومة 3.9 Ω. التيار = 0.5 A. الفولتميتر على طرفي العمود بيقرا V = V_B − Ir = 1.95 V مش 2 V. افتح المفتاح وشوف الفولتميتر بيقرا القوة الدافعة كاملة.',
+    parts: () => [
+      { id: 'B', type: 'battery', a: [0, 2], b: [0, 0], emf: 2, r: 0.1, side: '-' },
+      { id: 'V', type: 'voltmeter', a: [-1.6, 2], b: [-1.6, 0], side: '-' }, W('v1', [0, 0], [-1.6, 0]), W('v2', [0, 2], [-1.6, 2]),
+      { id: 'K', type: 'switch', a: [0, 0], b: [2, 0], closed: true },
+      { id: 'R', type: 'resistor', a: [2, 0], b: [4, 0], R: 3.9 },
+      { id: 'A', type: 'ammeter', a: [4, 0], b: [4, 2] },
+      W('w2', [4, 2], [0, 2]) ],
+    check: r => [['I (book: 0.5 A)', r.parts.A.reading, 0.5], ['Terminal V = V_B − Ir', r.parts.V.reading, 1.95]], arrows: ['R'] },
+  { name: "Kirchhoff's laws (p. 82)", note: 'مثال كيرشوف في الكتاب: 3 فروع وبطاريتين. الكتاب جاب I₁ = 1.226 A و I₂ = −0.516 A (الإشارة السالبة معناها إن الاتجاه عكس اللي فرضناه) و I₃ = 0.71 A. المحرك بيجيب نفس الأرقام، وكمان بيرسم التيار في اتجاهه الحقيقي.',
+    parts: () => [
+      { id: 'B1', type: 'battery', a: [0, 2], b: [0, 1.25], emf: 6, r: 0, label: '6 V' },
+      { id: 'R1', type: 'resistor', a: [0, 1.25], b: [0, 0], R: 2, Iname: 'I1', arrowSide: '-' },
+      { id: 'B2', type: 'battery', a: [2, 2], b: [2, 1.25], emf: 2, r: 0, label: '2 V' },
+      { id: 'R2', type: 'resistor', a: [2, 1.25], b: [2, 0], R: 3, Iname: 'I2', arrowSide: '-' },
+      { id: 'R3', type: 'resistor', a: [4, 0], b: [4, 2], R: 5, Iname: 'I3', side: '-' },
+      W('t1', [0, 0], [2, 0]), W('t2', [2, 0], [4, 0]), W('b1', [0, 2], [2, 2]), W('b2', [2, 2], [4, 2]) ],
+    arrows: ['R1', 'R2', 'R3'],
+    check: r => [['I₁', r.parts.R1.I, 1.226], ['I₂', r.parts.R2.I, -0.516], ['I₃', r.parts.R3.I, 0.71]] },
+  { name: 'Lamps: series vs parallel', note: 'لمبتين متطابقتين: الأولى لوحدها، والتانية متوصل معاها لمبة توازي بمفتاح. اقفل المفتاح: التيار الكلي بيزيد، وإضاءة اللمبة L₁ ما بتتغيرش لأن مقاومة البطارية الداخلية مهملة. ده من النقط اللي بتيجي في الامتحان كتير.',
+    parts: () => [
+      { id: 'B', type: 'battery', a: [0, 2], b: [0, 0], emf: 12, r: 0 },
+      { id: 'A', type: 'ammeter', a: [0, 0], b: [2, 0] },
+      { id: 'L1', type: 'lamp', a: [2, 0], b: [2, 2], R: 12, P0: 12 },
+      W('t', [2, 0], [4, 0]),
+      { id: 'K', type: 'switch', a: [4, 0], b: [4, 1], closed: false, side: '-' },
+      { id: 'L2', type: 'lamp', a: [4, 1], b: [4, 2], R: 12, P0: 12, side: '-' },
+      W('b1', [4, 2], [2, 2]), W('b2', [2, 2], [0, 2]) ],
+    check: r => [['P in L₁ stays 12 W', r.parts.L1.P, 12]] },
+];
+
+let v, cur = 0;
+const $ = s => document.querySelector(s);
+const tabs = $('#tabs');
+PRESETS.forEach((p, i) => { const b = document.createElement('button'); b.textContent = p.name; b.onclick = () => load(i); tabs.append(b); });
+$('#flow').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#flow').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); v.setFlow(b.dataset.f); });
+$('#nv').onclick = e => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', on); v.setOpt('nodeV', on); };
+$('#rh').oninput = e => { const P = PRESETS[cur]; v.set(P.rh, { R: Math.max(0.5, +e.target.value) }); $('#rhv').textContent = ComntCircuit.fmt(Math.max(.5, +e.target.value), 'Ω'); };
+
+function load(i) {
+  cur = i; const P = PRESETS[i];
+  tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  if (v) v.destroy();
+  $('#ttl').textContent = P.name; $('#note').textContent = P.note;
+  $('#rhw').hidden = !P.rh;
+  const flow = $('#flow [aria-pressed=true]').dataset.f;
+  v = ComntCircuit.view($('#c'), P.parts(), { flow, arrows: P.arrows || [], nodeV: $('#nv').getAttribute('aria-pressed') === 'true', batteryState: true, onChange: table });
+  if (P.rh) { const p = v.parts.find(q => q.id === P.rh); $('#rh').value = p.R; $('#rhv').textContent = ComntCircuit.fmt(p.R, 'Ω'); }
+}
+function table(r, view) {
+  const f = ComntCircuit.fmt, sub = ComntCircuit.sub;
+  $('#tb').innerHTML = view.parts.filter(p => p.type !== 'wire').map(p => { const q = r.parts[p.id]; return `<tr><td><b>${sub(p.id)}</b></td><td>${f(q.I, 'A')}</td><td>${f(q.V, 'V')}</td><td>${f(q.P, 'W')}</td></tr>`; }).join('');
+  const P = PRESETS[cur];
+  $('#chk').innerHTML = P.check ? P.check(r).map(([n, got, exp]) => { const ok = Math.abs(got - exp) <= Math.max(0.005, Math.abs(exp) * 0.002); return `<div>${n}: <b>${+got.toPrecision(4)}</b> <span class="${ok ? 'ok' : 'bad'}">${ok ? '✓ matches' : '✗ expected ' + exp}</span></div>`; }).join('') : '';
+}
+load(0);
+</script>
+</body>
+</html>

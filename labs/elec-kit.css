@@ -1,0 +1,52 @@
+/* Comnt Electricity Kit — boards, graphs and labs for the electricity chapters (with circuit-engine/draw). */
+.ek { --ek-navy: #013869; --ek-sky: #C9E6FF; --ek-yel: #EFD349; --ek-cur: #FF8A7A; --ek-mint: #7FE0A8; --ek-org: #FFA94D; }
+.ek-board {
+  background-color: #013869;
+  background-image: linear-gradient(rgba(201,230,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(201,230,255,.07) 1px, transparent 1px);
+  background-size: 30px 30px; border: 3px solid #22375C; border-radius: 20px; padding: 8px; margin: 12px 0; color: #C9E6FF;
+  direction: ltr; font-family: "DM Sans", system-ui, sans-serif; position: relative;
+}
+.ek-board svg { width: 100%; height: auto; display: block; max-height: 46vh; touch-action: manipulation; }
+.ek-board.ek-tall svg { max-height: 58vh; }
+.ek-cap { font: 600 14px/1.6 "IBM Plex Sans Arabic", sans-serif; direction: rtl; text-align: center; color: #C9E6FF; margin: 2px 6px 4px; }
+.ek-cap b { color: #EFD349; }
+.ek-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; padding: 6px 4px 2px; }
+.ek-pill { font: 700 13.5px/1 "DM Sans", sans-serif; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 2px solid #C9E6FF; background: transparent; color: #C9E6FF; cursor: pointer; }
+.ek-pill[aria-pressed="true"] { background: #C9E6FF; color: #013869; }
+.ek-pill--y { border-color: #EFD349; color: #EFD349; }
+.ek-pill--y[aria-pressed="true"], .ek-pill--y.is-on { background: #EFD349; color: #013869; }
+.ek-read { margin: 8px 4px 2px; padding: 8px 12px; border-radius: 14px; border: 2px solid #EFD349; color: #EFD349; font: 700 15px/1.5 "DM Sans", sans-serif; text-align: center; }
+.ek-read .ar, .ek-read[dir=rtl] { font-family: "IBM Plex Sans Arabic", sans-serif; }
+.ek-read.is-ok { border-color: #7FE0A8; color: #7FE0A8; }
+.ek-slider, .cl-lab label.ek-slider { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 4px 8px; font: 700 14px/1 "DM Sans", sans-serif; color: #C9E6FF; }
+.ek-slider input { accent-color: #EFD349; width: 100%; }
+.ek-slider b { color: #EFD349; min-width: 64px; text-align: end; }
+.ek-hint { font: 600 13px/1.5 "IBM Plex Sans Arabic", sans-serif; color: rgba(201,230,255,.8); text-align: center; direction: rtl; }
+
+/* graph */
+.ek-graph svg { max-height: 40vh; }
+.ek-graph .ek-handle { cursor: ew-resize; }
+
+/* full-screen labs */
+.ek-fsbtn { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 2; }
+.cl-lab.ek-fs { position: fixed; inset: 0; z-index: 1000; margin: 0; border-radius: 0; overflow: auto; background: #013869; padding: 56px 12px 20px; display: flex; flex-direction: column; justify-content: center; }
+.cl-lab.ek-fs .ek-board { border: 0; margin: 0 auto; width: min(100%, 980px); }
+.cl-lab.ek-fs .ek-board svg { max-height: 62vh; }
+body.ek-noscroll { overflow: hidden; }
+
+/* two cards side by side (conductor / insulator ...) */
+.ek-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.ek-cards > div { border: 3px solid #22375C; border-radius: 16px; background: #fff; color: #22375C; padding: 8px 6px; text-align: center; font: 600 13.5px/1.45 "IBM Plex Sans Arabic", sans-serif; }
+.ek-cards svg { width: 100%; height: auto; display: block; margin-bottom: 4px; }
+.ek-cards b { display: block; font: 800 14px/1.3 "DM Sans", sans-serif; color: #013869; }
+@media (max-width: 520px) { .ek-cards { gap: 6px; } .ek-cards > div { font-size: 12.5px; padding: 6px 4px; } }
+
+/* compact two-column compare table */
+.ek-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.ek-vs > div { border: 3px solid #22375C; border-radius: 16px; padding: 10px 12px; background: #fff; color: #22375C; font: 500 14.5px/1.6 "IBM Plex Sans Arabic", sans-serif; }
+.ek-vs > div > b:first-child { display: block; font: 800 15px/1.3 "DM Sans", sans-serif; margin-bottom: 4px; }
+.ek-vs .is-cur { border-color: #FF8A7A; } .ek-vs .is-cur > b:first-child { color: #D82B35; }
+.ek-vs .is-ele > b:first-child { color: #1F6FB2; }
+
+.ek-board bdi, .ek-hint bdi { unicode-bidi: isolate; direction: ltr; }
+@media (min-width: 900px) { .ek-board svg { max-height: 36vh; } .ek-graph svg { max-height: 34vh; } }

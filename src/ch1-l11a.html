@@ -1,0 +1,279 @@
+    <article class="cl-unit" data-id="l11a" data-num="1-1a" data-title="Electric Current & Potential Difference"
+             data-teaser="How can a bird stand on a high-voltage wire and stay safe?">
+
+      <section data-step="hook">
+        <span class="cl-num">1-1a</span>
+        <h1>Electric Current &amp; Potential Difference</h1>
+        <div class="cl-mint ar" data-pose="wave">أهلًا! النهارده هنفهم الكهربا بتمشي إزاي في السلك، وإيه اللي بيزقّها.</div>
+        <div class="cl-question"><b>Lesson question</b>How can a bird stand on a high-voltage power line and stay completely safe?</div>
+        <p class="ar cl-muted" style="margin-top:14px">خلّي السؤال في دماغك. إجابته هتطلع من فكرة واحدة هنتعلمها النهارده: <b>فرق الجهد</b>.</p>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Tell conductors, insulators and semiconductors apart, and explain what a closed circuit needs.</li>
+          <li>Compare the <b>conventional current</b> direction with the direction of <b>electron</b> motion.</li>
+          <li>Use <span class="cl-math">I = Q / t</span> and <span class="cl-math">N = Q / e</span>, and read Q–t and I–t graphs.</li>
+          <li>Use <span class="cl-math">V = W / Q</span> and <span class="cl-math">V = V<sub>higher</sub> − V<sub>lower</sub></span>, and define the emf.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>Electrons drift through a copper wire at only about <b>0.1 mm per second</b>. Yet the lamp lights the moment you close the switch. Why?</p>
+          <div class="cl-opts">
+            <button class="cl-opt">Electrons actually move at the speed of light.</button>
+            <button class="cl-opt" data-right>The wire is already full of free electrons, and the battery pushes all of them at once.</button>
+            <button class="cl-opt">The battery shoots new electrons into the wire.</button>
+          </div>
+          <div class="cl-why ar">السلك أصلًا مليان إلكترونات حرة. أول ما تقفل المفتاح، البطارية بتزق الإلكترونات <b>كلها في نفس اللحظة</b>، زي خرطوم مليان مية: أول ما تفتح الحنفية المية بتطلع من الناحية التانية على طول. البطارية مش بتعمل إلكترونات جديدة، هي بتحرّك اللي موجود.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Conductors & insulators">
+        <h2>Who lets current pass?</h2>
+        <div class="ek-cards">
+          <div><svg viewBox="0 0 100 64" aria-hidden="true"><rect x="2" y="2" width="96" height="60" rx="12" fill="#013869"/><g fill="none" stroke="rgba(201,230,255,.45)" stroke-width="2"><circle cx="20" cy="20" r="6"/><circle cx="50" cy="20" r="6"/><circle cx="80" cy="20" r="6"/><circle cx="20" cy="44" r="6"/><circle cx="50" cy="44" r="6"/><circle cx="80" cy="44" r="6"/></g><g fill="#8FD3FF"><circle cx="34" cy="13" r="3.5"/><circle cx="64" cy="31" r="3.5"/><circle cx="35" cy="52" r="3.5"/><circle cx="90" cy="34" r="3.5"/><circle cx="9" cy="31" r="3.5"/><circle cx="66" cy="54" r="3.5"/><circle cx="58" cy="10" r="3.5"/></g></svg><b>Conductors</b>إلكترونات حرة كتير<br><span class="en">copper, metals</span></div>
+          <div><svg viewBox="0 0 100 64" aria-hidden="true"><rect x="2" y="2" width="96" height="60" rx="12" fill="#013869"/><g fill="none" stroke="rgba(201,230,255,.45)" stroke-width="2"><circle cx="20" cy="20" r="6"/><circle cx="50" cy="20" r="6"/><circle cx="80" cy="20" r="6"/><circle cx="20" cy="44" r="6"/><circle cx="50" cy="44" r="6"/><circle cx="80" cy="44" r="6"/></g><g fill="#8FD3FF"><circle cx="27" cy="20" r="2.6"/><circle cx="57" cy="20" r="2.6"/><circle cx="87" cy="20" r="2.6"/><circle cx="13" cy="44" r="2.6"/><circle cx="43" cy="44" r="2.6"/><circle cx="73" cy="44" r="2.6"/></g></svg><b>Insulators</b>الإلكترونات مربوطة، تقريبًا مفيش حرة<br><span class="en">rubber, wood, sulfur</span></div>
+          <div><svg viewBox="0 0 100 64" aria-hidden="true"><rect x="2" y="2" width="96" height="60" rx="12" fill="#013869"/><g fill="none" stroke="rgba(201,230,255,.45)" stroke-width="2"><circle cx="20" cy="20" r="6"/><circle cx="50" cy="20" r="6"/><circle cx="80" cy="20" r="6"/><circle cx="20" cy="44" r="6"/><circle cx="50" cy="44" r="6"/><circle cx="80" cy="44" r="6"/></g><g fill="#8FD3FF"><circle cx="36" cy="31" r="3.5"/><circle cx="66" cy="12" r="3.5"/><circle cx="27" cy="20" r="2.6"/><circle cx="87" cy="44" r="2.6"/></g></svg><b>Semiconductors</b>في النص بين الاتنين<br><span class="en">silicon, germanium</span></div>
+        </div>
+        <p class="ar">في الموصل، الإلكترونات اللي في آخر مدار (<span class="cl-term" data-say="valence electrons">valence electrons</span>) ماسكة في النواة بالعافية، فبتسيبها بسهولة وتلف في المعدن كله. ولما نوصّل الموصل بفرق جهد، الإلكترونات الحرة دي كلها تمشي في اتجاه واحد. وده هو التيار.</p>
+        <div class="cl-check"><b>Electric current:</b> a flow of electric charges through conductors.</div>
+      </section>
+
+      <section data-step="concept" data-title="Closing the circuit">
+        <h2>What does current need?</h2>
+        <div data-ek="circuit" data-c="closed"></div>
+        <p class="ar">عشان التيار يمشي لازم حاجتين: <b>مصدر كهربي</b> (بطارية) و<b>دائرة مقفولة</b>. افتح المفتاح والطريق يتقطع، فالتيار يقف في السلك كله، مش عند المفتاح بس.</p>
+      </section>
+
+      <section data-step="concept" data-title="Which way does current flow?">
+        <h2>Which way does current flow?</h2>
+        <div data-ek="circuit" data-c="direction"></div>
+        <div class="ek-vs">
+          <div class="is-cur"><b>Conventional current</b><span class="ar">برّه المصدر: من <b>+</b> لـ <b>−</b><br>جوّه المصدر: من <b>−</b> لـ <b>+</b></span></div>
+          <div class="is-ele"><b>Free electrons</b><span class="ar">برّه المصدر: من <b>−</b> لـ <b>+</b><br>جوّه المصدر: من <b>+</b> لـ <b>−</b></span></div>
+        </div>
+        <p class="ar cl-muted">العلما اكتشفوا التيار قبل الإلكترون، فافترضوا إن الشحنات الموجبة هي اللي بتتحرك. الاتجاه ده اسمه الاصطلاحي، وهو اللي <b>هنستخدمه في المنهج كله</b>، ومش بيغيّر أي قانون.</p>
+      </section>
+
+      <section data-step="explore" data-title="Charge Counter Lab">
+        <h2>Explore · Charge Counter</h2>
+        <p class="ar">اختار التيار I والزمن t، ودوس Run. عدّاد الشحنة بيعدّ الكولومات اللي بتعدّي من المقطع الأصفر. حاول تخلّص المهمة.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Charge Counter Lab</div>
+          <div data-ek="charge" data-goal="6,3"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Current intensity I">
+        <h2>Current intensity I</h2>
+        <div class="cl-formula">I = Q / t<small>Q in coulombs (C) · t in seconds (s) · I in amperes (A = C/s)</small></div>
+        <div class="cl-check"><b>Current intensity:</b> the amount of electric charge passing through a cross-section of a conductor in one second.</div>
+        <div class="cl-check"><b>The ampere:</b> the current in a conductor when 1 C of charge flows through a cross-section of it in 1 s.</div>
+        <div class="cl-formula">N = Q / e<small>N = number of electrons · e = 1.6 × 10⁻¹⁹ C</small></div>
+        <p class="ar cl-muted">بنقيس التيار بالـ <span class="cl-term" data-say="ammeter">ammeter</span>، ودايمًا بيتوصل <b>توالي</b> في الدائرة، عشان نفس التيار يعدّي فيه.</p>
+      </section>
+
+      <section data-step="concept" data-title="Q–t graph: slope = I">
+        <h2>Q–t graph: the slope is I</h2>
+        <div data-ek="graph" data-g="qt"></div>
+        <p class="ar">لو التيار ثابت، الشحنة بتزيد بانتظام مع الزمن، فالرسمة خط مستقيم. <b>ميل الخط = ΔQ / Δt = I</b>. وكل ما الخط يبقى أميل، يبقى التيار أكبر.</p>
+      </section>
+
+      <section data-step="concept" data-title="I–t graph: area = Q">
+        <h2>I–t graph: the area is Q</h2>
+        <div data-ek="graph" data-g="it"></div>
+        <p class="ar">في رسمة I–t، <b>المساحة تحت الخط = الشحنة Q</b> اللي عدّت في الفترة دي. لو الخط مايل، المساحة بتبقى مثلث أو شبه منحرف، وبنحسبها بنفس الطريقة.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: I from Q and t">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 17</span></h2>
+        <p>A charge of <b>15 mC</b> passes through a section of a conductor in <b>3 s</b>. The current intensity equals: (a) 0.2 mA (b) 0.5 mA (c) 4 mA (d) 5 mA</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given">Q = 15 mC = <b>15 × 10⁻³ C</b> · t = 3 s</li>
+          <li data-label="Law">I = Q / t</li>
+          <li data-label="Substitute">I = 15 × 10⁻³ / 3 = 5 × 10⁻³ A</li>
+          <li data-label="Answer">I = <span class="cl-answer">5 mA</span> → choice (d)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: two Q–t lines">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 18</span></h2>
+        <p>The graph shows Q against t for two circuits x and y, drawn with the <b>same scale</b> on both axes. Find I<sub>x</sub> and I<sub>y</sub>.</p>
+        <div data-ek="graph" data-g="ex2"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Idea">I = slope = tan θ <span class="ar">(بس لما المحورين بنفس مقياس الرسم)</span></li>
+          <li data-label="x">I<sub>x</sub> = tan 45° = <span class="cl-answer">1 A</span></li>
+          <li data-label="y">I<sub>y</sub> = tan 30° = <span class="cl-answer">1/√3 A ≈ 0.58 A</span></li>
+          <li data-label="Answer">Choice (b): 1 A and 1/√3 A</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: number of electrons">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 18</span></h2>
+        <p>A metal conductor carries <b>20 A</b>. How many electrons pass through a section of it in <b>2 s</b>? (e = 1.6 × 10⁻¹⁹ C)</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Charge">Q = I t = 20 × 2 = 40 C</li>
+          <li data-label="Law">N = Q / e</li>
+          <li data-label="Substitute">N = 40 / (1.6 × 10⁻¹⁹)</li>
+          <li data-label="Answer">N = <span class="cl-answer">2.5 × 10²⁰ electrons</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: graphs">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 19</span></h2>
+        <p><b>1)</b> The graph shows Q–t for two circuits x and y. The ratio I<sub>x</sub> / I<sub>y</sub> is: (a) 1/5 (b) 1/4 (c) 2/5 (d) 1/2</p>
+        <div data-ek="graph" data-g="ty2"></div>
+        <details class="cl-reveal"><summary>Show the answer</summary>
+          <p>x reaches the top after 10 squares, y after only 4. Same ΔQ, so I ∝ 1/Δt: I<sub>x</sub> / I<sub>y</sub> = 4 / 10 = <b>2/5</b> → (c).</p>
+        </details>
+      </section>
+
+      <section data-step="try" data-title="Try this: area">
+        <h2>Try this!</h2>
+        <p><b>2)</b> The current changes as in the graph. The total charge that passes during the 4 s is: (a) 16 C (b) 24 C (c) 32 C (d) 40 C</p>
+        <div data-ek="graph" data-g="ty3"></div>
+        <details class="cl-reveal"><summary>Show the answer</summary>
+          <p>Q = area = triangle + rectangle = ½ × 2 × 8 + 2 × 8 = 8 + 16 = <b>24 C</b> → (b).</p>
+        </details>
+      </section>
+
+      <section data-step="concept" data-title="Electric potential">
+        <h2>Electric potential: which way will charges move?</h2>
+        <div data-ek="circuit" data-c="potential"></div>
+        <p class="ar">التيار بيمشي من الجهد <strong>الأعلى</strong> للجهد <strong>الأقل</strong>، والأرض جهدها <strong>صفر</strong>. غيّر مكان الـ <span class="en">0 V</span>: الجهد عند كل نقطة بيتغير، لكن <strong>الفرق</strong> <span class="en">V = V<sub>higher</sub> − V<sub>lower</sub></span> ثابت.</p>
+      </section>
+
+      <section data-step="concept" data-title="Potential difference & emf">
+        <h2>Potential difference V and the emf</h2>
+        <div class="cl-formula">V = W / Q<small>W in joules (J) · Q in coulombs (C) · V in volts (V = J/C)</small></div>
+        <div class="cl-check"><b>Potential difference:</b> the work done to move 1 C of charge between two points. <b>1 volt</b> = 1 J of work for 1 C.</div>
+        <div data-ek="circuit" data-c="meters"></div>
+        <p class="ar">الـ <span class="cl-term" data-say="voltmeter">voltmeter</span> بيتوصل <b>توازي</b> بين النقطتين. والشغل الكلي اللي البطارية بتعمله عشان تلف 1 C في الدائرة كلها (جوّاها وبرّاها) اسمه <span class="cl-term" data-say="electromotive force">electromotive force</span> ورمزه <b>V<sub>B</sub></b>.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: V = W/Q">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 21</span></h2>
+        <p>(1) Moving <b>5 C</b> between the ends of a conductor needs <b>20 J</b>. Find V. (2) A lamp sits between points at <b>+20 V</b> and <b>−30 V</b>. Find the work to move <b>20 C</b> through it.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(1)">V = W / Q = 20 / 5 = <span class="cl-answer">4 V</span> → (d)</li>
+          <li data-label="(2) V">V = V<sub>higher</sub> − V<sub>lower</sub> = 20 − (−30) = <b>50 V</b> <span class="ar">(خلي بالك من الإشارة السالبة)</span></li>
+          <li data-label="(2) Law">W = V Q</li>
+          <li data-label="(2) Answer">W = 50 × 20 = <span class="cl-answer">1000 J</span> → (d)</li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: potentials">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 21</span></h2>
+        <p><b>1)</b> In which case does the arrow show the conventional current through the lamp from a to b?</p>
+        <div class="cl-table"><table><tr><th></th><th>V<sub>a</sub></th><th>V<sub>b</sub></th><th>arrow</th></tr>
+          <tr><td>(a)</td><td>+10 V</td><td>+2 V</td><td>a → b</td></tr><tr><td>(b)</td><td>+10 V</td><td>0 V</td><td>b → a</td></tr>
+          <tr><td>(c)</td><td>+2 V</td><td>−4 V</td><td>b → a</td></tr><tr><td>(d)</td><td>0 V</td><td>−4 V</td><td>b → a</td></tr></table></div>
+        <details class="cl-reveal"><summary>Show the answer</summary><p><b>(a)</b>: current goes from the higher potential (+10 V) to the lower (+2 V). In (b), (c) and (d), a is higher, so the arrow should point a → b.</p></details>
+        <p style="margin-top:12px"><b>2)</b> A current of 2 A flows from x (+3 V) to y through a lamp. The energy used in 4 s is 80 J. Find V<sub>y</sub>.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>Q = I t = 2 × 4 = 8 C → V = W / Q = 80 / 8 = 10 V → V<sub>y</sub> = 3 − 10 = <b>−7 V</b> <span class="ar">(التيار رايح من x لـ y، يعني x أعلى).</span></p></details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🔋</div>
+        <h2>Physics IRL · what "1.5 V" means</h2>
+        <p class="ar">مكتوب على حجر الريموت <b>1.5 V</b>، يعني بيدي <b>1.5 J</b> لكل كولوم بيلف في الدائرة. شاحن الموبايل <b>5 V</b>، وبطارية العربية <b>12 V</b> يعني 12 J لكل كولوم. عشان كده بطارية العربية تقدر تدوّر موتور، والحجر الصغير لأ.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">الإلكترون في سلك الكهربا بيمشي أبطأ من النملة! سرعته حوالي 0.1 mm في الثانية، يعني ممكن ياخد أكتر من ساعة عشان يعدّي متر سلك. لكن «الزقة» نفسها بتجري في السلك بسرعة قريبة من سرعة الضوء، وعشان كده اللمبة بتنوّر على طول.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="HXOok3mfMLM" data-title="Crash Course Physics · Electric Current"></div><figcaption class="ar">إنجليزي · التيار والبطارية والشحنة بتمشي إزاي (8 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="hKTHHSXih-M" data-start="290" data-title="شرفشتاين · الفيزياء الكهربية 1"></div><figcaption class="ar">عربي · من اكتشاف الموصلات والعوازل لحد الشحنات الموجبة والسالبة</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap!</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«السلك بيضيق عند المقطع B، فالشحنة اللي بتعدّي منه أقل (أو أكتر) من المقطع A.»</div>
+          <div class="ar"><b>✓ الصح</b>الشحنة اللي بتعدّي من <strong>أي مقطع</strong> في نفس الوقت <strong>واحدة</strong>، لأن الشحنات مش بتتجمع ولا بتختفي في السلك. يعني نفس التيار في السلك كله مهما اتغير سمكه. <span class="en">(p. 19 → the same)</span></div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: inside the source">
+        <h2>Exam trap! · inside the battery</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«التيار الاصطلاحي دايمًا من <span class="en">+</span> لـ <span class="en">−</span>»</div>
+          <div class="ar"><b>✓ الصح</b>ده <strong>برّه</strong> المصدر بس. <strong>جوّه</strong> البطارية التيار الاصطلاحي من <span class="en">−</span> لـ <span class="en">+</span>، عشان يكمّل الدايرة. وخلي بالك كمان: الأميتر <strong>توالي</strong> والفولتميتر <strong>توازي</strong>.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>How can a bird stand on a high-voltage line?</b><span class="ar" style="display:block">رجلين العصفور الاتنين على <strong>نفس السلك</strong> وقريبين من بعض جدًا، فالجهد عندهم تقريبًا واحد ← <span class="en">V ≈ 0</span> ← مفيش تيار يعدّي في جسمه. الخطر لو لمس سلكين بجهدين مختلفين، أو لمس السلك والأرض في نفس الوقت.</span></div>
+        <ul class="cl-summary">
+          <li>I = Q / t (A = C/s) · N = Q / e · ammeter in <b>series</b></li>
+          <li>Q–t graph: slope = I · I–t graph: area = Q</li>
+          <li>Conventional current: outside + → −, inside − → +; electrons the opposite way</li>
+          <li>V = W / Q (V = J/C) · V = V<sub>higher</sub> − V<sub>lower</sub> · ground = 0 V · voltmeter in <b>parallel</b></li>
+          <li>emf V<sub>B</sub>: total work to move 1 C around the whole circuit</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A lamp carries <b>0.5 A</b> for <b>2 minutes</b> and uses <b>360 J</b> of electric energy. Find (a) the charge that passed, (b) the potential difference across the lamp, (c) the number of electrons.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) t = 2 min = 120 s → Q = I t = 0.5 × 120 = <b>60 C</b></p>
+          <p>(b) V = W / Q = 360 / 60 = <b>6 V</b></p>
+          <p>(c) N = Q / e = 60 / (1.6 × 10⁻¹⁹) = <b>3.75 × 10²⁰ electrons</b> <span class="ar">(أول خطوة: حوّل الدقايق لثواني!)</span></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q" data-hint="Change minutes to seconds first.">
+            <p>A charge of 0.3 C passes through a wire in 1 minute. The current is:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>5 mA</button><button class="cl-opt">0.3 A</button><button class="cl-opt">18 A</button><button class="cl-opt">0.05 A</button></div>
+            <div class="cl-why ar">I = Q / t = 0.3 / 60 = 0.005 A = 5 mA.</div>
+          </div>
+          <div class="cl-q" data-hint="Find Q = I t, then N = Q / e.">
+            <p>A current of 3.2 A flows for 5 s. The number of electrons that pass a cross-section is:</p>
+            <div class="cl-opts"><button class="cl-opt">1.6 × 10¹⁹</button><button class="cl-opt" data-right>1 × 10²⁰</button><button class="cl-opt">5 × 10²⁰</button><button class="cl-opt">2 × 10¹⁹</button></div>
+            <div class="cl-why ar">Q = 3.2 × 5 = 16 C → N = 16 / 1.6 × 10⁻¹⁹ = 1 × 10²⁰.</div>
+          </div>
+          <div class="cl-q">
+            <p>12 J of work moves 3 C of charge between two points. The potential difference between them is:</p>
+            <div class="cl-opts"><button class="cl-opt">36 V</button><button class="cl-opt">0.25 V</button><button class="cl-opt" data-right>4 V</button><button class="cl-opt">9 V</button></div>
+            <div class="cl-why ar">V = W / Q = 12 / 3 = 4 V.</div>
+          </div>
+          <div class="cl-q" data-hint="V = V(higher) − V(lower). Watch the sign.">
+            <p>Point a is at +5 V and point b is at −3 V. The work needed to move 2 C from a to b through a lamp is:</p>
+            <div class="cl-opts"><button class="cl-opt">4 J</button><button class="cl-opt" data-right>16 J</button><button class="cl-opt">10 J</button><button class="cl-opt">6 J</button></div>
+            <div class="cl-why ar">V = 5 − (−3) = 8 V → W = V Q = 8 × 2 = 16 J.</div>
+          </div>
+          <div class="cl-q">
+            <p>Inside a battery that is driving a circuit, the conventional current flows:</p>
+            <div class="cl-opts"><button class="cl-opt">from + to −</button><button class="cl-opt" data-right>from − to +</button><button class="cl-opt">it does not flow inside the battery</button></div>
+            <div class="cl-why ar">برّه المصدر من <span class="en">+</span> لـ <span class="en">−</span>، وجوّاه من <span class="en">−</span> لـ <span class="en">+</span> عشان الدايرة تكمل.</div>
+          </div>
+          <div class="cl-q" data-hint="Area under an I–t line.">
+            <p>A constant current of 0.5 A flows for 10 s. On the I–t graph, the area under the line equals:</p>
+            <div class="cl-opts"><button class="cl-opt">0.05 C</button><button class="cl-opt">20 C</button><button class="cl-opt" data-right>5 C</button><button class="cl-opt">5 A</button></div>
+            <div class="cl-why ar">المساحة = I × t = 0.5 × 10 = 5 C، وده الشحنة اللي عدّت.</div>
+          </div>
+          <div class="cl-q">
+            <p>A voltmeter is connected to a lamp:</p>
+            <div class="cl-opts"><button class="cl-opt">in series, so the same current passes through it</button><button class="cl-opt" data-right>in parallel, between the two ends of the lamp</button><button class="cl-opt">anywhere; it does not matter</button></div>
+            <div class="cl-why ar">الفولتميتر بيقيس الفرق بين نقطتين، فلازم يتوصل بينهم توازي. اللي بيتوصل توالي هو الأميتر.</div>
+          </div>
+        </div>
+      </section>
+    </article>

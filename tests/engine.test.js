@@ -1,0 +1,78 @@
+const C = require('../labs/circuit-engine.js');
+let fails = 0;
+const near = (got, exp, tol, msg) => { const ok = Math.abs(got - exp) <= tol; if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + msg + '  got ' + got + '  expected ' + exp); };
+
+// p65: cell emf 2 V, r = 0.1 Ω, R = 3.9 Ω  → I = 0.5 A, terminal V = 1.95 V
+let s = C.solve([
+  { id: 'B', type: 'battery', a: [0, 1], b: [0, 0], emf: 2, r: 0.1 },
+  { id: 'R', type: 'resistor', a: [0, 0], b: [1, 0], R: 3.9 },
+  { id: 'w', type: 'wire', a: [1, 0], b: [1, 1] },
+  { id: 'w2', type: 'wire', a: [1, 1], b: [0, 1] }]);
+near(s.parts.B.I, 0.5, 1e-9, 'p65 closed-circuit current');
+near(s.parts.B.V, 1.95, 1e-9, 'p65 terminal voltage V = VB − Ir');
+
+// p80 Kirchhoff: left 6 V + 2 Ω, middle 2 V + 3 Ω, right 5 Ω  → I1 = 1.226, I2 = −0.516, I3 = 0.71
+// top rail y=0, bottom rail y=2, branches at x = 0, 2, 4. Both batteries + toward the top.
+s = C.solve([
+  { id: 'B1', type: 'battery', a: [0, 2], b: [0, 1], emf: 6, r: 0 },
+  { id: 'R1', type: 'resistor', a: [0, 1], b: [0, 0], R: 2 },
+  { id: 'B2', type: 'battery', a: [2, 2], b: [2, 1], emf: 2, r: 0 },
+  { id: 'R2', type: 'resistor', a: [2, 1], b: [2, 0], R: 3 },
+  { id: 'R3', type: 'resistor', a: [4, 0], b: [4, 2], R: 5 },
+  { id: 't1', type: 'wire', a: [0, 0], b: [2, 0] }, { id: 't2', type: 'wire', a: [2, 0], b: [4, 0] },
+  { id: 'b1', type: 'wire', a: [0, 2], b: [2, 2] }, { id: 'b2', type: 'wire', a: [2, 2], b: [4, 2] }]);
+near(s.parts.R1.I, 1.226, 5e-4, 'p80 I1 (up the 6 V branch)');
+near(s.parts.R2.I, -0.516, 5e-4, 'p80 I2 (negative = opposite to assumed)');
+near(s.parts.R3.I, 0.71, 5e-3, 'p80 I3 (down the 5 Ω)');
+near(s.nodes['0,0'] - s.nodes['0,1'] + 0 , -1.226*2, 1e-3, 'p80 drop across 2 Ω');
+const P = ['R1','R2','R3'].reduce((t,k)=>t+s.parts[k].P,0);
+near(P, 6.33, 0.01, 'p80 total power in resistors');
+
+// p82: left 15 V r=1 + 9.5 Ω (up), middle 10 V r=0.5 (driving down), right 3 V r=0.1 + 1.4 Ω (up)
+s = C.solve([
+  { id: 'B1', type: 'battery', a: [0, 2], b: [0, 1], emf: 15, r: 1 },
+  { id: 'R1', type: 'resistor', a: [0, 1], b: [0, 0], R: 9.5 },
+  { id: 'B2', type: 'battery', a: [2, 0], b: [2, 2], emf: 10, r: 0.5 },
+  { id: 'B3', type: 'battery', a: [4, 2], b: [4, 1], emf: 3, r: 0.1 },
+  { id: 'R3', type: 'resistor', a: [4, 1], b: [4, 0], R: 1.4 },
+  { id: 't1', type: 'wire', a: [0, 0], b: [2, 0] }, { id: 't2', type: 'wire', a: [2, 0], b: [4, 0] },
+  { id: 'b1', type: 'wire', a: [0, 2], b: [2, 2] }, { id: 'b2', type: 'wire', a: [2, 2], b: [4, 2] }]);
+near(s.parts.B1.I, 2, 1e-9, 'p82 I1');
+near(s.parts.B2.I, 8, 1e-9, 'p82 I through 10 V cell');
+near(s.parts.B3.I, 6, 1e-9, 'p82 I3');
+
+// Ohm's law experiment: ammeter in series, voltmeter across R, rheostat; open switch → zero
+const ohm = (closed) => C.solve([
+  { id: 'B', type: 'battery', a: [0, 2], b: [0, 0], emf: 12, r: 0 },
+  { id: 'K', type: 'switch', a: [0, 0], b: [1, 0], closed },
+  { id: 'A', type: 'ammeter', a: [1, 0], b: [2, 0] },
+  { id: 'R', type: 'resistor', a: [2, 0], b: [4, 0], R: 6 },
+  { id: 'V', type: 'voltmeter', a: [2, -1], b: [4, -1] },
+  { id: 'v1', type: 'wire', a: [2, 0], b: [2, -1] }, { id: 'v2', type: 'wire', a: [4, 0], b: [4, -1] },
+  { id: 'Rh', type: 'rheostat', a: [4, 0], b: [4, 2], R: 6, max: 20 },
+  { id: 'w', type: 'wire', a: [4, 2], b: [0, 2] }]);
+s = ohm(true);
+near(s.parts.A.reading, 1, 1e-9, 'ammeter reading 12/(6+6)');
+near(s.parts.V.reading, 6, 1e-9, 'voltmeter across R');
+near(s.parts.V.I, 0, 1e-12, 'ideal voltmeter takes no current');
+s = ohm(false);
+near(s.parts.A.reading, 0, 1e-9, 'open switch → no current');
+near(s.parts.K.V, 12, 1e-6, 'open switch carries the whole emf');
+
+// Req: 3 Ω in series with (6 ∥ 3) = 5 Ω ; parallel 6∥6∥6 = 2
+const net = [
+  { id: 'a', type: 'resistor', a: [0, 0], b: [1, 0], R: 3 },
+  { id: 'b', type: 'resistor', a: [1, 0], b: [2, 0], R: 6 },
+  { id: 'c', type: 'resistor', a: [1, 0], b: [2, 0.0001], R: 3 },
+  { id: 'w', type: 'wire', a: [2, 0.0001], b: [2, 0] }];
+near(C.Req(net, [0, 0], [2, 0]), 5, 1e-9, 'Req series + parallel');
+near(C.Req([1,2,3].map(i=>({id:'r'+i,type:'resistor',a:[0,0],b:[1,0],R:6})), [0,0],[1,0]), 2, 1e-9, 'Req three 6 Ω in parallel');
+// a shorted resistor (wire across it) carries no current
+s = C.solve([{ id: 'B', type: 'battery', a: [0, 1], b: [0, 0], emf: 9, r: 1 },
+  { id: 'R1', type: 'resistor', a: [0, 0], b: [1, 0], R: 2 },
+  { id: 'R2', type: 'resistor', a: [1, 0], b: [1, 1], R: 4 },
+  { id: 's', type: 'wire', a: [1, 0], b: [1.0001, 1] }, { id: 's2', type: 'wire', a: [1.0001, 1], b: [1, 1] },
+  { id: 'w', type: 'wire', a: [1, 1], b: [0, 1] }]);
+near(s.parts.R2.I, 0, 1e-9, 'shorted resistor gets no current');
+near(s.parts.B.I, 3, 1e-9, 'current = 9/(2+1)');
+console.log(fails ? fails + ' FAILED' : 'ALL PASS');
