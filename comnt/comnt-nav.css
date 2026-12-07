@@ -154,3 +154,6 @@ html.cn-has-bar #cn-fab { bottom: calc(var(--cn-bar-h) + 30px + env(safe-area-in
   .cn-stephead__t b { font-size: 14.5px; }
   .cn-idxbtn { min-height: 34px; padding: 0 10px; }
 }
+
+/* Room under the last card so the floating Comnt button never sits on top of it */
+.cn-view:not(:empty) { padding-bottom: 84px; }
