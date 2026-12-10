@@ -1563,322 +1563,256 @@
         </div>
       </section>
     </article>
-    <!-- ===================== OLD LESSON (ch2-old-l22.html) — kept until its replacements are built ===================== -->
-    <article class="cl-unit" data-id="l22" data-num="2-2" data-title="Following the Magnetic Effect: Loop & Solenoid"
-             data-teaser="How does a crane lift tons of scrap iron — and drop it on command?">
+    <!-- ===================== LESSON 2-2b · book p.121–129 ===================== -->
+    <article class="cl-unit" data-id="l22b" data-num="2-2b" data-title="The Solenoid"
+             data-teaser="How does a scrap-yard crane drop a car whenever it wants?">
 
       <section data-step="hook">
-        <span class="cl-num">2-2</span>
-        <h1>Following the Magnetic Effect: Loop & Solenoid</h1>
-        <div class="cl-mint ar" data-pose="explain">السلك المستقيم مجاله ضعيف. طب لو لفّيناه؟ هنا السحر بيبدأ.</div>
-        <div class="cl-question"><b>Lesson question</b>How does a crane in a scrap yard lift tons of iron with a coil of wire — and drop it whenever the driver wants?</div>
+        <span class="cl-num">2-2b</span>
+        <h1>The Solenoid</h1>
+        <div class="cl-mint ar" data-pose="wave">لو رصّينا لفات كتير جنب بعض، مجالاتهم بتتجمع جوّه وتعمل مجال قوي ومنتظم. ده <span class="en">solenoid</span>، وده قلب أي مغناطيس كهربي.</div>
+        <div class="cl-question"><b>Lesson question</b>How does a crane in a scrap yard lift a whole car with a coil of wire, and drop it whenever the driver wants?</div>
       </section>
 
       <section data-step="goals">
         <h2>By the end of this lesson you can:</h2>
         <ul class="cl-goals">
-          <li>Describe the field of a circular loop and show it behaves like a <b>magnetic dipole</b>.</li>
-          <li>Calculate <span class="cl-math">B = μNI / 2r</span> at the centre of a coil, and find N from the wire length.</li>
-          <li>Use the <b>right hand screw rule</b> and the <b>clockwise rule</b> to find the field direction and the poles.</li>
-          <li>Calculate <span class="cl-math">B = μNI / L = μnI</span> for a solenoid and combine fields of coils and wires.</li>
+          <li>Describe the field of a solenoid and compare it with a bar magnet.</li>
+          <li>Calculate <span class="cl-math">B = μNI / ℓ = μnI</span> at the middle of its axis.</li>
+          <li>Find the field direction and the poles, and explain the effect of an iron core.</li>
+          <li>Solve cutting, touching-turns and coaxial problems, and compare a coil with a solenoid.</li>
         </ul>
       </section>
 
       <section data-step="predict">
         <h2>Predict first!</h2>
         <div class="cl-predict">
-          <p>You look at a circular loop and the current flows <b>clockwise</b> as you see it. The face in front of you is:</p>
+          <p>We slide a soft iron rod inside a solenoid that carries a constant current. The field inside:</p>
           <div class="cl-opts">
-            <button class="cl-opt">a north pole</button>
-            <button class="cl-opt" data-right>a south pole</button>
-            <button class="cl-opt">not a pole — loops have no poles</button>
+            <button class="cl-opt">decreases, because the iron blocks it</button>
+            <button class="cl-opt">stays the same, because I and n did not change</button>
+            <button class="cl-opt" data-right>increases a lot</button>
           </div>
-          <div class="cl-why ar">الوش اللي التيار فيه ماشي <b>مع عقارب الساعة</b> بيبقى <b>قطب جنوبي S</b>، واللي ماشي <b>عكس عقارب الساعة</b> بيبقى <b>شمالي N</b>. يعني الملف الدائري اللي فيه تيار بيبقى مغناطيس صغير ليه قطبين (dipole).</div>
+          <div class="cl-why ar">القانون فيه <span class="en">μ</span>، والحديد نفاذيته المغناطيسية أكبر من الهوا بكتير، فالمجال بيكبر جدًا. عشان كده أي مغناطيس كهربي جوّاه قلب حديد.</div>
         </div>
       </section>
 
-      <section data-step="concept" data-title="The circular loop">
-        <h2>The field of a circular loop</h2>
-        <div class="ar">
-          <p>لو رشّيت برادة حول ملف دائري فيه تيار، هتلاقي الخطوط دواير بتفقد شكلها الدائري كل ما تقرّب من محور الملف. و<b>عند المركز</b> الخطوط بتبقى <b>مستقيمة ومتوازية</b>، عمودية على مستوى الملف.</p>
-          <p>المجال ده شبه مجال <b>قرص ممغنط</b> ليه وشين: واحد N وواحد S. ومفيش مغناطيس بقطب واحد في الطبيعة، عشان كده الملف الدائري اللي فيه تيار بنعتبره <span class="cl-term" data-say="magnetic dipole">magnetic dipole</span>.</p>
-        </div>
-        <div class="cl-formula">B = μ N I / 2r<small class="ar">عند مركز الملف · B ∝ N · B ∝ I · B ∝ 1/r</small></div>
+      <section data-step="explore" data-title="The field of a solenoid">
+        <h2>Explore · the field of a solenoid</h2>
+        <div data-fk="coil" data-mode="solenoid"></div>
+        <p class="ar">جوّه: خطوط <b>متوازية ومنتظمة</b>. برّه: بتلف من <span class="en">N</span> لـ <span class="en">S</span> زي <b>المغناطيس المستقيم</b> بالظبط، وكل خط مسار مقفول. جرّب «Iron core».</p>
       </section>
 
-      <section data-step="concept" data-title="Turns & the right hand screw">
-        <h2>Turns, poles & direction</h2>
-        <div class="ar">
-          <h3>📏 عدد اللفات من طول السلك</h3>
-          <p><span class="cl-math">N = L<sub>wire</sub> / 2πr</span>، ولو قوس بس: <span class="cl-math">N = θ / 360°</span>.</p>
-          <h3>🔩 Right hand screw rule</h3>
-          <p>تخيّل بريمة بتلف في اتجاه التيار في الملف. الاتجاه اللي البريمة بتتقدّم فيه هو اتجاه المجال عند المركز. (أو بقاعدة أمبير: صوابع اليمين مع التيار، والإبهام يشاور على المجال.)</p>
-          <h3>🕐 The clockwise rule</h3>
-          <p>الوش اللي التيار فيه <b>مع عقارب الساعة = S</b>، و<b>عكسها = N</b>. والخطوط برّه الملف بتخرج من N وتدخل في S.</p>
-        </div>
-      </section>
-
-      <section data-step="example" data-title="Example: B at a coil's centre">
-        <h2>Worked example · B at the centre of a coil</h2>
-        <p>A circular coil of radius 11 cm has 20 turns and carries 1.4 A. Find B at its centre. (μ = 4π × 10⁻⁷ Wb/A·m)</p>
-        <ol class="cl-steps" data-reveal>
-          <li data-label="Given">r = 11 cm = <b>0.11 m</b>, N = 20, I = 1.4 A</li>
-          <li data-label="Law">B = μNI / 2r</li>
-          <li data-label="Substitute">B = (4π × 10⁻⁷ × 20 × 1.4) / (2 × 0.11)</li>
-          <li data-label="Answer">B ≈ <span class="cl-answer">1.6 × 10⁻⁴ T</span></li>
-        </ol>
-      </section>
-
-      <section data-step="explore" data-title="Coil & Solenoid Builder">
-        <h2>Explore · Coil & Solenoid Builder</h2>
-        <p class="ar">في الملف الدائري غيّر N و I و r واقلب اتجاه التيار، وشوف الوش بقى N ولا S. وفي الملف اللولبي مطّ الطول ودخّل قلب حديد.</p>
-        <div class="cl-lab" id="coil-lab">
-          <div class="cl-lab__head">Coil & Solenoid Builder</div>
-          <div class="cl-tabs" role="group" aria-label="Lab mode">
-            <button type="button" data-tab="loop" aria-pressed="true">Circular coil</button>
-            <button type="button" data-tab="sol" aria-pressed="false">Solenoid</button>
-          </div>
-          <div data-pane="loop">
-            <svg id="cl-svg1" viewBox="0 0 320 230" role="img" aria-label="A circular coil seen face-on with the field at its centre"></svg>
-            <div class="cl-controls">
-              <label>Turns N = <b id="cl-nv">20</b> <input id="cl-n" type="range" min="1" max="100" value="20"></label>
-              <label>Current I = <b id="cl-iv">2</b> A <input id="cl-i" type="range" min="1" max="10" value="2"></label>
-              <label>Radius r = <b id="cl-rv">10</b> cm <input id="cl-r" type="range" min="2" max="12" value="10"></label>
-            </div>
-            <button type="button" class="cl-btn cl-btn--ghost cl-toggle" id="cl-cw">Current: anticlockwise ↺</button>
-            <div class="cl-readout" id="cl-out1"></div>
-          </div>
-          <div data-pane="sol" hidden>
-            <svg id="cl-svg2" viewBox="0 0 320 230" role="img" aria-label="A solenoid seen from the side with field lines inside"></svg>
-            <div class="cl-controls">
-              <label>Turns N = <b id="cs-nv">800</b> <input id="cs-n" type="range" min="100" max="2000" step="100" value="800"></label>
-              <label>Current I = <b id="cs-iv">1</b> A <input id="cs-i" type="range" min="0.5" max="5" step="0.5" value="1"></label>
-              <label>Length L = <b id="cs-lv">20</b> cm <input id="cs-l" type="range" min="10" max="50" step="5" value="20"></label>
-            </div>
-            <div class="cl-row" style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="cl-btn cl-btn--ghost cl-toggle" id="cs-core">Iron core: out</button>
-              <button type="button" class="cl-btn cl-btn--ghost cl-toggle" id="cs-dir">Reverse the current ⇄</button>
-            </div>
-            <div class="cl-readout" id="cl-out2"></div>
-          </div>
-        </div>
-      </section>
-
-      <section data-step="concept" data-title="Coils with wires & other coils">
-        <h2>Combining a coil with a wire or another coil</h2>
-        <div class="ar"><p>نفس الفكرة بتاعة الدرس اللي فات: نجيب اتجاه كل مجال عند المركز، وبعدين:</p></div>
+      <section data-step="concept" data-title="B inside a solenoid">
+        <h2>B at the middle of the axis</h2>
+        <div class="cl-formula">B = μ N I / ℓ = μ n I<small>ℓ = length of the solenoid · n = N / ℓ = number of turns per unit length (turn/m)</small></div>
         <div class="cl-table"><table>
-          <tr><th>Case</th><th>Net B at the centre</th></tr>
-          <tr><td>Coil + straight wire, same plane, fields in the same direction</td><td>B<sub>coil</sub> + B<sub>wire</sub></td></tr>
-          <tr><td>… fields in opposite directions</td><td>|B<sub>coil</sub> − B<sub>wire</sub>|</td></tr>
-          <tr><td>Wire touching the loop, parallel to its axis (fields ⟂)</td><td>√(B<sub>coil</sub>² + B<sub>wire</sub>²)</td></tr>
-          <tr><td>Two concentric coils, same plane, same / opposite currents</td><td>B₁ + B₂ / |B₁ − B₂|</td></tr>
-          <tr><td>Two concentric coils in perpendicular planes</td><td>√(B₁² + B₂²)</td></tr>
+          <tr><th>factor</th><th>relation</th><th>graph slope</th></tr>
+          <tr><td>number of turns N</td><td>B ∝ N</td><td>B–N: μI / ℓ</td></tr>
+          <tr><td>current I</td><td>B ∝ I</td><td>B–I: μN / ℓ = μn</td></tr>
+          <tr><td>length ℓ</td><td>B ∝ 1/ℓ</td><td>B–(1/ℓ): μNI</td></tr>
+          <tr><td>turns per metre n</td><td>B ∝ n</td><td>B–n: μI</td></tr>
+          <tr><td>medium μ</td><td>B ∝ μ</td><td>iron core → much larger B</td></tr>
         </table></div>
-        <div class="cl-check"><b>Wire tangent to a loop, B at the centre = 0:</b> d = r ⟹ μI<sub>w</sub>/2πr = μNI/2r ⟹ <span class="cl-math">I<sub>wire</sub> = π N I<sub>coil</sub></span></div>
       </section>
 
-      <section data-step="concept" data-title="A ring fed at two points">
-        <h2>A ring fed at two points</h2>
-        <div class="cl-warn ar"><b>حلقة مقفولة والتيار داخل من نقطتين على محيطها:</b> لو السلك منتظم، مجال الجزئين بيلغي بعضه وB عند المركز = صفر. ولو الجزئين مختلفين في المقطع أو المادة، المحصّلة = |B₁ − B₂|.</div>
+      <section data-step="concept" data-title="Direction & poles">
+        <h2>Direction and poles</h2>
+        <div data-fk="coil" data-mode="solenoid" data-lite></div>
+        <div class="ek-vs">
+          <div><b>Ampere's right hand rule</b><span class="ar">امسك الملف بإيدك اليمين وصوابعك مع التيار: الإبهام = اتجاه الخطوط <b>جوّه</b> الملف، وبيشاور على <span class="en">N</span></span></div>
+          <div><b>Clockwise rule</b><span class="ar">زي الملف الدائري: الطرف اللي التيار فيه مع عقارب الساعة = <span class="en">S</span>، وعكسها = <span class="en">N</span></span></div>
+        </div>
       </section>
 
-      <section data-step="example" data-title="Example: two concentric coils">
-        <h2>Worked example · two concentric coils</h2>
-        <p>Two concentric coils in the same plane: coil 1 has r = 40 cm, 300 turns, 10 A; coil 2 has r = 30 cm, 400 turns, 6 A in the same direction. Find B at the centre (a) as they are, (b) after rotating one coil 90°.</p>
+      <section data-step="example" data-title="Example: B inside">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 123</span></h2>
+        <p>A solenoid of <b>800 turns</b> and length <b>20 cm</b> carries <b>0.7 A</b>. B at the middle of its axis = (a) 1.76 (b) 3.52 (c) 4.22 (d) 7.04 × 10⁻³ T</p>
+        <div data-fk="coil" data-mode="solenoid" data-n="800" data-i="0.7" data-l="20" data-lite data-bare></div>
         <ol class="cl-steps" data-reveal>
-          <li data-label="Coil 1">B₁ = (4π × 10⁻⁷ × 300 × 10) / (2 × 0.4) ≈ 4.71 × 10⁻³ T</li>
-          <li data-label="Coil 2">B₂ = (4π × 10⁻⁷ × 400 × 6) / (2 × 0.3) ≈ 5.03 × 10⁻³ T</li>
-          <li data-label="(a) same plane">Same direction ⟹ B<sub>t</sub> = B₁ + B₂ ≈ <span class="cl-answer">9.74 × 10⁻³ T</span></li>
-          <li data-label="(b) ⟂ planes">Fields ⟂ ⟹ B<sub>t</sub> = √(B₁² + B₂²) ≈ <span class="cl-answer">6.89 × 10⁻³ T</span></li>
+          <li data-label="Given">N = 800 · I = 0.7 A · ℓ = <b>0.2 m</b></li>
+          <li data-label="Substitute">B = 4π × 10⁻⁷ × 800 × 0.7 / 0.2</li>
+          <li data-label="Answer">B = <span class="cl-answer">3.52 × 10⁻³ T</span> → (b)</li>
         </ol>
       </section>
 
-      <section data-step="concept" data-title="The solenoid">
-        <h2>The solenoid</h2>
-        <div class="ar">
-          <p>الملف اللولبي (<span class="cl-term" data-say="solenoid">solenoid</span>) هو مجموعة لفات دائرية على نفس المحور. مجاله <b>شبه مجال المغناطيس المستقيم بالظبط</b>: الخطوط مسارات مقفولة، وجوّه الملف مستقيمة ومتوازية تقريبًا.</p>
+      <section data-step="concept" data-title="Iron core & a folded wire">
+        <h2>Two special cases</h2>
+        <div class="ek-vs">
+          <div class="is-ele"><b>Iron core</b><span class="ar">μ<sub>iron</sub> أكبر من μ<sub>air</sub> بكتير ← B جوّه بيزيد جدًا، والحديد نفسه بيتمغنط مؤقتًا وبيشد أي حديد قريب</span></div>
+          <div class="is-cur"><b>Double-folded wire</b><span class="ar">لو السلك اتطبق نصين وبعدين اتلف، التيار في نص اللفات <b>رايح</b> وفي النص التاني <b>راجع</b> ← المجالين بيلغوا بعض ← <span class="en">B = 0</span></span></div>
         </div>
-        <div class="cl-formula">B = μ N I / L = μ n I<small class="ar">عند نص محور الملف · n = N/L عدد اللفات في وحدة الأطوال</small></div>
-        <div class="ar">
-          <ul>
-            <li>B ∝ N · B ∝ I · B ∝ 1/L · B ∝ μ.</li>
-          </ul>
-        </div>
+        <div class="cl-check"><b>p. 124:</b> close the switch → the solenoid's face towards a magnet's <b>N</b> pole becomes <b>N</b> → the magnet is <b>repelled</b>, while a soft iron rod near the other end is <b>attracted</b> (the core makes it a temporary magnet).</div>
       </section>
 
-      <section data-step="concept" data-title="Solenoid: special cases">
-        <h2>Solenoid: special cases</h2>
-        <div class="ar">
-          <ul>
-            <li>لو دخّلت <b>قلب حديد</b> جوّه الملف، B بتزيد جدًا لأن نفاذية الحديد أكبر بكتير من الهوا. وده هو <b>المغناطيس الكهربي</b>.</li>
-            <li>لو اللفات <b>لازقة في بعض</b>: <span class="cl-math">L = N × 2r<sub>wire</sub></span>، يعني B = μI / 2r<sub>wire</sub>.</li>
-            <li>لو السلك <b>متطبّق نصين</b> قبل ما يتلف، التيار رايح وجاي في نفس اللفة، فالمجالين بيلغوا بعض وB = 0.</li>
-            <li>الاتجاه والأقطاب بنفس قواعد الملف الدائري: البريمة، وعقارب الساعة، وقبضة اليد اليمين.</li>
-          </ul>
-        </div>
-        <div class="cl-warn ar"><b>لو قصّيت ملف لولبي</b> ووصّلت جزء منه بنفس البطارية (r = 0): n ثابتة، لكن المقاومة قلّت فالتيار زاد، يعني <b>B زادت</b> بنفس نسبة ما الطول قل.</div>
-      </section>
-
-      <section data-step="example" data-title="Example: solenoid">
-        <h2>Worked example · B inside a solenoid</h2>
-        <p>A solenoid of 800 turns and length 20 cm carries 0.7 A. Find B at the middle of its axis.</p>
+      <section data-step="example" data-title="Example: touching turns">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 124–125</span></h2>
+        <p>An insulated wire of radius <b>0.3 cm</b> is wound on an iron core (μ = <b>2 × 10⁻³</b> Wb/A·m), turns touching. With <b>10 A</b>, B at the middle = (a) 1.11 (b) 2.22 (c) 3.33 (d) 6.66 T</p>
         <ol class="cl-steps" data-reveal>
-          <li data-label="Given">N = 800, L = 20 cm = <b>0.2 m</b>, I = 0.7 A</li>
-          <li data-label="Law">B = μNI / L</li>
-          <li data-label="Substitute">B = (4π × 10⁻⁷ × 800 × 0.7) / 0.2</li>
-          <li data-label="Answer">B ≈ <span class="cl-answer">3.52 × 10⁻³ T</span></li>
+          <li data-label="Idea"><span class="ar">اللفات لازقة في بعض ← كل لفة واخدة عرض السلك</span> 2r: ℓ = N × 2r</li>
+          <li data-label="n">n = N / ℓ = 1 / 2r = 1 / (2 × 0.3 × 10⁻²) = <b>166.7 turn/m</b></li>
+          <li data-label="Answer">B = μnI = 2 × 10⁻³ × 166.7 × 10 = <span class="cl-answer">3.33 T</span> → (c)</li>
         </ol>
       </section>
 
-      <section data-step="try">
-        <h2>Try this!</h2>
-        <p>A coil of 3 turns and radius 5 cm carries 1 A. A long straight wire lies in the same plane, 15 cm from the coil's centre. What current in the wire makes B at the centre zero?</p>
-        <details class="cl-reveal"><summary>Show the answer</summary>
-          <p>B<sub>coil</sub> = 4π × 10⁻⁷ × 3 × 1 / (2 × 0.05) ≈ 3.77 × 10⁻⁵ T. Set B<sub>wire</sub> = B<sub>coil</sub>: I = B × 2πd / μ = 3.77 × 10⁻⁵ × 2π × 0.15 / (4π × 10⁻⁷) ≈ <b>28.3 A</b> <span class="ar">(والمجالين لازم يكونوا عكس بعض). ولو قلبت تيار السلك: B<sub>t</sub> = 2 × 3.77 × 10⁻⁵ ≈ 7.54 × 10⁻⁵ T.</span></p>
-        </details>
+      <section data-step="example" data-title="Example: cutting a solenoid">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 125–126</span></h2>
+        <p>A solenoid (<b>44 cm</b>, <b>21 turns</b>) carries <b>1 A</b> from a battery with no internal resistance. One third is cut off and the rest goes back on the same battery. New B at the middle = (a) 3 (b) 5 (c) 6 (d) 9 × 10⁻⁵ T</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Before">B₁ = 4π × 10⁻⁷ × 21 × 1 / 0.44 = <b>6 × 10⁻⁵ T</b></li>
+          <li data-label="n"><span class="ar">N و ℓ قلّوا بنفس النسبة ←</span> n <b>ثابت</b></li>
+          <li data-label="I"><span class="ar">طول السلك بقى ⅔ ← المقاومة ⅔ ← نفس الـ V ←</span> I₂ = <b>1.5 A</b></li>
+          <li data-label="Answer">B ∝ I → B₂ = 6 × 10⁻⁵ × 1.5 = <span class="cl-answer">9 × 10⁻⁵ T</span> → (d)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: coaxial solenoids">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 126</span></h2>
+        <p>Two long coaxial solenoids, one inside the other: inner <b>n = 10 turn/m, 2 A</b>; outer <b>n = 20 turn/m, 4 A</b>. Find B at their common centre when the currents are (a) in the same direction (b) opposite.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="B₁">B₁ = 4π × 10⁻⁷ × 10 × 2 = <b>2.5 × 10⁻⁵ T</b></li>
+          <li data-label="B₂">B₂ = 4π × 10⁻⁷ × 20 × 4 = <b>1 × 10⁻⁴ T</b></li>
+          <li data-label="(a)">B = B₁ + B₂ = <span class="cl-answer">1.25 × 10⁻⁴ T</span></li>
+          <li data-label="(b)">B = B₂ − B₁ = <span class="cl-answer">7.5 × 10⁻⁵ T</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: solenoid + coil">
+        <h2>Worked example · 5 <span class="cl-muted" style="font-size:.6em">p. 127</span></h2>
+        <p>A solenoid (<b>50 cm</b>, <b>100 turns</b>, <b>2 A</b>) passes through a coaxial circular coil (r = <b>15 cm</b>, <b>20 turns</b>, <b>1 A</b>) with the same centre m. Find B at m when the currents are (a) in the same direction (b) opposite.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Solenoid">B<sub>s</sub> = 4π × 10⁻⁷ × 100 × 2 / 0.5 = <b>5.03 × 10⁻⁴ T</b></li>
+          <li data-label="Coil">B<sub>c</sub> = 4π × 10⁻⁷ × 20 × 1 / (2 × 0.15) = <b>8.38 × 10⁻⁵ T</b></li>
+          <li data-label="(a)">B = 5.03 × 10⁻⁴ + 0.838 × 10⁻⁴ = <span class="cl-answer">5.87 × 10⁻⁴ T</span></li>
+          <li data-label="(b)">B = 5.03 × 10⁻⁴ − 0.838 × 10⁻⁴ = <span class="cl-answer">4.19 × 10⁻⁴ T</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Coil → solenoid">
+        <h2>Stretching a coil into a solenoid</h2>
+        <p class="ar">لو بعّدنا لفات الملف الدائري عن بعض بانتظام، يبقى ملف لولبي <b>بنفس N ونفس I</b>. نقسم القانونين على بعض:</p>
+        <div class="cl-formula">B<sub>coil</sub> / B<sub>solenoid</sub> = ℓ / 2r<small>ℓ = length of the solenoid · r = radius of the circular coil</small></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="p. 128">A coil of radius <b>5 cm</b> gives <b>3 × 10⁻² T</b>. Its turns are spread to a length of <b>100 cm</b>.</li>
+          <li data-label="Answer">3 × 10⁻² / B<sub>s</sub> = 100 / (2 × 5) → B<sub>s</sub> = <span class="cl-answer">3 × 10⁻³ T</span> → (c)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: wire along a solenoid">
+        <h2>Worked example · 6 <span class="cl-muted" style="font-size:.6em">p. 128</span></h2>
+        <p>A long wire carrying <b>50 A</b> runs parallel to the axis of a long solenoid (<b>100 turn/m</b>, <b>0.7 A</b>), <b>20 cm</b> from the axis. B at the solenoid's centre = (a) 1.01 × 10⁻⁴ (b) 1.38 × 10⁻⁴ (c) 3.08 × 10⁻⁵ (d) 3.81 × 10⁻⁵ T</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Wire">B<sub>w</sub> = 2 × 10⁻⁷ × 50 / 0.2 = <b>5 × 10⁻⁵ T</b> <span class="ar">(حوالين السلك، يعني عمودي على المحور)</span></li>
+          <li data-label="Solenoid">B<sub>s</sub> = 4π × 10⁻⁷ × 100 × 0.7 = <b>8.8 × 10⁻⁵ T</b> <span class="ar">(على المحور)</span></li>
+          <li data-label="Answer">⟂ → B = √(5² + 8.8²) × 10⁻⁵ = <span class="cl-answer">1.01 × 10⁻⁴ T</span> → (a)</li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: solenoids">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 129</span></h2>
+        <p><b>1)</b> Solenoids with the same current I: the B–n graph is a straight line through (40 turn/m, 8 × 10⁻⁴ T). I ≈ (a) 4 A (b) 10 A (c) 16 A (d) 24 A</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>slope = B / n = 8 × 10⁻⁴ / 40 = 2 × 10⁻⁵ = μI → I = 2 × 10⁻⁵ / 4π × 10⁻⁷ ≈ <b>16 A</b> → (c).</p></details>
+        <p style="margin-top:10px"><b>2)</b> A uniform solenoid is cut into lengths ℓ/3 and 2ℓ/3, and each is connected to an identical battery (r = 0). B₁ / B₂ = (a) 1/3 (b) 2/1 (c) 2/3 (d) 1/1</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>n is the same in both; I ∝ 1/R ∝ 1/length → I₁ / I₂ = 2 → B₁ / B₂ = <b>2/1</b> → (b).</p></details>
+        <p style="margin-top:10px"><b>3)</b> A coil of radius r gives B at its centre. Its turns are spread into a solenoid whose centre field is B/10. Its length = (a) 5r (b) 10r (c) 15r (d) 20r</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>B<sub>c</sub> / B<sub>s</sub> = ℓ / 2r = 10 → ℓ = <b>20 r</b> → (d).</p></details>
       </section>
 
       <section data-step="irl">
         <div class="cl-irl-pic" aria-hidden="true">🏗️</div>
-        <h2>Physics IRL · electromagnets</h2>
-        <p class="ar">الونش اللي بيشيل الخردة فيه ملف لولبي ضخم وجوّاه قلب حديد. لما التيار يشتغل بيبقى مغناطيس قوي جدًا، ولما السواق يقطع التيار المجال بيختفي والحديد بيقع. ونفس الفكرة في جرس الباب، والسماعة، وأجهزة الرنين المغناطيسي MRI.</p>
+        <h2>Physics IRL · the scrap-yard crane</h2>
+        <p class="ar">الونش فيه ملف لولبي ضخم جوّاه <b>قلب حديد</b>. لما التيار يشتغل بيبقى مغناطيس قوي جدًا ويشيل العربية. ولما السواق يقطع التيار، المجال بيختفي والعربية بتقع. نفس الفكرة في جرس الباب، والصمامات الكهربية في الغسالة، وأجهزة الرنين المغناطيسي <span class="en">MRI</span>.</p>
       </section>
 
       <section data-step="khamseena">
         <h2>Tea break</h2>
         <div class="cl-khamseena">
-          <p class="ar">مجال الأرض حوالي 50 ميكروتسلا بس، يعني 5 × 10⁻⁵ T تقريبًا. أما جهاز الـ MRI في المستشفى فمجاله 1.5 أو 3 تسلا، يعني عشرات الآلاف من المرات قد مجال الأرض. وكل ده جاي من ملف لولبي فيه تيار.</p>
+          <p class="ar">أول مغناطيس كهربي بقلب حديد عمله ويليام سترجيون: حتة حديد على شكل حدوة حصان ملفوف عليها سلك. كان بيشيل حاجات أتقل منه بكتير، والفكرة اللي قدامك دي هي هي اللي في الونش النهارده.</p>
         </div>
       </section>
 
-      <section data-step="video" data-title="Watch (1/2)">
-        <h2>Watch &amp; get it · 1</h2>
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
         <div class="cl-videos">
-          <figure><div class="cl-video" data-yt="0sjdOuMvUIQ" data-start="94" data-title="شرفشتاين · أول مغناطيس كهربي"></div><figcaption class="ar">عربي · إزاي سترجيون وهنري عملوا مغناطيس من ملف (أول 4 دقايق كفاية)</figcaption></figure>
           <figure><div class="cl-video" data-yt="BbmocfETTFo" data-title="The Engineering Mindset · Solenoid basics"></div><figcaption class="ar">إنجليزي · أنيميشن للملف اللولبي واستخدامه في الصمامات (9 دقايق)</figcaption></figure>
         </div>
       </section>
 
-      <section data-step="video" data-title="Watch (2/2)">
-        <h2>Watch &amp; get it · 2</h2>
-        <div class="cl-videos">
-          <figure><div class="cl-video" data-yt="cxELqN7wjS0" data-title="Science Buddies · How does an electromagnet work?"></div><figcaption class="ar">إنجليزي · ليه الملف اللي فيه تيار بيبقى مغناطيس، وإيه اللي بيقوّيه (3 دقايق)</figcaption></figure>
+      <section data-step="trap">
+        <h2>Exam trap! · cutting a solenoid</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«قصّينا جزء من الملف، ولسه موصّل بنفس البطارية، يبقى <span class="en">B</span> ثابت لأن <span class="en">n</span> ثابت»</div>
+          <div class="ar"><b>✓ الصح</b>صح إن <span class="en">n</span> ثابت، لكن السلك بقى <strong>أقصر</strong> فالمقاومة قلّت والتيار <strong>زاد</strong>. ولأن <span class="en">B = μnI</span>، المجال بيزيد بنفس نسبة التيار.</div>
         </div>
       </section>
 
-      <section data-step="trap">
-        <h2>Exam trap!</h2>
+      <section data-step="trap" data-title="Exam trap: n vs N">
+        <h2>Exam trap! · n or N?</h2>
         <div class="cl-wrongright">
-          <div class="ar"><b>✗ الفخ</b>«لفّينا نفس السلك عشان N تبقى الضعف، يبقى B هتبقى الضعف.»</div>
-          <div class="ar"><b>✓ الصح</b>طول السلك ثابت: <span class="cl-math">2πr₁N₁ = 2πr₂N₂</span>، فلو N اتضاعفت نصف القطر بيقل للنص. وB ∝ N/r يعني <b>B بتبقى 4 أضعاف</b> (B ∝ N²).</div>
+          <div class="ar"><b>✗ الفخ</b>«<span class="en">n = 500</span> يبقى أعوّض <span class="en">B = μNI / ℓ</span> بـ <span class="en">N = 500</span> وأقسم على الطول»</div>
+          <div class="ar"><b>✓ الصح</b><span class="en">n</span> هو عدد اللفات <strong>في المتر</strong>، يعني القسمة على الطول اتعملت خلاص: <span class="en">B = μnI</span> على طول. ولو اللفات لازقة في بعض: <span class="en">n = 1 / 2r</span> (r نص قطر <strong>السلك</strong> مش الملف).</div>
         </div>
-        <div class="cl-trapbox"><b>Units:</b> <span class="ar">في B = μNI/2r حط نصف القطر بالمتر، مش القطر! وفي الملف اللولبي حط الطول L بالمتر.</span></div>
       </section>
 
       <section data-step="summary">
-        <h2>Summary & the lesson question</h2>
-        <div class="cl-question"><b>How does the scrap crane work?</b><span class="ar" style="display:block">الونش فيه ملف لولبي بقلب حديد. التيار بيعمل مجال قوي <span class="cl-math">B = μnI</span>، والحديد بيكبّره جدًا لأن μ<sub>iron</sub> كبيرة. ولما التيار يتقطع، B تبقى صفر والحمولة بتقع.</span></div>
-      </section>
-
-      <section data-step="summary" data-title="Key formulas">
-        <h2>Key formulas</h2>
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>How does the crane drop the car at will?</b><span class="ar" style="display:block">المغناطيس بتاعه ملف لولبي بقلب حديد. مجاله <span class="en">B = μnI</span> موجود <strong>بس</strong> وفيه تيار، والحديد بيكبّره جدًا. اقطع التيار ← <span class="en">B = 0</span> ← العربية تقع.</span></div>
         <ul class="cl-summary">
-          <li>Loop: B = μNI/2r at the centre · behaves as a magnetic dipole</li>
-          <li>N = L<sub>wire</sub>/2πr · arc: N = θ/360°</li>
-          <li>Right hand screw rule (direction) · clockwise face = S, anticlockwise face = N</li>
-          <li>Solenoid: B = μNI/L = μnI · iron core ⟹ strong electromagnet</li>
-          <li>Same wire rewound with k× the turns ⟹ B × k²</li>
+          <li>Solenoid field = bar magnet · inside: uniform, parallel lines · every line is a closed path</li>
+          <li>B = μNI / ℓ = μnI at the middle of the axis · n = N / ℓ · touching turns: ℓ = N × 2r<sub>wire</sub></li>
+          <li>Iron core → B increases a lot · double-folded wire → B = 0</li>
+          <li>Cut a solenoid on the same battery: n same, I ↑ → B ↑</li>
+          <li>Coaxial: same direction → add, opposite → subtract · wire ∥ axis → √(B₁² + B₂²) · B<sub>c</sub> / B<sub>s</sub> = ℓ / 2r</li>
         </ul>
       </section>
 
       <section data-step="challenge">
-        <h2>Challenge · coaxial solenoids</h2>
-        <p>Two long coaxial solenoids: the inner one has 10 turns per metre and carries 2 A, the outer one has 20 turns per metre and carries 4 A. Find B at their common centre when the currents are (a) in the same direction, (b) in opposite directions.</p>
+        <h2>Challenge</h2>
+        <p>A wire of radius <b>0.5 mm</b> is wound with touching turns on an air-cored tube <b>20 cm</b> long, and carries <b>2 A</b>. (a) How many turns are there? (b) Find B at the middle. (c) An iron core with μ = 500 μ<sub>air</sub> is inserted. Find the new B.</p>
         <details class="cl-reveal"><summary>Show the solution</summary>
-          <p>B₁ = 4π × 10⁻⁷ × 10 × 2 ≈ 2.51 × 10⁻⁵ T · B₂ = 4π × 10⁻⁷ × 20 × 4 ≈ 1.01 × 10⁻⁴ T</p>
-          <p>(a) B₁ + B₂ ≈ <b>1.26 × 10⁻⁴ T</b> · (b) B₂ − B₁ ≈ <b>7.54 × 10⁻⁵ T</b></p>
+          <p>(a) N = ℓ / 2r = 0.2 / (2 × 0.5 × 10⁻³) = <b>200 turns</b></p>
+          <p>(b) B = μNI / ℓ = 4π × 10⁻⁷ × 200 × 2 / 0.2 = <b>2.51 × 10⁻³ T</b></p>
+          <p>(c) B ∝ μ → B = 500 × 2.51 × 10⁻³ = <b>1.26 T</b></p>
         </details>
       </section>
 
       <section data-step="quiz">
         <h2>Quiz</h2>
         <div class="cl-quiz">
-          <div class="cl-q" data-hint="Use the radius in metres.">
-            <p>A circular coil of 50 turns and radius 10 cm carries 2 A. The magnetic flux density at its centre is:</p>
-            <div class="cl-opts">
-              <button class="cl-opt">3.14 × 10⁻⁴ T</button>
-              <button class="cl-opt" data-right>6.28 × 10⁻⁴ T</button>
-              <button class="cl-opt">1.26 × 10⁻³ T</button>
-              <button class="cl-opt">6.28 × 10⁻⁶ T</button>
-            </div>
-            <div class="cl-why ar">B = 4π × 10⁻⁷ × 50 × 2 / (2 × 0.1) ≈ 6.28 × 10⁻⁴ T.</div>
+          <div class="cl-q">
+            <p>The field of a current-carrying solenoid is most similar to the field of:</p>
+            <div class="cl-opts"><button class="cl-opt">a long straight wire</button><button class="cl-opt" data-right>a bar magnet</button><button class="cl-opt">a single point charge</button></div>
+            <div class="cl-why ar">قطبين في الطرفين، وجوّاه خطوط متوازية، وبرّه بتلف من N لـ S، بالظبط زي المغناطيس المستقيم.</div>
+          </div>
+          <div class="cl-q" data-hint="B = μnI">
+            <p>A solenoid has 2000 turns per metre and carries 0.5 A. B inside is about:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>1.26 × 10⁻³ T</button><button class="cl-opt">6.28 × 10⁻⁴ T</button><button class="cl-opt">2.51 × 10⁻³ T</button><button class="cl-opt">1.26 × 10⁻⁶ T</button></div>
+            <div class="cl-why ar">B = 4π × 10⁻⁷ × 2000 × 0.5 = 1.26 × 10⁻³ T.</div>
           </div>
           <div class="cl-q">
-            <p>The face of a current loop in which the current flows anticlockwise (as you look at it) is:</p>
-            <div class="cl-opts">
-              <button class="cl-opt" data-right>a north pole</button>
-              <button class="cl-opt">a south pole</button>
-              <button class="cl-opt">neutral</button>
-            </div>
-            <div class="cl-why ar">عكس عقارب الساعة = N، ومع عقارب الساعة = S.</div>
-          </div>
-          <div class="cl-q" data-hint="The wire length stays the same, so the radius changes too.">
-            <p>The same wire is rewound so that a coil of N turns becomes a coil of 2N turns carrying the same current. B at the centre becomes:</p>
-            <div class="cl-opts">
-              <button class="cl-opt">2 B</button>
-              <button class="cl-opt" data-right>4 B</button>
-              <button class="cl-opt">B / 2</button>
-              <button class="cl-opt">B</button>
-            </div>
-            <div class="cl-why ar">N بتتضاعف وr بتقل للنص، فB ∝ N/r بتتضرب في 2 × 2 = 4.</div>
+            <p>The number of turns of a solenoid is doubled while its length and current stay the same. B becomes:</p>
+            <div class="cl-opts"><button class="cl-opt">half</button><button class="cl-opt" data-right>double</button><button class="cl-opt">four times</button><button class="cl-opt">the same</button></div>
+            <div class="cl-why ar">B ∝ N لما ℓ و I ثابتين.</div>
           </div>
           <div class="cl-q">
-            <p>A solenoid has 1000 turns per metre and carries 0.5 A. B at the middle of its axis is:</p>
-            <div class="cl-opts">
-              <button class="cl-opt" data-right>6.28 × 10⁻⁴ T</button>
-              <button class="cl-opt">3.14 × 10⁻⁴ T</button>
-              <button class="cl-opt">1.26 × 10⁻³ T</button>
-              <button class="cl-opt">5 × 10⁻⁴ T</button>
-            </div>
-            <div class="cl-why ar">B = μnI = 4π × 10⁻⁷ × 1000 × 0.5 ≈ 6.28 × 10⁻⁴ T.</div>
+            <p>A wire is folded double and then wound into a solenoid. With current flowing, B inside is:</p>
+            <div class="cl-opts"><button class="cl-opt">double</button><button class="cl-opt">half</button><button class="cl-opt" data-right>zero</button></div>
+            <div class="cl-why ar">نص اللفات التيار فيها رايح والنص التاني راجع ← المجالين بيلغوا بعض.</div>
+          </div>
+          <div class="cl-q" data-hint="n stays the same; what about I?">
+            <p>Half of a solenoid connected to a battery (r = 0) is cut off, and the rest is reconnected. B at its middle:</p>
+            <div class="cl-opts"><button class="cl-opt">stays the same</button><button class="cl-opt">halves</button><button class="cl-opt" data-right>doubles</button></div>
+            <div class="cl-why ar">n ثابت، والمقاومة بقت النص ← التيار الضعف ← B الضعف.</div>
           </div>
           <div class="cl-q">
-            <p>Inserting a soft iron core inside a current-carrying solenoid makes the magnetic flux density:</p>
-            <div class="cl-opts">
-              <button class="cl-opt">decrease</button>
-              <button class="cl-opt">stay the same</button>
-              <button class="cl-opt" data-right>increase</button>
-            </div>
-            <div class="cl-why ar">نفاذية الحديد أكبر بكتير من الهوا، وB ∝ μ.</div>
+            <p>Looking at one end of a solenoid, the current there flows clockwise. That end is:</p>
+            <div class="cl-opts"><button class="cl-opt">a north pole</button><button class="cl-opt" data-right>a south pole</button></div>
+            <div class="cl-why ar">مع عقارب الساعة = <span class="en">S</span>، زي الملف الدائري بالظبط.</div>
           </div>
-          <div class="cl-q" data-hint="d = r, so I_wire = πNI.">
-            <p>A one-turn loop carries 0.21 A. A long straight wire is tangent to it in the same plane. The wire current that makes B at the loop's centre zero is about:</p>
-            <div class="cl-opts">
-              <button class="cl-opt">0.22 A</button>
-              <button class="cl-opt">0.33 A</button>
-              <button class="cl-opt" data-right>0.66 A</button>
-              <button class="cl-opt">0.99 A</button>
-            </div>
-            <div class="cl-why ar">I<sub>wire</sub> = πNI = 3.14 × 1 × 0.21 ≈ 0.66 A.</div>
-          </div>
-          <div class="cl-q">
-            <p>A wire is folded in half and then wound into a coil. When a current passes, B at the centre is:</p>
-            <div class="cl-opts">
-              <button class="cl-opt">doubled</button>
-              <button class="cl-opt" data-right>zero</button>
-              <button class="cl-opt">halved</button>
-            </div>
-            <div class="cl-why ar">التيار بيعدّي في الاتجاهين في نفس اللفات، فالمجالين بيلغوا بعض.</div>
-          </div>
-          <div class="cl-q">
-            <p>The direction of the magnetic field at the centre of a current loop is found by:</p>
-            <div class="cl-opts">
-              <button class="cl-opt">Fleming's left hand rule</button>
-              <button class="cl-opt" data-right>the right hand screw rule</button>
-              <button class="cl-opt">Lenz's rule</button>
-            </div>
-            <div class="cl-why ar">البريمة اليمنى بتلف مع التيار، واتجاه تقدّمها هو اتجاه المجال عند المركز.</div>
+          <div class="cl-q" data-hint="B_coil / B_solenoid = ℓ / 2r">
+            <p>A coil of radius 4 cm is stretched into a solenoid 40 cm long (same N and I). B at its centre becomes:</p>
+            <div class="cl-opts"><button class="cl-opt">5 times larger</button><button class="cl-opt" data-right>5 times smaller</button><button class="cl-opt">10 times smaller</button></div>
+            <div class="cl-why ar">ℓ / 2r = 40 / 8 = 5 ← B<sub>s</sub> = B<sub>c</sub> / 5.</div>
           </div>
         </div>
       </section>
@@ -2578,8 +2512,6 @@
 
 <script src="comnt/comnt-lesson.js?v=3"></script>
 <script src="comnt/comnt-nav.js?v=3"></script>
-<script src="labs/wire.js?v=3"></script>
-<script src="labs/coil.js?v=3"></script>
 <script src="labs/force.js?v=3"></script>
 <script src="labs/meter.js?v=3"></script>
 <script src="labs/circuit-engine.js?v=1"></script>
@@ -2587,7 +2519,7 @@
 <script src="labs/ch1-data.js?v=2"></script>
 <script src="labs/elec-kit.js?v=2"></script>
 <script src="labs/field-engine.js?v=2"></script>
-<script src="labs/ch2-data.js?v=2"></script>
-<script src="labs/field-kit.js?v=2"></script>
+<script src="labs/ch2-data.js?v=3"></script>
+<script src="labs/field-kit.js?v=3"></script>
 </body>
 </html>

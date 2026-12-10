@@ -77,6 +77,18 @@ near(F.loopB(1, 3, .05) - F.wireB(5, .05), 1.77e-5, 3e-3, 'p117 tangent (b) 1.77
 near(F.loopB(15, 2, .1) + 1e-5, 1.99e-4, 3e-3, 'p120 TY5 clockwise coil + field into the page → 1.99 × 10⁻⁴ T');
 near(F.loopB(F.arcTurns(270), 4, .05 * Math.PI) / F.wireB(1, .2), 12, 1e-9, 'p121 TY6 → 12 A');
 
+// ---- Lesson 2-2b · solenoid ----
+near(F.solenoidB(1, 10, 2 * 0.3e-2, 2e-3), 3.33, 2e-3, 'p125 touching turns, iron core → 3.33 T');
+near(F.solenoidB(21, 1, .44) * 1.5, 9e-5, 2e-3, 'p125 cut ⅓ off on the same battery → 9 × 10⁻⁵ T');
+near(F.solenoidB(10, 2, 1) + F.solenoidB(20, 4, 1), 1.25e-4, 1e-2, 'p126 coaxial same direction (book rounds)');
+near(F.solenoidB(20, 4, 1) - F.solenoidB(10, 2, 1), 7.5e-5, 1e-2, 'p126 coaxial opposite (book rounds)');
+near(F.solenoidB(100, 2, .5) + F.loopB(20, 1, .15), 5.868e-4, 2e-3, 'p127 solenoid + coil same direction');
+near(F.solenoidB(100, 2, .5) - F.loopB(20, 1, .15), 4.192e-4, 2e-3, 'p127 solenoid + coil opposite');
+near(3e-2 * 2 * 5 / 100, 3e-3, 1e-9, 'p128 coil → solenoid: B_c/B_s = ℓ/2r');
+near(Math.hypot(F.wireB(50, .2), F.solenoidB(100, .7, 1)), 1.01e-4, 3e-3, 'p128 wire ∥ axis → 1.01 × 10⁻⁴ T');
+near(8e-4 / 40 / F.MU0, 16, 1e-2, 'p129 TY1 I from the B–n slope ≈ 16 A');
+near(F.solenoidB(200, 2, .2), 2.51e-3, 2e-3, '2-2b challenge');
+
 // ---- formula helpers used later in the chapter ----
 near(F.loopB(20, 1.4, 0.11), 1.6e-4, 1e-3, 'p111 loop B = μNI/2r');
 near(F.solenoidB(800, 0.7, 0.2), 3.52e-3, 1e-3, 'p123 solenoid B = μNI/L');

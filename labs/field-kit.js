@@ -346,6 +346,7 @@
       const set = () => { st[k] = +i.value; o.textContent = i.value + u; draw(); }; i.addEventListener('input', set); o.textContent = i.value + u; n.appendChild(L); });
     const bar = h(`<div class="ek-bar"><button class="ek-pill ek-pill--y" data-k="dir">Reverse I</button>${sol ? '<button class="ek-pill" data-k="core" aria-pressed="false">Iron core</button>' : ''}</div>`);
     const read = h('<div class="ek-read"></div>'); n.append(bar, read);
+    if (n.hasAttribute('data-bare')) { bar.hidden = true; face.style.display = 'none'; }
     bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; if (z.dataset.k === 'dir') dir = -dir; else { st.core = !st.core; z.setAttribute('aria-pressed', st.core); } draw(); });
     // display geometry: one loop of radius 1, or 11 turns of radius 0.62 spread over a length that follows ℓ
     const loops = () => { if (!sol) return [{ z: 0, a: 1 }]; const len = 0.9 + (st.L - 10) / 40 * 1.9, k = 11; return Array.from({ length: k }, (_, i) => ({ z: -len / 2 + len * i / (k - 1), a: .62 })); };
