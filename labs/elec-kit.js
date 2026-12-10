@@ -21,7 +21,7 @@
   const sci = (v, sig) => { if (v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))); const m = v / 10 ** e; return (+m.toPrecision(sig || 3)) + ' × 10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
 
   // ============ mounting ============
-  const MOUNT = { circuit: mountCircuit, graph: mountGraph, charge: mountCharge };
+  const MOUNT = { circuit: mountCircuit, graph: mountGraph, charge: mountCharge, ohmlab: mountOhmLab, rholab: mountRhoLab, stretch: mountStretch };
   function mountIn(root) {
     let added = 0;
     root.querySelectorAll('[data-ek]').forEach(n => { if (n._ek) return; const f = MOUNT[n.dataset.ek]; if (f) { n._ek = true; f(n); added++; } });
@@ -198,6 +198,115 @@
       raf = requestAnimationFrame(tick);
     }
     sync(); raf = requestAnimationFrame(tick);
+  }
+
+
+  // ============ Ohm's Law Lab: record (V, I) readings, plot I–V, find the unknown R ============
+  function mountOhmLab(n) {
+    n.classList.add('ek-board', 'ek-ohm');
+    const Rx = +(n.dataset.r || 8), emf = +(n.dataset.emf || 12);
+    const W = (id, a, b) => ({ id, type: 'wire', a, b });
+    const parts = [
+      { id: 'B', type: 'battery', a: [0, 1.6], b: [0, 0], emf, label: emf + ' V' },
+      { id: 'A', type: 'ammeter', a: [0, 0], b: [2, 0] },
+      { id: 'R', type: 'resistor', a: [2, 0], b: [3.4, 0], R: Rx, label: 'R = ?' },
+      { id: 'V', type: 'voltmeter', a: [2, -0.9], b: [3.4, -0.9], side: '-' },
+      W('v1', [2, 0], [2, -0.9]), W('v2', [3.4, 0], [3.4, -0.9]),
+      W('w1', [3.4, 0], [3.4, 1.6]),
+      { id: 'Rh', type: 'rheostat', a: [3.4, 1.6], b: [0, 1.6], R: 10, label: false }];
+    const wrap = h('<div class="ek-ohm__grid"><div class="ek-ohm__c"></div></div>'); n.appendChild(wrap);
+    const svg = el('svg', { role: 'img', 'aria-label': "Ohm's law experiment circuit" }); wrap.firstChild.appendChild(svg);
+    const ui = h(`<div>
+      <label class="ek-slider"><span>Rheostat</span><input type="range" min="0" max="30" step="2" value="10"><b>10 Ω</b></label>
+      <div class="ek-bar"><button class="ek-pill ek-pill--y" data-rec>＋ Record reading</button><button class="ek-pill" data-clr>Clear</button></div>
+      <svg class="ek-iv" viewBox="0 0 380 230" role="img" aria-label="Your I–V graph"></svg>
+      <div class="ek-read"></div></div>`);
+    wrap.appendChild(ui);
+    const g = ui.querySelector('.ek-iv'), read = ui.querySelector('.ek-read');
+    let pts = [], cur = { V: 0, I: 0 };
+    const v = C.view(svg, parts, { flow: 'conv', onChange: r => { cur = { V: r.parts.V.reading, I: r.parts.A.reading }; plot(); } });
+    n._view = v;
+    const inp = ui.querySelector('input[type=range]');
+    inp.oninput = () => { const R = Math.max(0.001, +inp.value); inp.nextElementSibling.textContent = inp.value + ' Ω'; v.set('Rh', { R }); };
+    ui.querySelector('[data-rec]').onclick = () => { if (!pts.some(p => Math.abs(p.V - cur.V) < 1e-6)) pts.push({ ...cur }); plot(); };
+    ui.querySelector('[data-clr]').onclick = () => { pts = []; plot(); };
+    function plot() {
+      g.innerHTML = '';
+      const L = 48, T = 16, PW = 300, PH = 170, Vm = emf, Im = emf / Rx;
+      const X = x => L + x / Vm * PW, Y = y => T + PH - y / Im * PH;
+      for (let x = 0; x <= Vm; x += 2) { el('line', { x1: X(x), y1: T, x2: X(x), y2: T + PH, stroke: COL.dim }, g); el('text', { x: X(x), y: T + PH + 17, fill: COL.sky, 'font-size': 12, 'text-anchor': 'middle', 'font-weight': 700 }, g, x); }
+      for (let y = 0; y <= Im + 1e-9; y += Im / 6) { el('line', { x1: L, y1: Y(y), x2: L + PW, y2: Y(y), stroke: COL.dim }, g); if (y) el('text', { x: L - 6, y: Y(y) + 4, fill: COL.sky, 'font-size': 12, 'text-anchor': 'end', 'font-weight': 700 }, g, +y.toFixed(2)); }
+      el('line', { x1: L, y1: T + PH, x2: L + PW + 10, y2: T + PH, stroke: COL.sky, 'stroke-width': 2.5 }, g);
+      el('line', { x1: L, y1: T + PH, x2: L, y2: T - 6, stroke: COL.sky, 'stroke-width': 2.5 }, g);
+      el('text', { x: L + PW + 8, y: T + PH - 8, fill: COL.sky, 'font-size': 13, 'font-weight': 800, 'text-anchor': 'end' }, g, 'V (V)');
+      el('text', { x: L + 6, y: T + 4, fill: COL.sky, 'font-size': 13, 'font-weight': 800 }, g, 'I (A)');
+      let txt;
+      if (pts.length >= 2) {
+        const k = pts.reduce((s, p) => s + p.I * p.V, 0) / pts.reduce((s, p) => s + p.V * p.V, 0);   // best line through the origin
+        el('line', { x1: X(0), y1: Y(0), x2: X(Vm), y2: Y(k * Vm), stroke: COL.yel, 'stroke-width': 3 }, g);
+        const R = 1 / k;
+        txt = `${pts.length} readings · slope = ΔI / ΔV = <b>${+k.toFixed(4)} A/V</b> → R = 1 / slope = <b>${+R.toFixed(2)} Ω</b>`;
+        if (pts.length >= 3) txt += `<br><span class="ar">✓ لقيت المقاومة المجهولة! R = ${+R.toFixed(2)} Ω، والنقط كلها على خط مستقيم بيعدّي بنقطة الأصل: ده قانون أوم.</span>`;
+        read.classList.toggle('is-ok', pts.length >= 3);
+      } else { txt = `V = <b>${fmt(cur.V, 'V')}</b> · I = <b>${fmt(cur.I, 'A')}</b><br><span class="ar">🎯 المهمة: سجّل 3 قراءات أو أكتر عشان تعرف R المجهولة</span>`; read.classList.remove('is-ok'); }
+      pts.forEach(p => el('circle', { cx: X(p.V), cy: Y(p.I), r: 6, fill: COL.cur }, g));
+      el('circle', { cx: X(cur.V), cy: Y(cur.I), r: 7, fill: 'none', stroke: COL.yel, 'stroke-width': 2.5, 'stroke-dasharray': '3 3' }, g);
+      read.innerHTML = txt;
+    }
+    plot();
+  }
+
+  // ============ Resistivity Lab: R = ρ L / A ============
+  const RHO = { Silver: [1.59e-8, 2.07e-8], Copper: [1.7e-8, 2.2e-8], Aluminum: [2.82e-8, 3.7e-8], Iron: [10e-8, 14e-8] };
+  const MATCOL = { Silver: '#D9DEE6', Copper: '#E08A55', Aluminum: '#AEB9C6', Iron: '#7C8796' };
+  function mountRhoLab(n) {
+    n.classList.add('ek-board');
+    let mat = 'Copper', hot = 0, L = 50, A = 1;
+    const svg = el('svg', { viewBox: '0 0 420 130', role: 'img', 'aria-label': 'A wire whose length, thickness and material you can change' }, n);
+    const ui = h(`<div>
+      <div class="ek-bar" data-mat>${Object.keys(RHO).map(m => `<button class="ek-pill" data-m="${m}" aria-pressed="${m === mat}">${m}</button>`).join('')}</div>
+      <label class="ek-slider"><span>L</span><input data-l type="range" min="10" max="100" step="10" value="${L}"><b></b></label>
+      <label class="ek-slider"><span>A</span><input data-a type="range" min="0.5" max="2.5" step="0.5" value="${A}"><b></b></label>
+      <div class="ek-bar"><button class="ek-pill" data-t="0" aria-pressed="true">20 °C</button><button class="ek-pill" data-t="1" aria-pressed="false">100 °C</button></div>
+      <div class="ek-read"></div></div>`);
+    n.appendChild(ui);
+    const $ = q => ui.querySelector(q), read = $('.ek-read');
+    ui.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mat = b.dataset.m; ui.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+    ui.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { hot = +b.dataset.t; ui.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+    $('[data-l]').oninput = e => { L = +e.target.value; draw(); };
+    $('[data-a]').oninput = e => { A = +e.target.value; draw(); };
+    function draw() {
+      $('[data-l]').nextElementSibling.textContent = L + ' m'; $('[data-a]').nextElementSibling.textContent = A + ' mm²';
+      svg.innerHTML = '';
+      const len = 70 + L * 3.2, th = 8 + A * 12, x0 = (420 - len) / 2, y0 = 56 - th / 2;
+      el('rect', { x: x0, y: y0, width: len, height: th, rx: th / 2, fill: MATCOL[mat], stroke: COL.sky, 'stroke-width': 2.5 }, svg);
+      el('ellipse', { cx: x0 + len - th / 4, cy: 56, rx: th / 4, ry: th / 2 - 1, fill: 'rgba(1,56,105,.35)' }, svg);
+      if (hot) for (let i = 0; i < 5; i++) el('path', { d: `M${x0 + len * (0.15 + i * 0.17)} ${y0 - 10} q 6 -10 0 -20 q -6 -10 0 -20`, fill: 'none', stroke: COL.org, 'stroke-width': 2.5, 'stroke-linecap': 'round' }, svg);
+      el('text', { x: 210, y: 118, fill: COL.yel, 'font-size': 18, 'font-weight': 800, 'text-anchor': 'middle' }, svg, `${mat}${hot ? ' · 100 °C' : ' · 20 °C'}`);
+      const rho = RHO[mat][hot], R = rho * L / (A * 1e-6);
+      read.innerHTML = `ρ<sub>e</sub> = <b>${sci(rho, 3)} Ω·m</b> · σ = 1/ρ<sub>e</sub> = <b>${sci(1 / rho, 3)} Ω⁻¹·m⁻¹</b><br>R = ρ<sub>e</sub> L / A = ${sci(rho, 3)} × ${L} / (${A} × 10⁻⁶) = <b>${+R.toPrecision(3)} Ω</b>`;
+    }
+    draw();
+  }
+
+  // ============ Stretch a wire: same volume → L × n, A ÷ n, R × n² ============
+  function mountStretch(n) {
+    n.classList.add('ek-board');
+    const R0 = +(n.dataset.r0 || 5);
+    const svg = el('svg', { viewBox: '0 0 420 110', role: 'img', 'aria-label': 'A wire being stretched' }, n);
+    const ui = h(`<div><label class="ek-slider"><span>Stretch</span><input type="range" min="1" max="3" step="0.5" value="1"><b></b></label><div class="ek-read"></div></div>`);
+    n.appendChild(ui);
+    const inp = ui.querySelector('input'), read = ui.querySelector('.ek-read');
+    function draw() {
+      const k = +inp.value; inp.nextElementSibling.textContent = '× ' + k;
+      svg.innerHTML = '';
+      const len0 = 120, th0 = 36, len = len0 * k, th = th0 / Math.sqrt(k), x0 = (420 - len) / 2;
+      el('rect', { x: (420 - len0) / 2, y: 44 - th0 / 2, width: len0, height: th0, rx: th0 / 2, fill: 'none', stroke: 'rgba(201,230,255,.35)', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, svg);
+      el('rect', { x: x0, y: 44 - th / 2, width: len, height: th, rx: th / 2, fill: '#E08A55', stroke: COL.sky, 'stroke-width': 2.5 }, svg);
+      el('text', { x: 210, y: 100, fill: COL.sky, 'font-size': 17, 'font-weight': 800, 'text-anchor': 'middle' }, svg, `L = ${k} L₀ · A = A₀ / ${k}`);
+      read.innerHTML = `R = ρ<sub>e</sub> L / A → R = ${k} × ${k} × R₀ = ${k}² R₀ = <b>${+(k * k * R0).toFixed(2)} Ω</b> <span class="ar">(R₀ = ${R0} Ω)</span>`;
+    }
+    inp.oninput = draw; draw();
   }
 
   // ============ full-screen labs ============

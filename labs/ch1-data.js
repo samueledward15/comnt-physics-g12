@@ -100,4 +100,61 @@
       lines: [{ pts: [[0, 0], [2, 8], [4, 8]] }],
     },
   });
+
+  // ---------------- 1-1b ----------------
+  Object.assign(EK.circuits, {
+    // p. 24 note: a variable resistor on a battery (r = 0): V stays = emf, I ∝ 1/R
+    rheo: {
+      aria: 'A battery, an ammeter and a variable resistor with a voltmeter across it',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.2], b: [0, 0], emf: 12, label: '12 V' },
+        { id: 'A', type: 'ammeter', a: [0, 0], b: [2.2, 0] },
+        { id: 'R', type: 'rheostat', a: [2.2, 0], b: [2.2, 2.2], R: 6, side: '-' },
+        { id: 'V', type: 'voltmeter', a: [3.4, 0], b: [3.4, 2.2] },
+        W('v1', [2.2, 0], [3.4, 0]), W('v2', [2.2, 2.2], [3.4, 2.2]),
+        W('w2', [2.2, 2.2], [0, 2.2])],
+      sliders: [{ id: 'R', prop: 'R', label: 'R', min: 2, max: 24, step: 2, unit: 'Ω' }],
+      read: r => `V = <b>${f(r.parts.V.reading, 'V')}</b> (constant) · I = V / R = <b>${f(r.parts.A.reading, 'A')}</b>`,
+    },
+    // power in a lamp: P = V² / R
+    power: {
+      aria: 'A variable battery and a 12 ohm lamp',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.2], b: [0, 0], emf: 6 },
+        { id: 'A', type: 'ammeter', a: [0, 0], b: [3, 0] },
+        { id: 'L', type: 'lamp', a: [3, 0], b: [3, 2.2], R: 12, P0: 12, label: 'R = 12 Ω' },
+        W('w2', [3, 2.2], [0, 2.2])],
+      sliders: [{ id: 'B', prop: 'emf', label: 'V', min: 0, max: 12, step: 1, unit: 'V' }],
+      read: r => { const V = r.parts.L.V, I = r.parts.A.reading; return `P = V I = ${f(V, 'V')} × ${f(I, 'A')} = <b>${f(V * I, 'W')}</b> · P = V² / R = ${+V.toFixed(2)}² / 12 = <b>${f(V * V / 12, 'W')}</b>`; },
+      hint: 'ضاعف الجهد وشوف القدرة بتتضاعف كام مرة',
+    },
+  });
+  Object.assign(EK.graphs, {
+    // p. 25 Example 2: A passes (2 V, 4 A), B passes (4 V, 2 A)
+    ivab: {
+      aria: 'I against V for conductors A (steep) and B (shallow)',
+      x: { label: 'V (V)', max: 6, step: 1 }, y: { label: 'I (A)', max: 6, step: 1 },
+      lines: [{ pts: [[0, 0], [3, 6]], col: '#7FE0A8', name: 'A' }, { pts: [[0, 0], [6, 3]], col: '#FF8A7A', name: 'B' }],
+    },
+    // ohmic (straight) vs non-ohmic (a lamp filament: curve bending down)
+    ohmic: {
+      aria: 'I against V: a straight line for an ohmic resistor and a curve for a lamp filament',
+      x: { label: 'V (V)', max: 6, step: 1 }, y: { label: 'I (A)', max: 3, step: 0.5 }, noNums: true,
+      lines: [{ pts: [[0, 0], [6, 3]], col: '#7FE0A8' },
+              { pts: Array.from({ length: 13 }, (_, i) => { const v = i * 0.5; return [v, 2.6 * Math.sqrt(v / 6) * (1 - 0.0 * v)]; }), col: '#FFA94D', name: '' }],
+      read: () => '<span style="color:#7FE0A8">━ ohmic resistor: straight line through the origin</span><br><span style="color:#FFA94D">━ lamp filament: a curve (R rises as it heats up) → non-ohmic</span>',
+    },
+    // p. 27 Test yourself 4(1): P = 30 W at I² = 6 A²
+    pi2: {
+      aria: 'Power against current squared: a straight line through (6, 30)',
+      x: { label: 'I² (A²)', max: 6, step: 1 }, y: { label: 'P (W)', max: 30, step: 5 },
+      lines: [{ pts: [[0, 0], [6, 30]] }],
+    },
+    // p. 31 Example 4: R–L lines for sets x (45°) and y (30°), same scale
+    rl: {
+      aria: 'R against length for wire sets x (45 degrees) and y (30 degrees)',
+      x: { label: 'L (m)', max: 4, step: 0.5 }, y: { label: 'R (Ω)', max: 4 * sq, step: 0.5 }, noNums: true,
+      lines: [{ pts: [[0, 0], [4 * sq, 4 * sq]], col: '#FF8A7A', name: 'x', angle: 45, r: 70 }, { pts: [[0, 0], [4, 4 * Math.tan(Math.PI / 6)]], col: '#7FE0A8', name: 'y', angle: 30, r: 42 }],
+    },
+  });
 })();

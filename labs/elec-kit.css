@@ -50,3 +50,12 @@ body.ek-noscroll { overflow: hidden; }
 
 .ek-board bdi, .ek-hint bdi { unicode-bidi: isolate; direction: ltr; }
 @media (min-width: 900px) { .ek-board svg { max-height: 36vh; } .ek-graph svg { max-height: 34vh; } }
+
+.ek-iv { width: 100%; height: auto; display: block; max-height: 30vh; margin-top: 4px; }
+
+.ek-ohm svg { max-height: 21vh; }
+.ek-ohm .ek-iv { max-height: 17vh; }
+@media (min-width: 900px) {
+  .ek-ohm__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+  .ek-ohm svg, .ek-ohm .ek-iv { max-height: 34vh; }
+}
