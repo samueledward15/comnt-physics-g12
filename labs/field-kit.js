@@ -20,11 +20,11 @@
   const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   const COL = { sky: '#C9E6FF', yel: '#EFD349', cur: '#FF8A7A', mint: '#7FE0A8', org: '#FFA94D', navy: '#013869', dim: 'rgba(201,230,255,.22)', line: 'rgba(201,230,255,.62)' };
   const fmt = F.fmt, W = 420;
-  const toM = s => Object.assign({}, s, s.at ? { at: [s.at[0] / 100, s.at[1] / 100] } : {}, s.a ? { a: [s.a[0] / 100, s.a[1] / 100], b: [s.b[0] / 100, s.b[1] / 100] } : {});
+  const toM = s => Object.assign({}, s, s.type === 'loop' ? { r: s.r / 100 } : {}, s.at ? { at: [s.at[0] / 100, s.at[1] / 100] } : {}, s.a ? { a: [s.a[0] / 100, s.a[1] / 100], b: [s.b[0] / 100, s.b[1] / 100] } : {});
   const arrowHead = (g, x, y, ang, col, size) => { const s = size || 7, a1 = ang + 2.55, a2 = ang - 2.55; el('path', { d: `M${x + s * Math.cos(a1)} ${y + s * Math.sin(a1)} L${x} ${y} L${x + s * Math.cos(a2)} ${y + s * Math.sin(a2)}`, fill: 'none', stroke: col, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); };
 
   // ============ mounting (when the step is shown, so sizes are real) ============
-  const MOUNT = { map: mountMap, flux: mountFlux, fluxmove: mountFluxMove, oersted: mountOersted };
+  const MOUNT = { map: mountMap, flux: mountFlux, fluxmove: mountFluxMove, oersted: mountOersted, coil: mountCoil, ring: mountRing };
   function mountIn(root) {
     let added = 0;
     root.querySelectorAll('[data-fk]').forEach(n => { if (n._fk) return; const f = MOUNT[n.dataset.fk]; if (f) { n._fk = true; f(n); added++; } });
@@ -46,7 +46,7 @@
     const [x0, y0, x1, y1] = def.view, s = W / (x1 - x0), H = Math.round((y1 - y0) * s);
     const sx = x => (x - x0) * s, sy = y => (y1 - y) * s, ux = X => X / s + x0, uy = Y => y1 - Y / s;
     const src = def.sources.map(o => JSON.parse(JSON.stringify(o)));
-    const plane = src.some(o => o.type === 'line');
+    const plane = src.some(o => o.type === 'line' || o.type === 'loop');
     let probe = def.probe ? def.probe.slice() : null, hl = [], showN = def.neutral === 'show', done = new Set();
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': def.aria || 'Magnetic field map' }, n);
     const gLines = el('g', {}, svg), gSep = el('g', {}, svg), gObj = el('g', {}, svg), gTop = el('g', {}, svg);
@@ -54,7 +54,7 @@
     const bar = h('<div class="ek-bar"></div>'), read = h('<div class="ek-read" hidden></div>');
     const st = () => { const m = src.map(toM); return { src, probe, B: p => F.B(m, [p[0] / 100, p[1] / 100]), neutral: neutralPts() } };
     let nCache = null;
-    const neutralPts = () => nCache || (nCache = F.neutral(src.filter(o => o.type !== 'line').map(toM), [x0 / 100, y0 / 100, x1 / 100, y1 / 100]).map(p => [p[0] * 100, p[1] * 100]));
+    const neutralPts = () => nCache || (nCache = F.neutral(src.filter(o => o.type !== 'line' && o.type !== 'loop').map(toM), [x0 / 100, y0 / 100, x1 / 100, y1 / 100]).map(p => [p[0] * 100, p[1] * 100]));
 
     function draw() {
       nCache = null; [gLines, gSep, gObj, gTop].forEach(g => g.innerHTML = '');
@@ -69,6 +69,13 @@
           if (o.I > 0) el('circle', { cx: X, cy: Y, r: 3.6, fill: COL.cur }, g);
           else if (o.I < 0) el('path', { d: `M${X - 6} ${Y - 6}L${X + 6} ${Y + 6}M${X + 6} ${Y - 6}L${X - 6} ${Y + 6}`, stroke: COL.cur, 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
           el('text', { x: X, y: Y - 19, class: 'fk-lab', fill: COL.yel }, g, (o.label || '') + (o.label ? ' ' : '') + fmt(Math.abs(o.I)) + ' A');
+        } else if (o.type === 'loop') {
+          const X = sx(o.at[0]), Y = sy(o.at[1]), R = o.r * s, g = el('g', { class: def.flip ? 'fk-wire is-tap' : '' }, gObj); g._o = o;
+          if (hl.includes(o.id)) el('circle', { cx: X, cy: Y, r: R, fill: 'none', stroke: COL.yel, 'stroke-width': 10, 'stroke-opacity': .45 }, g);
+          el('circle', { cx: X, cy: Y, r: R, fill: 'none', stroke: COL.cur, 'stroke-width': 4 }, g);
+          for (const t of [0, 1, 2, 3].map(k => k * Math.PI / 2 + Math.PI / 4)) { const px = X + R * Math.cos(t), py = Y - R * Math.sin(t), dir = o.I > 0 ? 1 : -1; arrowHead(g, px, py, Math.atan2(-Math.cos(t) * dir, -Math.sin(t) * dir), COL.cur, 9); }
+          const lt = (o.N && o.N !== 1 ? o.N + ' × ' : '') + fmt(Math.abs(o.I)) + ' A';
+          el('text', { x: X + R * .72 + 6, y: Y + R * .72 + 16, class: 'fk-lab', fill: COL.yel, 'text-anchor': 'start' }, g, (o.label ? o.label + ' ' : '') + lt);
         } else if (o.type === 'line') {
           const ax = sx(o.a[0]), ay = sy(o.a[1]), bx = sx(o.b[0]), by = sy(o.b[1]);
           if (hl.includes(o.id)) el('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: COL.yel, 'stroke-width': 10, 'stroke-opacity': .45 }, gObj);
@@ -144,7 +151,7 @@
       const step = 30, vals = [];
       for (let Y = step / 2; Y < H; Y += step) for (let X = step / 2; X < W; X += step) vals.push([X, Y, F.B(m, [ux(X) / 100, uy(Y) / 100])[2]]);
       const ref = vals.map(v => Math.abs(v[2])).sort((a, b) => a - b)[Math.floor(vals.length * .5)] || 1;
-      vals.forEach(([X, Y, bz]) => { if (src.some(o => o.type === 'line' && segDist(X, Y, o) < 9) || src.some(o => o.type === 'wire' && Math.hypot(X - sx(o.at[0]), Y - sy(o.at[1])) < 20)) return; const r = Math.max(2.2, Math.min(9, 5 * Math.sqrt(Math.abs(bz) / ref))); if (Math.abs(bz) < ref * 1e-3) el('circle', { cx: X, cy: Y, r: 2, fill: COL.mint }, gLines); else sym(gLines, X, Y, bz > 0, r, COL.line); });
+      vals.forEach(([X, Y, bz]) => { if (src.some(o => o.type === 'line' && segDist(X, Y, o) < 9) || src.some(o => o.type === 'wire' && Math.hypot(X - sx(o.at[0]), Y - sy(o.at[1])) < 20) || src.some(o => o.type === 'loop' && Math.abs(Math.hypot(X - sx(o.at[0]), Y - sy(o.at[1])) - o.r * s) < 9)) return; const r = Math.max(2.2, Math.min(9, 5 * Math.sqrt(Math.abs(bz) / ref))); if (Math.abs(bz) < ref * 1e-3) el('circle', { cx: X, cy: Y, r: 2, fill: COL.mint }, gLines); else sym(gLines, X, Y, bz > 0, r, COL.line); });
       // B = 0 line
       const cell = 5, nx = Math.ceil(W / cell), ny = Math.ceil(H / cell), V = []; let d = '';
       for (let j = 0; j <= ny; j++) { const r = []; for (let i = 0; i <= nx; i++) r.push(F.B(m, [ux(i * cell) / 100, uy(j * cell) / 100])[2]); V.push(r); }
@@ -188,7 +195,10 @@
       if (drag.probe) { if (def.probeAxis) y = probe[1]; probe = [x, y]; draw(); }
       else if (def.drag) { if (def.drag === 'x') y = drag.o.at[1]; drag.o.at = [x, y]; draw(); }
     });
-    svg.addEventListener('pointerup', () => { if (drag && drag.o && !moved && def.flip) { drag.o.I = -drag.o.I; draw(); } drag = null; });
+    svg.addEventListener('pointerup', e => {
+      if (drag && drag.o && !moved && def.flip) { drag.o.I = -drag.o.I; draw(); }
+      else if (!drag && def.flip) { const [X, Y] = pt(e); const o = src.find(o => (o.type === 'line' && segDist(X, Y, o) < 14) || (o.type === 'loop' && Math.abs(Math.hypot(X - sx(o.at[0]), Y - sy(o.at[1])) - o.r * s) < 14)); if (o) { o.I = -o.I; draw(); } }
+      drag = null; });
 
     // ---- controls ----
     (def.sliders || []).forEach(c => {
@@ -305,6 +315,120 @@
     }
     bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; const k = z.dataset.k; if (k === 'on') on = !on; if (k === 'dir') north = !north; if (k === 'pos') below = !below; draw(); });
     inp.addEventListener('input', () => { I = +inp.value; draw(); });
+    draw();
+  }
+
+  // level lines of a sampled function (marching squares). f(i, j) on a (nx+1)×(ny+1) grid of `cell` px → path string per level
+  function contours(G, nx, ny, cell, levels, skip) {
+    const out = levels.map(() => '');
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const X = i * cell, Y = j * cell; if (skip && skip(X + cell / 2, Y + cell / 2)) continue;
+      const v = [G[j][i], G[j][i + 1], G[j + 1][i + 1], G[j + 1][i]]; if (v.some(x => !isFinite(x))) continue;
+      const C = [[X, Y], [X + cell, Y], [X + cell, Y + cell], [X, Y + cell]], lo = Math.min(...v), hi = Math.max(...v);
+      levels.forEach((L, k) => { if (L < lo || L > hi) return; const P = [];
+        for (let e = 0; e < 4; e++) { const a = v[e], b = v[(e + 1) % 4]; if ((a - L) * (b - L) < 0) { const t = (L - a) / (b - a); P.push([C[e][0] + (C[(e + 1) % 4][0] - C[e][0]) * t, C[e][1] + (C[(e + 1) % 4][1] - C[e][1]) * t]); } }
+        for (let q = 0; q + 1 < P.length; q += 2) out[k] += `M${P[q][0].toFixed(1)} ${P[q][1].toFixed(1)}L${P[q + 1][0].toFixed(1)} ${P[q + 1][1].toFixed(1)}`; });
+    }
+    return out;
+  }
+
+  // ============ a coil or a solenoid seen from the side (exact field lines from field-engine.loopPsi) ============
+  function mountCoil(n) {
+    n.classList.add('ek-board', 'fk-coil');
+    const sol = n.dataset.mode === 'solenoid', H = 230, s = 80, Z0 = -2.625, R0 = H / 2 / s;   // view: z ∈ [−2.6, 2.6], ρ ∈ [−1.7, 1.7] (display units)
+    const sx = z => (z - Z0) * s, sy = r => (R0 - r) * s, uz = X => X / s + Z0, ur = Y => R0 - Y / s;
+    const st = sol ? { N: +(n.dataset.n || 400), I: +(n.dataset.i || 2), L: +(n.dataset.l || 20), core: false } : { N: +(n.dataset.n || 20), I: +(n.dataset.i || 2), r: +(n.dataset.r || 10) };
+    let dir = 1;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': sol ? 'Field lines of a solenoid, seen from the side' : 'Field lines of a circular coil, seen from the side' }, n);
+    const face = el('svg', { viewBox: `0 0 ${W} 92`, class: 'fk-faces', 'aria-label': 'The two faces of the coil' }, n);
+    const ctl = sol ? [['N', 'N', 50, 1000, 50, ''], ['I', 'I', 1, 10, 1, ' A'], ['L', 'ℓ', 10, 50, 5, ' cm']] : [['N', 'N', 1, 50, 1, ''], ['I', 'I', 1, 10, 1, ' A'], ['r', 'r', 2, 20, 1, ' cm']];
+    if (!n.hasAttribute('data-lite')) ctl.forEach(([k, lab, mn, mx, stp, u]) => { const L = h(`<label class="ek-slider"><span>${lab}</span><input type="range" min="${mn}" max="${mx}" step="${stp}" value="${st[k]}"><b></b></label>`), i = L.querySelector('input'), o = L.querySelector('b');
+      const set = () => { st[k] = +i.value; o.textContent = i.value + u; draw(); }; i.addEventListener('input', set); o.textContent = i.value + u; n.appendChild(L); });
+    const bar = h(`<div class="ek-bar"><button class="ek-pill ek-pill--y" data-k="dir">Reverse I</button>${sol ? '<button class="ek-pill" data-k="core" aria-pressed="false">Iron core</button>' : ''}</div>`);
+    const read = h('<div class="ek-read"></div>'); n.append(bar, read);
+    bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; if (z.dataset.k === 'dir') dir = -dir; else { st.core = !st.core; z.setAttribute('aria-pressed', st.core); } draw(); });
+    // display geometry: one loop of radius 1, or 11 turns of radius 0.62 spread over a length that follows ℓ
+    const loops = () => { if (!sol) return [{ z: 0, a: 1 }]; const len = 0.9 + (st.L - 10) / 40 * 1.9, k = 11; return Array.from({ length: k }, (_, i) => ({ z: -len / 2 + len * i / (k - 1), a: .62 })); };
+    function draw() {
+      svg.innerHTML = ''; face.innerHTML = '';
+      const Ls = loops(), cell = 5, nx = Math.ceil(W / cell), ny = Math.ceil(H / cell), G = [];
+      const psi = (z, r) => Ls.reduce((t, l) => t + F.loopPsi(l.a, 1, r, z - l.z), 0);
+      for (let j = 0; j <= ny; j++) { const row = []; for (let i = 0; i <= nx; i++) row.push(psi(uz(i * cell), ur(j * cell))); G.push(row); }
+      const NI = st.N * st.I * (sol ? 1 : 20), cnt = Math.max(3, Math.min(12, Math.round(3 + 9 * Math.sqrt(NI / (sol ? 10000 : 1000))))), pm = psi(Ls[(Ls.length - 1) >> 1].z, Ls[0].a * .88);
+      const levels = Array.from({ length: cnt }, (_, k) => pm * ((k + 1) / (cnt + 1)) ** 2);   // ψ ∝ ρ² near the axis → evenly spaced lines through the centre
+      const wires = Ls.flatMap(l => [[sx(l.z), sy(l.a)], [sx(l.z), sy(-l.a)]]);
+      const skip = (X, Y) => wires.some(w => Math.hypot(X - w[0], Y - w[1]) < 9);
+      contours(G, nx, ny, cell, levels, skip).forEach(d => el('path', { d, fill: 'none', stroke: COL.line, 'stroke-width': 1.7, 'stroke-linecap': 'round' }, svg));
+      // arrows: B direction at a few points on the axis and on the outer return paths
+      const Bat = (z, r) => Ls.reduce((t, l) => { const b = F.loopRZ(l.a, 1, r, z - l.z); const sg = r < 0 ? -1 : 1; return [t[0] + b[0] * sg, t[1] + b[1]]; }, [0, 0]);
+      for (let j = 0; j <= ny; j += 7) for (let i = 3; i <= nx; i += 9) {
+        const z = uz(i * cell), r = ur(j * cell); if (skip(i * cell, j * cell)) continue; const v = psi(z, r);
+        const k = levels.findIndex(L => Math.abs(v - L) < pm * .018); if (k < 0) continue;
+        const b = Bat(z, r); arrowHead(svg, i * cell, j * cell, Math.atan2(-b[0], b[1]) * (dir > 0 ? 1 : 1) + (dir > 0 ? 0 : Math.PI), COL.sky, 5.5);
+      }
+      el('line', { x1: 0, y1: sy(0), x2: W, y2: sy(0), stroke: COL.line, 'stroke-width': 1.7 }, svg);
+      for (const z of [-2.2, 1.9]) arrowHead(svg, sx(z), sy(0), dir > 0 ? 0 : Math.PI, COL.sky, 6);
+      // the turns (cross-sections): top ⊙ / bottom ⊗ when dir > 0 (field → right)
+      if (!sol) el('line', { x1: sx(0), y1: sy(1), x2: sx(0), y2: sy(-1), stroke: 'rgba(255,138,122,.45)', 'stroke-width': 3, 'stroke-dasharray': '6 5' }, svg);
+      else el('rect', { x: sx(Ls[0].z) - 8, y: sy(.62) - 8, width: sx(Ls[Ls.length - 1].z) - sx(Ls[0].z) + 16, height: sy(-.62) - sy(.62) + 16, rx: 8, fill: st.core ? 'rgba(160,160,170,.35)' : 'none', stroke: 'rgba(255,138,122,.35)', 'stroke-width': 1.5 }, svg);
+      Ls.forEach(l => [[l.a, dir > 0], [-l.a, dir < 0]].forEach(([r, out]) => { const X = sx(l.z), Y = sy(r);
+        el('circle', { cx: X, cy: Y, r: sol ? 6.5 : 9, fill: COL.navy, stroke: COL.cur, 'stroke-width': 2.5 }, svg);
+        if (out) el('circle', { cx: X, cy: Y, r: 2.4, fill: COL.cur }, svg); else { const q = sol ? 3.4 : 4.6; el('path', { d: `M${X - q} ${Y - q}L${X + q} ${Y + q}M${X + q} ${Y - q}L${X - q} ${Y + q}`, stroke: COL.cur, 'stroke-width': 2 }, svg); } }));
+      const zr = sol ? Ls[Ls.length - 1].z + .45 : .45, zl = sol ? Ls[0].z - .45 : -.45;
+      el('text', { x: sx(zr), y: sy(0) + 6, class: 'fk-lab fk-pole', fill: COL.yel }, svg, dir > 0 ? 'N' : 'S');
+      el('text', { x: sx(zl), y: sy(0) + 6, class: 'fk-lab fk-pole', fill: COL.yel }, svg, dir > 0 ? 'S' : 'N');
+      // the two faces, as seen from the left and from the right
+      [['seen from the left', 105, false], ['seen from the right', 315, true]].forEach(([t, X, right]) => {
+        const ccw = (dir > 0) === right, Y = 40, R = 26;   // field points at the viewer → anticlockwise → N
+        el('circle', { cx: X, cy: Y, r: R, fill: 'none', stroke: COL.cur, 'stroke-width': 3.5 }, face);
+        for (const t2 of [Math.PI / 4, 5 * Math.PI / 4]) { const px = X + R * Math.cos(t2), py = Y - R * Math.sin(t2), d2 = ccw ? 1 : -1; arrowHead(face, px, py, Math.atan2(-Math.cos(t2) * d2, -Math.sin(t2) * d2), COL.cur, 8); }
+        if (ccw) el('circle', { cx: X, cy: Y, r: 3.5, fill: COL.sky }, face); else el('path', { d: `M${X - 6} ${Y - 6}L${X + 6} ${Y + 6}M${X + 6} ${Y - 6}L${X - 6} ${Y + 6}`, stroke: COL.sky, 'stroke-width': 2.5 }, face);
+        el('text', { x: X + R + 18, y: Y + 7, class: 'fk-lab fk-pole', fill: COL.yel }, face, ccw ? 'N' : 'S');
+        el('text', { x: X, y: Y + R + 18, class: 'fk-lab fk-lab--s', fill: COL.sky }, face, t + (ccw ? ' · anticlockwise' : ' · clockwise'));
+      });
+      if (sol) { const mu = st.core ? 2e-3 : F.MU0, B = F.solenoidB(st.N, st.I, st.L / 100, mu);
+        read.innerHTML = `n = N / ℓ = ${fmt(st.N / (st.L / 100))} turn/m · B = μnI = <b>${fmt(B)} T</b>` + (st.core ? ' <span style="opacity:.8">(iron μ = 2 × 10⁻³)</span>' : ''); }
+      else read.innerHTML = `B = μNI / 2r = 4π × 10⁻⁷ × ${st.N} × ${st.I} / (2 × ${fmt(st.r / 100)}) = <b>${fmt(F.loopB(st.N, st.I, st.r / 100))} T</b>`;
+    }
+    draw();
+  }
+
+  // ============ a ring fed at two points: the current splits, the two arcs' fields oppose ============
+  function mountRing(n) {
+    n.classList.add('ek-board');
+    const I = +(n.dataset.i || 8), r = +(n.dataset.r || 4), H = 270, cx = 210, cy = 138, R = 100;
+    let th = +(n.dataset.theta || 270), thick = n.dataset.thick === '1';
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A ring fed at two points' }, n);
+    const lab = h(`<label class="ek-slider"><span>θ₁</span><input type="range" min="30" max="330" step="15" value="${th}"><b></b></label>`), inp = lab.querySelector('input'), out = lab.querySelector('b');
+    const bar = h(`<div class="ek-bar"><button class="ek-pill" data-t="0">Uniform wire</button><button class="ek-pill" data-t="1">Arc 1 is 3× thicker</button></div>`);
+    const read = h('<div class="ek-read"></div>'); n.append(lab, bar, read);
+    function draw() {
+      svg.innerHTML = '';
+      const res = F.ring(I, r / 100, th, thick ? 3 : 1, 1), a0 = Math.PI, a1 = Math.PI - th * Math.PI / 180;   // a on the left; arc 1 runs clockwise over the top
+      const P = t => [cx + R * Math.cos(t), cy - R * Math.sin(t)];
+      const arc = (t0, t1, cw, span) => { const [x0, y0] = P(t0), [x1, y1] = P(t1), big = span > Math.PI ? 1 : 0; return `M${x0} ${y0}A${R} ${R} 0 ${big} ${cw ? 1 : 0} ${x1} ${y1}`; };
+      const w1 = thick ? 11 : 5;
+      el('path', { d: arc(a0, a1, true, th * Math.PI / 180), fill: 'none', stroke: COL.cur, 'stroke-width': w1 }, svg);
+      el('path', { d: arc(a0, a1, false, 2 * Math.PI - th * Math.PI / 180), fill: 'none', stroke: '#FFB3A8', 'stroke-width': 5 }, svg);
+      const m1 = (a0 + a1) / 2, m2 = (a0 + a1) / 2 - Math.PI;
+      const [p1x, p1y] = P(m1), [p2x, p2y] = P(m2);
+      arrowHead(svg, p1x, p1y, Math.atan2(Math.cos(m1), Math.sin(m1)), COL.yel, 10); arrowHead(svg, p2x, p2y, Math.atan2(-Math.cos(m2), -Math.sin(m2)), COL.yel, 10);
+      el('text', { x: cx + (R + 24) * Math.cos(m1), y: cy - (R + 24) * Math.sin(m1) + 5, class: 'fk-lab', fill: COL.yel }, svg, 'I₁');
+      el('text', { x: cx + (R + 24) * Math.cos(m2), y: cy - (R + 24) * Math.sin(m2) + 5, class: 'fk-lab', fill: COL.yel }, svg, 'I₂');
+      // radial leads at a and b (their lines pass through the centre → no field there)
+      [[a0, true], [a1, false]].forEach(([t, inn]) => { const [x0, y0] = P(t), x1 = cx + (R + 70) * Math.cos(t), y1 = cy - (R + 70) * Math.sin(t);
+        el('line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: COL.cur, 'stroke-width': 4 }, svg);
+        el('line', { x1: cx, y1: cy, x2: x0, y2: y0, stroke: COL.dim, 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, svg);
+        const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, ang = Math.atan2(y1 - y0, x1 - x0) + (inn ? Math.PI : 0); arrowHead(svg, mx, my, ang, COL.cur, 9);
+        el('text', { x: x0 + 14 * Math.cos(t + .5), y: y0 - 14 * Math.sin(t + .5) + 4, class: 'fk-lab', fill: COL.mint }, svg, inn ? 'a' : 'b'); });
+      el('circle', { cx, cy, r: 4, fill: COL.mint }, svg); el('text', { x: cx, y: cy + 20, class: 'fk-lab fk-lab--s', fill: COL.mint }, svg, 'c');
+      out.textContent = th + '°';
+      bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.t === '1') === thick));
+      read.innerHTML = `I₁ = ${fmt(res.I1)} A · I₂ = ${fmt(res.I2)} A<br>B₁ = ${fmt(res.B1)} T ⊗ · B₂ = ${fmt(res.B2)} T ⊙ → B<sub>c</sub> = <b>${res.Bt < 1e-12 ? '0' : fmt(res.Bt) + ' T'}</b>`;
+      read.classList.toggle('is-ok', res.Bt < 1e-12);
+    }
+    inp.addEventListener('input', () => { th = +inp.value; draw(); });
+    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; thick = b.dataset.t === '1'; draw(); });
     draw();
   }
 

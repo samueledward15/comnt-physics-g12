@@ -18,3 +18,6 @@
   .cl-lab .fk-map > svg.fk-graph { grid-row: span 2; }
   .cl-lab .fk-map > :not(svg) { grid-column: 2; }
 }
+.fk-pole { font-size: 20px; font-weight: 800; }
+.ek-board svg.fk-faces { max-height: 12vh; margin-top: 2px; }
+@media (min-width: 900px) { .fk-coil > svg:first-of-type { max-height: 29vh; } .fk-coil svg.fk-faces { max-height: 9vh; } }

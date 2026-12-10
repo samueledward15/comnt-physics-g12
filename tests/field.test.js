@@ -49,6 +49,34 @@ near(Bm([W(-0.04, 0, 6), W(0, 0.02, -3), W(0, -0.02, -3)], [0, 0]), 3e-5, 1e-9, 
 // p107 essay: I1 at d, I2 at 2d, x between, same direction → I1/I2 = 1/2
 near(Bm([W(0, 0, 1), W(3, 0, 2)], [1, 0]), 0, 1e-9, 'p107 essay I1/I2 = 1/2');
 
+// ---- Lesson 2-2a · circular coil ----
+near(F.loopRZ(0.11, 20 * 1.4, 0, 0)[1], 1.6e-4, 1e-3, 'engine loop field at the centre = μNI/2r (p111)');
+near(F.loopRZ(0.1, 1, 0, 0.1)[1], F.MU0 * 0.01 / (2 * Math.pow(0.02, 1.5)), 1e-9, 'loop on-axis field μIr²/2(r²+z²)^1.5');
+{ // ψ is a stream function: B_z = (1/ρ) ∂ψ/∂ρ
+  const a = .05, rho = .03, z = .02, h = 1e-6, dz = (F.loopPsi(a, 1, rho + h, z) - F.loopPsi(a, 1, rho - h, z)) / (2 * h) / rho;
+  near(dz, F.loopRZ(a, 1, rho, z)[1], 1e-5, 'ψ derivative matches B_z off-axis'); }
+near(F.loopB(1, 1, 0.04 * 4) / F.loopB(1, 4, 0.04), 1 / 16, 1e-9, 'p111 ex2 semicircles: same V, r₁ = 4r → B₂ = 16B');
+near(F.loopB(F.arcTurns(270), 40, 0.02), 9.43e-4, 1e-3, 'p112 arc 270° → 9.43 × 10⁻⁴ T');
+near(F.ring(8, 0.04, 90, 1, 1).Bt, 0, 1e-9, 'p113 ex1 uniform ring fed at two points → 0');
+near(F.ring(8, 0.04, 270, 3, 1).Bt, 3.14e-5, 2e-3, 'p113 ex2 wires x (3A) and y → 3.14 × 10⁻⁵ T');
+near(F.loopB(6, 1, 1) / F.loopB(3, 1, 2), 4, 1e-9, 'p114 rewinding 3 → 6 turns: B × 4 (1.2 → 4.8 × 10⁻⁴ T)');
+{ const Bc = F.loopB(3, 1, 0.05), I = Bc / F.wireB(1, 0.15); near(I, 28.27, 2e-3, 'p115 (a) wire current for zero field at the centre (book 28.29 A)');
+  const s = [{ type: 'loop', at: [0, 0], r: .05, N: 3, I: -1 }, { type: 'line', a: [1, .15], b: [-1, .15], I }];
+  near(F.mag(F.B(s, [0, 0])), 0, 1e-9, 'p115 (a) the map engine agrees: B = 0 at the centre');
+  near(Bc + F.wireB(I, 0.15), 7.54e-5, 2e-3, 'p115 (b) reversed → 7.54 × 10⁻⁵ T'); }
+near(Math.PI * 0.21, 0.66, 1e-2, 'p116 tangent wire: I_wire = π N I_coil → 0.66 A');
+near(F.loopB(1, 3, .05) + F.wireB(5, .05), 5.77e-5, 2e-3, 'p117 tangent (a) 5.77 × 10⁻⁵ T');
+near(F.loopB(1, 3, .05) - F.wireB(5, .05), 1.77e-5, 3e-3, 'p117 tangent (b) 1.77 × 10⁻⁵ T');
+{ const s = [{ type: 'loop', at: [0, .05], r: .05, I: 2 }, { type: 'line', a: [1, 0], b: [-1, 0], I: 2 }];
+  near(F.mag(F.B(s, [0, .05])), 1.71e-5, 2e-3, 'p117 ex3 wound ring + wire → 1.71 × 10⁻⁵ T'); }
+{ const s = [{ type: 'loop', at: [0, 0], r: .2, I: 5 }, { type: 'wire', at: [.2, 0], I: 20 }];
+  near(F.mag(F.B(s, [0, 0])), 2.54e-5, 2e-3, 'p118 wire ⟂ the coil, touching it → 2.54 × 10⁻⁵ T'); }
+{ const B1 = F.loopB(300, 10, .4), B2 = F.loopB(400, 6, .3); near(B1 + B2, 9.74e-3, 2e-3, 'p119 (a) concentric, same direction');
+  near(Math.hypot(B1, B2), 6.89e-3, 2e-3, 'p119 (b) planes ⟂ → √(B₁² + B₂²)'); }
+{ const N = 0.5 / (2 * (22 / 7) * (7 / 22) * 1e-2), I = 1.98e-2 * 2 * (7 / 22) * 1e-2 / (4 * (22 / 7) * 1e-7 * N); near(I, 4, 5e-3, 'p120 TY1 (π = 22/7, book rounds B) → 4 A'); }
+near(F.loopB(15, 2, .1) + 1e-5, 1.99e-4, 3e-3, 'p120 TY5 clockwise coil + field into the page → 1.99 × 10⁻⁴ T');
+near(F.loopB(F.arcTurns(270), 4, .05 * Math.PI) / F.wireB(1, .2), 12, 1e-9, 'p121 TY6 → 12 A');
+
 // ---- formula helpers used later in the chapter ----
 near(F.loopB(20, 1.4, 0.11), 1.6e-4, 1e-3, 'p111 loop B = μNI/2r');
 near(F.solenoidB(800, 0.7, 0.2), 3.52e-3, 1e-3, 'p123 solenoid B = μNI/L');
