@@ -1,0 +1,296 @@
+    <article class="cl-unit" data-id="l21a" data-num="2-1a" data-title="Magnetic Flux &amp; the Field of a Straight Wire"
+             data-teaser="Why are high-voltage towers built away from homes?">
+
+      <section data-step="hook">
+        <span class="cl-num">2-1a</span>
+        <h1>Magnetic Flux &amp; the Field of a Straight Wire</h1>
+        <div class="cl-mint ar" data-pose="wave">أهلًا! في الفصل اللي فات التيار كان بيمشي وبس. النهارده هنكتشف إن أي تيار بيعمل حواليه <b>مجال مغناطيسي</b>.</div>
+        <div class="cl-question"><b>Lesson question</b>Why should high-voltage power towers be built away from homes?</div>
+        <p class="ar cl-muted" style="margin-top:14px">خلّي السؤال في دماغك. الإجابة في قانون واحد هنوصله النهارده: <span class="en">B = μI / 2πd</span>.</p>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Describe magnetic flux lines and define the <b>magnetic flux density B</b>.</li>
+          <li>Calculate the <b>magnetic flux</b> <span class="cl-math">φ<sub>m</sub> = BA cos θ</span> and tell when it is maximum or zero.</li>
+          <li>Describe <b>Oersted's experiment</b> and find the field direction with <b>Ampere's right hand rule</b>.</li>
+          <li>Calculate <span class="cl-math">B = μI / 2πd</span> near a long straight wire, alone or with an external field.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A compass rests under a copper wire that runs parallel to its needle. We switch the current <b>ON</b>. What happens?</p>
+          <div class="cl-opts">
+            <button class="cl-opt">Nothing. Copper is not a magnetic material.</button>
+            <button class="cl-opt" data-right>The needle turns, and it returns when the current is switched off.</button>
+            <button class="cl-opt">The needle turns and stays turned after the current is switched off.</button>
+          </div>
+          <div class="cl-why ar">النحاس فعلًا مش مغناطيسي، لكن <b>التيار نفسه</b> بيعمل مجال مغناطيسي حوالين السلك، فالإبرة بتلف. ولما التيار يقف، المجال يختفي والإبرة ترجع مكانها. ده بالظبط اللي لاحظه أورستد.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Magnets & flux lines">
+        <h2>Magnets and magnetic flux lines</h2>
+        <div class="ek-board" aria-hidden="true">
+          <svg viewBox="0 0 420 210">
+            <g fill="none" stroke="rgba(201,230,255,.62)" stroke-width="2">
+              <path d="M150 95 C120 62 300 62 270 95"/><path d="M150 90 C95 28 325 28 270 90"/><path d="M150 86 C70 -6 350 -6 270 86"/>
+              <path d="M150 115 C120 148 300 148 270 115"/><path d="M150 120 C95 182 325 182 270 120"/><path d="M150 124 C70 216 350 216 270 124"/>
+              <path d="M150 105 L20 105"/><path d="M270 105 L400 105"/>
+            </g>
+            <g fill="none" stroke="#C9E6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M206 66 l8 -4 l-8 -4"/><path d="M206 40 l8 -4 l-8 -4"/><path d="M206 145 l8 4 l-8 4"/><path d="M206 171 l8 4 l-8 4"/><path d="M70 101 l-8 4 l8 4"/><path d="M352 101 l-8 4 l8 4"/>
+            </g>
+            <rect x="150" y="89" width="60" height="32" rx="4" fill="#D82B35"/><rect x="210" y="89" width="60" height="32" rx="4" fill="#C9E6FF"/>
+            <text x="180" y="111" fill="#fff" font-family="DM Sans" font-weight="800" font-size="18" text-anchor="middle">N</text>
+            <text x="240" y="111" fill="#013869" font-family="DM Sans" font-weight="800" font-size="18" text-anchor="middle">S</text>
+          </svg>
+        </div>
+        <ul class="cl-summary ar">
+          <li>بتعمل <b>مسارات مقفولة</b>: برّه المغناطيس من <span class="en">N</span> لـ <span class="en">S</span>، وجوّاه من <span class="en">S</span> لـ <span class="en">N</span>.</li>
+          <li><b>ما بتتقاطعش</b> أبدًا، و<b>بتزحم</b> عند الأقطاب، يعني المجال هناك أقوى.</li>
+          <li>اتجاه المجال عند أي نقطة = <b>المماس</b> لخط الفيض عندها.</li>
+        </ul>
+      </section>
+
+      <section data-step="concept" data-title="Flux density B & flux φ">
+        <h2>Flux density B and magnetic flux φ<sub>m</sub></h2>
+        <div data-fk="flux" data-b="0.05" data-a="0.3"></div>
+        <div class="cl-formula">φ<sub>m</sub> = B A cos θ<small>θ = angle between B and the <b>normal</b> to the area · φ in weber (Wb) · B in tesla (T = Wb/m²)</small></div>
+        <p class="ar"><span class="cl-term" data-say="magnetic flux density">B</span> = عدد خطوط الفيض اللي بتعدّي <b>عموديًا</b> على وحدة المساحات. الفيض <b>أكبر حاجة</b> لما الملف يبقى عمودي على المجال (<span class="en">θ = 0</span>)، و<b>صفر</b> لما يبقى موازي ليه.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: flux at three angles">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 91</span></h2>
+        <p>A coil of area <b>0.3 m²</b> is in a uniform field of <b>0.05 T</b>. Find the flux through it when it is (a) perpendicular to the flux, (b) parallel to the flux, (c) making <b>30°</b> with the flux.</p>
+        <div data-fk="flux" data-b="0.05" data-a="0.3" data-theta="60"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">θ = 0 → φ = BA = 0.05 × 0.3 = <span class="cl-answer">0.015 Wb</span> <span class="ar">(أكبر قيمة)</span></li>
+          <li data-label="(b)">θ = 90° → φ = BA cos 90° = <span class="cl-answer">0</span></li>
+          <li data-label="(c) Idea"><span class="ar">30° مع <b>الفيض</b> نفسه، يعني الزاوية مع <b>العمودي</b> θ = 90 − 30 = 60°</span></li>
+          <li data-label="(c)">φ = 0.05 × 0.3 × cos 60° = <span class="cl-answer">7.5 × 10⁻³ Wb</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: turning a coil">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 92</span></h2>
+        <p>A coil of area <b>2 m²</b> is in a field of <b>0.05 T</b>. Find the flux when the coil turns by <b>30°</b> (a) from the position perpendicular to the field, (b) from the position parallel to the field.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a) Idea"><span class="ar">بدأ <b>عمودي</b> (θ = 0)، ولف 30°، يبقى θ = 30°</span></li>
+          <li data-label="(a)">φ = BA cos 30° = 0.05 × 2 × 0.866 = <span class="cl-answer">0.087 Wb</span></li>
+          <li data-label="(b) Idea"><span class="ar">بدأ <b>موازي</b> (θ = 90°)، ولف 30°، يبقى θ = 90 − 30 = 60°</span></li>
+          <li data-label="(b)">φ = BA cos (90 − 30) = 0.05 × 2 × 0.5 = <span class="cl-answer">0.05 Wb</span></li>
+        </ol>
+        <div class="cl-check"><b>Rule:</b> turned by θ from the perpendicular → φ = BA cos θ · turned by θ from the parallel → φ = BA cos (90 − θ) = BA sin θ</div>
+      </section>
+
+      <section data-step="concept" data-title="A coil crossing a field">
+        <h2>A coil crossing a field region</h2>
+        <div data-fk="fluxmove"></div>
+        <p class="ar">وهو داخل الفيض <b>بيزيد</b>، وهو جوّه خالص <b>ثابت</b>، وهو خارج <b>بيقل</b>. المربع المساحة اللي بتدخل منه ثابتة كل ثانية، فالخط مستقيم. لكن الدايرة المساحة دي بتتغير، فالخط <b>منحني</b>.</p>
+      </section>
+
+      <section data-step="try" data-title="Try this: flux">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 94–95</span></h2>
+        <p><b>1)</b> Coil M has double the area of coil P. P is perpendicular to the field and M makes <b>60°</b> with the field direction. φ<sub>M</sub> / φ<sub>P</sub> = (a) 0.5 (b) 0.866 (c) 1.732 (d) 2</p>
+        <details class="cl-reveal"><summary>Show the answer</summary>
+          <p>M: 60° with the field → θ = 30° from the normal → φ<sub>M</sub> = B(2A) cos 30°. P: φ<sub>P</sub> = BA. Ratio = 2 × 0.866 = <b>1.732</b> → (c).</p>
+        </details>
+        <p style="margin-top:12px"><b>2)</b> Coils of different areas are put one at a time at <b>60°</b> to a uniform field. On the φ<sub>m</sub>–A graph, A = 0.2 m² gives φ<sub>m</sub> = 5 × 10⁻⁴ Wb. B = (a) 2.5 × 10⁻³ T (b) 2.75 × 10⁻³ T (c) 2.89 × 10⁻³ T (d) 5 × 10⁻³ T</p>
+        <details class="cl-reveal"><summary>Show the answer</summary>
+          <p>slope = φ / A = 5 × 10⁻⁴ / 0.2 = 2.5 × 10⁻³ = B cos 30° → B = <b>2.89 × 10⁻³ T</b> → (c). <span class="ar">(الفخ: (a) هي الميل نفسه، مش B)</span></p>
+        </details>
+      </section>
+
+      <section data-step="explore" data-title="Oersted's experiment">
+        <h2>Explore · Oersted's experiment</h2>
+        <div data-fk="oersted"></div>
+        <p class="ar">شغّل التيار: الإبرة بتلف. اعكس التيار: بتلف الناحية التانية. وحط البوصلة <b>فوق</b> السلك بدل تحته: برضه بتلف عكس. يبقى التيار بيعمل مجال مغناطيسي ليه اتجاه.</p>
+      </section>
+
+      <section data-step="concept" data-title="The field of a straight wire">
+        <h2>The field of a long straight wire</h2>
+        <div data-fk="map" data-m="wire1"></div>
+        <p class="ar">خطوط الفيض <b>دواير متحدة المركز</b> حوالين السلك، وبتزحم قريب منه. لو زوّدت التيار، الخطوط بتزيد. يعني <span class="en">B ∝ I</span> و<span class="en">B ∝ 1/d</span>.</p>
+      </section>
+
+      <section data-step="concept" data-title="B = μI / 2πd">
+        <h2>Calculating B near a straight wire</h2>
+        <div class="cl-formula">B = μ I / 2π d<small>d = perpendicular distance from the wire's axis · in air μ = 4π × 10⁻⁷ Wb/A·m → B = 2 × 10⁻⁷ I / d</small></div>
+        <div class="cl-check"><b>Magnetic permeability μ:</b> the ability of the medium to allow the magnetic flux to pass through it. Unit: Wb/A·m.</div>
+        <div class="cl-table"><table>
+          <tr><th>B depends on</th><th>how</th><th>graph</th></tr>
+          <tr><td>current I</td><td>B ∝ I</td><td>B–I: straight line, slope = μ / 2πd</td></tr>
+          <tr><td>distance d</td><td>B ∝ 1/d</td><td>B–(1/d): straight line, slope = μI / 2π</td></tr>
+          <tr><td>medium μ</td><td>B ∝ μ</td><td>constant for one medium</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="concept" data-title="Right hand rule & ⊙ ⊗">
+        <h2>Ampere's right hand rule</h2>
+        <div data-fk="map" data-m="wire1"></div>
+        <p class="ar">امسك السلك بإيدك <b>اليمين</b>، والصباع الكبير ناحية التيار: باقي صوابعك بتلف في اتجاه خطوط الفيض. دوس على السلك عشان تعكس التيار، وشوف الأسهم بتتقلب.</p>
+        <div class="ek-vs">
+          <div class="is-cur"><b>⊙ current out of the page</b><span class="ar">خطوط الفيض <b>عكس</b> عقارب الساعة</span></div>
+          <div class="is-ele"><b>⊗ current into the page</b><span class="ar">خطوط الفيض <b>مع</b> عقارب الساعة</span></div>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="Example: B at 10 cm">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 98</span></h2>
+        <p>Find B at a point in air <b>10 cm</b> from the axis of a long straight wire carrying <b>10 A</b>. (a) 10⁻⁵ T (b) 2 × 10⁻⁵ T (c) 3 × 10⁻⁵ T (d) 4 × 10⁻⁵ T</p>
+        <div data-fk="map" data-m="ex98"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given" data-hl="w1,P">I = 10 A · d = 10 cm = <b>0.1 m</b></li>
+          <li data-label="Law">B = μI / 2πd</li>
+          <li data-label="Substitute">B = 4π × 10⁻⁷ × 10 / (2π × 0.1)</li>
+          <li data-label="Answer" data-hl="P">B = <span class="cl-answer">2 × 10⁻⁵ T</span> → (b)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: perpendicular distance">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 98</span></h2>
+        <p>A long wire carrying <b>4 A</b> makes <b>30°</b> with a line. Point a lies on that line, <b>5 cm</b> from where the wire crosses it. Find B at a.</p>
+        <div data-fk="map" data-m="ex98b"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Idea" data-hl="a,d"><span class="ar">d هي المسافة <b>العمودية</b> على السلك، مش الـ 5 cm</span></li>
+          <li data-label="d">d = 5 sin 30° = <b>2.5 cm</b></li>
+          <li data-label="Substitute">B = 4π × 10⁻⁷ × 4 / (2π × 2.5 × 10⁻²)</li>
+          <li data-label="Answer" data-hl="a">B = <span class="cl-answer">3.2 × 10⁻⁵ T</span> → (c)</li>
+        </ol>
+      </section>
+
+      <section data-step="explore" data-title="A compass in two fields">
+        <h2>Explore · a wire in Earth's field</h2>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Compass in two fields</div>
+          <div data-fk="map" data-m="earthWire"></div>
+        </div>
+        <p class="ar">الإبرة بتشاور على <b>محصلة</b> المجالين. في ناحية المجالين بيتجمعوا، وفي الناحية التانية بيطرحوا. ولو اتساووا، الإبرة <b>تبطل تتأثر</b>.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: wire + external field">
+        <h2>Worked example · 5 <span class="cl-muted" style="font-size:.6em">p. 99</span></h2>
+        <p>A long wire carrying I lies in a uniform field <b>B</b> directed out of the page. The total field at a (distance d) is <b>2B</b>. Find the total field at b (distance 2d, on the other side).</p>
+        <div data-fk="map" data-m="wireExt"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="At a" data-hl="a">B<sub>wire</sub> ⊙ <span class="ar">زي B<sub>ext</sub>، فبيتجمعوا</span>: 2B = B<sub>wire</sub> + B → B<sub>wire</sub> = B</li>
+          <li data-label="At b" data-hl="b">d → 2d <span class="ar">يبقى</span> B<sub>wire</sub> = B/2, <span class="ar">واتجاهه</span> ⊗ <span class="ar">(الناحية التانية)</span></li>
+          <li data-label="Total">B<sub>t</sub> = B<sub>ext</sub> − B<sub>wire</sub> = B − B/2</li>
+          <li data-label="Answer" data-hl="b">B<sub>t</sub> = <span class="cl-answer">B / 2</span> → (b)</li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: straight wire">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 100</span></h2>
+        <p><b>1)</b> Point x is at distance d from a long wire and point y at 3d on the other side. B<sub>x</sub> / B<sub>y</sub> = (a) 1/2 (b) 3/1 (c) 2/1 (d) 1/3</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>B ∝ 1/d → B<sub>x</sub> / B<sub>y</sub> = 3d / d = <b>3</b> → (b).</p></details>
+        <p style="margin-top:12px"><b>2)</b> A long wire with current <b>downwards</b> is in a uniform field <b>2 × 10⁻⁵ T into the page</b>. The total field at a (2 cm left) is 6 × 10⁻⁵ T. The total field at b (4 cm right) is: (a) 0 (b) 2 × 10⁻⁵ T (c) 4 × 10⁻⁵ T (d) 8 × 10⁻⁵ T</p>
+        <details class="cl-reveal"><summary>Show the answer</summary>
+          <div data-fk="map" data-m="ty100"></div>
+          <p>Current down → at a (left) the wire's field is ⊗, same as B<sub>ext</sub>: 6 = B<sub>wire</sub> + 2 → B<sub>wire</sub> = 4 × 10⁻⁵ T. At b: double the distance → 2 × 10⁻⁵ T but ⊙, opposite to B<sub>ext</sub> → B<sub>t</sub> = 2 − 2 = <b>0</b> → (a).</p>
+        </details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🗼</div>
+        <h2>Physics IRL · power lines</h2>
+        <p class="ar">كابل ضغط عالي ممكن يشيل حوالي <span class="en">1000 A</span>. على بعد <span class="en">20 m</span>: <span class="en">B = 2 × 10⁻⁷ × 1000 / 20 = 10⁻⁵ T</span>، يعني حوالي تلت مجال الأرض. ولو قرّبت لـ <span class="en">2 m</span> بيبقى 10 أضعاف. عشان <span class="en">B ∝ 1/d</span>، البُعد هو أسهل حماية.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">بيتحكي إن أورستد لاحظ البوصلة بتتحرك وهو بيعمل تجربة قدام طلبته. ملاحظة صغيرة جدًا، لكنها كانت أول خيط ربط الكهربا بالمغناطيسية، ومنها وصلنا للموتور والمولّد وكل الأجهزة اللي حوالينا.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="4N_nTbKaw5Y" data-start="103" data-title="شرفشتاين · قوة التيار الخفية"></div><figcaption class="ar">عربي · من تجربة أورستد لاتجاه المجال وقانون أمبير</figcaption></figure>
+          <figure><div class="cl-video" data-yt="s94suB5uLWw" data-title="Crash Course Physics · Magnetism"></div><figcaption class="ar">إنجليزي · مقدمة سريعة عن المغناطيس والمجال (10 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · which angle?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الملف عامل <span class="en">30°</span> مع المجال، يبقى <span class="en">φ = BA cos 30°</span>»</div>
+          <div class="ar"><b>✓ الصح</b>θ في القانون هي الزاوية بين المجال و<strong>العمودي على الملف</strong>. لو الزاوية مع <strong>مستوى الملف</strong> أو مع المجال نفسه 30°، يبقى <span class="en">θ = 60°</span> و<span class="en">φ = BA sin 30°</span>.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: electrons">
+        <h2>Exam trap! · electrons given</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«مكتوب اتجاه حركة <strong>الإلكترونات</strong>، فهطبّق قاعدة اليد اليمنى عليه على طول»</div>
+          <div class="ar"><b>✓ الصح</b>القاعدة بتشتغل على <strong>التيار الاصطلاحي</strong>، وده <strong>عكس</strong> حركة الإلكترونات. اعكس الاتجاه الأول، وبعدين طبّق القاعدة. ونفس الحكاية مع <span class="en">⊙</span>: ده اتجاه <strong>التيار</strong> طالع من الورقة، مش اتجاه المجال.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>Why are high-voltage towers built away from homes?</b><span class="ar" style="display:block">التيارات الكبيرة في الكابلات بتعمل مجال مغناطيسي حواليها، ومجاله <span class="en">B = μI / 2πd</span> بيقل كل ما نبعد. يعني البُعد عن البيوت بيقلل المجال اللي الناس بتتعرضله.</span></div>
+        <ul class="cl-summary">
+          <li>Flux lines: closed paths, never cross, crowded = strong · B in T = Wb/m²</li>
+          <li>φ<sub>m</sub> = BA cos θ (θ from the <b>normal</b>) · max when ⟂ to B · zero when ∥ to B</li>
+          <li>Straight wire: circular lines · B = μI / 2πd · in air B = 2 × 10⁻⁷ I / d</li>
+          <li>Ampere's right hand rule · ⊙ out of the page, ⊗ into the page</li>
+          <li>Two fields at a point: same direction → add, opposite → subtract</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A long vertical wire carries a current upwards. Earth's horizontal field is <b>3 × 10⁻⁵ T</b> towards the north. A compass placed <b>5 cm</b> from the wire is not affected at all. (a) On which side of the wire is it? (b) Find the current.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) From above, the current is ⊙ → its lines go anticlockwise. The wire's field points <b>south</b> (against Earth's) on the <b>west</b> side of the wire, so the compass is <b>west</b> of it.</p>
+          <p>(b) B<sub>wire</sub> = B<sub>Earth</sub> → 2 × 10⁻⁷ I / 0.05 = 3 × 10⁻⁵ → I = <b>7.5 A</b></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q" data-hint="When is φ zero?">
+            <p>A coil is placed so that its plane is parallel to a uniform magnetic field. The flux through it is:</p>
+            <div class="cl-opts"><button class="cl-opt">maximum</button><button class="cl-opt" data-right>zero</button><button class="cl-opt">BA / 2</button><button class="cl-opt">it depends on B only</button></div>
+            <div class="cl-why ar">مستوى الملف موازي للمجال يعني العمودي عليه عامل 90° مع المجال ← φ = BA cos 90° = 0. ولا خط فيض بيعدّي جوّاه.</div>
+          </div>
+          <div class="cl-q" data-hint="θ is measured from the normal.">
+            <p>A coil of area 0.4 m² makes 30° with a 0.5 T field. The flux through it is:</p>
+            <div class="cl-opts"><button class="cl-opt">0.17 Wb</button><button class="cl-opt" data-right>0.1 Wb</button><button class="cl-opt">0.2 Wb</button><button class="cl-opt">0.35 Wb</button></div>
+            <div class="cl-why ar">30° مع المجال ← θ = 60° من العمودي ← φ = 0.5 × 0.4 × cos 60° = 0.1 Wb.</div>
+          </div>
+          <div class="cl-q">
+            <p>The unit tesla (T) is equivalent to:</p>
+            <div class="cl-opts"><button class="cl-opt">Wb·m²</button><button class="cl-opt">Wb/A·m</button><button class="cl-opt" data-right>Wb/m²</button><button class="cl-opt">A/m</button></div>
+            <div class="cl-why ar">B = φ / A ← الوحدة Wb/m². أما Wb/A·m فهي وحدة الـ μ.</div>
+          </div>
+          <div class="cl-q" data-hint="B = 2 × 10⁻⁷ I / d in air.">
+            <p>The field 4 cm from a long straight wire in air is 5 × 10⁻⁵ T. The current in the wire is:</p>
+            <div class="cl-opts"><button class="cl-opt">5 A</button><button class="cl-opt" data-right>10 A</button><button class="cl-opt">20 A</button><button class="cl-opt">2.5 A</button></div>
+            <div class="cl-why ar">I = B d / (2 × 10⁻⁷) = 5 × 10⁻⁵ × 0.04 / (2 × 10⁻⁷) = 10 A.</div>
+          </div>
+          <div class="cl-q">
+            <p>The distance from a long wire is doubled and the current is doubled. The field becomes:</p>
+            <div class="cl-opts"><button class="cl-opt">double</button><button class="cl-opt">half</button><button class="cl-opt" data-right>the same</button><button class="cl-opt">four times</button></div>
+            <div class="cl-why ar">B ∝ I / d ← (2I) / (2d) = نفس القيمة.</div>
+          </div>
+          <div class="cl-q">
+            <p>A wire carries a current out of the page (⊙). Seen from above, its flux lines go:</p>
+            <div class="cl-opts"><button class="cl-opt">clockwise</button><button class="cl-opt" data-right>anticlockwise</button><button class="cl-opt">radially outwards</button></div>
+            <div class="cl-why ar">صباعك الكبير طالع ليك من الورقة ← باقي الصوابع بتلف عكس عقارب الساعة.</div>
+          </div>
+          <div class="cl-q" data-hint="Electrons move opposite to the conventional current.">
+            <p>Electrons in a long wire move into the page. The flux lines around it, seen from above, go:</p>
+            <div class="cl-opts"><button class="cl-opt">clockwise</button><button class="cl-opt" data-right>anticlockwise</button><button class="cl-opt">there is no field</button></div>
+            <div class="cl-why ar">الإلكترونات داخلة ← التيار الاصطلاحي <b>طالع</b> (⊙) ← عكس عقارب الساعة.</div>
+          </div>
+        </div>
+      </section>
+    </article>

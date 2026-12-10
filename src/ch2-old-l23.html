@@ -1,0 +1,303 @@
+    <article class="cl-unit" data-id="l23" data-num="2-3" data-title="Magnetic Force & Torque"
+             data-teaser="What actually makes an electric motor spin?">
+
+      <section data-step="hook">
+        <span class="cl-num">2-3</span>
+        <h1>The Magnetic Force & the Torque</h1>
+        <div class="cl-mint ar" data-pose="wow">لحد دلوقتي التيار كان بيعمل مجال. النهارده المجال هيزقّ التيار!</div>
+        <div class="cl-question"><b>Lesson question</b>What actually makes the coil inside an electric motor (or a fan) keep turning?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Find the direction of the magnetic force using <b>Fleming's left hand rule</b>.</li>
+          <li>Calculate <span class="cl-math">F = BIL sin θ</span> and define the tesla from it.</li>
+          <li>Calculate the mutual force between two parallel wires and tell whether it attracts or repels.</li>
+          <li>Calculate the torque <span class="cl-math">τ = BIAN sin θ</span> and the magnetic dipole moment <span class="cl-math">|m<sub>d</sub>| = IAN</span>.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>Two long parallel wires carry currents in the <b>same direction</b>. The wires will:</p>
+          <div class="cl-opts">
+            <button class="cl-opt" data-right>attract each other</button>
+            <button class="cl-opt">repel each other</button>
+            <button class="cl-opt">not affect each other</button>
+          </div>
+          <div class="cl-why ar">عكس اللي ممكن تتوقعه من «المتشابه بيتنافر»: التيارات اللي في <b>نفس الاتجاه بتتجاذب</b>، والتيارات العكس <b>بتتنافر</b>. والسبب إن المجال المحصّل برّه السلكين أكبر من اللي بينهم، فكل سلك بيتزقّ ناحية المنطقة اللي فيضها أقل، يعني ناحية التاني.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Force on a wire">
+        <h2>Force on a current-carrying wire</h2>
+        <div class="ar">
+          <p>لو سلك فيه تيار اتحط عمودي على مجال منتظم، بيتأثر بـ <b>قوة</b> عمودية على التيار وعلى المجال. والسبب إن مجال السلك بيتجمع مع المجال الخارجي في ناحية ويطرح منه في الناحية التانية، فالسلك بيتزق من المنطقة اللي فيضها <b>أكبر</b> للمنطقة اللي فيضها <b>أقل</b>.</p>
+          <h3>✋ Fleming's left hand rule</h3>
+          <p>افرد إيدك <b>الشمال</b>: <b>السبابة = اتجاه الفيض (B)</b>، و<b>الوسطى = اتجاه التيار (I)</b>، والثلاثة متعامدين، يبقى <b>الإبهام = اتجاه القوة والحركة</b>.</p>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="F = BIL sin θ & the tesla">
+        <h2>F = BIL sin θ and the tesla</h2>
+        <div class="cl-formula">F = B I L sin θ<small class="ar">θ = الزاوية بين <b>السلك</b> والمجال · F ∝ B · F ∝ I · F ∝ L</small></div>
+        <div class="cl-grid2">
+          <div class="ar"><b>السلك موازي للمجال</b> (θ = 0): F = 0.</div>
+          <div class="ar"><b>السلك عمودي على المجال</b> (θ = 90°): F = BIL، أكبر قيمة.</div>
+        </div>
+        <div class="cl-check"><b>Tesla:</b> the magnetic flux density that exerts a force of 1 N on a wire 1 m long carrying 1 A perpendicular to the field. 1 T = 1 N/A·m.</div>
+        <p class="ar cl-muted">ملحوظة: سلك ماشي على <b>محور</b> ملف لولبي أو ملف دائري مبيتأثرش بقوة، لأنه موازي للخطوط هناك (θ = 0).</p>
+      </section>
+
+      <section data-step="example" data-title="Example: F at different angles">
+        <h2>Worked example · force at different angles</h2>
+        <p>A wire 20 cm long carries 3 A in a field of 2 × 10⁻² T. Find the force when the wire is (a) parallel, (b) perpendicular, (c) at 30° to the field.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given">L = 0.2 m, I = 3 A, B = 2 × 10⁻² T · F = BIL sin θ</li>
+          <li data-label="(a)">θ = 0 ⟹ <span class="cl-answer">F = 0</span></li>
+          <li data-label="(b)">θ = 90° ⟹ F = 2 × 10⁻² × 3 × 0.2 = <span class="cl-answer">1.2 × 10⁻² N</span></li>
+          <li data-label="(c)">θ = 30° ⟹ F = 1.2 × 10⁻² × sin 30 = <span class="cl-answer">6 × 10⁻³ N</span></li>
+        </ol>
+      </section>
+
+      <section data-step="explore" data-title="Force & Torque Lab">
+        <h2>Explore · Force & Torque Lab</h2>
+        <p class="ar">في الأول لِف السلك وشوف القوة بتتغير إزاي مع sin θ. وفي التاني سيب الملف حر وشوف العزم بيلفّه لحد ما مستواه يبقى عمودي على المجال.</p>
+        <div class="cl-lab" id="force-lab">
+          <div class="cl-lab__head">Force & Torque Lab</div>
+          <div class="cl-tabs" role="group" aria-label="Lab mode">
+            <button type="button" data-tab="wire" aria-pressed="true">Wire in a field</button>
+            <button type="button" data-tab="coil" aria-pressed="false">Coil torque</button>
+          </div>
+          <div data-pane="wire">
+            <svg id="fl-svg1" viewBox="0 0 320 210" role="img" aria-label="A wire at an angle to a uniform field"></svg>
+            <div class="cl-controls">
+              <label>Angle θ = <b id="fl-tv">90</b>° <input id="fl-t" type="range" min="0" max="90" value="90"></label>
+              <label>Current I = <b id="fl-iv">3</b> A <input id="fl-i" type="range" min="1" max="10" value="3"></label>
+              <label>B = <b id="fl-bv">0.02</b> T <input id="fl-b" type="range" min="1" max="20" value="2"></label>
+            </div>
+            <div class="cl-readout" id="fl-out1"></div>
+          </div>
+          <div data-pane="coil" hidden>
+            <svg id="fl-svg2" viewBox="0 0 320 220" role="img" aria-label="A rectangular coil seen edge-on, turning in a field"></svg>
+            <div class="cl-controls">
+              <label>Angle between normal & B = <b id="ft-tv">90</b>° <input id="ft-t" type="range" min="0" max="180" value="90"></label>
+              <label>Turns N = <b id="ft-nv">100</b> <input id="ft-n" type="range" min="10" max="200" step="10" value="100"></label>
+            </div>
+            <button type="button" class="cl-btn cl-btn--ghost cl-toggle" id="ft-play">Release the coil ▶</button>
+            <div class="cl-readout" id="fl-out2"></div>
+            <p class="ar cl-muted" style="font-size:14px;margin-top:8px">الملف شايفينه من فوق: الخط الأصفر هو مستواه، والسهم المتقطع هو العمودي عليه (اتجاه m<sub>d</sub>). B = 0.5 T، I = 1.2 A، A = 50 cm².</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Two parallel wires">
+        <h2>Force between parallel wires</h2>
+        <div class="ar"><p>كل سلك واقف جوّه مجال التاني. فالسلك التاني بيتأثر بقوة <span class="cl-math">F = B₁ I₂ L</span>، و<span class="cl-math">B₁ = μI₁/2πd</span>:</p></div>
+        <div class="cl-formula">F = μ I₁ I₂ L / 2π d<small class="ar">نفس القوة على السلكين (فعل ورد فعل) · F/L ∝ I₁I₂ · F/L ∝ 1/d</small></div>
+        <div class="cl-grid2">
+          <div class="cl-check"><b>Same direction → attraction.</b> <span class="ar">المحصّل برّه أكبر، فالسلكين بيتزقّوا لجوّه.</span></div>
+          <div class="cl-warn"><b>Opposite directions → repulsion.</b> <span class="ar">المحصّل بينهم أكبر، فالسلكين بيتزقّوا لبرّه.</span></div>
+        </div>
+        <div class="ar">
+          <h3>⚖️ سلك متعلّق في الهوا</h3>
+          <p>عشان سلك يفضل متزن أفقي في مجال، لازم القوة المغناطيسية لفوق تساوي وزنه: <span class="cl-math">BIL = mg = ρALg</span>. ولو قلبت التيار أو المجال، القوتين بيبقوا لتحت ويتجمعوا.</p>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="Example: the floating wire">
+        <h2>Worked example · keep a wire floating</h2>
+        <p>An aluminium wire of cross-section 0.2 cm² carries 15 A horizontally. What field keeps it hanging with no support? (ρ<sub>Al</sub> = 2700 kg/m³, g = 10 m/s²)</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Condition">Magnetic force up = weight down ⟹ BIL = mg</li>
+          <li data-label="Mass">m = ρ V = ρ A L ⟹ BIL = ρ A L g <span class="ar">— الطول بيروح من الناحيتين!</span></li>
+          <li data-label="Rearrange">B = ρ A g / I = 2700 × 0.2 × 10⁻⁴ × 10 / 15</li>
+          <li data-label="Answer">B = <span class="cl-answer">3.6 × 10⁻² T</span> <span class="ar">واتجاهه بقاعدة فلمنج يخلّي القوة لفوق.</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Torque & dipole moment">
+        <h2>Torque on a coil</h2>
+        <div class="ar">
+          <p>ملف مستطيل فيه تيار، ومستواه <b>موازي</b> للمجال: الضلعين الموازيين للمجال مبيتأثروش بقوة، والضلعين العموديين بيتأثروا بقوتين متساويتين ومتضادتين (<b>ازدواج</b>)، فالملف بيلف حوالين محوره.</p>
+        </div>
+        <div class="cl-formula">τ = B I A N sin θ<small class="ar">θ = الزاوية بين <b>العمودي على الملف</b> والمجال · الوحدة N·m = T·A·m²</small></div>
+        <div class="cl-grid2">
+          <div class="ar"><b>مستوى الملف موازي للمجال</b> (θ = 90°): τ = BIAN، أكبر قيمة.</div>
+          <div class="ar"><b>مستوى الملف عمودي على المجال</b> (θ = 0): τ = 0، والقوى كلها على خط واحد وبتلغي بعض.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Magnetic dipole moment">
+        <h2>Magnetic dipole moment</h2>
+        <div class="cl-check"><b>Magnetic dipole moment:</b> <span class="cl-math">|m<sub>d</sub>| = IAN</span> (A·m² = N·m/T) — a vector perpendicular to the coil's plane (right hand screw rule) and a measure of how strongly the coil turns to align with the field. So <span class="cl-math">τ = B |m<sub>d</sub>| sin θ</span>.</div>
+        <p class="ar">الضلع الموازي لمحور الدوران عليه قوة ثابتة BIL في كل الأوضاع، واللي بيتغير هو المسافة العمودية بين القوتين. وده تطبيقه في <b>أجهزة القياس ذات المؤشر</b> و<b>الموتور الكهربي</b>.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: torque on a coil">
+        <h2>Worked example · torque on a coil</h2>
+        <p>A rectangular coil of area 50 cm², 100 turns, carries 1.2 A in a 5 T field. Find τ when the coil's plane is (a) parallel to the field, (b) perpendicular, (c) at 20° to the field lines.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="BIAN">BIAN = 5 × 1.2 × 50 × 10⁻⁴ × 100 = 3 N·m</li>
+          <li data-label="(a)">Plane ∥ B ⟹ normal ⟂ B, θ = 90° ⟹ <span class="cl-answer">τ = 3 N·m</span> (max)</li>
+          <li data-label="(b)">Plane ⟂ B ⟹ θ = 0 ⟹ <span class="cl-answer">τ = 0</span></li>
+          <li data-label="(c)">Plane at 20° ⟹ normal at 90 − 20 = 70° ⟹ τ = 3 × sin 70 ≈ <span class="cl-answer">2.82 N·m</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try">
+        <h2>Try this!</h2>
+        <p>Two long parallel wires 10 cm apart each carry 10 A in the same direction. Find the force per metre between them and say whether it attracts or repels.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary>
+          <p>F/L = μI₁I₂ / 2πd = 4π × 10⁻⁷ × 10 × 10 / (2π × 0.1) = <b>2 × 10⁻⁴ N/m</b>, <b>attraction</b> <span class="ar">(نفس الاتجاه).</span></p>
+        </details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🌀</div>
+        <h2>Physics IRL · the motor in your fan</h2>
+        <p class="ar">جوّه أي مروحة أو خلّاط فيه ملف بيعدّي فيه تيار وسط مجال مغناطيس. العزم τ = BIAN sin θ بيلفّه، وحتة اسمها المبدّل (commutator) بتعكس التيار كل نص لفة عشان العزم يفضل في نفس الاتجاه والملف ما يقفش. هتشوف ده بالتفصيل في الفصل التالت.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">القوة بين سلكين متوازيين كانت لسنين طويلة هي الأساس اللي بيتعرّف بيه الأمبير: «التيار اللي لو عدّى في سلكين متوازيين بينهم متر واحد، يعمل قوة 2 × 10⁻⁷ N على كل متر». جرّب تعوّض في القانون بـ I = 1 A وd = 1 m وهتطلعلك نفس الرقم بالظبط.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch (1/2)">
+        <h2>Watch &amp; get it · 1</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="CWulQ1ZSE3c" data-title="Jared Owen · How does an electric motor work?"></div><figcaption class="ar">أنيميشن 3D للموتور (9 دقايق) · متدبلج لأكتر من 20 لغة من إعدادات الصوت ⚙️</figcaption></figure>
+          <figure><div class="cl-video" data-yt="evWpDrRAyCc" data-title="Cognito · The motor effect"></div><figcaption class="ar">إنجليزي · قاعدة فلمنج وعزم الملف والمبدّل (5 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch (2/2)">
+        <h2>Watch &amp; get it · 2</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="gNTMSapauGA" data-start="212" data-title="شرفشتاين · فاراداي وأول موتور"></div><figcaption class="ar">عربي · أول موتور لفاراداي وقوة لورنتز واتجاهها (حوالي 9 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="VKNOJVmbmlo" data-start="160" data-title="شرفشتاين · الموتور الكهربي"></div><figcaption class="ar">عربي · الموتور المستمر بيلف إزاي (من الدقيقة 2:40 لحد 5:45)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap!</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>تستخدم نفس الزاوية في القانونين.</div>
+          <div class="ar"><b>✓ الصح</b>في F = BIL sin θ: θ بين <b>السلك</b> والمجال. وفي τ = BIAN sin θ: θ بين <b>العمودي على الملف</b> والمجال. يعني «مستوى الملف موازي للمجال» معناها θ = 90° والعزم أكبر حاجة.</div>
+        </div>
+        <div class="cl-trapbox"><b>Hands:</b> <span class="ar">اليمين (أمبير والبريمة) = اتجاه المجال. الشمال (فلمنج) = اتجاه القوة. ما تخلطش بينهم!</span></div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary & the lesson question</h2>
+        <div class="cl-question"><b>What keeps the motor coil turning?</b><span class="ar" style="display:block">الضلعين العموديين على المجال عليهم قوتين متساويتين ومتضادتين (ازدواج)، وده بيعمل عزم <span class="cl-math">τ = BIAN sin θ</span> بيلف الملف. والمبدّل بيعكس التيار كل نص لفة عشان العزم يفضل في نفس الاتجاه.</span></div>
+      </section>
+
+      <section data-step="summary" data-title="Key formulas">
+        <h2>Key formulas</h2>
+        <ul class="cl-summary">
+          <li>F = BIL sin θ (θ between wire and B) · direction: Fleming's left hand rule</li>
+          <li>1 T = 1 N/A·m</li>
+          <li>Parallel wires: F = μI₁I₂L/2πd · same direction attract, opposite repel</li>
+          <li>τ = BIAN sin θ (θ between normal and B) · max when plane ∥ B, zero when plane ⟂ B</li>
+          <li>|m<sub>d</sub>| = IAN (A·m²) · τ = B|m<sub>d</sub>| sin θ</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge · three parallel wires</h2>
+        <p>Three long parallel wires a, b, c lie in one plane, each carrying 5 A. Wire b is 40 cm from a and 20 cm from c. Find the force per metre on b when the currents in a and c are (a) parallel, (b) anti-parallel to each other.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>At b: B<sub>a</sub> = 2 × 10⁻⁷ × 5 / 0.4 = 2.5 × 10⁻⁶ T · B<sub>c</sub> = 2 × 10⁻⁷ × 5 / 0.2 = 5 × 10⁻⁶ T</p>
+          <p>(a) Opposite at b: B<sub>t</sub> = 2.5 × 10⁻⁶ T ⟹ F/L = B<sub>t</sub> I = <b>1.25 × 10⁻⁵ N/m</b> · (b) Same direction at b: B<sub>t</sub> = 7.5 × 10⁻⁶ T ⟹ F/L = <b>3.75 × 10⁻⁵ N/m</b></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>A wire 0.3 m long carries 4 A at 60° to a uniform field of 0.5 T. The magnetic force on it is about:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">0.3 N</button>
+              <button class="cl-opt" data-right>0.52 N</button>
+              <button class="cl-opt">0.6 N</button>
+              <button class="cl-opt">0.26 N</button>
+            </div>
+            <div class="cl-why ar">F = 0.5 × 4 × 0.3 × sin 60 ≈ 0.52 N.</div>
+          </div>
+          <div class="cl-q">
+            <p>In Fleming's left hand rule, the forefinger points to the direction of:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">the current</button>
+              <button class="cl-opt" data-right>the magnetic flux</button>
+              <button class="cl-opt">the force</button>
+            </div>
+            <div class="cl-why ar">السبابة = الفيض، والوسطى = التيار، والإبهام = القوة والحركة.</div>
+          </div>
+          <div class="cl-q">
+            <p>A current-carrying wire lies along the axis of a current-carrying solenoid. The force on the wire is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">maximum</button>
+              <button class="cl-opt" data-right>zero</button>
+              <button class="cl-opt">half the maximum</button>
+            </div>
+            <div class="cl-why ar">على المحور السلك موازي للخطوط، يعني θ = 0 وsin 0 = 0.</div>
+          </div>
+          <div class="cl-q">
+            <p>Two parallel wires carry currents in opposite directions. If the distance between them is doubled, the force between them:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">doubles, and they attract</button>
+              <button class="cl-opt" data-right>halves, and they repel</button>
+              <button class="cl-opt">halves, and they attract</button>
+              <button class="cl-opt">stays the same</button>
+            </div>
+            <div class="cl-why ar">F ∝ 1/d فبتقل للنص، والتيارات العكس بتتنافر.</div>
+          </div>
+          <div class="cl-q" data-hint="Use F/L = μI₁I₂ / 2πd.">
+            <p>Two long parallel wires 7 cm apart, common length 35 m, each carry 25 A in the same direction. The force between them is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">6.25 × 10⁻² N, repulsive</button>
+              <button class="cl-opt" data-right>6.25 × 10⁻² N, attractive</button>
+              <button class="cl-opt">2.19 × 10⁻³ N, attractive</button>
+              <button class="cl-opt">2.19 × 10⁻³ N, repulsive</button>
+            </div>
+            <div class="cl-why ar">F = 4π × 10⁻⁷ × 25 × 25 × 35 / (2π × 0.07) = 6.25 × 10⁻² N، وتجاذب عشان التيارين في نفس الاتجاه.</div>
+          </div>
+          <div class="cl-q">
+            <p>The torque on a current-carrying coil in a uniform field is zero when:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">the plane of the coil is parallel to the field</button>
+              <button class="cl-opt" data-right>the plane of the coil is perpendicular to the field</button>
+              <button class="cl-opt">the coil plane makes 45° with the field</button>
+            </div>
+            <div class="cl-why ar">لما المستوى عمودي على المجال، العمودي على الملف بيبقى موازي للمجال، يعني θ = 0 وτ = 0.</div>
+          </div>
+          <div class="cl-q">
+            <p>A coil of 50 turns, area 0.01 m², carries 2 A. Its magnetic dipole moment is:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">0.1 A·m²</button>
+              <button class="cl-opt" data-right>1 A·m²</button>
+              <button class="cl-opt">10 A·m²</button>
+              <button class="cl-opt">100 A·m²</button>
+            </div>
+            <div class="cl-why ar">|m<sub>d</sub>| = IAN = 2 × 0.01 × 50 = 1 A·m².</div>
+          </div>
+          <div class="cl-q">
+            <p>The unit N·m/T is equivalent to:</p>
+            <div class="cl-opts">
+              <button class="cl-opt">N/A·m</button>
+              <button class="cl-opt" data-right>A·m²</button>
+              <button class="cl-opt">Wb/m²</button>
+              <button class="cl-opt">T·A·m²</button>
+            </div>
+            <div class="cl-why ar">دي وحدة عزم ثنائي القطب، وبتساوي A·m². أما T·A·m² فدي وحدة العزم نفسه (N·m).</div>
+          </div>
+        </div>
+      </section>
+    </article>

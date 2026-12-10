@@ -1,0 +1,20 @@
+/* Comnt Field Kit — Chapter 2 boards (uses the .ek-* board styles from elec-kit.css) */
+.fk-lab { font: 700 13px/1 "DM Sans", system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #013869; stroke-width: 3px; }
+.fk-lab[text-anchor="start"] { text-anchor: start; }
+.fk-lab--s { font-size: 11.5px; }
+.fk-map svg { touch-action: none; }
+.fk-wire.is-tap, .fk-wire.is-drag, .fk-probe { cursor: pointer; }
+.fk-probe { cursor: grab; }
+.ek-board svg.fk-graph { max-height: 15vh; margin-top: 4px; border-top: 1px solid rgba(201,230,255,.18); }
+.fk-tasks { margin: 8px 6px 2px; padding-inline-start: 22px; font: 600 14px/1.6 "IBM Plex Sans Arabic", sans-serif; direction: rtl; color: #C9E6FF; }
+.fk-tasks li.is-done { color: #7FE0A8; }
+.fk-tasks li.is-done::after { content: " ✓"; }
+@media (min-width: 900px) { .ek-board svg.fk-graph { max-height: 13vh; } }
+.ek-board svg.fk-graph { max-height: 13vh; }
+.cl-reveal .ek-board svg { max-height: 26vh; }
+@media (min-width: 900px) {
+  .cl-lab .fk-map { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-auto-flow: row dense; gap: 0 18px; align-items: center; }
+  .cl-lab .fk-map > svg { grid-column: 1; grid-row: span 3; }
+  .cl-lab .fk-map > svg.fk-graph { grid-row: span 2; }
+  .cl-lab .fk-map > :not(svg) { grid-column: 2; }
+}

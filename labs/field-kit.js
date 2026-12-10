@@ -1,0 +1,312 @@
+/* Comnt Field Kit — live magnetic-field boards for Chapter 2. Every number and every line comes from field-engine.js.
+ * Needs field-engine.js first and a registry (ch2-data.js) that fills window.FK = { maps: {name: def} }.
+ *
+ *   <div data-fk="map" data-m="twoSame"></div>   field map (top view: wires ⟂ page; or plane view: wires in the page)
+ *   <div data-fk="flux" data-b="0.05" data-a="0.3"></div>     a coil turning in a uniform field: φ = BA cos θ
+ *   <div data-fk="fluxmove"></div>                          a coil crossing a field region + live φ–t graph
+ *   <div data-fk="oersted"></div>                           Oersted: compass under a wire
+ *   <ol class="cl-steps" data-reveal><li data-hl="w1,a">     rings wires / points on the step's map as each line appears
+ *
+ * Map def (lengths in cm, currents in A):
+ *   { view:[x0,y0,x1,y1], sources:[{id,type:'wire',at,I} | {id,type:'line',a,b,I} | {type:'uniform',B:[..]}],
+ *     points:{a:[x,y]}, probe:[x,y]|null, graph:true, neutral:'show'|'button'|false, flip:true, drag:'x'|'xy',
+ *     sliders:[{id:'w1', min, max, step}], read:(st,F)=>html, tasks:[{t:'…', ok:st=>bool}], hint:'…' }
+ * st (passed to read/ok) = { src (in cm), probe, B(p)→[Bx,By,Bz] in T, neutral:[[x,y]..] in cm }. */
+(function () {
+  'use strict';
+  const F = window.ComntField, FK = window.FK || (window.FK = { maps: {} });
+  const NS = 'http://www.w3.org/2000/svg', AR = (document.documentElement.lang || 'ar').slice(0, 2) !== 'en';
+  const el = (tag, attrs, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+  const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+  const COL = { sky: '#C9E6FF', yel: '#EFD349', cur: '#FF8A7A', mint: '#7FE0A8', org: '#FFA94D', navy: '#013869', dim: 'rgba(201,230,255,.22)', line: 'rgba(201,230,255,.62)' };
+  const fmt = F.fmt, W = 420;
+  const toM = s => Object.assign({}, s, s.at ? { at: [s.at[0] / 100, s.at[1] / 100] } : {}, s.a ? { a: [s.a[0] / 100, s.a[1] / 100], b: [s.b[0] / 100, s.b[1] / 100] } : {});
+  const arrowHead = (g, x, y, ang, col, size) => { const s = size || 7, a1 = ang + 2.55, a2 = ang - 2.55; el('path', { d: `M${x + s * Math.cos(a1)} ${y + s * Math.sin(a1)} L${x} ${y} L${x + s * Math.cos(a2)} ${y + s * Math.sin(a2)}`, fill: 'none', stroke: col, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); };
+
+  // ============ mounting (when the step is shown, so sizes are real) ============
+  const MOUNT = { map: mountMap, flux: mountFlux, fluxmove: mountFluxMove, oersted: mountOersted };
+  function mountIn(root) {
+    let added = 0;
+    root.querySelectorAll('[data-fk]').forEach(n => { if (n._fk) return; const f = MOUNT[n.dataset.fk]; if (f) { n._fk = true; f(n); added++; } });
+    if (window.ElecKit) window.ElecKit.mountIn(root);   // full-screen buttons on labs
+    if (added) requestAnimationFrame(() => requestAnimationFrame(() => dispatchEvent(new Event('resize'))));
+  }
+  document.addEventListener('comnt:step', e => { const s = e.detail && e.detail.step && document.getElementById(e.detail.step); if (s) requestAnimationFrame(() => mountIn(s)); });
+  window.addEventListener('load', () => document.querySelectorAll('section[data-step]').forEach(s => { if (s.offsetParent) mountIn(s); }));
+  new MutationObserver(ms => ms.forEach(m => {
+    const li = m.target; if (!li.matches || !li.matches('.cl-steps > li') || li.classList.contains('is-hidden')) return;
+    const b = li.closest('section') && li.closest('section').querySelector('[data-fk]');
+    if (b && b._view && li.dataset.hl != null) b._view.highlight(li.dataset.hl.split(',').filter(Boolean));
+  })).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+  // ============ field map ============
+  function mountMap(n) {
+    const def = FK.maps[n.dataset.m]; if (!def) { n.textContent = 'missing map ' + n.dataset.m; return; }
+    n.classList.add('ek-board', 'fk-map');
+    const [x0, y0, x1, y1] = def.view, s = W / (x1 - x0), H = Math.round((y1 - y0) * s);
+    const sx = x => (x - x0) * s, sy = y => (y1 - y) * s, ux = X => X / s + x0, uy = Y => y1 - Y / s;
+    const src = def.sources.map(o => JSON.parse(JSON.stringify(o)));
+    const plane = src.some(o => o.type === 'line');
+    let probe = def.probe ? def.probe.slice() : null, hl = [], showN = def.neutral === 'show', done = new Set();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': def.aria || 'Magnetic field map' }, n);
+    const gLines = el('g', {}, svg), gSep = el('g', {}, svg), gObj = el('g', {}, svg), gTop = el('g', {}, svg);
+    let gsvg = null; if (def.graph) gsvg = el('svg', { viewBox: `0 0 ${W} 120`, class: 'fk-graph', 'aria-label': 'B along the line through the wires' }, n);
+    const bar = h('<div class="ek-bar"></div>'), read = h('<div class="ek-read" hidden></div>');
+    const st = () => { const m = src.map(toM); return { src, probe, B: p => F.B(m, [p[0] / 100, p[1] / 100]), neutral: neutralPts() } };
+    let nCache = null;
+    const neutralPts = () => nCache || (nCache = F.neutral(src.filter(o => o.type !== 'line').map(toM), [x0 / 100, y0 / 100, x1 / 100, y1 / 100]).map(p => [p[0] * 100, p[1] * 100]));
+
+    function draw() {
+      nCache = null; [gLines, gSep, gObj, gTop].forEach(g => g.innerHTML = '');
+      const m = src.map(toM), Bt = p => F.B(m, [p[0] / 100, p[1] / 100]);
+      if (plane) drawSymbols(m); if (!plane || src.some(o => o.type === 'wire')) drawLines(m);
+      // objects
+      src.forEach(o => {
+        if (o.type === 'wire') {
+          const X = sx(o.at[0]), Y = sy(o.at[1]), g = el('g', { class: 'fk-wire' + (def.flip ? ' is-tap' : '') + (def.drag ? ' is-drag' : '') }, gObj); g._o = o;
+          if (hl.includes(o.id)) el('circle', { cx: X, cy: Y, r: 19, fill: 'none', stroke: COL.yel, 'stroke-width': 3 }, g);
+          el('circle', { cx: X, cy: Y, r: 12, fill: COL.navy, stroke: COL.cur, 'stroke-width': 3 }, g);
+          if (o.I > 0) el('circle', { cx: X, cy: Y, r: 3.6, fill: COL.cur }, g);
+          else if (o.I < 0) el('path', { d: `M${X - 6} ${Y - 6}L${X + 6} ${Y + 6}M${X + 6} ${Y - 6}L${X - 6} ${Y + 6}`, stroke: COL.cur, 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+          el('text', { x: X, y: Y - 19, class: 'fk-lab', fill: COL.yel }, g, (o.label || '') + (o.label ? ' ' : '') + fmt(Math.abs(o.I)) + ' A');
+        } else if (o.type === 'line') {
+          const ax = sx(o.a[0]), ay = sy(o.a[1]), bx = sx(o.b[0]), by = sy(o.b[1]);
+          if (hl.includes(o.id)) el('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: COL.yel, 'stroke-width': 10, 'stroke-opacity': .45 }, gObj);
+          el('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: COL.cur, 'stroke-width': 4, 'stroke-linecap': 'round' }, gObj);
+          const ang = Math.atan2(by - ay, bx - ax), L = Math.hypot(bx - ax, by - ay), t = o.arrowAt || .5, mx = ax + (bx - ax) * t, my = ay + (by - ay) * t;
+          for (const k of [-.32, .32]) { const px = mx + Math.cos(ang) * L * k * .5, py = my + Math.sin(ang) * L * k * .5; el('path', { d: `M${px - 9 * Math.cos(ang - .5)} ${py - 9 * Math.sin(ang - .5)}L${px} ${py}L${px - 9 * Math.cos(ang + .5)} ${py - 9 * Math.sin(ang + .5)}`, fill: 'none', stroke: COL.cur, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gObj); }
+          const lx = o.labelAt ? sx(o.labelAt[0]) : mx + 14, ly = o.labelAt ? sy(o.labelAt[1]) : my - 10;
+          el('text', { x: lx, y: ly, class: 'fk-lab', fill: COL.yel, 'text-anchor': 'start' }, gObj, (o.label ? o.label + ' ' : '') + fmt(Math.abs(o.I)) + ' A');
+        }
+      });
+      const ext = src.find(o => o.type === 'uniform' && o.show !== false);
+      if (ext) { const t = (ext.name || 'B ext') + ' = ' + fmt(F.mag(ext.B)) + ' T ' + (ext.B[2] > 0 ? '⊙' : ext.B[2] < 0 ? '⊗' : ''); el('rect', { x: 4, y: H - 24, width: t.length * 6.6 + 10, height: 20, rx: 6, fill: COL.navy, stroke: COL.dim }, gTop); el('text', { x: 10, y: H - 9, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, gTop, t); }
+      // named points
+      Object.entries(def.points || {}).forEach(([k, p]) => {
+        const X = sx(p[0]), Y = sy(p[1]), on = hl.includes(k);
+        if (on) el('circle', { cx: X, cy: Y, r: 11, fill: 'none', stroke: COL.yel, 'stroke-width': 2.5 }, gTop);
+        el('circle', { cx: X, cy: Y, r: 4.5, fill: on ? COL.yel : COL.mint }, gTop);
+        el('text', { x: X + 8, y: Y - 8, class: 'fk-lab', fill: on ? COL.yel : COL.mint, 'text-anchor': 'start' }, gTop, k);
+      });
+      // neutral points
+      if (showN && !plane) neutralPts().forEach(p => { const X = sx(p[0]), Y = sy(p[1]); el('circle', { cx: X, cy: Y, r: 9, fill: 'none', stroke: COL.mint, 'stroke-width': 3, 'stroke-dasharray': '3 3' }, gTop); el('text', { x: X, y: Y + 24, class: 'fk-lab fk-lab--s', fill: COL.mint }, gTop, 'B = 0'); });
+      // probe (a compass you can drag)
+      if (probe) {
+        const X = sx(probe[0]), Y = sy(probe[1]), b = Bt(probe), g = el('g', { class: 'fk-probe' }, gTop);
+        el('circle', { cx: X, cy: Y, r: 17, fill: 'rgba(1,56,105,.85)', stroke: COL.sky, 'stroke-width': 2 }, g);
+        const bxy = Math.hypot(b[0], b[1]);
+        if (bxy > 1e-12 && (!plane || src.some(o => o.type === 'wire'))) { const a = Math.atan2(-b[1], b[0]); el('path', { d: `M${X - 12 * Math.cos(a)} ${Y - 12 * Math.sin(a)}L${X + 3 * Math.sin(a)} ${Y - 3 * Math.cos(a)}L${X + 12 * Math.cos(a)} ${Y + 12 * Math.sin(a)}L${X - 3 * Math.sin(a)} ${Y + 3 * Math.cos(a)}Z`, fill: COL.sky }, g); el('path', { d: `M${X + 3 * Math.sin(a)} ${Y - 3 * Math.cos(a)}L${X + 12 * Math.cos(a)} ${Y + 12 * Math.sin(a)}L${X - 3 * Math.sin(a)} ${Y + 3 * Math.cos(a)}Z`, fill: '#D82B35' }, g); }
+        if (plane && Math.abs(b[2]) > 1e-12) sym(g, X + (bxy > 1e-12 ? 24 : 0), Y, b[2] > 0, 8, COL.yel);
+        if (F.mag(b) < 1e-12) el('circle', { cx: X, cy: Y, r: 4, fill: COL.mint }, g);
+      }
+      if (gsvg) drawGraph(Bt);
+      const S = st();
+      if (def.read) { read.hidden = false; read.innerHTML = def.read(S, F); }
+      if (def.tasks) def.tasks.forEach((t, i) => { if (!done.has(i) && t.ok(S)) done.add(i); });
+      if (taskList) taskList.querySelectorAll('li').forEach((li, i) => li.classList.toggle('is-done', done.has(i)));
+      if (def.ok) read.classList.toggle('is-ok', !!def.ok(S));
+    }
+    // field lines = level lines of Az (marching squares). Equal steps of Az → line density ∝ B.
+    function drawLines(m) {
+      const cell = 4, nx = Math.ceil(W / cell), ny = Math.ceil(H / cell), A = [], wires = m.filter(o => o.type === 'wire');
+      for (let j = 0; j <= ny; j++) { const r = []; for (let i = 0; i <= nx; i++) r.push(F.Az(m, [ux(i * cell) / 100, uy(j * cell) / 100])); A.push(r); }
+      const Imax = Math.max(0, ...wires.map(o => Math.abs(o.I))), uni = m.find(o => o.type === 'uniform');
+      let dA = Imax ? F.MU0 * Imax / (2 * Math.PI) * (def.density || .3) : uni ? F.mag(uni.B) * (y1 - y0) / 100 / 9 : 0; if (!dA) return;
+      const near = (X, Y) => wires.some(o => Math.hypot(X - sx(o.at[0] * 100), Y - sy(o.at[1] * 100)) < 17 || (Math.abs(X - sx(o.at[0] * 100)) < 24 && Y < sy(o.at[1] * 100) - 10 && Y > sy(o.at[1] * 100) - 32));
+      const levels = new Map(), arrows = new Set(), Bt = (X, Y) => F.B(m, [ux(X) / 100, uy(Y) / 100]);
+      const seg = (lv, p, q) => { (levels.get(lv) || levels.set(lv, []).get(lv)).push(p, q); };
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+        const X = i * cell, Y = j * cell; if (near(X + cell / 2, Y + cell / 2)) continue;
+        const v = [A[j][i], A[j][i + 1], A[j + 1][i + 1], A[j + 1][i]], lo = Math.min(...v), hi = Math.max(...v);
+        for (let k = Math.ceil(lo / dA - .5); k + .5 <= hi / dA; k++) {
+          const L = (k + .5) * dA, P = [], C = [[X, Y], [X + cell, Y], [X + cell, Y + cell], [X, Y + cell]];
+          for (let e = 0; e < 4; e++) { const a = v[e], b = v[(e + 1) % 4]; if ((a - L) * (b - L) < 0) { const t = (L - a) / (b - a); P.push([C[e][0] + (C[(e + 1) % 4][0] - C[e][0]) * t, C[e][1] + (C[(e + 1) % 4][1] - C[e][1]) * t]); } }
+          if (P.length >= 2) { seg(k, P[0], P[1]); if (P.length === 4) seg(k, P[2], P[3]);
+            const key = k + ':' + Math.floor(X / 64) + ':' + Math.floor(Y / 64);
+            if (!arrows.has(key) && (i + j + k) % 5 === 0) { arrows.add(key); const mx = (P[0][0] + P[1][0]) / 2, my = (P[0][1] + P[1][1]) / 2, b = Bt(mx, my); arrowHead(gLines, mx, my, Math.atan2(-b[1], b[0]), COL.sky, 5.5); } }
+        }
+      }
+      levels.forEach(pts => { let d = ''; for (let i = 0; i < pts.length; i += 2) d += `M${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}L${pts[i + 1][0].toFixed(1)} ${pts[i + 1][1].toFixed(1)}`; el('path', { d, fill: 'none', stroke: COL.line, 'stroke-width': 1.6, 'stroke-linecap': 'round' }, gLines); });
+      // separatrix through each neutral point (the "×" shape where the fields cancel)
+      if (showN) neutralPts().forEach(p => {
+        const L = F.Az(m, [p[0] / 100, p[1] / 100]); let d = '';
+        for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+          const X = i * cell, Y = j * cell; if (near(X + 2, Y + 2)) continue;
+          const v = [A[j][i], A[j][i + 1], A[j + 1][i + 1], A[j + 1][i]], C = [[X, Y], [X + cell, Y], [X + cell, Y + cell], [X, Y + cell]], P = [];
+          for (let e = 0; e < 4; e++) { const a = v[e], b = v[(e + 1) % 4]; if ((a - L) * (b - L) < 0) { const t = (L - a) / (b - a); P.push([C[e][0] + (C[(e + 1) % 4][0] - C[e][0]) * t, C[e][1] + (C[(e + 1) % 4][1] - C[e][1]) * t]); } }
+          if (P.length >= 2) d += `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}L${P[1][0].toFixed(1)} ${P[1][1].toFixed(1)}`;
+        }
+        el('path', { d, fill: 'none', stroke: COL.mint, 'stroke-width': 2, 'stroke-dasharray': '5 4' }, gSep);
+      });
+    }
+    // plane view: the field is ⊙ / ⊗ everywhere; symbol size grows with |B|
+    function drawSymbols(m) {
+      const step = 30, vals = [];
+      for (let Y = step / 2; Y < H; Y += step) for (let X = step / 2; X < W; X += step) vals.push([X, Y, F.B(m, [ux(X) / 100, uy(Y) / 100])[2]]);
+      const ref = vals.map(v => Math.abs(v[2])).sort((a, b) => a - b)[Math.floor(vals.length * .5)] || 1;
+      vals.forEach(([X, Y, bz]) => { if (src.some(o => o.type === 'line' && segDist(X, Y, o) < 9) || src.some(o => o.type === 'wire' && Math.hypot(X - sx(o.at[0]), Y - sy(o.at[1])) < 20)) return; const r = Math.max(2.2, Math.min(9, 5 * Math.sqrt(Math.abs(bz) / ref))); if (Math.abs(bz) < ref * 1e-3) el('circle', { cx: X, cy: Y, r: 2, fill: COL.mint }, gLines); else sym(gLines, X, Y, bz > 0, r, COL.line); });
+      // B = 0 line
+      const cell = 5, nx = Math.ceil(W / cell), ny = Math.ceil(H / cell), V = []; let d = '';
+      for (let j = 0; j <= ny; j++) { const r = []; for (let i = 0; i <= nx; i++) r.push(F.B(m, [ux(i * cell) / 100, uy(j * cell) / 100])[2]); V.push(r); }
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+        const v = [V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i]], X = i * cell, Y = j * cell, C = [[X, Y], [X + cell, Y], [X + cell, Y + cell], [X, Y + cell]], P = [];
+        if (v.some(x => Math.abs(x) > ref * 40)) continue;   // the sign flip across a wire is not a neutral line
+        for (let e = 0; e < 4; e++) { const a = v[e], b = v[(e + 1) % 4]; if (a * b < 0) { const t = a / (a - b); P.push([C[e][0] + (C[(e + 1) % 4][0] - C[e][0]) * t, C[e][1] + (C[(e + 1) % 4][1] - C[e][1]) * t]); } }
+        if (P.length >= 2 && src.every(o => o.type !== 'line' || segDist(P[0][0], P[0][1], o) > 6)) d += `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}L${P[1][0].toFixed(1)} ${P[1][1].toFixed(1)}`;
+      }
+      if (d && showN) el('path', { d, fill: 'none', stroke: COL.mint, 'stroke-width': 3, 'stroke-dasharray': '6 5' }, gSep);
+    }
+    const segDist = (X, Y, o) => { const ax = sx(o.a[0]), ay = sy(o.a[1]), bx = sx(o.b[0]), by = sy(o.b[1]), L = Math.hypot(bx - ax, by - ay); return Math.abs((bx - ax) * (Y - ay) - (by - ay) * (X - ax)) / L; };
+    function sym(g, X, Y, out, r, col) { el('circle', { cx: X, cy: Y, r, fill: 'none', stroke: col, 'stroke-width': 1.6 }, g); if (out) el('circle', { cx: X, cy: Y, r: Math.max(1.4, r * .28), fill: col }, g); else { const k = r * .62; el('path', { d: `M${X - k} ${Y - k}L${X + k} ${Y + k}M${X + k} ${Y - k}L${X - k} ${Y + k}`, stroke: col, 'stroke-width': 1.6 }, g); } }
+    // B along the line y = 0 (the line through the wires): + up / out, − down / in
+    function drawGraph(Bt) {
+      gsvg.innerHTML = ''; const comp = plane ? 2 : 1, xs = [], ys = [];
+      for (let X = 0; X <= W; X += 2) { xs.push(X); ys.push(Bt([ux(X), 0])[comp]); }
+      const sorted = ys.map(Math.abs).sort((a, b) => a - b), cap = (sorted[Math.floor(sorted.length * .55)] || 1) * 3, mid = 62, k = 50 / cap;
+      el('line', { x1: 0, y1: mid, x2: W, y2: mid, stroke: COL.dim, 'stroke-width': 1.5 }, gsvg);
+      el('text', { x: 6, y: 14, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, gsvg, plane ? 'B on the dashed line   + ⊙ / − ⊗' : 'B on the line through the wires   + ↑ / − ↓');
+      let d = '', pen = false;
+      xs.forEach((X, i) => { const v = ys[i]; if (!isFinite(v) || Math.abs(v) > cap * 1.15) { pen = false; return; } d += (pen ? 'L' : 'M') + X + ' ' + (mid - v * k).toFixed(1); pen = true; });
+      el('path', { d, fill: 'none', stroke: COL.yel, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, gsvg);
+      for (let i = 1; i < ys.length; i++) if (ys[i - 1] * ys[i] < 0 && Math.abs(ys[i - 1]) < cap && Math.abs(ys[i]) < cap) el('circle', { cx: xs[i], cy: mid, r: 5, fill: COL.mint }, gsvg);
+      src.forEach(o => { const X = o.type === 'wire' ? (Math.abs(o.at[1]) < 1e-9 ? sx(o.at[0]) : null) : (o.type === 'line' && o.a[0] === o.b[0] ? sx(o.a[0]) : null); if (X != null) el('line', { x1: X, y1: 8, x2: X, y2: 116, stroke: COL.cur, 'stroke-width': 1.5, 'stroke-dasharray': '3 4' }, gsvg); });
+      if (probe && Math.abs(probe[1]) < 1e-9) el('line', { x1: sx(probe[0]), y1: 8, x2: sx(probe[0]), y2: 116, stroke: COL.sky, 'stroke-width': 1.5 }, gsvg);
+    }
+
+    // ---- interaction: drag the probe / wires, tap a wire to flip its current ----
+    let drag = null, moved = false;
+    const pt = e => { const r = svg.getBoundingClientRect(); return [ (e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height ]; };
+    svg.addEventListener('pointerdown', e => {
+      const [X, Y] = pt(e); moved = false;
+      if (probe && Math.hypot(X - sx(probe[0]), Y - sy(probe[1])) < 26) drag = { probe: true };
+      else { const o = src.find(o => o.type === 'wire' && Math.hypot(X - sx(o.at[0]), Y - sy(o.at[1])) < 22); if (o) drag = { o }; }
+      if (drag) { svg.setPointerCapture(e.pointerId); e.preventDefault(); }
+    });
+    svg.addEventListener('pointermove', e => {
+      if (!drag) return; const [X, Y] = pt(e); moved = true; const snap = v => Math.round(v * 2) / 2;
+      let x = Math.max(x0, Math.min(x1, snap(ux(X)))), y = Math.max(y0, Math.min(y1, snap(uy(Y))));
+      if (drag.probe) { if (def.probeAxis) y = probe[1]; probe = [x, y]; draw(); }
+      else if (def.drag) { if (def.drag === 'x') y = drag.o.at[1]; drag.o.at = [x, y]; draw(); }
+    });
+    svg.addEventListener('pointerup', () => { if (drag && drag.o && !moved && def.flip) { drag.o.I = -drag.o.I; draw(); } drag = null; });
+
+    // ---- controls ----
+    (def.sliders || []).forEach(c => {
+      const o = src.find(x => x.id === c.id), lab = h(`<label class="ek-slider"><span>${c.label || 'I'}</span><input type="range" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${Math.abs(o.I)}"><b></b></label>`);
+      const inp = lab.querySelector('input'), out = lab.querySelector('b'), set = () => { o.I = Math.sign(o.I || 1) * +inp.value; out.textContent = inp.value + ' A'; draw(); };
+      inp.addEventListener('input', set); out.textContent = inp.value + ' A'; n.appendChild(lab);
+    });
+    if (def.neutral === 'button') { const b = h(`<button class="ek-pill ek-pill--y" aria-pressed="false">Show B = 0</button>`); b.onclick = () => { showN = !showN; b.setAttribute('aria-pressed', showN); draw(); }; bar.appendChild(b); }
+    if (bar.children.length) n.appendChild(bar);
+    let taskList = null;
+    if (def.tasks) { taskList = h(`<ol class="fk-tasks">${def.tasks.map(t => `<li>${t.t}</li>`).join('')}</ol>`); n.appendChild(taskList); }
+    n.appendChild(read);
+    if (def.hint) n.appendChild(h(`<p class="ek-hint">${def.hint}</p>`));
+    n._view = { highlight: ids => { hl = ids; draw(); }, state: st };
+    draw();
+  }
+
+  // ============ flux through a turning coil (top view) ============
+  function mountFlux(n) {
+    n.classList.add('ek-board');
+    const Bv = +(n.dataset.b || 0.05), A = +(n.dataset.a || 0.3), H = 230, cx = 210, cy = 115, L = 170, NL = 13;
+    let th = +(n.dataset.theta || 0), plane = false;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A coil turning in a uniform magnetic field' }, n);
+    const lab = h(`<label class="ek-slider"><span>θ</span><input type="range" min="0" max="90" step="5" value="${th}"><b></b></label>`), inp = lab.querySelector('input'), out = lab.querySelector('b');
+    const bar = h(`<div class="ek-bar"><button class="ek-pill ek-pill--y" aria-pressed="false">Show the angle with the coil's plane</button></div>`);
+    const read = h('<div class="ek-read"></div>');
+    n.append(lab, bar, read, h(`<p class="ek-hint">حرّك θ: الخطوط اللي بتعدّي جوه الملف <b>بالأصفر</b>. كل ما تقلّ، يقلّ الفيض.</p>`));
+    function draw() {
+      svg.innerHTML = ''; const t = th * Math.PI / 180, half = L / 2 * Math.cos(t);
+      for (let i = 0; i < NL; i++) { const y = 14 + i * (H - 28) / (NL - 1), inC = Math.abs(y - cy) <= half + .5;
+        el('line', { x1: 8, y1: y, x2: W - 12, y2: y, stroke: inC ? COL.yel : COL.dim, 'stroke-width': inC ? 2.4 : 1.6 }, svg); arrowHead(svg, W - 12, y, 0, inC ? COL.yel : COL.dim, 6); }
+      const dx = -Math.sin(t) * L / 2, dy = -Math.cos(t) * L / 2;   // coil seen edge-on
+      el('line', { x1: cx + dx, y1: cy + dy, x2: cx - dx, y2: cy - dy, stroke: COL.cur, 'stroke-width': 7, 'stroke-linecap': 'round' }, svg);
+      const nx = Math.cos(t) * 70, ny = -Math.sin(t) * 70;
+      el('line', { x1: cx, y1: cy, x2: cx + nx, y2: cy + ny, stroke: COL.mint, 'stroke-width': 3 }, svg); arrowHead(svg, cx + nx, cy + ny, Math.atan2(ny, nx), COL.mint, 8);
+      el('text', { x: cx + nx + 8, y: cy + ny - 6, class: 'fk-lab', fill: COL.mint, 'text-anchor': 'start' }, svg, 'normal');
+      if (th > 0 && !plane) { const r = 34; el('path', { d: `M${cx + r} ${cy}A${r} ${r} 0 0 0 ${cx + r * Math.cos(t)} ${cy - r * Math.sin(t)}`, fill: 'none', stroke: COL.yel, 'stroke-width': 2 }, svg); el('text', { x: cx + 44 * Math.cos(t / 2), y: cy - 44 * Math.sin(t / 2) + 5, class: 'fk-lab', fill: COL.yel }, svg, 'θ'); }
+      if (plane && th < 90) { const r = 30, a0 = Math.PI / 2 + t; el('path', { d: `M${cx + r} ${cy}A${r} ${r} 0 0 1 ${cx + r * Math.cos(a0)} ${cy + r * Math.sin(a0)}`, fill: 'none', stroke: COL.org, 'stroke-width': 2.4 }, svg); el('text', { x: cx + 46 * Math.cos(a0 / 2), y: cy + 46 * Math.sin(a0 / 2) + 5, class: 'fk-lab', fill: COL.org }, svg, (90 - th) + '°'); }
+      el('rect', { x: 6, y: H - 26, width: 150, height: 21, rx: 6, fill: COL.navy, stroke: COL.dim }, svg); el('text', { x: 14, y: H - 11, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, svg, `B = ${Bv} T · A = ${A} m²`);
+      out.textContent = th + '°';
+      const phi = F.flux(Bv, A, th);
+      read.innerHTML = `φ = BA cos θ = ${Bv} × ${A} × cos ${th}° = <b>${fmt(Math.abs(phi) < 1e-12 ? 0 : phi)} Wb</b>` + (plane ? `<br><span style="color:${COL.org}">angle with the plane = ${90 - th}° → φ = BA sin ${90 - th}°</span>` : '');
+      read.classList.toggle('is-ok', th === 0);
+    }
+    inp.addEventListener('input', () => { th = +inp.value; draw(); });
+    bar.querySelector('button').onclick = e => { plane = !plane; e.target.setAttribute('aria-pressed', plane); draw(); };
+    draw();
+  }
+
+  // ============ a coil crossing a field region + φ–t graph ============
+  function mountFluxMove(n) {
+    n.classList.add('ek-board');
+    const H = 170, GH = 110, a = 150, b = 290, R = 34, cy = 85;   // field region a..b (4R wide), coil radius / half side R
+    let shape = n.dataset.shape || 'circle', x = 40, timer = null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A coil moving through a magnetic field region' }, n);
+    const gsv = el('svg', { viewBox: `0 0 ${W} ${GH}`, class: 'fk-graph', 'aria-label': 'flux against time' }, n);
+    const bar = h(`<div class="ek-bar"><button class="ek-pill" data-s="circle">Circle</button><button class="ek-pill" data-s="square">Square</button><button class="ek-pill ek-pill--y" data-play>▶ Move</button></div>`);
+    n.append(bar, h(`<p class="ek-hint">دوس <bdi>Move</bdi> وبص على رسمة الفيض: داخل، جوّه خالص، خارج.</p>`));
+    const area = cx => { if (shape === 'square') return Math.max(0, Math.min(cx + R, b) - Math.max(cx - R, a)) * 2 * R;
+      const left = u => { const hh = Math.max(-R, Math.min(R, u - cx)); return R * R * (Math.PI - Math.acos(hh / R)) + hh * Math.sqrt(R * R - hh * hh); }; return left(b) - left(a); };
+    const maxA = () => shape === 'square' ? 4 * R * R : Math.PI * R * R;
+    function draw() {
+      svg.innerHTML = ''; gsv.innerHTML = '';
+      el('rect', { x: a, y: 10, width: b - a, height: H - 20, fill: 'rgba(201,230,255,.07)', stroke: COL.sky, 'stroke-dasharray': '5 4', 'stroke-width': 1.5 }, svg);
+      for (let X = a + 14; X < b; X += 28) for (let Y = 24; Y < H - 10; Y += 28) el('path', { d: `M${X - 4} ${Y - 4}L${X + 4} ${Y + 4}M${X + 4} ${Y - 4}L${X - 4} ${Y + 4}`, stroke: COL.line, 'stroke-width': 1.6 }, svg);
+      el('text', { x: (a + b) / 2, y: H - 2, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'B ⊗ (uniform)');
+      if (shape === 'circle') el('circle', { cx: x, cy, r: R, fill: 'rgba(239,211,73,.18)', stroke: COL.cur, 'stroke-width': 4 }, svg);
+      else el('rect', { x: x - R, y: cy - R, width: 2 * R, height: 2 * R, fill: 'rgba(239,211,73,.18)', stroke: COL.cur, 'stroke-width': 4 }, svg);
+      arrowHead(svg, x + R + 18, cy, 0, COL.sky, 7); el('line', { x1: x + R + 4, y1: cy, x2: x + R + 18, y2: cy, stroke: COL.sky, 'stroke-width': 2.4 }, svg);
+      // graph: whole path dim, travelled part yellow
+      const X0 = 20, X1 = 400, gx = cx => X0 + (cx - 40) / (380 - 40) * (X1 - X0), gy = A => GH - 16 - A / maxA() * (GH - 34);
+      el('line', { x1: X0, y1: GH - 16, x2: X1 + 8, y2: GH - 16, stroke: COL.sky, 'stroke-width': 1.5 }, gsv); el('line', { x1: X0, y1: GH - 16, x2: X0, y2: 8, stroke: COL.sky, 'stroke-width': 1.5 }, gsv);
+      el('text', { x: X0 + 6, y: 16, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, gsv, 'φm'); el('text', { x: X1 + 4, y: GH - 2, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, 't');
+      let dAll = '', dNow = ''; for (let c = 40; c <= 380; c += 2) { const s = `${c === 40 ? 'M' : 'L'}${gx(c).toFixed(1)} ${gy(area(c)).toFixed(1)}`; dAll += s; if (c <= x) dNow += s; }
+      el('path', { d: dAll, fill: 'none', stroke: COL.dim, 'stroke-width': 2 }, gsv); el('path', { d: dNow, fill: 'none', stroke: COL.yel, 'stroke-width': 3 }, gsv);
+      el('circle', { cx: gx(x), cy: gy(area(x)), r: 4.5, fill: COL.yel }, gsv);
+      bar.querySelectorAll('[data-s]').forEach(z => z.setAttribute('aria-pressed', z.dataset.s === shape));
+    }
+    bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return;
+      if (z.dataset.s) { shape = z.dataset.s; x = 40; draw(); return; }
+      clearInterval(timer); x = 40; timer = setInterval(() => { x += 3; if (x >= 380) { x = 380; clearInterval(timer); } draw(); }, 30); });
+    draw();
+  }
+
+  // ============ Oersted: compass under a wire (top view, north = up) ============
+  function mountOersted(n) {
+    n.classList.add('ek-board');
+    const H = 230, cx = 210, cy = 120, BE = 3e-5, d = 0.03;   // Earth's horizontal field ≈ 3 × 10⁻⁵ T, wire 3 cm above the needle
+    let on = false, I = 5, north = true, below = true;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A compass under a current-carrying wire' }, n);
+    const bar = h(`<div class="ek-bar"><button class="ek-pill ek-pill--y" data-k="on" aria-pressed="false">Switch ON</button><button class="ek-pill" data-k="dir">Reverse I</button><button class="ek-pill" data-k="pos">Compass ${'above'} the wire</button></div>`);
+    const lab = h(`<label class="ek-slider"><span>I</span><input type="range" min="1" max="20" value="${I}"><b></b></label>`), inp = lab.querySelector('input'), out = lab.querySelector('b');
+    const read = h('<div class="ek-read"></div>');
+    n.append(bar, lab, read);
+    function draw() {
+      svg.innerHTML = '';
+      el('circle', { cx, cy, r: 70, fill: '#022C52', stroke: COL.sky, 'stroke-width': 3 }, svg);
+      [['N', 0, -84], ['S', 0, 94], ['E', 90, 5], ['W', -90, 5]].forEach(([t, X, Y]) => el('text', { x: cx + X, y: cy + Y, class: 'fk-lab', fill: COL.sky }, svg, t));
+      const Bw = on ? F.wireB(I, d) : 0, sgn = (north ? 1 : -1) * (below ? -1 : 1);   // current north, needle below → wire field points west
+      const ang = Math.atan2(sgn * Bw, BE), s = Math.sin(ang), c = Math.cos(ang);
+      el('path', { d: `M${cx} ${cy}L${cx + 6 * c} ${cy + 6 * s}L${cx + 58 * s} ${cy - 58 * c}L${cx - 6 * c} ${cy - 6 * s}Z`, fill: '#D82B35' }, svg);
+      el('path', { d: `M${cx} ${cy}L${cx + 6 * c} ${cy + 6 * s}L${cx - 58 * s} ${cy + 58 * c}L${cx - 6 * c} ${cy - 6 * s}Z`, fill: COL.sky }, svg);
+      el('circle', { cx, cy, r: 5, fill: COL.navy, stroke: COL.sky, 'stroke-width': 2 }, svg);
+      const wireCol = on ? COL.cur : 'rgba(255,138,122,.35)';
+      el('line', { x1: cx, y1: 6, x2: cx, y2: H - 6, stroke: wireCol, 'stroke-width': below ? 6 : 4, 'stroke-dasharray': below ? null : '8 6', opacity: below ? 1 : .8 }, svg);
+      if (on) for (const Y of [40, 196]) arrowHead(svg, cx, Y + (north ? -6 : 6), north ? -Math.PI / 2 : Math.PI / 2, COL.cur, 9);
+      el('text', { x: cx + 14, y: 26, class: 'fk-lab fk-lab--s', fill: COL.cur, 'text-anchor': 'start' }, svg, below ? 'wire (above the compass)' : 'wire (under the compass)');
+      out.textContent = I + ' A';
+      const dev = Math.round(Math.abs(ang) * 180 / Math.PI);
+      read.dir = on ? 'ltr' : 'rtl'; read.innerHTML = on ? `B<sub>wire</sub> = ${fmt(Bw)} T · B<sub>Earth</sub> ≈ 3 × 10⁻⁵ T → needle turns <b>${dev}° ${sgn * Bw > 0 ? 'east' : 'west'}</b>` : `<span class="ar">مفيش تيار ← الإبرة على الشمال المغناطيسي بس</span>`;
+      bar.querySelector('[data-k=on]').textContent = on ? 'Switch OFF' : 'Switch ON';
+      bar.querySelector('[data-k=on]').setAttribute('aria-pressed', on);
+      bar.querySelector('[data-k=pos]').textContent = below ? 'Put the compass above the wire' : 'Put the compass under the wire';
+    }
+    bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; const k = z.dataset.k; if (k === 'on') on = !on; if (k === 'dir') north = !north; if (k === 'pos') below = !below; draw(); });
+    inp.addEventListener('input', () => { I = +inp.value; draw(); });
+    draw();
+  }
+
+  window.FieldKit = { mountIn };
+})();

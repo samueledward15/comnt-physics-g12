@@ -1,0 +1,82 @@
+/* Comnt Field Engine — one magnetic-field solver behind every Chapter 2 drawing, lab, example and test.
+ *
+ * Positions are in metres, currents in amperes, B in tesla. The page is the x–y plane, z points out of the page.
+ * A setup is a list of sources:
+ *   { type:'wire',    at:[x,y], I:+5 }          // long straight wire ⟂ page. I > 0 = out of the page (⊙), I < 0 = into (⊗)
+ *   { type:'line',    a:[x,y], b:[x,y], I:2 }   // long straight wire lying IN the page, current flows a → b
+ *   { type:'uniform', B:[Bx,By,Bz] }            // external uniform field (Earth, a magnet, "× × ×" region)
+ *
+ * B(sources, p)        → [Bx, By, Bz] at point p (superposition)
+ * Az(sources, p)       → z-vector potential of ⟂-wires + in-plane uniform field; its level lines ARE the field lines
+ * neutral(sources, box)→ points where |B| = 0 inside box [x0,y0,x1,y1]
+ * Formula helpers (same numbers the book uses): wireB, loopB, arcTurns, solenoidB, flux, force, mutual, torque, dipole.
+ * μ defaults to μ_air = 4π × 10⁻⁷ Wb/A·m; pass mu to change the medium. */
+(function (root) {
+  'use strict';
+  const MU0 = 4 * Math.PI * 1e-7, rad = d => d * Math.PI / 180;
+
+  function B(src, p, mu) {
+    mu = mu || MU0; let bx = 0, by = 0, bz = 0;
+    for (const s of src) {
+      if (s.type === 'wire') {
+        const dx = p[0] - s.at[0], dy = p[1] - s.at[1], r2 = dx * dx + dy * dy; if (r2 < 1e-14) continue;
+        const k = (s.mu || mu) * s.I / (2 * Math.PI * r2);   // right-hand rule: ⊙ current → counter-clockwise field
+        bx += -k * dy; by += k * dx;
+      } else if (s.type === 'line') {
+        const ux = s.b[0] - s.a[0], uy = s.b[1] - s.a[1], L = Math.hypot(ux, uy);
+        const cross = (ux * (p[1] - s.a[1]) - uy * (p[0] - s.a[0])) / L;   // > 0 → point is to the LEFT of the current
+        if (Math.abs(cross) < 1e-9) continue;
+        bz += (s.mu || mu) * s.I / (2 * Math.PI * cross);  // left of the current: out of the page (+z)
+      } else if (s.type === 'uniform') { bx += s.B[0] || 0; by += s.B[1] || 0; bz += s.B[2] || 0; }
+    }
+    return [bx, by, bz];
+  }
+  const mag = v => Math.hypot(v[0], v[1], v[2]);
+
+  function Az(src, p, mu) {
+    mu = mu || MU0; let a = 0;
+    for (const s of src) {
+      if (s.type === 'wire') { const r = Math.hypot(p[0] - s.at[0], p[1] - s.at[1]) || 1e-9; a += -(s.mu || mu) * s.I / (2 * Math.PI) * Math.log(r); }
+      else if (s.type === 'uniform') a += (s.B[0] || 0) * p[1] - (s.B[1] || 0) * p[0];
+    }
+    return a;
+  }
+
+  // Zeros of |B|: coarse grid → local minima → Newton-free refinement by shrinking pattern search.
+  function neutral(src, box, mu) {
+    const [x0, y0, x1, y1] = box, n = 120, hx = (x1 - x0) / n, hy = (y1 - y0) / n, out = [];
+    const f = (x, y) => mag(B(src, [x, y], mu));
+    const g = []; for (let j = 0; j <= n; j++) { g.push([]); for (let i = 0; i <= n; i++) g[j].push(f(x0 + i * hx, y0 + j * hy)); }
+    let scale = 0; g.forEach(r => r.forEach(v => { if (isFinite(v)) scale = Math.max(scale, v); }));
+    for (let j = 1; j < n; j++) for (let i = 1; i < n; i++) {
+      const v = g[j][i]; let min = true;
+      for (let dj = -1; dj <= 1 && min; dj++) for (let di = -1; di <= 1; di++) if ((di || dj) && g[j + dj][i + di] < v) { min = false; break; }
+      if (!min) continue;
+      let x = x0 + i * hx, y = y0 + j * hy, s = Math.max(hx, hy), best = v;
+      for (let k = 0; k < 80 && s > 1e-9; k++) {
+        let moved = false;
+        for (const [dx, dy] of [[s, 0], [-s, 0], [0, s], [0, -s]]) { const w = f(x + dx, y + dy); if (w < best) { best = w; x += dx; y += dy; moved = true; break; } }
+        if (!moved) s /= 2;
+      }
+      if (best < 1e-6 * scale && !out.some(q => Math.hypot(q[0] - x, q[1] - y) < 2 * hx)) out.push([x, y]);
+    }
+    return out;
+  }
+
+  const F = {
+    MU0, B, Az, mag, neutral,
+    wireB: (I, d, mu) => (mu || MU0) * I / (2 * Math.PI * d),                     // B = μI / 2πd
+    loopB: (N, I, r, mu) => (mu || MU0) * N * I / (2 * r),                         // B = μNI / 2r (centre)
+    arcTurns: deg => deg / 360,                                                    // N = θ / 360°
+    turnsFromLength: (len, r) => len / (2 * Math.PI * r),                          // N = ℓ / 2πr
+    solenoidB: (N, I, L, mu) => (mu || MU0) * N * I / L,                           // B = μNI / L = μnI
+    flux: (Bv, A, thetaDeg) => Bv * A * Math.cos(rad(thetaDeg)),                   // φ = BA cos θ (θ: field ∠ normal)
+    force: (Bv, I, L, thetaDeg) => Bv * I * L * Math.sin(rad(thetaDeg)),           // F = BIL sin θ (θ: field ∠ wire)
+    mutual: (I1, I2, d, L, mu) => (mu || MU0) * I1 * I2 * L / (2 * Math.PI * d),   // F = μ I₁ I₂ L / 2πd
+    torque: (Bv, I, A, N, thetaDeg) => Bv * I * A * N * Math.sin(rad(thetaDeg)),   // τ = BIAN sin θ (θ: field ∠ normal)
+    dipole: (I, A, N) => I * A * N,                                                // |m_d| = IAN
+  };
+  F.fmt = (v, sig) => { if (v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))); if (e >= -2 && e < 4) return String(+v.toPrecision(sig || 3)); const m = v / 10 ** e; return (+m.toPrecision(sig || 3)) + ' × 10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = F; else root.ComntField = F;
+})(typeof window !== 'undefined' ? window : this);
