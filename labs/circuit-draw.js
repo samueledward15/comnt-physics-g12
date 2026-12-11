@@ -157,6 +157,7 @@
       svg.classList.add('cc-svg');
       flowLayer = el('g', { class: 'cc-flow' }); layer = el('g', {}); topLayer = el('g', {}); hlLayer = el('g', { class: 'cc-hl' }); gndLayer = el('g', {});
       svg.append(hlLayer, layer, gndLayer, flowLayer, topLayer);
+      [hlLayer, gndLayer, flowLayer, topLayer].forEach(g => g.style.pointerEvents = 'none');   // taps always reach the parts (switches)
       flows = [];
       parts.forEach(p => {
         const f = frame(p), g = el('g', { class: 'cc-part cc-' + p.type, 'data-id': p.id }, layer);

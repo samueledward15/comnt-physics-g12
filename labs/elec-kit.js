@@ -21,7 +21,7 @@
   const sci = (v, sig) => { if (v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))); const m = v / 10 ** e; return (+m.toPrecision(sig || 3)) + ' × 10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
 
   // ============ mounting ============
-  const MOUNT = { circuit: mountCircuit, graph: mountGraph, charge: mountCharge, ohmlab: mountOhmLab, rholab: mountRhoLab, stretch: mountStretch, lamps: mountLamps };
+  const MOUNT = { circuit: mountCircuit, graph: mountGraph, charge: mountCharge, ohmlab: mountOhmLab, rholab: mountRhoLab, stretch: mountStretch, lamps: mountLamps, vilab: mountVILab };
   function mountIn(root) {
     let added = 0;
     root.querySelectorAll('[data-ek]').forEach(n => { if (n._ek) return; const f = MOUNT[n.dataset.ek]; if (f) { n._ek = true; f(n); added++; } });
@@ -363,6 +363,55 @@
       n._view = view;
     }
     build();
+  }
+
+
+  // ============ Closed-Circuit Lab: V = V_B − I r, the V–I line of a real source ============
+  function mountVILab(n) {
+    n.classList.add('ek-board', 'ek-ohm');
+    const emf = +(n.dataset.emf || 12);
+    const W = (id, a, b) => ({ id, type: 'wire', a, b });
+    const parts = [
+      { id: 'B', type: 'battery', a: [0, 1.8], b: [0, 0], emf, r: 2, label: emf + ' V · r' },
+      { id: 'V', type: 'voltmeter', a: [-1.3, 1.8], b: [-1.3, 0], side: '-' }, W('u1', [0, 0], [-1.3, 0]), W('u2', [0, 1.8], [-1.3, 1.8]),
+      { id: 'K', type: 'switch', a: [0, 0], b: [1.4, 0], closed: true },
+      { id: 'A', type: 'ammeter', a: [1.4, 0], b: [3, 0] },
+      { id: 'R', type: 'rheostat', a: [3, 0], b: [3, 1.8], R: 4, label: 'R', side: '-' },
+      W('w', [3, 1.8], [0, 1.8])];
+    const wrap = h('<div class="ek-ohm__grid"><div class="ek-ohm__c"></div></div>'); n.appendChild(wrap);
+    const svg = el('svg', { role: 'img', 'aria-label': 'A cell with internal resistance r, a switch, an ammeter and a rheostat; a voltmeter across the cell' }); wrap.firstChild.appendChild(svg);
+    const ui = h(`<div>
+      <label class="ek-slider"><span>R</span><input data-r type="range" min="0" max="20" step="1" value="4"><b></b></label>
+      <label class="ek-slider"><span>r</span><input data-ri type="range" min="0" max="4" step="0.5" value="2"><b></b></label>
+      <svg class="ek-iv" viewBox="0 0 380 230" role="img" aria-label="Terminal voltage V against current I"></svg>
+      <div class="ek-read"></div></div>`);
+    wrap.appendChild(ui);
+    const g = ui.querySelector('.ek-iv'), read = ui.querySelector('.ek-read'), $ = q => ui.querySelector(q);
+    let st = { V: emf, I: 0, r: 2, closed: true };
+    const v = C.view(svg, parts, { flow: 'conv', onChange: (res, api) => { st = { V: res.parts.V.reading, I: res.parts.A.reading, r: api.parts[0].r, closed: api.parts.find(p => p.id === 'K').closed }; plot(); } });
+    n._view = v;
+    const sync = () => { $('[data-r]').nextElementSibling.textContent = $('[data-r]').value + ' Ω'; $('[data-ri]').nextElementSibling.textContent = $('[data-ri]').value + ' Ω'; };
+    $('[data-r]').oninput = e => { sync(); v.set('R', { R: Math.max(0.001, +e.target.value) }); };
+    $('[data-ri]').oninput = e => { sync(); v.set('B', { r: +e.target.value }); };
+    sync();
+    function plot() {
+      g.innerHTML = '';
+      const L = 48, T = 16, PW = 300, PH = 170, Vm = emf, Im = 12;
+      const X = x => L + x / Im * PW, Y = y => T + PH - y / Vm * PH;
+      for (let x = 0; x <= Im; x += 2) { el('line', { x1: X(x), y1: T, x2: X(x), y2: T + PH, stroke: COL.dim }, g); el('text', { x: X(x), y: T + PH + 17, fill: COL.sky, 'font-size': 12, 'text-anchor': 'middle', 'font-weight': 700 }, g, x); }
+      for (let y = 0; y <= Vm; y += 2) { el('line', { x1: L, y1: Y(y), x2: L + PW, y2: Y(y), stroke: COL.dim }, g); if (y) el('text', { x: L - 6, y: Y(y) + 4, fill: COL.sky, 'font-size': 12, 'text-anchor': 'end', 'font-weight': 700 }, g, y); }
+      el('line', { x1: L, y1: T + PH, x2: L + PW + 10, y2: T + PH, stroke: COL.sky, 'stroke-width': 2.5 }, g);
+      el('line', { x1: L, y1: T + PH, x2: L, y2: T - 6, stroke: COL.sky, 'stroke-width': 2.5 }, g);
+      el('text', { x: L + PW + 8, y: T + PH - 8, fill: COL.sky, 'font-size': 13, 'font-weight': 800, 'text-anchor': 'end' }, g, 'I (A)');
+      el('text', { x: L + 6, y: T + 4, fill: COL.sky, 'font-size': 13, 'font-weight': 800 }, g, 'V (V)');
+      const r = st.r, Iend = r > 0 ? Math.min(Im, emf / r) : Im;
+      el('line', { x1: X(0), y1: Y(emf), x2: X(Iend), y2: Y(emf - r * Iend), stroke: COL.yel, 'stroke-width': 3 }, g);
+      el('circle', { cx: X(Math.min(st.I, Im)), cy: Y(st.V), r: 7, fill: COL.cur }, g);
+      read.innerHTML = st.closed
+        ? `I = V<sub>B</sub> / (R + r) = <b>${fmt(st.I, 'A')}</b> · V = V<sub>B</sub> − I r = <b>${fmt(st.V, 'V')}</b><br>lost inside the cell: I r = <b>${fmt(emf - st.V, 'V')}</b> · line: cuts V at V<sub>B</sub> = ${emf} V, slope = −r = <b>−${r} Ω</b>`
+        : `K open → I = 0 → the voltmeter reads the emf: V = V<sub>B</sub> = <b>${emf} V</b>`;
+    }
+    plot();
   }
 
   // ============ full-screen labs ============

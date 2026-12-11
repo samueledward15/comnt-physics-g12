@@ -1210,7 +1210,275 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l13" data-num="1-3" data-title="Ohm's Law for the Closed Circuit" data-soon></article>
+    <!-- ===================== LESSON 1-3 · book p.64–74 ===================== -->
+    <article class="cl-unit" data-id="l13" data-num="1-3" data-title="Ohm's Law for the Closed Circuit"
+             data-teaser="Why do a car's headlights dim when you start the engine?">
+
+      <section data-step="hook">
+        <span class="cl-num">1-3</span>
+        <h1>Ohm's Law for the Closed Circuit</h1>
+        <div class="cl-mint ar" data-pose="think">ركّز المرة الجاية: لما حد يدوّر العربية والنور شغال، الكشافات بتضلّم لحظة وبعدين ترجع. البطارية هي هي، إيه اللي حصل؟</div>
+        <div class="cl-question"><b>Lesson question</b>Why do a car's headlights dim for a moment when the engine is started?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Use Ohm's law for the closed circuit: <span class="cl-math">I = V<sub>B</sub> / (R + r)</span>.</li>
+          <li>Use <span class="cl-math">V = V<sub>B</sub> − I r</span> and read the V–I graph of a real source.</li>
+          <li>Predict meter readings when a rheostat or a switch changes, with r = 0 and r ≠ 0.</li>
+          <li>Solve two cells in series (aiding or opposing) and two-equation problems for V<sub>B</sub> and r.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A voltmeter across a cell reads <b>2 V</b> with the switch open. You close the switch so the cell drives a resistor. The voltmeter now reads:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">still exactly 2 V</button>
+            <button class="cl-opt" data-right>a bit less than 2 V</button>
+            <button class="cl-opt">more than 2 V</button>
+          </div>
+          <div class="cl-why ar">جوّه العمود نفسه في مقاومة صغيرة اسمها <strong>المقاومة الداخلية r</strong>. أول ما التيار يعدّي، جزء من الجهد <span class="en">(I r)</span> بيضيع جوّه العمود، فالجهد على الأطراف يبقى أقل من القوة الدافعة.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Internal resistance">
+        <h2>Every real source has an internal resistance r</h2>
+        <div data-ek="circuit" data-c="cell67"></div>
+        <div class="cl-formula">V<sub>B</sub> = I R + I r → I = V<sub>B</sub> / (R + r)<small>Ohm's law for the closed circuit</small></div>
+        <p class="ar">القوة الدافعة V<sub>B</sub> = الشغل الكلي لنقل 1 C في الدايرة كلها: <strong>برّه</strong> المصدر <span class="en">(IR)</span> و<strong>جوّاه</strong> <span class="en">(Ir)</span>.</p>
+      </section>
+
+      <section data-step="concept" data-title="V = V_B − Ir">
+        <h2>The terminal voltage V = V<sub>B</sub> − I r</h2>
+        <div class="cl-formula">V = V<sub>B</sub> − I r<small>V: the potential difference across the terminals of the source (= across the external R)</small></div>
+        <ul class="cl-summary">
+          <li><span class="ar">وفي تيار: <span class="en">V &lt; V<sub>B</sub></span>، لأن جزء بيضيع جوّه المصدر.</span></li>
+          <li><span class="ar">الدايرة مفتوحة <span class="en">(I = 0)</span>: <span class="en">V = V<sub>B</sub></span>.</span></li>
+          <li><span class="ar">لو <span class="en">I r</span> صغير جدًا (تيار صغير أو r صغيرة): <span class="en">V ≈ V<sub>B</sub></span>.</span></li>
+        </ul>
+        <div class="cl-check"><b>emf V<sub>B</sub>:</b> the potential difference across the terminals of a source when no current flows (open circuit).</div>
+      </section>
+
+      <section data-step="explore" data-title="Closed-Circuit Lab">
+        <h2>Explore · Closed-Circuit Lab</h2>
+        <p class="ar">قلّل R علشان التيار يزيد، وشوف النقطة الحمرا ماشية على الخط الأصفر. بعدين غيّر r وشوف ميل الخط بيتغير إزاي. ودوس على K علشان تفتح الدايرة.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Closed-Circuit Lab</div>
+          <div data-ek="vilab"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="The V–I graph">
+        <h2>The V–I graph of a source</h2>
+        <div class="ek-vs">
+          <div><b>Intercept</b><span class="ar">الخط بيقطع محور V عند <span class="en">I = 0</span> ← <span class="en">V = V<sub>B</sub></span></span></div>
+          <div><b>Slope</b><span class="ar"><span class="en">ΔV / ΔI = −r</span><br>كل ما r تكبر، الخط يبقى أميل لتحت</span></div>
+        </div>
+        <p class="ar">والتيار نفسه بيعتمد على حاجتين: بيتناسب طرديًا مع <span class="en">V<sub>B</sub></span>، وعكسيًا مع المقاومة الكلية <span class="en">(R + r)</span>.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: a cell and a resistor">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 67</span></h2>
+        <p>A cell of emf <b>2 V</b> and internal resistance <b>0.1 Ω</b> is connected to a <b>3.9 Ω</b> resistor. The current is: (a) 0.5 A (b) 1 A (c) 2 A (d) 4 A</p>
+        <div data-ek="circuit" data-c="cell67"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Total R" data-hl="R,B">R + r = 3.9 + 0.1 = 4 Ω</li>
+          <li data-label="I">I = V<sub>B</sub> / (R + r) = 2 / 4 = <span class="cl-answer">0.5 A</span> → (a)</li>
+          <li data-label="Lost" data-hl="B">I r = 0.5 × 0.1 = 0.05 V <span class="ar">(اللي ضاع جوّه العمود)</span></li>
+          <li data-label="V" data-hl="V">V = 2 − 0.05 = <span class="cl-answer">1.95 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: find V_B, r and R">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">pp. 69–70</span></h2>
+        <p>With K open, the voltmeter reads <b>24 V</b>. With K closed it reads <b>20 V</b> and the ammeter reads <b>2 A</b>. Find V<sub>B</sub>, r and R. Then R is replaced by <b>4 Ω</b>: find the new readings.</p>
+        <div data-ek="circuit" data-c="cell69"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="emf" data-hl="V">K open → no current → V<sub>B</sub> = <span class="cl-answer">24 V</span></li>
+          <li data-label="r" data-hl="B">20 = 24 − 2 r → r = <span class="cl-answer">2 Ω</span></li>
+          <li data-label="R" data-hl="R">R = V / I = 20 / 2 = <span class="cl-answer">10 Ω</span></li>
+          <li data-label="R = 4 Ω">I = 24 / (4 + 2) = <span class="cl-answer">4 A</span> · V = 24 − 4 × 2 = <span class="cl-answer">16 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Rheostat with r = 0 and r ≠ 0">
+        <h2>Changing a rheostat: does r matter?</h2>
+        <div data-ek="circuit" data-c="rS"></div>
+        <p class="ar">زوّد S: التيار يقل، والجهد على R يقل. أما جهد المصدر: لو <span class="en">r = 0</span> يفضل <strong>ثابت</strong>، ولو <span class="en">r ≠ 0</span> <strong>يزيد</strong>، لأن <span class="en">I r</span> قلّت <span class="en">(p. 66)</span>. خلّي r = 0 وجرّب، وبعدين رجّعها 2 Ω.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: lamp and switch">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">pp. 67–68</span></h2>
+        <p>Closing K puts R in parallel with the lamp. Its brightness when (1) r ≠ 0, (2) r = 0?</p>
+        <div data-ek="circuit" data-c="lampK"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="R′" data-hl="K,R">Closing K → R′ ↓ → I = V<sub>B</sub> / (R′ + r) ↑</li>
+          <li data-label="r ≠ 0" data-hl="B">I r ↑ → V = V<sub>B</sub> − I r ↓ (the lamp's V)</li>
+          <li data-label="(1)" data-hl="L">P = V² / R drops → <span class="cl-answer">dimmer</span></li>
+          <li data-label="(2) r = 0">V across the lamp = V<sub>B</sub> always → <span class="cl-answer">unchanged</span> → (a)</li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">pp. 68, 74</span></h2>
+        <p><b>1)</b> Eight identical bulbs in parallel on a source of emf 220 V and r = 2.5 Ω. Each carries 0.5 A. The resistance of each bulb is: (a) 88 Ω (b) 176 Ω (c) 420 Ω (d) 440 Ω</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>I = 8 × 0.5 = 4 A → V = 220 − 4 × 2.5 = 210 V → R = 210 / 0.5 = <b>420 Ω</b> → (c).</p></details>
+        <p style="margin-top:10px"><b>2)</b> A battery gives 0.6 A through 11 Ω, and 1.5 A through 4 Ω. Its emf is: (a) 3 V (b) 4 V (c) 6.5 V (d) 7 V</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>0.6 (11 + r) = 1.5 (4 + r) → 6.6 + 0.6 r = 6 + 1.5 r → r = 2/3 Ω → V<sub>B</sub> = 0.6 × (11 + 2/3) = <b>7 V</b> → (d).</p></details>
+      </section>
+
+      <section data-step="concept" data-title="Two cells in series">
+        <h2>Two cells in series: aiding or opposing</h2>
+        <div class="ek-vs">
+          <div><b>Opposite poles joined (aiding)</b><span class="en">I = (V₁ + V₂) / (R + r₁ + r₂)</span><span class="ar"><br>الاتنين <strong>بيفرّغوا</strong>: <span class="en">V = V<sub>B</sub> − I r</span></span></div>
+          <div><b>Like poles joined (opposing)</b><span class="en">I = (V₁ − V₂) / (R + r₁ + r₂)</span><span class="ar"><br>الأكبر <strong>بيفرّغ</strong>: <span class="en">V = V<sub>B</sub> − I r</span><br>الأصغر <strong>بيتشحن</strong>: <span class="en">V = V<sub>B</sub> + I r</span></span></div>
+        </div>
+        <p class="ar">في الشحن، التيار بيدخل العمود من الـ + بتاعه، فجهد أطرافه بيبقى <strong>أكبر</strong> من قوته الدافعة.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: aiding cells">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 71</span></h2>
+        <p>Cells of <b>10 V (0.5 Ω)</b> and <b>14 V (1.5 Ω)</b> aid each other through an external <b>10 Ω</b>. Find I and the terminal voltage of each cell.</p>
+        <div data-ek="circuit" data-c="aid"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="I" data-hl="B1,B2,R">I = (10 + 14) / (10 + 0.5 + 1.5) = 24 / 12 = <span class="cl-answer">2 A</span> → (b)</li>
+          <li data-label="V₁" data-hl="B1">V₁ = 10 − 2 × 0.5 = <span class="cl-answer">9 V</span></li>
+          <li data-label="V₂" data-hl="B2">V₂ = 14 − 2 × 1.5 = <span class="cl-answer">11 V</span> → (a)</li>
+          <li data-label="Check" data-hl="R">V<sub>R</sub> = 2 × 10 = 20 V = 9 + 11 ✓</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: opposing cells">
+        <h2>Worked example · 5 <span class="cl-muted" style="font-size:.6em">pp. 71–72</span></h2>
+        <p>Cells of <b>24 V (2 Ω)</b> and <b>12 V (1 Ω)</b> oppose each other through <b>9 Ω</b>. Find the readings of voltmeters across each cell and across R.</p>
+        <div data-ek="circuit" data-c="oppose"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="I" data-hl="B1,B2,R">I = (24 − 12) / (9 + 2 + 1) = 12 / 12 = <span class="cl-answer">1 A</span></li>
+          <li data-label="V₁" data-hl="B1">24 V cell discharges: V₁ = 24 − 1 × 2 = <span class="cl-answer">22 V</span></li>
+          <li data-label="V₂" data-hl="B2">12 V cell is <b>charged</b>: V₂ = 12 + 1 × 1 = <span class="cl-answer">13 V</span></li>
+          <li data-label="V(R)" data-hl="R">V<sub>R</sub> = 22 − 13 = <span class="cl-answer">9 V</span> = I R ✓</li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Two equations">
+        <h2>Two unknowns, two equations</h2>
+        <p class="ar">لو V<sub>B</sub> و r الاتنين مجهولين، المسألة بتديك حالتين (مقاومتين خارجيتين مختلفتين). اكتب لكل حالة:</p>
+        <div class="cl-formula">V<sub>B</sub> = I₁ (R₁ + r) · V<sub>B</sub> = I₂ (R₂ + r)</div>
+        <p class="ar">ساوي المعادلتين ببعض علشان تطلّع r، وبعدين عوّض في أي واحدة علشان تجيب V<sub>B</sub>.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: series then parallel">
+        <h2>Worked example · 6 <span class="cl-muted" style="font-size:.6em">p. 73</span></h2>
+        <p>Two equal resistors R in <b>series</b> on a cell with r = <b>2 Ω</b> carry <b>2.4 A</b>. In <b>parallel</b> on the same cell, each carries <b>3 A</b>. Find R and V<sub>B</sub>.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Series">V<sub>B</sub> = 2.4 (2R + 2)</li>
+          <li data-label="Parallel">Total I = 2 × 3 = 6 A → V<sub>B</sub> = 6 (R/2 + 2)</li>
+          <li data-label="Solve">4.8 R + 4.8 = 3 R + 12 → R = <span class="cl-answer">4 Ω</span></li>
+          <li data-label="emf">V<sub>B</sub> = 2.4 × (8 + 2) = <span class="cl-answer">24 V</span> → (b)</li>
+        </ol>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">📱</div>
+        <h2>Physics IRL · old phone batteries</h2>
+        <p class="ar">بطارية الموبايل لما تقدم، مقاومتها الداخلية r بتزيد. ولما الموبايل يسحب تيار كبير فجأة (كاميرا أو لعبة)، <span class="en">I r</span> بتكبر، فجهد الأطراف <span class="en">V = V<sub>B</sub> − I r</span> بينزل تحت الحد اللي الموبايل محتاجه، فيقفل لوحده وهو لسه مكتوب 20%. وفي البرد r بتزيد أكتر.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">مارش العربية بيسحب من البطارية حوالي 150 A أو أكتر للحظة. لو r بتاعة البطارية 0.02 Ω بس، يبقى <span class="en">I r = 150 × 0.02 = 3 V</span>، يعني جهد البطارية بينزل من حوالي 12.6 لـ 9.6 V. وده بالظبط اللي بيخلّي الكشافات تضلّم.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="g-wjP1otQWI" data-title="Crash Course Physics · DC Resistors &amp; Batteries"></div><figcaption class="ar">إنجليزي · الجزء الخاص بالبطارية ومقاومتها الداخلية</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap!</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الفولتميتر اللي على طرفي البطارية دايمًا بيقرا القوة الدافعة V<sub>B</sub>.»</div>
+          <div class="ar"><b>✓ الصح</b>ده بس لما <strong>الدايرة مفتوحة</strong> أو لما <span class="en">r = 0</span>. وفي تيار وr مش مهملة، بيقرا <span class="en">V = V<sub>B</sub> − I r</span>، وده أقل من V<sub>B</sub>.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: the charging cell">
+        <h2>Exam trap! · the charging cell</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«في العمودين المتعاكسين، استخدم <span class="en">V = V<sub>B</sub> − I r</span> للاتنين.»</div>
+          <div class="ar"><b>✓ الصح</b>العمود الأصغر بيتشحن، والتيار بيدخله من الـ + بتاعه، فـ <span class="en">V = V<sub>B</sub> + I r</span>. في المثال جهد أطرافه طلع 13 V، أكبر من قوته الدافعة 12 V.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>Why do the headlights dim?</b><span class="ar" style="display:block">المارش بيسحب تيار <strong>ضخم</strong>، فـ <span class="en">I r</span> جوّه البطارية بتكبر جدًا، وجهد الأطراف <span class="en">V = V<sub>B</sub> − I r</span> بينزل. الكشافات متوصلة على نفس الأطراف، فالجهد عليها يقل وتضلّم، لحد ما المارش يقف والتيار يرجع طبيعي.</span></div>
+        <ul class="cl-summary">
+          <li>I = V<sub>B</sub> / (R + r) · V = V<sub>B</sub> − I r · open circuit: V = V<sub>B</sub></li>
+          <li>V–I graph: intercept = V<sub>B</sub>, slope = −r</li>
+          <li>Rheostat ↑ → I ↓ → V<sub>source</sub>: constant if r = 0, rises if r ≠ 0</li>
+          <li>Aiding cells: V₁ + V₂ · opposing: V₁ − V₂; the charging cell has V = V<sub>B</sub> + I r</li>
+          <li>Two unknowns (V<sub>B</sub>, r): two cases → two equations</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A battery's terminal voltage is <b>11 V</b> when it gives <b>1 A</b>, and <b>8 V</b> when it gives <b>4 A</b>. Find its emf and internal resistance. What current flows if its terminals are joined by a thick wire (R ≈ 0)?</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>11 = V<sub>B</sub> − 1 × r and 8 = V<sub>B</sub> − 4 r → subtract: 3 = 3 r → <b>r = 1 Ω</b>, <b>V<sub>B</sub> = 12 V</b></p>
+          <p>Short circuit: I = V<sub>B</sub> / r = 12 / 1 = <b>12 A</b> <span class="ar">(ده أكبر تيار البطارية تقدر تديه، ومن رسمة V–I: الخط بيقطع محور I عند V<sub>B</sub>/r)</span></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>A cell of emf 6 V and internal resistance 1 Ω is connected to a 5 Ω resistor. The current is:</p>
+            <div class="cl-opts"><button class="cl-opt">1.2 A</button><button class="cl-opt" data-right>1 A</button><button class="cl-opt">6 A</button><button class="cl-opt">0.83 A</button></div>
+            <div class="cl-why ar">I = 6 / (5 + 1) = 1 A.</div>
+          </div>
+          <div class="cl-q">
+            <p>For the same circuit, the voltmeter across the cell reads:</p>
+            <div class="cl-opts"><button class="cl-opt">6 V</button><button class="cl-opt" data-right>5 V</button><button class="cl-opt">1 V</button><button class="cl-opt">7 V</button></div>
+            <div class="cl-why ar">V = V<sub>B</sub> − I r = 6 − 1 = 5 V (= I R كمان).</div>
+          </div>
+          <div class="cl-q">
+            <p>The terminal voltage of a source equals its emf when:</p>
+            <div class="cl-opts"><button class="cl-opt">the current is maximum</button><button class="cl-opt" data-right>no current flows (open circuit)</button><button class="cl-opt">R is very small</button></div>
+            <div class="cl-why ar">I = 0 → I r = 0 → V = V<sub>B</sub>.</div>
+          </div>
+          <div class="cl-q" data-hint="The V–I line: V = V_B − I r.">
+            <p>On the V–I graph of a battery, the line cuts the V-axis at 9 V and its slope is −1.5 Ω. The battery's internal resistance is:</p>
+            <div class="cl-opts"><button class="cl-opt">9 Ω</button><button class="cl-opt" data-right>1.5 Ω</button><button class="cl-opt">6 Ω</button><button class="cl-opt">0.67 Ω</button></div>
+            <div class="cl-why ar">الميل = −r → r = 1.5 Ω، والجزء المقطوع = V<sub>B</sub> = 9 V.</div>
+          </div>
+          <div class="cl-q">
+            <p>A source with r ≠ 0 feeds a rheostat. When the rheostat resistance is increased, the terminal voltage of the source:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>increases</button><button class="cl-opt">decreases</button><button class="cl-opt">does not change</button></div>
+            <div class="cl-why ar">I يقل → I r يقل → V = V<sub>B</sub> − I r يزيد.</div>
+          </div>
+          <div class="cl-q" data-hint="Like poles together: subtract the emfs.">
+            <p>Cells of 9 V (r = 1 Ω) and 3 V (r = 1 Ω) are joined with like poles together through 4 Ω. The current is:</p>
+            <div class="cl-opts"><button class="cl-opt">2 A</button><button class="cl-opt" data-right>1 A</button><button class="cl-opt">3 A</button><button class="cl-opt">0.5 A</button></div>
+            <div class="cl-why ar">I = (9 − 3) / (4 + 1 + 1) = 1 A.</div>
+          </div>
+          <div class="cl-q">
+            <p>In that same circuit, the terminal voltage of the 3 V cell is:</p>
+            <div class="cl-opts"><button class="cl-opt">2 V</button><button class="cl-opt">3 V</button><button class="cl-opt" data-right>4 V</button><button class="cl-opt">8 V</button></div>
+            <div class="cl-why ar">العمود الأصغر بيتشحن: V = 3 + 1 × 1 = 4 V.</div>
+          </div>
+        </div>
+      </section>
+    </article>
     <article class="cl-unit" data-id="l14" data-num="1-4" data-title="Kirchhoff's Laws" data-soon></article>
   </section>
   <!-- CH1:END -->
@@ -3449,9 +3717,9 @@
 <script src="comnt/comnt-lesson.js?v=3"></script>
 <script src="comnt/comnt-nav.js?v=3"></script>
 <script src="labs/circuit-engine.js?v=1"></script>
-<script src="labs/circuit-draw.js?v=2"></script>
-<script src="labs/ch1-data.js?v=5"></script>
-<script src="labs/elec-kit.js?v=5"></script>
+<script src="labs/circuit-draw.js?v=3"></script>
+<script src="labs/ch1-data.js?v=7"></script>
+<script src="labs/elec-kit.js?v=6"></script>
 <script src="labs/field-engine.js?v=3"></script>
 <script src="labs/ch2-data.js?v=4"></script>
 <script src="labs/field-kit.js?v=4"></script>

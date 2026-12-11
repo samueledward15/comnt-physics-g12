@@ -98,4 +98,15 @@ near(s.parts.B.I, 3, 1e-9, 'current = 9/(2+1)');
   r = C.solve(E.ex58.parts()); near(50 / r.parts.B.I, 16.667, 1e-3, "p58 R'");
   near(sw(E.four, true).parts.LA.P, 1.92, 1e-6, 'p63 A dims'); near(sw(E.four, true).parts.LB.P, 4.32, 1e-6, 'p63 B brightens');
 }
+
+// ---- lesson 1-3 (book pp. 67–72)
+{
+  const E = window.EK.circuits;
+  let r = C.solve(E.cell67.parts()); near(r.parts.A.reading, 0.5, 1e-6, 'p67 I'); near(r.parts.V.reading, 1.95, 1e-6, 'p67 V = VB − Ir');
+  let p = E.cell69.parts(); near(C.solve(p).parts.V.reading, 24, 1e-6, 'p69 open: V = VB');
+  p.find(x => x.id === 'K').closed = true; r = C.solve(p); near(r.parts.V.reading, 20, 1e-6, 'p70 closed V'); near(r.parts.A.reading, 2, 1e-6, 'p70 closed I');
+  p.find(x => x.id === 'R').R = 4; r = C.solve(p); near(r.parts.A.reading, 4, 1e-6, 'p70 R = 4 Ω: I'); near(r.parts.V.reading, 16, 1e-6, 'p70 R = 4 Ω: V');
+  r = C.solve(E.aid.parts()); near(r.parts.B1.V, 9, 1e-6, 'p71 aiding V1'); near(r.parts.B2.V, 11, 1e-6, 'p71 aiding V2');
+  r = C.solve(E.oppose.parts()); near(r.parts.B1.V, 22, 1e-6, 'p71 opposing V1'); near(r.parts.B2.V, 13, 1e-6, 'p72 charging V2 = VB + Ir');
+}
 console.log(fails ? fails + ' FAILED' : 'ALL PASS');

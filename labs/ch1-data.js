@@ -362,4 +362,77 @@
       read: r => `V<sub>20</sub> = ${f(Math.abs(r.parts.R20.V), 'V')} · V<sub>40</sub> = ${f(Math.abs(r.parts.R40.V), 'V')} · V<sub>60</sub> = ${f(Math.abs(r.parts.R60.V), 'V')} → R′ = <b>${+(50 / r.parts.B.I).toFixed(2)} Ω</b>`,
     },
   });
+
+  // ---------------- 1-3 ----------------
+  Object.assign(EK.circuits, {
+    // p. 67: cell 2 V, r = 0.1 Ω, R = 3.9 Ω; voltmeter across the cell, switch K
+    cell67: {
+      aria: 'A 2 V cell with internal resistance 0.1 ohm, a switch K, a 3.9 ohm resistor and an ammeter; a voltmeter across the cell',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2], b: [0, 0], emf: 2, r: 0.1, side: '-' },
+        { id: 'V', type: 'voltmeter', a: [-1.5, 2], b: [-1.5, 0], side: '-' }, W('u1', [0, 0], [-1.5, 0]), W('u2', [0, 2], [-1.5, 2]),
+        { id: 'K', type: 'switch', a: [0, 0], b: [1.4, 0], closed: true },
+        { id: 'R', type: 'resistor', a: [1.4, 0], b: [3, 0], R: 3.9 },
+        { id: 'A', type: 'ammeter', a: [3, 0], b: [3, 2] }, W('w', [3, 2], [0, 2])],
+      read: r => r.parts.K.I ? `I = 2 / (3.9 + 0.1) = <b>${f(r.parts.A.reading, 'A')}</b> · V = V<sub>B</sub> − I r = <b>${f(r.parts.V.reading, 'V')}</b>` : `K open: I = 0 → V = V<sub>B</sub> = <b>${f(r.parts.V.reading, 'V')}</b>`,
+      hint: 'دوس على <bdi>K</bdi>: الفولتميتر يقرا كام وهي مفتوحة وكام وهي مقفولة؟',
+    },
+    // pp. 69–70: V = 24 V (open), 20 V and 2 A (closed) → r = 2 Ω, R = 10 Ω
+    cell69: {
+      aria: 'A cell (emf 24 V, r = 2 ohm), switch K, ammeter and resistor R = 10 ohm; voltmeter across the cell',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2], b: [0, 0], emf: 24, r: 2, label: 'emf · r', side: '-' },
+        { id: 'V', type: 'voltmeter', a: [-1.5, 2], b: [-1.5, 0], side: '-' }, W('u1', [0, 0], [-1.5, 0]), W('u2', [0, 2], [-1.5, 2]),
+        { id: 'K', type: 'switch', a: [0, 0], b: [1.4, 0], closed: false },
+        { id: 'A', type: 'ammeter', a: [1.4, 0], b: [3, 0] },
+        { id: 'R', type: 'resistor', a: [3, 0], b: [3, 2], R: 10, label: 'R', side: '-' }, W('w', [3, 2], [0, 2])],
+      read: r => `voltmeter <b>${f(r.parts.V.reading, 'V')}</b> · ammeter <b>${f(r.parts.A.reading, 'A')}</b>`,
+      hint: 'دوس على <bdi>K</bdi>',
+    },
+    // p. 66: rheostat S in series with R on a source with r ≠ 0
+    rS: {
+      aria: 'A source with internal resistance r feeding a fixed resistor and a rheostat; voltmeter across the source',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2], b: [0, 0], emf: 12, r: 2, label: '12 V · r', side: '-' },
+        { id: 'V', type: 'voltmeter', a: [-1.5, 2], b: [-1.5, 0], side: '-' }, W('u1', [0, 0], [-1.5, 0]), W('u2', [0, 2], [-1.5, 2]),
+        { id: 'A', type: 'ammeter', a: [0, 0], b: [1.4, 0] },
+        { id: 'R', type: 'resistor', a: [1.4, 0], b: [3, 0], R: 4, label: 'R = 4 Ω' },
+        { id: 'S', type: 'rheostat', a: [3, 0], b: [3, 2], R: 6, label: 'S', side: '-' }, W('w', [3, 2], [0, 2])],
+      sliders: [{ id: 'S', prop: 'R', label: 'S', min: 0, max: 30, step: 2, unit: 'Ω' }, { id: 'B', prop: 'r', label: 'r', min: 0, max: 4, step: 1, unit: 'Ω' }],
+      read: r => `I = <b>${f(r.parts.A.reading, 'A')}</b> · V across R = <b>${f(Math.abs(r.parts.R.V), 'V')}</b> · V across the source = <b>${f(r.parts.V.reading, 'V')}</b>`,
+    },
+    // pp. 67–68: a lamp on a source; closing K adds R in parallel. Try r = 0 and r ≠ 0
+    lampK: {
+      aria: 'A lamp across a source; switch K connects a resistor in parallel with the lamp',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.4], b: [0, 0], emf: 12, r: 3, label: '12 V · r', side: '-' },
+        W('t', [0, 0], [1, 0]), W('l', [1, 0], [1, 1.3]), W('rr', [3.6, 0], [3.6, 1.3]),
+        { id: 'L', type: 'lamp', a: [1, 0], b: [3.6, 0], R: 12, P0: 12, label: 'lamp' },
+        { id: 'K', type: 'switch', a: [1, 1.3], b: [2, 1.3], closed: false, side: '-' },
+        { id: 'R', type: 'resistor', a: [2, 1.3], b: [3.6, 1.3], R: 6, label: 'R', side: '-' },
+        W('rd', [3.6, 1.3], [3.6, 2.4]), W('bt', [3.6, 2.4], [0, 2.4])],
+      sliders: [{ id: 'B', prop: 'r', label: 'r', min: 0, max: 4, step: 1, unit: 'Ω' }],
+      read: r => `V across the lamp = <b>${f(Math.abs(r.parts.L.V), 'V')}</b> · P<sub>lamp</sub> = <b>${f(r.parts.L.P, 'W')}</b>`,
+    },
+    // p. 71: aiding cells 10 V (0.5 Ω) and 14 V (1.5 Ω), external 10 Ω
+    aid: {
+      aria: 'Two cells connected with opposite poles together (aiding), 10 V and 14 V, with a 10 ohm resistor',
+      parts: () => [
+        { id: 'B1', type: 'battery', a: [0, 2], b: [0, 1], emf: 10, r: 0.5, label: '10 V · 0.5 Ω', side: '-' },
+        { id: 'B2', type: 'battery', a: [0, 1], b: [0, 0], emf: 14, r: 1.5, label: '14 V · 1.5 Ω', side: '-' },
+        W('t', [0, 0], [3, 0]), { id: 'R', type: 'resistor', a: [3, 0], b: [3, 2], R: 10, label: 'R = 10 Ω' }, W('b', [3, 2], [0, 2])],
+      read: r => `I = (10 + 14) / (10 + 0.5 + 1.5) = <b>${f(r.parts.R.I, 'A')}</b><br>V₁ = ${f(r.parts.B1.V, 'V')} · V₂ = ${f(r.parts.B2.V, 'V')} (both discharging)`,
+    },
+    // pp. 71–72: opposing cells 24 V (2 Ω) and 12 V (1 Ω), external 9 Ω
+    oppose: {
+      aria: 'Two cells connected with like poles together (opposing), 24 V and 12 V, with a 9 ohm resistor',
+      parts: () => [
+        { id: 'B1', type: 'battery', a: [0, 2], b: [0, 0], emf: 24, r: 2, label: '24 V · 2 Ω', side: '-' },
+        W('t', [0, 0], [3.4, 0]),
+        { id: 'B2', type: 'battery', a: [3.4, 2], b: [3.4, 0], emf: 12, r: 1, label: '12 V · 1 Ω' },
+        { id: 'R', type: 'resistor', a: [3.4, 2], b: [0, 2], R: 9, label: 'R = 9 Ω', side: '-' }],
+      opts: { batteryState: true },
+      read: r => `I = (24 − 12) / (9 + 2 + 1) = <b>${f(Math.abs(r.parts.R.I), 'A')}</b><br>V₁ = ${f(r.parts.B1.V, 'V')} (discharging) · V₂ = ${f(r.parts.B2.V, 'V')} (charging) · V<sub>R</sub> = ${f(Math.abs(r.parts.R.V), 'V')}`,
+    },
+  });
 })();
