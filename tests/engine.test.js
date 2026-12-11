@@ -75,4 +75,15 @@ s = C.solve([{ id: 'B', type: 'battery', a: [0, 1], b: [0, 0], emf: 9, r: 1 },
   { id: 'w', type: 'wire', a: [1, 1], b: [0, 1] }]);
 near(s.parts.R2.I, 0, 1e-9, 'shorted resistor gets no current');
 near(s.parts.B.I, 3, 1e-9, 'current = 9/(2+1)');
+
+// ---- lesson 1-2a (book pp. 38–44), built from the lesson's own circuits
+{
+  global.window = { ComntCircuit: C }; require('../labs/ch1-data.js'); const E = window.EK.circuits;
+  const sq = E.square.parts(), re = E.rect.parts();
+  near(C.Req(sq, [2.8, 0], [2.8, 2.2]), 24, 1e-6, 'p43 square a–b'); near(C.Req(sq, [2.8, 0], [0, 2.2]), 21, 1e-6, 'p43 square a–c');
+  near(C.Req(re, [0, 2.2], [1.5, 2.2]), 5, 1e-6, 'p44 TY e–d'); near(C.Req(re, [1.5, 2.2], [3, 0]), 8, 1e-6, 'p44 TY d–b');
+  let r = C.solve(E.exSeries.parts()); near(r.parts.B.I, 0.25, 1e-6, 'p39 series I'); near(r.parts.R3.V, 21.25, 1e-6, 'p39 V across 85 Ω');
+  r = C.solve(E.exParallel.parts()); near(r.parts.B.I, 2.972, 1e-3, 'p41 parallel total I'); near(45 / r.parts.B.I, 15.14, 5e-3, "p41 R'");
+  r = C.solve(E.tyxyz.parts()); near(r.parts.R1.I / r.parts.R3.I, 3, 1e-9, 'p43 TY 6:3:2');
+}
 console.log(fails ? fails + ' FAILED' : 'ALL PASS');

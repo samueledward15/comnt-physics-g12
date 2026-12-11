@@ -21,7 +21,7 @@
   const sci = (v, sig) => { if (v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))); const m = v / 10 ** e; return (+m.toPrecision(sig || 3)) + ' × 10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
 
   // ============ mounting ============
-  const MOUNT = { circuit: mountCircuit, graph: mountGraph, charge: mountCharge, ohmlab: mountOhmLab, rholab: mountRhoLab, stretch: mountStretch };
+  const MOUNT = { circuit: mountCircuit, graph: mountGraph, charge: mountCharge, ohmlab: mountOhmLab, rholab: mountRhoLab, stretch: mountStretch, lamps: mountLamps };
   function mountIn(root) {
     let added = 0;
     root.querySelectorAll('[data-ek]').forEach(n => { if (n._ek) return; const f = MOUNT[n.dataset.ek]; if (f) { n._ek = true; f(n); added++; } });
@@ -58,6 +58,17 @@
       const g = h('<span class="ek-bar" style="padding:0"></span>');
       def.grounds.forEach(([name, pt], i) => { const b = h(`<button class="ek-pill ek-pill--y" aria-pressed="${i === 0}">0 V at ${name}</button>`); b.onclick = () => { g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); v.setGround(pt); }; g.appendChild(b); });
       bar.appendChild(g);
+    }
+    if (def.pairs) {   // "connect the source to …": R′ between two chosen points, from the engine
+      const g = h('<span class="ek-bar" style="padding:0"></span>');
+      const show = (i) => {
+        const [name, p1, p2] = def.pairs[i], R = C.Req(v.parts, p1, p2);
+        read.hidden = false; read.innerHTML = `Source across <b>${name}</b> → R′ = <b>${+R.toPrecision(4)} Ω</b>`;
+        g.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      };
+      def.pairs.forEach(([name], i) => { const b = h(`<button class="ek-pill ek-pill--y" aria-pressed="false">${name}</button>`); b.onclick = () => show(i); g.appendChild(b); });
+      bar.appendChild(g);
+      if (!def.hidePairs) setTimeout(() => show(0));
     }
     (def.sliders || []).forEach(sl => {
       const p = v.parts.find(q => q.id === sl.id);
@@ -307,6 +318,51 @@
       read.innerHTML = `R = ρ<sub>e</sub> L / A → R = ${k} × ${k} × R₀ = ${k}² R₀ = <b>${+(k * k * R0).toFixed(2)} Ω</b> <span class="ar">(R₀ = ${R0} Ω)</span>`;
     }
     inp.oninput = draw; draw();
+  }
+
+
+  // ============ Series & Parallel Lab: n identical lamps on an ideal battery ============
+  function mountLamps(n) {
+    n.classList.add('ek-board', 'ek-lamps');
+    const emf = +(n.dataset.emf || 12), RL = +(n.dataset.r || 12);
+    let mode = 'series', N = 2, view = null;
+    const svg = el('svg', { role: 'img', 'aria-label': 'Identical lamps in series or in parallel' }); n.appendChild(svg);
+    const ui = h(`<div>
+      <div class="ek-bar"><button class="ek-pill" data-m="series" aria-pressed="true">Series</button><button class="ek-pill" data-m="parallel" aria-pressed="false">Parallel</button></div>
+      <label class="ek-slider"><span>Lamps</span><input type="range" min="1" max="4" step="1" value="2"><b></b></label>
+      <div class="ek-read"></div></div>`);
+    n.appendChild(ui);
+    const read = ui.querySelector('.ek-read'), inp = ui.querySelector('input');
+    ui.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; ui.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); build(); });
+    inp.oninput = () => { N = +inp.value; build(); };
+    const W = (id, a, b) => ({ id, type: 'wire', a, b });
+    function parts() {
+      const P = [{ id: 'B', type: 'battery', a: [0, 2.2], b: [0, 0], emf, label: emf + ' V' }];
+      if (mode === 'series') {
+        const w = Math.max(3, N * 1.3);
+        for (let i = 0; i < N; i++) P.push({ id: 'L' + (i + 1), type: 'lamp', a: [i * w / N, 0], b: [(i + 1) * w / N, 0], R: RL, P0: emf * emf / RL, label: 'L' + (i + 1) });
+        P.push(W('r', [w, 0], [w, 2.2]), W('bt', [w, 2.2], [0, 2.2]));
+      } else {
+        const y = i => i * 1.1, H = y(N - 1), xl = 1.1, xr = 3.2, yb = Math.max(H + 0.9, 1.8);   // stacked branches
+        P[0].a = [0, yb];
+        P.push(W('tl', [0, 0], [xl, 0]), W('rd', [xr, H], [xr, yb]), W('bt', [xr, yb], [0, yb]));
+        for (let i = 0; i < N; i++) {
+          P.push({ id: 'L' + (i + 1), type: 'lamp', a: [xl, y(i)], b: [xr, y(i)], R: RL, P0: emf * emf / RL, label: false });
+          if (i) P.push(W('l' + i, [xl, y(i - 1)], [xl, y(i)]), W('r' + i, [xr, y(i - 1)], [xr, y(i)]));
+        }
+      }
+      return P;
+    }
+    function build() {
+      if (view) view.destroy();
+      inp.nextElementSibling.textContent = N;
+      view = C.view(svg, parts(), { flow: 'conv', onChange: r => {
+        const I = r.parts.B.I, Rq = emf / I, P1 = r.parts.L1.P, Pt = emf * I;
+        read.innerHTML = `R′ = <b>${+Rq.toFixed(2)} Ω</b> · I from the battery = <b>${fmt(I, 'A')}</b><br>each lamp: I = ${fmt(Math.abs(r.parts.L1.I), 'A')} · V = ${fmt(Math.abs(r.parts.L1.V), 'V')} · P = <b>${fmt(P1, 'W')}</b> · total P = <b>${fmt(Pt, 'W')}</b>`;
+      } });
+      n._view = view;
+    }
+    build();
   }
 
   // ============ full-screen labs ============

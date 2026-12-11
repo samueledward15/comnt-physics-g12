@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="comnt/comnt-lesson.css?v=3">
   <link rel="stylesheet" href="comnt/comnt-nav.css?v=4">
-  <link rel="stylesheet" href="labs/elec-kit.css?v=2">
+  <link rel="stylesheet" href="labs/elec-kit.css?v=3">
   <link rel="stylesheet" href="labs/field-kit.css?v=2">
 </head>
 <body data-kit="physics">
@@ -675,7 +675,262 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l12a" data-num="1-2a" data-title="Resistors in Series &amp; Parallel" data-soon></article>
+    <!-- ===================== LESSON 1-2a · book p.37–47 ===================== -->
+    <article class="cl-unit" data-id="l12a" data-num="1-2a" data-title="Resistors in Series &amp; Parallel"
+             data-teaser="Why doesn't your whole house go dark when one lamp burns out?">
+
+      <section data-step="hook">
+        <span class="cl-num">1-2a</span>
+        <h1>Resistors in Series &amp; Parallel</h1>
+        <div class="cl-mint ar" data-pose="think">زمان، في زينة رمضان القديمة، لمبة واحدة تتحرق فالسلسلة كلها تطفي. أما في بيتك، لمبة الأوضة تتحرق والتلاجة شغالة عادي. ليه؟</div>
+        <div class="cl-question"><b>Lesson question</b>Why doesn't your whole house go dark when one lamp burns out, while an old string of decoration lights does?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Find I, V and R′ for resistors in <b>series</b>: <span class="cl-math">R′ = R₁ + R₂ + R₃</span>.</li>
+          <li>Find I, V and R′ for resistors in <b>parallel</b>: <span class="cl-math">1/R′ = 1/R₁ + 1/R₂ + 1/R₃</span>.</li>
+          <li>Say what happens to R′, I and P when you add more lamps in series or in parallel.</li>
+          <li>Break a mixed circuit into series and parallel parts.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>One lamp glows on a battery. You add a second identical lamp <b>in series</b> with it. The first lamp becomes:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">brighter</button>
+            <button class="cl-opt" data-right>dimmer</button>
+            <button class="cl-opt">exactly the same</button>
+          </div>
+          <div class="cl-why ar">المقاومة الكلية اتضاعفت، فالتيار بقى النص، وكل لمبة واخدة نص الجهد ← القدرة في كل لمبة بقت <strong>الربع</strong>. جرّبها بنفسك في المعمل كمان شوية، وجرّب كمان التوازي.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Series: one path">
+        <h2>Series: one path for the current</h2>
+        <div data-ek="circuit" data-c="series3"></div>
+        <p class="ar">في التوالي، المقاومات ورا بعض في <strong>طريق واحد</strong>. فـ <strong>نفس التيار</strong> بيعدّي في الكل، والجهد بيتقسم عليهم: المقاومة الأكبر تاخد جهد أكبر <span class="en">(V ∝ R)</span>. كبّر R₃ وشوف.</p>
+      </section>
+
+      <section data-step="concept" data-title="Series: R′">
+        <h2>Series: the equivalent resistance R′</h2>
+        <div class="cl-formula">I = I₁ = I₂ = I₃ · V = V₁ + V₂ + V₃</div>
+        <div class="cl-formula">R′ = R₁ + R₂ + R₃<small>N equal resistors R in series: R′ = N R</small></div>
+        <p class="ar">الهدف من التوالي: نعمل مقاومة <strong>كبيرة</strong> من مقاومات صغيرة، وR′ بتطلع أكبر من أكبر واحدة فيهم. وده بيفسّر ليه السلك الأطول مقاومته أكبر: كأنك بتوصّل حتت سلك ورا بعض.</p>
+        <div class="cl-check"><b>Series:</b> V₁ / V₂ = R₁ / R₂ (same I).</div>
+      </section>
+
+      <section data-step="example" data-title="Example: series">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 38</span></h2>
+        <p>Resistors of <b>25 Ω, 70 Ω, 85 Ω</b> are in series with a <b>45 V</b> source (r negligible). Find R′, I and the voltage across each.</p>
+        <div data-ek="circuit" data-c="exSeries"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="R′" data-hl="R1,R2,R3">R′ = 25 + 70 + 85 = <span class="cl-answer">180 Ω</span></li>
+          <li data-label="I" data-hl="B">I = V<sub>B</sub> / R′ = 45 / 180 = <span class="cl-answer">0.25 A</span> (the same in all three)</li>
+          <li data-label="V₁, V₂" data-hl="R1,R2">V₁ = 0.25 × 25 = 6.25 V · V₂ = 0.25 × 70 = 17.5 V</li>
+          <li data-label="V₃" data-hl="R3">V₃ = 0.25 × 85 = <span class="cl-answer">21.25 V</span> <span class="ar">(الجمع = 45 V ✓)</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: series ratios">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 39</span></h2>
+        <div data-ek="circuit" data-c="ty39"></div>
+        <p>R₁ = 4 Ω and R₂ = 2 Ω are in series. (i) V : V₁ : V₂ = ? (a) 1:1:1 (b) 3:2:1 (c) 2:1:1 (d) 4:1:1 · (ii) I : I₁ : I₂ = ? (a) 1:1:1 (b) 1:2:2 (c) 2:1:1 (d) 4:1:1</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>(i) V ∝ R → V : V₁ : V₂ = 6 : 4 : 2 = <b>3 : 2 : 1</b> → (b). (ii) Series → the same current: <b>1 : 1 : 1</b> → (a).</p></details>
+      </section>
+
+      <section data-step="concept" data-title="Parallel: many paths">
+        <h2>Parallel: many paths, one voltage</h2>
+        <div data-ek="circuit" data-c="parallel3"></div>
+        <p class="ar">في التوازي، كل المقاومات متوصلة بين <strong>نفس النقطتين</strong>، فكل واحدة عليها <strong>نفس الجهد</strong>. التيار الكلي بيتقسم: المقاومة الأصغر تاخد تيار أكبر <span class="en">(I ∝ 1/R)</span>. كبّر R₃ وشوف التيار الكلي.</p>
+      </section>
+
+      <section data-step="concept" data-title="Parallel: R′">
+        <h2>Parallel: the equivalent resistance R′</h2>
+        <div class="cl-formula">V = V₁ = V₂ = V₃ · I = I₁ + I₂ + I₃</div>
+        <div class="cl-formula">1/R′ = 1/R₁ + 1/R₂ + 1/R₃<small>two resistors: R′ = R₁R₂ / (R₁ + R₂) · N equal: R′ = R / N</small></div>
+        <p class="ar">الهدف من التوازي: نعمل مقاومة <strong>صغيرة</strong>، وR′ بتطلع أصغر من أصغر واحدة. وده بيفسّر ليه السلك التخين مقاومته أقل: كأنه أسلاك رفيعة جنب بعض. وعلشان التيار الكلي بيبقى أكبر حاجة عند أطراف المصدر، بنحط هناك أسلاك <strong>تخينة</strong>.</p>
+        <div class="cl-check"><b>Parallel:</b> I₁ / I₂ = R₂ / R₁ (same V).</div>
+      </section>
+
+      <section data-step="example" data-title="Example: parallel">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 41</span></h2>
+        <p>The same <b>25 Ω, 70 Ω, 85 Ω</b> are now in parallel on <b>45 V</b> (r = 0). Find R′, each current and the total current.</p>
+        <div data-ek="circuit" data-c="exParallel"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="R′" data-hl="R1,R2,R3">1/R′ = 1/25 + 1/70 + 1/85 → R′ = <span class="cl-answer">15.14 Ω</span></li>
+          <li data-label="I₁, I₂" data-hl="R1,R2">I₁ = 45/25 = 1.8 A · I₂ = 45/70 = 0.64 A</li>
+          <li data-label="I₃" data-hl="R3">I₃ = 45/85 = 0.53 A</li>
+          <li data-label="I" data-hl="B">I = 1.8 + 0.64 + 0.53 = <span class="cl-answer">2.97 A</span> <span class="ar">(أو V/R′ = 45/15.14)</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: parallel currents">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 43</span></h2>
+        <div data-ek="circuit" data-c="tyxyz"></div>
+        <p>R<sub>x</sub> = 5 Ω, R<sub>y</sub> = 10 Ω and R<sub>z</sub> = 15 Ω are in parallel (R₁, R₂, R₃ in the drawing). I<sub>x</sub> : I<sub>y</sub> : I<sub>z</sub> = ? (a) 6:3:2 (b) 3:2:1 (c) 2:3:1 (d) 2:3:6</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>I ∝ 1/R → 1/5 : 1/10 : 1/15 → multiply by 30 → <b>6 : 3 : 2</b> → (a).</p></details>
+      </section>
+
+      <section data-step="explore" data-title="Series & Parallel Lab">
+        <h2>Explore · Series &amp; Parallel Lab</h2>
+        <p class="ar">لمبات متطابقة على بطارية 12 V. زوّد عدد اللمبات في التوالي، وبعدين في التوازي. راقب R′ والتيار الكلي وإضاءة كل لمبة والقدرة الكلية.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Series &amp; Parallel Lab</div>
+          <div data-ek="lamps"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Adding more lamps">
+        <h2>Adding more lamps: what changes?</h2>
+        <div class="cl-table"><table><tr><th>When n increases</th><th>Series</th><th>Parallel</th></tr>
+          <tr><td>R′</td><td>increases</td><td>decreases</td></tr>
+          <tr><td>Current from the source</td><td>decreases</td><td>increases</td></tr>
+          <tr><td>Current in each lamp</td><td>decreases</td><td>no change</td></tr>
+          <tr><td>V across each lamp</td><td>decreases</td><td>no change</td></tr>
+          <tr><td>Power of each lamp</td><td>decreases</td><td>no change</td></tr>
+          <tr><td>Total power</td><td>decreases</td><td>increases</td></tr></table></div>
+        <p class="ar cl-muted">ده بشرط إن مقاومة المصدر الداخلية مهملة. في درس 1-3 هنشوف إيه اللي بيحصل لما ما تبقاش مهملة.</p>
+      </section>
+
+      <section data-step="concept" data-title="Series vs parallel">
+        <h2>Series vs parallel at a glance</h2>
+        <div class="ek-vs">
+          <div><b>Series</b><span class="ar">طريق واحد مقفول مع المصدر<br>نفس <span class="en">I</span> · الجهد يتقسم <span class="en">(V ∝ R)</span><br><span class="en">R′ = ΣR = NR</span><br>R′ أكبر من أكبر مقاومة</span></div>
+          <div><b>Parallel</b><span class="ar">كل مقاومة طريق مقفول لوحدها مع المصدر<br>نفس <span class="en">V</span> · التيار يتقسم <span class="en">(I ∝ 1/R)</span><br><span class="en">1/R′ = Σ1/R · R′ = R/N</span><br>R′ أصغر من أصغر مقاومة</span></div>
+        </div>
+        <p class="ar">أجهزة البيت متوصلة <strong>توازي</strong>: كل جهاز واخد جهد المصدر كامل، ولو جهاز اتقفل أو باظ، الباقي شغال عادي.</p>
+      </section>
+
+      <section data-step="concept" data-title="Mixed circuits">
+        <h2>Mixed circuits: break them down</h2>
+        <ol class="cl-goals">
+          <li>Find a group that is clearly in <b>series</b> (one path) or <b>parallel</b> (same two points) and replace it by its R′.</li>
+          <li>Follow the current from the <b>+</b> terminal of the source to the <b>−</b> terminal.</li>
+          <li>Repeat until one R′ is left, then use the rules for I and V to go back.</li>
+        </ol>
+        <p class="ar cl-muted">نفس الشبكة ممكن R′ بتاعتها تتغير لو غيّرت النقطتين اللي المصدر متوصل عليهم. شوف المثال الجاي.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: a square of resistors">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 43</span></h2>
+        <p>Find R′ when the source is connected (i) between a and b, (ii) between a and c.</p>
+        <div data-ek="circuit" data-c="square"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(i) path 1" data-hl="Rab">Between a and b: one path is the 40 Ω alone</li>
+          <li data-label="(i) path 2" data-hl="Rda,Rcd,Rbc">The other path: 10 + 20 + 30 = 60 Ω → R′ = 60 × 40 / 100 = <span class="cl-answer">24 Ω</span> → (c)</li>
+          <li data-label="(ii) paths" data-hl="Rda,Rcd">Between a and c: 10 + 20 = 30 Ω, and 40 + 30 = 70 Ω</li>
+          <li data-label="(ii) R′" data-hl="Rab,Rbc">R′ = 30 × 70 / 100 = <span class="cl-answer">21 Ω</span> → (b) <span class="ar">(دوس a – c فوق وشوف)</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: a rectangle">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 44</span></h2>
+        <div data-ek="circuit" data-c="rect"></div>
+        <p>Find R′ when the source is connected between (i) e and d, (ii) d and b. Choices: (a) 4 Ω (b) 5 Ω (c) 8 Ω (d) 9 Ω</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>(i) 6 Ω ∥ (6 + 12 + 8 + 4 = 30 Ω) → 6 × 30 / 36 = <b>5 Ω</b> → (b). (ii) (4 + 8 = 12 Ω) ∥ (6 + 6 + 12 = 24 Ω) → 12 × 24 / 36 = <b>8 Ω</b> → (c).</p></details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🏠</div>
+        <h2>Physics IRL · the wiring in your home</h2>
+        <p class="ar">كل بريزة في بيتك متوصلة <strong>توازي</strong> على 220 V. علشان كده كل جهاز بياخد الجهد كامل، وتقدر تطفي أي حاجة لوحدها. بس كل ما تشغّل أجهزة أكتر، R′ تقل والتيار الكلي يزيد. ولو زاد عن الحد، المصهر أو القاطع بيفصل علشان السلك الرئيسي ما يسخنش.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">مقاومتين متساويتين R توازي بيدّوا R/2، وتوالي بيدّوا 2R. يعني الفرق بين أسهل توصيلتين = <strong>4 أضعاف</strong>! وعلشان كده سؤال «وصّلهم إزاي عشان تجيب أكبر/أصغر مقاومة» من أشهر أسئلة الامتحان.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="-w-VTw0tQlE" data-title="Crash Course Physics · Circuit Analysis"></div><figcaption class="ar">إنجليزي · التوالي والتوازي، وليه لمبات الزينة بتطفي مع بعض</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap!</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«لما نوصّل مقاومة زيادة توازي، المقاومة الكلية تزيد علشان زوّدنا مقاومات.»</div>
+          <div class="ar"><b>✓ الصح</b>في التوازي، كل مقاومة جديدة طريق <strong>زيادة</strong> للتيار، فـ R′ <strong>بتقل</strong>، وبتفضل أصغر من أصغر مقاومة في المجموعة. لو حسبت R′ توازي وطلعت أكبر من واحدة منهم، يبقى في غلط.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: brightness">
+        <h2>Exam trap! · lamp brightness</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«كل ما أزوّد لمبات توازي، اللمبات القديمة تضلّم.»</div>
+          <div class="ar"><b>✓ الصح</b>لو مقاومة المصدر الداخلية مهملة، كل لمبة توازي عليها نفس الجهد، فإضاءتها <strong>ما بتتغيرش</strong>. اللي بيزيد هو التيار الكلي والقدرة الكلية. أما في التوالي، فكل لمبة جديدة بتضلّم الكل.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>Why doesn't the house go dark?</b><span class="ar" style="display:block">أجهزة البيت <strong>توازي</strong>: كل جهاز في طريق مقفول لوحده مع المصدر، فلو لمبة اتحرقت، طريقها بس هو اللي اتقطع. لمبات الزينة القديمة كانت <strong>توالي</strong>: طريق واحد، أي لمبة تتقطع، الطريق كله يتقطع.</span></div>
+        <ul class="cl-summary">
+          <li>Series: same I · V = ΣV · R′ = ΣR = NR · V ∝ R</li>
+          <li>Parallel: same V · I = ΣI · 1/R′ = Σ1/R · R′ = R/N · two: R₁R₂/(R₁+R₂) · I ∝ 1/R</li>
+          <li>More lamps in series: everything drops · in parallel: each lamp unchanged, total I and P rise</li>
+          <li>Mixed circuits: reduce series/parallel groups step by step; R′ depends on where the source is connected</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A <b>6 Ω</b> and a <b>3 Ω</b> resistor are in parallel, and this pair is in series with a <b>4 Ω</b> resistor and a <b>12 V</b> battery (r = 0). Find R′, the total current, the voltage across the pair, and the current in each of the 6 Ω and 3 Ω.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>Pair: 6 × 3 / 9 = 2 Ω → R′ = 2 + 4 = <b>6 Ω</b> → I = 12 / 6 = <b>2 A</b></p>
+          <p>V<sub>pair</sub> = I × 2 = <b>4 V</b> → I₆ = 4/6 = <b>0.67 A</b> · I₃ = 4/3 = <b>1.33 A</b> <span class="ar">(الجمع = 2 A ✓)</span></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>Three 6 Ω resistors are connected in parallel. Their equivalent resistance is:</p>
+            <div class="cl-opts"><button class="cl-opt">18 Ω</button><button class="cl-opt" data-right>2 Ω</button><button class="cl-opt">6 Ω</button><button class="cl-opt">3 Ω</button></div>
+            <div class="cl-why ar">R′ = R / N = 6 / 3 = 2 Ω.</div>
+          </div>
+          <div class="cl-q">
+            <p>In a series circuit, the quantity that is the same for every resistor is:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>the current</button><button class="cl-opt">the potential difference</button><button class="cl-opt">the power</button><button class="cl-opt">the resistance</button></div>
+            <div class="cl-why ar">التوالي طريق واحد، فالتيار واحد في الكل.</div>
+          </div>
+          <div class="cl-q" data-hint="Two resistors in parallel: product over sum.">
+            <p>A 12 Ω and a 4 Ω resistor are in parallel. R′ equals:</p>
+            <div class="cl-opts"><button class="cl-opt">16 Ω</button><button class="cl-opt">8 Ω</button><button class="cl-opt" data-right>3 Ω</button><button class="cl-opt">4 Ω</button></div>
+            <div class="cl-why ar">R′ = 12 × 4 / 16 = 3 Ω، أصغر من الـ 4 Ω زي ما المفروض.</div>
+          </div>
+          <div class="cl-q">
+            <p>R₁ = 2 Ω and R₂ = 8 Ω are in parallel. The ratio I₁ : I₂ is:</p>
+            <div class="cl-opts"><button class="cl-opt">1 : 4</button><button class="cl-opt" data-right>4 : 1</button><button class="cl-opt">1 : 1</button><button class="cl-opt">2 : 8</button></div>
+            <div class="cl-why ar">I ∝ 1/R → I₁ / I₂ = R₂ / R₁ = 8 / 2 = 4.</div>
+          </div>
+          <div class="cl-q">
+            <p>More identical lamps are added in parallel to a source of negligible internal resistance. The brightness of each lamp:</p>
+            <div class="cl-opts"><button class="cl-opt">increases</button><button class="cl-opt">decreases</button><button class="cl-opt" data-right>does not change</button></div>
+            <div class="cl-why ar">كل لمبة عليها نفس الجهد، فقدرتها ثابتة.</div>
+          </div>
+          <div class="cl-q" data-hint="Largest R′: all in series. Smallest: all in parallel.">
+            <p>Two equal resistors give 18 Ω when connected in series. In parallel they give:</p>
+            <div class="cl-opts"><button class="cl-opt">9 Ω</button><button class="cl-opt" data-right>4.5 Ω</button><button class="cl-opt">36 Ω</button><button class="cl-opt">2.25 Ω</button></div>
+            <div class="cl-why ar">2R = 18 → R = 9 Ω → توازي: R/2 = 4.5 Ω.</div>
+          </div>
+          <div class="cl-q">
+            <p>Thick wires are used at the terminals of the source in a parallel circuit because:</p>
+            <div class="cl-opts"><button class="cl-opt">the voltage there is the largest</button><button class="cl-opt" data-right>the total current passes there, so a small resistance keeps them from heating</button><button class="cl-opt">thick wires increase R′</button></div>
+            <div class="cl-why ar">عند المصدر بيعدّي التيار الكلي قبل ما يتقسم، فلازم سلك مقاومته صغيرة.</div>
+          </div>
+        </div>
+      </section>
+    </article>
     <article class="cl-unit" data-id="l12b" data-num="1-2b" data-title="Switches, Meters &amp; Lamps in Circuits" data-soon></article>
     <article class="cl-unit" data-id="l13" data-num="1-3" data-title="Ohm's Law for the Closed Circuit" data-soon></article>
     <article class="cl-unit" data-id="l14" data-num="1-4" data-title="Kirchhoff's Laws" data-soon></article>
@@ -2917,8 +3172,8 @@
 <script src="comnt/comnt-nav.js?v=3"></script>
 <script src="labs/circuit-engine.js?v=1"></script>
 <script src="labs/circuit-draw.js?v=2"></script>
-<script src="labs/ch1-data.js?v=2"></script>
-<script src="labs/elec-kit.js?v=2"></script>
+<script src="labs/ch1-data.js?v=4"></script>
+<script src="labs/elec-kit.js?v=5"></script>
 <script src="labs/field-engine.js?v=3"></script>
 <script src="labs/ch2-data.js?v=4"></script>
 <script src="labs/field-kit.js?v=4"></script>

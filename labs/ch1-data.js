@@ -157,4 +157,75 @@
       lines: [{ pts: [[0, 0], [4 * sq, 4 * sq]], col: '#FF8A7A', name: 'x', angle: 45, r: 70 }, { pts: [[0, 0], [4, 4 * Math.tan(Math.PI / 6)]], col: '#7FE0A8', name: 'y', angle: 30, r: 42 }],
     },
   });
+
+  // ---------------- 1-2a ----------------
+  const series = (R, emf, extra) => () => [
+    { id: 'B', type: 'battery', a: [0, 2.2], b: [0, 0], emf, label: emf + ' V' },
+    { id: 'R1', type: 'resistor', a: [0, 0], b: [1.6, 0], R: R[0], Iname: 'I1' },
+    { id: 'R2', type: 'resistor', a: [1.6, 0], b: [3.2, 0], R: R[1], Iname: 'I2' },
+    { id: 'R3', type: 'resistor', a: [3.2, 0], b: [3.2, 2.2], R: R[2], Iname: 'I3', side: '-' },
+    W('w', [3.2, 2.2], [0, 2.2])];
+  const parallel = (R, emf) => () => {   // branches stacked (phones are tall); + feeds the left rail, the right rail returns to −
+    const xl = 1.1, xr = 3.5, yb = 3.2;
+    return [
+      { id: 'B', type: 'battery', a: [0, yb], b: [0, 0], emf, label: emf + ' V' },
+      W('tl', [0, 0], [xl, 0]), W('l1', [xl, 0], [xl, 1.2]), W('l2', [xl, 1.2], [xl, 2.4]),
+      W('r1', [xr, 0], [xr, 1.2]), W('r2', [xr, 1.2], [xr, 2.4]), W('rd', [xr, 2.4], [xr, yb]), W('bt', [xr, yb], [0, yb]),
+      ...R.map((r, i) => ({ id: 'R' + (i + 1), type: 'resistor', a: [xl, i * 1.2], b: [xr, i * 1.2], R: r, Iname: 'I' + (i + 1) }))];
+  };
+  const sumV = r => ['R1', 'R2', 'R3'].map(k => Math.abs(r.parts[k].V));
+  const sumI = r => ['R1', 'R2', 'R3'].map(k => Math.abs(r.parts[k].I));
+  Object.assign(EK.circuits, {
+    series3: {
+      aria: 'Three resistors in series with a 12 V battery',
+      parts: series([2, 4, 6], 12), arrows: 'R1,R2,R3',
+      sliders: [{ id: 'R3', prop: 'R', label: 'R₃', min: 2, max: 18, step: 2, unit: 'Ω' }],
+      read: r => { const v = sumV(r); return `same I everywhere = <b>${f(r.parts.B.I, 'A')}</b><br>V₁ + V₂ + V₃ = ${v.map(x => +x.toFixed(2)).join(' + ')} = <b>${+(v[0] + v[1] + v[2]).toFixed(2)} V</b> = V<sub>B</sub>`; },
+    },
+    parallel3: {
+      aria: 'Three resistors in parallel with a 12 V battery',
+      parts: parallel([4, 6, 12], 12), arrows: 'R1,R2,R3',
+      sliders: [{ id: 'R3', prop: 'R', label: 'R₃', min: 2, max: 24, step: 2, unit: 'Ω' }],
+      read: r => { const i = sumI(r); return `same V on each = <b>12 V</b><br>I = I₁ + I₂ + I₃ = ${i.map(x => +x.toFixed(2)).join(' + ')} = <b>${f(r.parts.B.I, 'A')}</b> → R′ = 12 / I = <b>${+(12 / r.parts.B.I).toFixed(2)} Ω</b>`; },
+    },
+    // p. 38 example: 25, 70, 85 Ω in series on 45 V
+    exSeries: { aria: '25, 70 and 85 ohm resistors in series on 45 V', parts: series([25, 70, 85], 45), arrows: 'R1,R2,R3' },
+    // p. 41 example: the same three in parallel on 45 V
+    exParallel: { aria: '25, 70 and 85 ohm resistors in parallel on 45 V', parts: parallel([25, 70, 85], 45), arrows: 'R1,R2,R3' },
+    // p. 39 Test yourself: 4 Ω and 2 Ω in series
+    ty39: {
+      aria: 'A 4 ohm and a 2 ohm resistor in series with a battery',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 0], b: [3.2, 0], emf: 6, label: 'V' },
+        { id: 'R1', type: 'resistor', a: [0, 1.6], b: [1.6, 1.6], R: 4, side: '-' },
+        { id: 'R2', type: 'resistor', a: [1.6, 1.6], b: [3.2, 1.6], R: 2, side: '-' },
+        W('l', [0, 0], [0, 1.6]), W('r', [3.2, 1.6], [3.2, 0])],
+      flow: 'off',
+    },
+    // p. 43 Test yourself (1): x, y, z in parallel
+    tyxyz: { aria: 'Resistors of 5, 10 and 15 ohm in parallel', parts: parallel([5, 10, 15], 30), flow: 'off', opts: { labels: true } },
+    // p. 43 example: a square of resistors; the source goes across a–b or a–c
+    square: {
+      aria: 'Four resistors in a square: 10 ohm d–a, 40 ohm a–b, 30 ohm b–c, 20 ohm c–d',
+      parts: () => [
+        { id: 'Rda', type: 'resistor', a: [0, 0], b: [2.8, 0], R: 10, label: '10 Ω' },
+        { id: 'Rab', type: 'resistor', a: [2.8, 0], b: [2.8, 2.2], R: 40, label: '40 Ω' },
+        { id: 'Rbc', type: 'resistor', a: [2.8, 2.2], b: [0, 2.2], R: 30, label: '30 Ω', side: '-' },
+        { id: 'Rcd', type: 'resistor', a: [0, 2.2], b: [0, 0], R: 20, label: '20 Ω' }],
+      points: [['d', [0, 0], -14, -12], ['a', [2.8, 0], 14, -12], ['b', [2.8, 2.2], 14, 22], ['c', [0, 2.2], -14, 22]],
+      flow: 'off', pairs: [['a – b', [2.8, 0], [2.8, 2.2]], ['a – c', [2.8, 0], [0, 2.2]]],
+    },
+    // p. 44 Test yourself (2): a rectangle 12 (a–b), 8 (b–c), 4 (c–d), 6 (d–e), 6 (e–a)
+    rect: {
+      aria: 'Five resistors around a rectangle a, b, c, d, e',
+      parts: () => [
+        { id: 'Rab', type: 'resistor', a: [0, 0], b: [3, 0], R: 12, label: '12 Ω' },
+        { id: 'Rbc', type: 'resistor', a: [3, 0], b: [3, 2.2], R: 8, label: '8 Ω' },
+        { id: 'Rcd', type: 'resistor', a: [3, 2.2], b: [1.5, 2.2], R: 4, label: '4 Ω', side: '-' },
+        { id: 'Rde', type: 'resistor', a: [1.5, 2.2], b: [0, 2.2], R: 6, label: '6 Ω', side: '-' },
+        { id: 'Rea', type: 'resistor', a: [0, 2.2], b: [0, 0], R: 6, label: '6 Ω' }],
+      points: [['a', [0, 0], -14, -12], ['b', [3, 0], 14, -12], ['c', [3, 2.2], 14, 22], ['d', [1.5, 2.2], 0, 26], ['e', [0, 2.2], -14, 22]],
+      flow: 'off',
+    },
+  });
 })();
