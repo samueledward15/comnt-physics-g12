@@ -1,0 +1,280 @@
+    <article class="cl-unit" data-id="l24a" data-num="2-4a" data-title="The Galvanometer &amp; the Ammeter"
+             data-teaser="How can a meter that burns at 1 mA measure 10 A?">
+
+      <section data-step="hook">
+        <span class="cl-num">2-4a</span>
+        <h1>The Galvanometer &amp; the Ammeter</h1>
+        <div class="cl-mint ar" data-pose="wave">العزم اللي اتعلمناه في الدرس اللي فات هو اللي بيحرّك إبرة أي أميتر أو فولتميتر قديم. الجهاز الأساسي اسمه <span class="en">galvanometer</span>، ومنه بنعمل باقي الأجهزة.</div>
+        <div class="cl-question"><b>Lesson question</b>A sensitive galvanometer is damaged by a few milliamperes. How can we turn it into an ammeter that safely measures 10 A?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Describe the structure and the idea of the moving coil galvanometer.</li>
+          <li>Define its <b>sensitivity</b> θ / I and read a scale in divisions.</li>
+          <li>Convert it into an ammeter with a <b>shunt</b>: <span class="cl-math">R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / (I − I<sub>g</sub>)</span>.</li>
+          <li>Solve shunt, range and sensitivity problems, including graphs.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>To let a galvanometer measure a <b>larger</b> current, we connect a resistance:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">large, in series with its coil</button>
+            <button class="cl-opt" data-right>small, in parallel with its coil</button>
+            <button class="cl-opt">large, in parallel with its coil</button>
+          </div>
+          <div class="cl-why ar">مقاومة صغيرة على التوازي بتسحب <b>معظم</b> التيار، والجلفانومتر بياخد جزء صغير يستحمله. دي اسمها <span class="en">shunt</span> (مجزّئ التيار).</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Analog vs digital">
+        <h2>Two kinds of measuring instruments <span class="cl-muted" style="font-size:.6em">p. 150</span></h2>
+        <div class="cl-table"><table>
+          <tr><th></th><th>Analog</th><th>Digital</th></tr>
+          <tr><td>idea</td><td>torque on a moving coil parallel to a field</td><td>digital electronics</td></tr>
+          <tr><td>reading</td><td>a moving pointer</td><td>numbers on a screen</td></tr>
+          <tr><td>examples</td><td>galvanometer, DC ammeter &amp; voltmeter</td><td>AC &amp; DC digital meters</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="concept" data-title="Structure">
+        <h2>The moving coil galvanometer <span class="cl-muted" style="font-size:.6em">p. 151</span></h2>
+        <ul class="cl-summary">
+          <li><b>Coil</b> of thin insulated wire on a light aluminium frame that turns about its axis</li>
+          <li><b>Soft iron core</b> (fixed cylinder) inside the frame → concentrates the field</li>
+          <li><b>Concave poles</b> of a horseshoe magnet → a <b>radial</b> field, always parallel to the coil's plane, so B ⟂ the vertical sides in every position</li>
+          <li><b>Agate bearings</b> → less friction · <b>two spiral springs</b> → lead the current in and bring the coil back to zero</li>
+          <li><b>Pointer</b> fixed to the coil · zero in the <b>middle</b> of the scale</li>
+        </ul>
+      </section>
+
+      <section data-step="explore" data-title="The galvanometer">
+        <h2>Explore · the galvanometer</h2>
+        <div data-fk="meter" data-mode="galvo"></div>
+      </section>
+
+      <section data-step="concept" data-title="How it works">
+        <h2>How it works</h2>
+        <p class="ar">التيار بيعمل <b>عزم</b> يلف الملف ← السوستتين بيتلووا ويعملوا عزم عكسي يزيد مع الزاوية ← الإبرة بتقف لما العزمين يتساووا. اعكس التيار ← الإبرة تلف للناحية التانية.</p>
+        <div class="cl-formula">θ ∝ τ ∝ I → sensitivity = θ / I<small>unit: deg/A (or deg/μA) · the scale is uniform · the slope of θ–I = the sensitivity</small></div>
+        <div class="cl-warn"><b>Not for large currents:</b> a sudden big deflection can spoil the springs (zero error), and the thin coil overheats. It also needs recalibrating as the springs and the magnet weaken.</div>
+      </section>
+
+      <section data-step="example" data-title="Example: sensitivity & divisions">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 153</span></h2>
+        <p><b>(i)</b> The pointer deflects <b>60°</b> for <b>30 μA</b>. Sensitivity = ?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Answer">θ / I = 60 / 30 = <span class="cl-answer">2 deg/μA</span> → (c)</li>
+        </ol>
+        <p style="margin-top:10px"><b>(ii)</b> A scale of <b>50 divisions</b>, each <b>0.1 mA</b>. Maximum current = ?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Rule">I = number of divisions × the value of one division</li>
+          <li data-label="Answer">I = 50 × 0.1 = <span class="cl-answer">5 mA</span> → (c)</li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="The shunt">
+        <h2>Galvanometer → DC ammeter <span class="cl-muted" style="font-size:.6em">p. 154</span></h2>
+        <p class="ar">الأميتر = جلفانومتر + مقاومة <b>صغيرة جدًا</b> على التوازي اسمها <span class="en">shunt (R<sub>s</sub>)</span>، وبيتوصّل في الدايرة على <b>التوالي</b>.</p>
+        <ul class="cl-summary">
+          <li>protects the galvanometer: most of the current passes through R<sub>s</sub></li>
+          <li>increases the range → the sensitivity <b>decreases</b> (sensitivity ∝ 1 / full-scale reading)</li>
+          <li>makes the ammeter's resistance very small → it doesn't change the current it measures → more <b>accurate</b></li>
+        </ul>
+      </section>
+
+      <section data-step="explore" data-title="Add a shunt">
+        <h2>Explore · add a shunt</h2>
+        <div data-fk="meter" data-mode="ammeter" data-rg="40" data-ig="0.1"></div>
+      </section>
+
+      <section data-step="concept" data-title="Calculating the shunt">
+        <h2>Calculating the shunt</h2>
+        <div class="cl-formula">R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / (I − I<sub>g</sub>)<small>parallel → V<sub>g</sub> = V<sub>s</sub>: I<sub>g</sub>R<sub>g</sub> = I<sub>s</sub>R<sub>s</sub> · I = I<sub>g</sub> + I<sub>s</sub> · I<sub>g</sub> = full-scale current of the galvanometer</small></div>
+        <div class="cl-table"><table>
+          <tr><th>quantity</th><th>relation</th></tr>
+          <tr><td>R<sub>ammeter</sub></td><td>R<sub>g</sub>R<sub>s</sub> / (R<sub>g</sub> + R<sub>s</sub>)</td></tr>
+          <tr><td>graph I – (1/R<sub>s</sub>)</td><td>I = I<sub>g</sub> + I<sub>g</sub>R<sub>g</sub>/R<sub>s</sub> → slope = I<sub>g</sub>R<sub>g</sub> = V<sub>g</sub></td></tr>
+          <tr><td>graph I – I<sub>g</sub></td><td>slope = 1 + R<sub>g</sub>/R<sub>s</sub></td></tr>
+          <tr><td>sensitivity ratio</td><td>S<sub>ammeter</sub> / S<sub>g</sub> = I<sub>g</sub> / I = R<sub>s</sub> / (R<sub>g</sub> + R<sub>s</sub>)</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="example" data-title="Example: 10 A ammeter">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 155</span></h2>
+        <p>A galvanometer of <b>2 Ω</b> reads up to <b>5 mA</b>. Find the shunt for a <b>10 A</b> ammeter.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Given">R<sub>g</sub> = 2 Ω · I<sub>g</sub> = 5 × 10⁻³ A · I = 10 A</li>
+          <li data-label="Answer">R<sub>s</sub> = 5 × 10⁻³ × 2 / (10 − 0.005) = <span class="cl-answer">1.0005 × 10⁻³ Ω</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: two shunts & a switch">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 155–156</span></h2>
+        <p>A galvanometer (<b>96 Ω</b>) has a <b>4 Ω</b> shunt; a <b>12 Ω</b> resistor can be added in parallel with it by closing K. With K open the ammeter reads up to <b>0.25 A</b>. Find (a) I<sub>g</sub> (b) the range with K closed.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">(0.25 − I<sub>g</sub>) × 4 = 96 I<sub>g</sub> → I<sub>g</sub> = <span class="cl-answer">0.01 A</span></li>
+          <li data-label="New Rs">R<sub>s</sub> = 4 × 12 / (4 + 12) = <b>3 Ω</b></li>
+          <li data-label="(b)">3 = 0.01 × 96 / (I − 0.01) → I = <span class="cl-answer">0.33 A</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: graphs">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 156–157</span></h2>
+        <p><b>(i)</b> Shunt <b>0.1 Ω</b>: the I–I<sub>g</sub> graph has slope <b>150</b>. R<sub>g</sub> = ?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Answer">1 + R<sub>g</sub>/0.1 = 150 → R<sub>g</sub> = 149 × 0.1 = <span class="cl-answer">14.9 Ω</span> → (c)</li>
+        </ol>
+        <p style="margin-top:10px"><b>(ii)</b> R<sub>g</sub> = <b>50 Ω</b>: the I<sub>s</sub>–(1/R<sub>s</sub>) graph at full scale has slope <b>0.5</b>. I<sub>g</sub> = ?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Answer">I<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> × (1/R<sub>s</sub>) → I<sub>g</sub> = 0.5 / 50 = <span class="cl-answer">0.01 A</span> → (a)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: the ammeter changes I">
+        <h2>Worked example · 5 <span class="cl-muted" style="font-size:.6em">p. 157–158</span></h2>
+        <p>A battery (r = <b>2 Ω</b>), a <b>10 Ω</b> resistor and a galvanometer (<b>15 Ω</b>) in series. Find I<sub>before</sub> / I<sub>after</sub> when a <b>10 Ω</b> shunt is added to the galvanometer.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Before">I₁ = V<sub>B</sub> / (10 + 15 + 2) = V<sub>B</sub> / 27</li>
+          <li data-label="After">R<sub>ammeter</sub> = 10 × 15 / 25 = 6 Ω → I₂ = V<sub>B</sub> / 18</li>
+          <li data-label="Answer">I₁ / I₂ = 18 / 27 = <span class="cl-answer">2/3</span> → (a)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: divisions after the shunt">
+        <h2>Worked example · 6 <span class="cl-muted" style="font-size:.6em">p. 158–159</span></h2>
+        <p>A galvanometer (<b>40 Ω</b>) has <b>10 divisions</b> of <b>10 mA</b>. (a) Convert it into a <b>10 A</b> ammeter. (b) What does each division read now? (c) R<sub>ammeter</sub>?</p>
+        <div data-fk="meter" data-mode="ammeter" data-rg="40" data-ig="0.1" data-rs="0.404" data-lite></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Ig">I<sub>g</sub> = 10 × 10 × 10⁻³ = <b>0.1 A</b></li>
+          <li data-label="(a)">R<sub>s</sub> = 0.1 × 40 / (10 − 0.1) = <span class="cl-answer">0.404 Ω</span> in parallel</li>
+          <li data-label="(b)">10 A / 10 divisions = <span class="cl-answer">1 A per division</span></li>
+          <li data-label="(c)">R = 40 × 0.404 / 40.404 = <span class="cl-answer">0.4 Ω</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: cutting the sensitivity">
+        <h2>Worked example · 7 <span class="cl-muted" style="font-size:.6em">p. 159</span></h2>
+        <p>A <b>0.1 Ω</b> shunt reduces a galvanometer's sensitivity to <b>1/10</b>. Which shunt reduces it to <b>1/4</b>?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Rg">I<sub>g</sub>/I = R<sub>s</sub>/(R<sub>g</sub> + R<sub>s</sub>) = 1/10 → R<sub>g</sub> + 0.1 = 1 → R<sub>g</sub> = <b>0.9 Ω</b></li>
+          <li data-label="Answer">1/4 → R<sub>s</sub> = R<sub>g</sub> / 3 = <span class="cl-answer">0.3 Ω</span> → (b)</li>
+          <li data-label="Rule"><span class="ar">قاعدة سريعة: عشان الحساسية تبقى</span> 1/n <span class="ar">← </span>R<sub>s</sub> = R<sub>g</sub> / (n − 1)</li>
+        </ol>
+      </section>
+
+      <section data-step="explore" data-title="Ammeter Lab">
+        <h2>Lab · build an ammeter</h2>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Build-an-Ammeter Lab</div>
+          <div data-fk="meter" data-mode="ammeter" data-rg="40" data-ig="0.1" data-tasks></div>
+        </div>
+      </section>
+
+      <section data-step="try" data-title="Try this: the ammeter">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 159–160</span></h2>
+        <p><b>1)</b> With the same current through an ammeter, its shunt is made <b>smaller</b>. Which quantity increases? (a) the torque on the coil (b) the force on the coil's sides (c) the sensitivity (d) the accuracy</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>Less current goes through the coil → torque, force and sensitivity go down; the ammeter's resistance goes down → <b>accuracy increases (d)</b>.</p></details>
+        <p style="margin-top:10px"><b>2)</b> A galvanometer has resistance R<sub>g</sub>. Which shunt cuts its sensitivity to <b>one fifth</b>?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>R<sub>s</sub> = R<sub>g</sub> / (5 − 1) = <b>R<sub>g</sub> / 4</b></p></details>
+        <p style="margin-top:10px"><b>3)</b> R<sub>ammeter</sub> / R<sub>g</sub> = 1/4. Find R<sub>s</sub> / R<sub>g</sub>.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>R<sub>s</sub>/(R<sub>g</sub> + R<sub>s</sub>) = 1/4 → 4R<sub>s</sub> = R<sub>g</sub> + R<sub>s</sub> → R<sub>s</sub>/R<sub>g</sub> = <b>1/3</b></p></details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🚗</div>
+        <h2>Physics IRL · the meters on a dashboard</h2>
+        <p class="ar">عدادات كتير في العربيات القديمة والشواحن وتابلوهات الكهربا بإبرة، وجوّاها جلفانومتر بملف متحرك. ولأن تيار البطارية ممكن يوصل لمئات الأمبيرات، الأميتر بيبقى جواه <b>شنت</b> عبارة عن شريحة معدن تخينة مقاومتها صغيرة جدًا.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">الجلفانومتر اسمه جاي من لويجي جلفاني، العالم اللي شاف رجل الضفدعة بتتحرك مع الكهربا. أما تصميم الملف المتحرك اللي في كتابك فطوّره الفرنساوي دارسونفال سنة 1882، ولسه بيستخدم لحد النهارده.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="eZmkgs97tCo" data-title="Physics and animation · The moving coil galvanometer"></div><figcaption class="ar">إنجليزي · أنيميشن لتركيب الجلفانومتر وإزاي بيشتغل</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · range vs sensitivity</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الشنت بيزوّد مدى الجهاز، يبقى بيزوّد حساسيته كمان»</div>
+          <div class="ar"><b>✓ الصح</b>المدى بيزيد و<strong>الحساسية بتقل</strong> (نفس الانحراف محتاج تيار أكبر). اللي بيزيد مع الشنت هو <strong>الدقة</strong> لأن مقاومة الأميتر بتقل.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: which current is Ig?">
+        <h2>Exam trap! · which current?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«التيار الكلي <span class="en">I</span> هو اللي بيعدّي في ملف الجلفانومتر»</div>
+          <div class="ar"><b>✓ الصح</b>في القانون، <span class="en">I<sub>g</sub></span> هو <strong>أقصى</strong> تيار يستحمله الملف (آخر التدريج)، و<span class="en">I</span> هو <strong>أقصى</strong> تيار الأميتر يقيسه. ولو جالك عدد أقسام: <span class="en">I<sub>g</sub></span> = عدد الأقسام × قيمة القسم.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>How does a delicate galvanometer measure 10 A?</b><span class="ar" style="display:block">بنحط على التوازي معاه شنت صغير جدًا <span class="en">R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / (I − I<sub>g</sub>)</span>. معظم التيار بيعدّي في الشنت، والملف بياخد بالظبط اللي يوصّل الإبرة لآخر التدريج عند 10 A.</span></div>
+        <ul class="cl-summary">
+          <li>Galvanometer: torque on a moving coil in a radial field · θ ∝ I → uniform scale · zero in the middle</li>
+          <li>Sensitivity = θ / I (deg/A) · I = divisions × value of one division</li>
+          <li>Ammeter = galvanometer + small shunt in parallel · connected in series</li>
+          <li>R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / (I − I<sub>g</sub>) · R<sub>ammeter</sub> = R<sub>g</sub>R<sub>s</sub>/(R<sub>g</sub> + R<sub>s</sub>)</li>
+          <li>Shunt ↓ → range ↑, sensitivity ↓, accuracy ↑ · S<sub>A</sub>/S<sub>g</sub> = I<sub>g</sub>/I</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A galvanometer (<b>99 Ω</b>, full scale <b>1 mA</b>) needs two ranges, <b>0.1 A</b> and <b>1 A</b>, using a switch that picks one shunt at a time. Find both shunts, and the resistance of the ammeter on each range.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>0.1 A: R<sub>s</sub> = 10⁻³ × 99 / (0.1 − 0.001) = <b>1 Ω</b> → R<sub>A</sub> = 99 × 1 / 100 = <b>0.99 Ω</b></p>
+          <p>1 A: R<sub>s</sub> = 0.099 / 0.999 ≈ <b>0.0991 Ω</b> → R<sub>A</sub> ≈ <b>0.099 Ω</b> <span class="ar">(المدى الأكبر ← مقاومة أصغر)</span></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>The poles of the galvanometer magnet are concave so that the field is:</p>
+            <div class="cl-opts"><button class="cl-opt">zero inside the coil</button><button class="cl-opt" data-right>radial, always parallel to the coil's plane</button><button class="cl-opt">perpendicular to the coil's plane</button></div>
+            <div class="cl-why ar">المجال القطري بيخلّي مستوى الملف موازي للمجال في كل الأوضاع ← العزم ∝ I ← تدريج منتظم.</div>
+          </div>
+          <div class="cl-q">
+            <p>The spiral springs in a galvanometer:</p>
+            <div class="cl-opts"><button class="cl-opt">produce the magnetic field</button><button class="cl-opt" data-right>lead the current and oppose the coil's rotation</button><button class="cl-opt">reduce friction</button></div>
+            <div class="cl-why ar">بيدخّلوا التيار للملف، وبيعملوا عزم عكسي، وبيرجّعوا الإبرة للصفر. الاحتكاك بيقل بكراسي العقيق.</div>
+          </div>
+          <div class="cl-q" data-hint="sensitivity = θ / I">
+            <p>A galvanometer deflects 45° for 15 μA. Its sensitivity is:</p>
+            <div class="cl-opts"><button class="cl-opt">0.33 deg/μA</button><button class="cl-opt" data-right>3 deg/μA</button><button class="cl-opt">675 deg/μA</button></div>
+            <div class="cl-why ar">45 / 15 = 3 deg/μA.</div>
+          </div>
+          <div class="cl-q" data-hint="Rs = IgRg / (I − Ig)">
+            <p>A galvanometer of 50 Ω reads 2 mA full scale. The shunt for a 2 A ammeter is about:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>0.05 Ω</button><button class="cl-opt">0.5 Ω</button><button class="cl-opt">50 Ω</button><button class="cl-opt">950 Ω</button></div>
+            <div class="cl-why ar">0.002 × 50 / 1.998 ≈ 0.05 Ω.</div>
+          </div>
+          <div class="cl-q">
+            <p>An ammeter is connected in a circuit:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>in series, with a very small resistance</button><button class="cl-opt">in parallel, with a very large resistance</button><button class="cl-opt">in series, with a very large resistance</button></div>
+            <div class="cl-why ar">على التوالي عشان نفس التيار يعدّي فيه، ومقاومته صغيرة عشان ما يغيّرش التيار.</div>
+          </div>
+          <div class="cl-q">
+            <p>Adding a shunt to a galvanometer makes its sensitivity:</p>
+            <div class="cl-opts"><button class="cl-opt">larger</button><button class="cl-opt" data-right>smaller</button><button class="cl-opt">unchanged</button></div>
+            <div class="cl-why ar">المدى زاد ← نفس الزاوية محتاجة تيار أكبر ← θ/I قلّت.</div>
+          </div>
+        </div>
+      </section>
+    </article>

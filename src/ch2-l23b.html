@@ -1,0 +1,221 @@
+    <article class="cl-unit" data-id="l23b" data-num="2-3b" data-title="Torque on a Coil &amp; the Dipole Moment"
+             data-teaser="What makes the coil inside every motor keep turning?">
+
+      <section data-step="hook">
+        <span class="cl-num">2-3b</span>
+        <h1>Torque on a Coil &amp; the Dipole Moment</h1>
+        <div class="cl-mint ar" data-pose="wave">سلك واحد في مجال بيتزق. طب لو لفّينا السلك على شكل ملف مستطيل؟ ضلعين بيتزقّوا في اتجاهين <b>عكس بعض</b> ← الملف بيلف. ده الموتور وده الجلفانومتر.</div>
+        <div class="cl-question"><b>Lesson question</b>Why does the coil in a fan motor start turning the moment you switch it on, and why does the turning force change as it rotates?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Explain how two anti-parallel forces on a coil make a <b>torque</b>.</li>
+          <li>Calculate <span class="cl-math">τ = BIAN sin θ</span> and know when it is maximum or zero.</li>
+          <li>Define the magnetic dipole moment <span class="cl-math">|m<sub>d</sub>| = IAN</span>, its unit and direction.</li>
+          <li>Solve problems where a wire is rewound into a different coil.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A current-carrying coil can turn freely in a uniform field. It finally stops when its plane is:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">parallel to the field</button>
+            <button class="cl-opt" data-right>perpendicular to the field</button>
+            <button class="cl-opt">at 45° to the field</button>
+          </div>
+          <div class="cl-why ar">لما مستوى الملف يبقى عمودي على المجال، القوتين بيبقوا على <b>خط واحد</b> ← العزم صفر، والملف بيقف (والعمودي عليه m<sub>d</sub> بقى في اتجاه المجال).</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="A coil in a field">
+        <h2>Explore · the coil from above <span class="cl-muted" style="font-size:.6em">p. 143–144</span></h2>
+        <div data-fk="torque" data-b="0.5" data-i="1.2" data-a="50" data-n="100" data-theta="60" data-graph></div>
+      </section>
+
+      <section data-step="concept" data-title="Where does the torque come from?">
+        <h2>Where the torque comes from</h2>
+        <div class="ek-vs">
+          <div class="is-cur"><b>Sides ∥ the axis (ab, cd)</b><span class="ar">دايمًا عمودية على المجال ← عليهم قوتين <b>ثابتين</b> F = BIℓ، متساويين وعكس بعض ← <b>ازدواج</b></span></div>
+          <div class="is-ele"><b>Sides ⟂ the axis (ad, bc)</b><span class="ar">لما الملف موازي للمجال القوة عليهم صفر، ولما يلف القوتين بيلغوا بعض (على خط واحد)</span></div>
+        </div>
+        <div class="cl-formula">τ = F × (perpendicular distance) = BIℓ × w sin θ = BIA sin θ<small>w sin θ = the distance between the two lines of action · A = ℓw</small></div>
+      </section>
+
+      <section data-step="concept" data-title="τ = BIAN sin θ">
+        <h2>τ = BIAN sin θ</h2>
+        <div class="cl-formula">τ = B I A N sin θ<small>θ = angle between the NORMAL to the coil and the field · unit: N·m = T·A·m²</small></div>
+        <div class="cl-table"><table>
+          <tr><th>plane of the coil</th><th>normal ∠ B</th><th>τ</th></tr>
+          <tr><td>parallel to B</td><td>θ = 90°</td><td>BIAN (maximum)</td></tr>
+          <tr><td>perpendicular to B</td><td>θ = 0°</td><td>0</td></tr>
+        </table></div>
+        <div class="cl-check">τ ∝ B, I, A, N (straight lines through the origin) · τ–θ: a sine curve</div>
+      </section>
+
+      <section data-step="example" data-title="Example: three positions">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 146</span></h2>
+        <p>Coil: <b>50 cm²</b>, <b>100 turns</b>, <b>1.2 A</b>, B = <b>5 T</b>. Find τ when its plane is (a) ∥ B (b) ⟂ B (c) at 20° to B.</p>
+        <div data-fk="torque" data-b="5" data-i="1.2" data-a="50" data-n="100" data-theta="90" data-hint="0"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">θ = 90° → τ = 5 × 1.2 × 50 × 10⁻⁴ × 100 = <span class="cl-answer">3 N·m</span></li>
+          <li data-label="(b)">θ = 0° → <span class="cl-answer">τ = 0</span></li>
+          <li data-label="(c)"><span class="ar">الزاوية مع <b>المستوى</b> 20° ← مع العمودي</span> 70° → τ = 3 sin 70° = <span class="cl-answer">2.82 N·m</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: N cancels">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 146</span></h2>
+        <p>A square coil (side <b>4 cm</b>) of wire with radius <b>1 mm</b> and ρ = <b>7 × 10⁻⁷ Ω·m</b> is connected to <b>21 V</b> (r = 0) with its plane parallel to a <b>0.2 T</b> field. τ = ? (a) 0.96 (b) 0.62 (c) 0.33 (d) 0.19 N·m</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="R">ℓ<sub>wire</sub> = 4 × 0.04 × N → R = ρℓ / πr² = 7 × 10⁻⁷ × 0.16N / π(10⁻³)² = <b>3.56 × 10⁻² N Ω</b></li>
+          <li data-label="I">I = 21 / (3.56 × 10⁻² N) = <b>589.9 / N</b> A</li>
+          <li data-label="τ">τ = BIAN = 0.2 × (589.9 / N) × (0.04)² × N <span class="ar">← N بيروح مع بعض</span></li>
+          <li data-label="Answer">τ = <span class="cl-answer">0.19 N·m</span> → (d)</li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="The magnetic dipole moment">
+        <h2>The magnetic dipole moment</h2>
+        <div class="cl-formula">|m<sub>d</sub>| = I A N &nbsp;·&nbsp; τ = B |m<sub>d</sub>| sin θ<small>unit: A·m² = N·m / T · a vector perpendicular to the plane of the coil</small></div>
+        <p class="ar">الملف اللي فيه تيار <b>ثنائي قطب مغناطيسي</b>. العزم المغناطيسي بيقيس قد إيه الملف عايز يلف ويتعدّل مع المجال الخارجي.</p>
+        <div class="ek-vs">
+          <div><b>Right hand rule</b><span class="ar">صوابعك مع التيار في الملف ← الإبهام = اتجاه m<sub>d</sub></span></div>
+          <div><b>Right hand screw rule</b><span class="ar">لف البريمة مع التيار ← اتجاه تقدّمها = اتجاه m<sub>d</sub></span></div>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="Example: m_d from B">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 148</span></h2>
+        <p>A circular coil of radius <b>10 cm</b> gives <b>2 × 10⁻⁴ T</b> at its centre. |m<sub>d</sub>| = ? (a) 0.33 (b) 1 (c) 1.22 (d) 1.51 A·m²</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="NI">B = μNI / 2r → NI = 2 × 2 × 10⁻⁴ × 0.1 / 4π × 10⁻⁷ = <b>31.8 A</b></li>
+          <li data-label="A">A = πr² = π × 0.01 = <b>3.14 × 10⁻² m²</b></li>
+          <li data-label="Answer">|m<sub>d</sub>| = IAN = 31.8 × 3.14 × 10⁻² = <span class="cl-answer">1 A·m²</span> → (b)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: rewinding a wire">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 149</span></h2>
+        <p>A <b>40 cm</b> wire is wound into a square coil of <b>1 turn</b>, then rewound into a square coil of <b>10 turns</b>. Same current. (m<sub>d</sub>)₁ / (m<sub>d</sub>)₂ = ?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Sides">side = ℓ / 4N → <b>10 cm</b> then <b>1 cm</b> · A ∝ 1/N²</li>
+          <li data-label="m_d">m<sub>d</sub> = IAN ∝ (1/N²) × N = <b>1/N</b></li>
+          <li data-label="Answer">(m<sub>d</sub>)₁ / (m<sub>d</sub>)₂ = N₂ / N₁ = <span class="cl-answer">10 / 1</span> → (a)</li>
+        </ol>
+      </section>
+
+      <section data-step="explore" data-title="Motor Lab">
+        <h2>Lab · release the coil</h2>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Coil &amp; Torque Lab</div>
+          <div data-fk="torque" data-b="0.5" data-i="1.2" data-a="50" data-n="100" data-theta="150" data-graph data-hint="0"></div>
+        </div>
+      </section>
+
+      <section data-step="try" data-title="Try this: torque">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 149</span></h2>
+        <p><b>1)</b> B points right. The coil's plane (seen edge-on) makes these angles with the field lines: (a) 0° (b) 60° (c) 120° (d) 80°. Which gives the <b>least</b> torque?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>The normal makes 90° − (angle with the plane): (a) 90° (b) 30° (c) 30° (d) <b>10°</b> → sin 10° is the smallest → <b>(d)</b>.</p></details>
+        <p style="margin-top:10px"><b>2)</b> For a 100-turn coil, the m<sub>d</sub>–I graph passes through (4 A, 8 A·m²). The area of the coil = ?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>slope = AN = 8 / 4 = 2 → A = 2 / 100 = 0.02 m² = <b>200 cm²</b> (a).</p></details>
+        <p style="margin-top:10px"><b>3)</b> A coil's plane is parallel to a <b>0.3 T</b> field and τ = <b>12 N·m</b>. Find |m<sub>d</sub>|.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>τ = B m<sub>d</sub> sin 90° → m<sub>d</sub> = 12 / 0.3 = <b>40 A·m²</b></p></details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🌀</div>
+        <h2>Physics IRL · the motor in your fan</h2>
+        <p class="ar">جوّه أي موتور تيار مستمر ملف بين قطبين مغناطيس. التيار بيعمل عزم يلف الملف، ولما الملف يوصل للوضع اللي العزم فيه صفر، <b>عاكس التيار</b> (الكوميوتاتور) بيعكس التيار فيكمّل لفّ. ونفس العزم ده هو اللي بيحرّك إبرة الأميتر والفولتميتر القديمة (الدرس الجاي).</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">موتور العربية الكهربا أساسه نفس المعادلة اللي قدامك <span class="en">τ = BIAN sin θ</span>. المهندسين بيزوّدوا العزم بأكتر من ملف حوالين المحور، عشان دايمًا يكون فيه ملف قريب من أكبر عزم.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="CWulQ1ZSE3c" data-title="Jared Owen · How does an electric motor work?"></div><figcaption class="ar">إنجليزي · أنيميشن 3D للموتور والعزم وعاكس التيار</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · plane or normal?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«مستوى الملف عامل <span class="en">30°</span> مع المجال ← <span class="en">τ = BIAN sin 30°</span>»</div>
+          <div class="ar"><b>✓ الصح</b>θ في القانون بين <strong>العمودي</strong> على الملف والمجال. مستوى <span class="en">30°</span> ← عمودي <span class="en">60°</span> ← <span class="en">sin 60°</span>. يعني الملف <strong>موازي</strong> للمجال = أكبر عزم.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: which force changes?">
+        <h2>Exam trap! · what changes as it turns?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«العزم بيقل لما الملف يلف عشان القوة على الضلعين بتقل»</div>
+          <div class="ar"><b>✓ الصح</b>القوة على الضلعين الموازيين للمحور <strong>ثابتة</strong> <span class="en">(BIℓ)</span>. اللي بيقل هو <strong>البُعد العمودي</strong> بين خطَّي عمل القوتين. القوة اللي بتتغير هي اللي على الضلعين <strong>العموديين</strong> على المحور.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>Why does the fan coil turn, and why does the turning force change?</b><span class="ar" style="display:block">الضلعين اللي موازيين للمحور عليهم قوتين متساويين وعكس بعض ← ازدواج يلف الملف. العزم <span class="en">BIAN sin θ</span>: أكبر حاجة والملف موازي للمجال، وصفر لما يبقى عمودي عليه.</span></div>
+        <ul class="cl-summary">
+          <li>τ = BIAN sin θ (θ: normal ∠ B) · N·m = T·A·m²</li>
+          <li>plane ∥ B → τ max · plane ⟂ B → τ = 0 (the coil stops there)</li>
+          <li>|m<sub>d</sub>| = IAN (A·m²) · ⟂ the coil · right hand rule · τ = B m<sub>d</sub> sin θ</li>
+          <li>Same wire rewound into N turns: m<sub>d</sub> ∝ 1/N (square or circle)</li>
+          <li>Uses: motors and analog measuring instruments</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A wire of length <b>ℓ</b> is bent into a circle of one turn and then into a square of one turn. With the same current in the same field, find τ<sub>circle</sub> / τ<sub>square</sub> (max torque).</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>circle: r = ℓ / 2π → A = ℓ² / 4π · square: side = ℓ / 4 → A = ℓ² / 16</p>
+          <p>τ ∝ A → ratio = 16 / 4π = <b>4/π ≈ 1.27</b> <span class="ar">(الدايرة أكبر مساحة لنفس الطول)</span></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>The torque on a current-carrying coil is maximum when its plane is:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>parallel to the field</button><button class="cl-opt">perpendicular to the field</button><button class="cl-opt">at 45°</button></div>
+            <div class="cl-why ar">موازي ← العمودي عليه بيعمل 90° مع المجال ← sin 90° = 1.</div>
+          </div>
+          <div class="cl-q" data-hint="τ = BIAN sin θ">
+            <p>A 50-turn coil of area 0.02 m² carries 2 A, plane parallel to a 0.4 T field. τ = ?</p>
+            <div class="cl-opts"><button class="cl-opt">0.4 N·m</button><button class="cl-opt" data-right>0.8 N·m</button><button class="cl-opt">1.6 N·m</button><button class="cl-opt">0</button></div>
+            <div class="cl-why ar">0.4 × 2 × 0.02 × 50 = 0.8 N·m.</div>
+          </div>
+          <div class="cl-q">
+            <p>The unit of the magnetic dipole moment is:</p>
+            <div class="cl-opts"><button class="cl-opt">N·m</button><button class="cl-opt" data-right>A·m²</button><button class="cl-opt">T·m²</button></div>
+            <div class="cl-why ar">IAN ← A × m². وكمان N·m/T.</div>
+          </div>
+          <div class="cl-q">
+            <p>The direction of the magnetic dipole moment of a coil is:</p>
+            <div class="cl-opts"><button class="cl-opt">along the current</button><button class="cl-opt" data-right>perpendicular to the plane of the coil</button><button class="cl-opt">along the field always</button></div>
+            <div class="cl-why ar">متجه عمودي على مستوى الملف، واتجاهه بقاعدة اليد اليمنى.</div>
+          </div>
+          <div class="cl-q">
+            <p>As a coil turns from parallel to perpendicular, the force on each side parallel to the axis:</p>
+            <div class="cl-opts"><button class="cl-opt">decreases to zero</button><button class="cl-opt" data-right>stays constant</button><button class="cl-opt">increases</button></div>
+            <div class="cl-why ar">الضلع ده دايمًا عمودي على المجال ← F = BIℓ ثابتة. اللي بيقل هو ذراع العزم.</div>
+          </div>
+          <div class="cl-q" data-hint="m_d ∝ 1/N for the same wire">
+            <p>The same wire is rewound from 2 turns into 4 turns (same shape, same current). m<sub>d</sub> becomes:</p>
+            <div class="cl-opts"><button class="cl-opt">double</button><button class="cl-opt" data-right>half</button><button class="cl-opt">quarter</button></div>
+            <div class="cl-why ar">A ∝ 1/N² و m<sub>d</sub> ∝ AN ∝ 1/N ← النص.</div>
+          </div>
+        </div>
+      </section>
+    </article>

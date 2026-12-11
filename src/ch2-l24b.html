@@ -1,0 +1,284 @@
+    <article class="cl-unit" data-id="l24b" data-num="2-4b" data-title="The Voltmeter &amp; the Ohmmeter"
+             data-teaser="Why does an ohmmeter's scale run backwards?">
+
+      <section data-step="hook">
+        <span class="cl-num">2-4b</span>
+        <h1>The Voltmeter &amp; the Ohmmeter</h1>
+        <div class="cl-mint ar" data-pose="wave">نفس الجلفانومتر بتاع الدرس اللي فات: نحط معاه مقاومة <b>كبيرة على التوالي</b> يبقى فولتميتر، ونحط معاه <b>بطارية ومقاومات</b> يبقى أوميتر. جهاز واحد بثلاث وظايف، وده الملتيميتر.</div>
+        <div class="cl-question"><b>Lesson question</b>On an analog multimeter, the ohm scale starts with 0 on the right, ∞ on the left, and its divisions get crowded. Why is it backwards and uneven?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Convert a galvanometer into a voltmeter: <span class="cl-math">R<sub>m</sub> = (V − I<sub>g</sub>R<sub>g</sub>) / I<sub>g</sub></span>.</li>
+          <li>Explain why a good voltmeter has a very large resistance.</li>
+          <li>Describe the ohmmeter, calibrate it and read its reversed, non-uniform scale.</li>
+          <li>Compare the ammeter, voltmeter and ohmmeter.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>Three voltmeters with the same range have resistances 500 Ω, 5000 Ω and 10000 Ω. The most accurate one is:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">500 Ω</button>
+            <button class="cl-opt">5000 Ω</button>
+            <button class="cl-opt" data-right>10000 Ω</button>
+          </div>
+          <div class="cl-why ar">الفولتميتر بيتوصّل على التوازي. كل ما مقاومته تكبر يسحب تيار أقل، فما يغيّرش الجهد اللي بيقيسه ← <b>أدق</b>.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="The multiplier">
+        <h2>Galvanometer → voltmeter <span class="cl-muted" style="font-size:.6em">p. 160–161</span></h2>
+        <p class="ar">الجلفانومتر نفسه يقدر يقيس جهد صغير: <span class="en">V<sub>g</sub> = I<sub>g</sub>R<sub>g</sub></span> (<span class="en">R<sub>g</sub></span> ثابتة فـ <span class="en">V<sub>g</sub> ∝ I<sub>g</sub></span>). عشان يقيس جهد أكبر بنحط مقاومة <b>كبيرة جدًا على التوالي</b> اسمها <span class="en">multiplier (R<sub>m</sub>)</span>، والفولتميتر بيتوصّل على <b>التوازي</b>.</p>
+        <ul class="cl-summary">
+          <li>increases the range (the sensitivity decreases)</li>
+          <li>makes the voltmeter's resistance very large → it draws a negligible current → more <b>accurate</b></li>
+        </ul>
+      </section>
+
+      <section data-step="explore" data-title="Add a multiplier">
+        <h2>Explore · add a multiplier</h2>
+        <div data-fk="meter" data-mode="voltmeter" data-rg="50" data-ig="0.001"></div>
+      </section>
+
+      <section data-step="concept" data-title="Calculating the multiplier">
+        <h2>Calculating the multiplier</h2>
+        <div class="cl-formula">R<sub>m</sub> = (V − I<sub>g</sub>R<sub>g</sub>) / I<sub>g</sub> = V/I<sub>g</sub> − R<sub>g</sub><small>series → the same I<sub>g</sub> in both: V = I<sub>g</sub>R<sub>g</sub> + I<sub>g</sub>R<sub>m</sub> · V = the full-scale voltage</small></div>
+        <div class="cl-table"><table>
+          <tr><th>quantity</th><th>relation</th></tr>
+          <tr><td>R<sub>voltmeter</sub></td><td>R<sub>g</sub> + R<sub>m</sub> = V / I<sub>g</sub></td></tr>
+          <tr><td>graph V – R<sub>m</sub></td><td>V = I<sub>g</sub>R<sub>m</sub> + I<sub>g</sub>R<sub>g</sub> → slope = I<sub>g</sub></td></tr>
+          <tr><td>graph V – R<sub>voltmeter</sub></td><td>slope = I<sub>g</sub> (through the origin)</td></tr>
+          <tr><td>graph V – I<sub>g</sub></td><td>slope = R<sub>g</sub> + R<sub>m</sub></td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="example" data-title="Example: a 50 V voltmeter">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 162</span></h2>
+        <p>A galvanometer of <b>50 Ω</b> gives full scale at <b>1 mA</b>. Find the multiplier for a <b>50 V</b> voltmeter.</p>
+        <div data-fk="meter" data-mode="voltmeter" data-rg="50" data-ig="0.001" data-rm="49950" data-lite></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="R_V">R<sub>voltmeter</sub> = V / I<sub>g</sub> = 50 / 10⁻³ = <b>50000 Ω</b></li>
+          <li data-label="Answer">R<sub>m</sub> = 50000 − 50 = <span class="cl-answer">49950 Ω</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: a voltmeter in a circuit">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 162</span></h2>
+        <p>A <b>20 Ω</b> resistor is in parallel with a voltmeter of <b>300 Ω</b>; the total current is <b>1.2 A</b> and the voltmeter reads full scale. (a) Its reading? (b) A <b>5700 Ω</b> resistor is added in series with the voltmeter. Its new range?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">R = 300 × 20 / 320 = 18.75 Ω → V = 1.2 × 18.75 = <span class="cl-answer">22.5 V</span></li>
+          <li data-label="Ig"><span class="ar">نعامل الفولتميتر القديم كأنه جلفانومتر:</span> I<sub>g</sub> = 22.5 / 300 = <b>0.075 A</b></li>
+          <li data-label="(b)">V = 0.075 × (300 + 5700) = <span class="cl-answer">450 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: graphs & mixed meters">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 163–164</span></h2>
+        <p><b>(i)</b> The V–R<sub>voltmeter</sub> graph passes through (2000 Ω, 400 V). I<sub>g</sub> = ?</p>
+        <ol class="cl-steps" data-reveal><li data-label="Answer">slope = I<sub>g</sub> = 400 / 2000 = <span class="cl-answer">0.2 A</span> → (b)</li></ol>
+        <p style="margin-top:10px"><b>(ii)</b> A galvanometer (<b>150 Ω</b>, <b>10 mA</b>) gets a <b>10 Ω</b> resistor in parallel, then <b>1000 Ω</b> in series. Its range?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="I max">I = I<sub>g</sub>(R<sub>g</sub> + R<sub>s</sub>)/R<sub>s</sub> = 0.01 × 160 / 10 = <b>0.16 A</b></li>
+          <li data-label="Answer">V = 0.16 × (150 × 10 / 160 + 1000) = 0.16 × 1009.375 = <span class="cl-answer">161.5 V</span> → (d)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: doubling the range">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 164–165</span></h2>
+        <p>A voltmeter (galvanometer <b>250 Ω</b>, I<sub>g</sub> = <b>0.02 A</b>) reads up to <b>75 V</b>. (a) R<sub>m</sub>? (b) Its range when <b>3750 Ω</b> is added in series with R<sub>m</sub>?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">R<sub>V</sub> = 75 / 0.02 = 3750 Ω → R<sub>m</sub> = 3750 − 250 = <span class="cl-answer">3500 Ω</span></li>
+          <li data-label="(b)">V = 0.02 × (250 + 3500 + 3750) = <span class="cl-answer">150 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: the voltmeter">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 165</span></h2>
+        <p><b>1)</b> In a voltmeter, the current in the galvanometer coil divided by the current in the multiplier is always: (a) &gt; 1 (b) = 1 (c) &lt; 1</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>They are in series → the same current → <b>equal to one (b)</b>.</p></details>
+        <p style="margin-top:10px"><b>2)</b> R<sub>g</sub> = <b>50 Ω</b>, I<sub>g</sub> = <b>0.05 A</b>. The multiplier for <b>10 V</b>?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>10 / 0.05 − 50 = <b>150 Ω</b> (b)</p></details>
+        <p style="margin-top:10px"><b>3)</b> R<sub>g</sub> = <b>50 Ω</b>; the V–I<sub>g</sub> graph passes through (4 × 10⁻² A, 100 V). R<sub>m</sub> = ?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>slope = R<sub>g</sub> + R<sub>m</sub> = 100 / 0.04 = 2500 → R<sub>m</sub> = <b>2450 Ω</b> (c)</p></details>
+      </section>
+
+      <section data-step="concept" data-title="The ohmmeter">
+        <h2>The ohmmeter <span class="cl-muted" style="font-size:.6em">p. 166</span></h2>
+        <ul class="cl-summary">
+          <li><b>Microammeter</b> (galvanometer) R<sub>g</sub></li>
+          <li><b>Fixed resistor R<sub>c</sub></b> in series → protects the coil from a large current</li>
+          <li><b>Variable resistor R<sub>v</sub></b> in series → adjusts the current to exactly full scale when the probes touch (zero adjustment)</li>
+          <li><b>Dry cell</b> with a constant emf and negligible r</li>
+        </ul>
+        <div class="cl-formula">I = V<sub>B</sub> / (R′ + R<sub>x</sub>)<small>R′ = R<sub>g</sub> + R<sub>c</sub> + R<sub>v</sub> (+ r) = the ohmmeter's resistance · Ohm's law for the closed circuit</small></div>
+      </section>
+
+      <section data-step="explore" data-title="Use an ohmmeter">
+        <h2>Explore · zero it, then measure</h2>
+        <div data-fk="meter" data-mode="ohmmeter"></div>
+      </section>
+
+      <section data-step="concept" data-title="Calibration">
+        <h2>Calibrating the scale <span class="cl-muted" style="font-size:.6em">p. 167–168</span></h2>
+        <p class="ar">مثال الكتاب: <span class="en">R<sub>g</sub> = 250 Ω, I<sub>g</sub> = 400 μA, 1.5 V, R<sub>c</sub> = 3000 Ω</span> ← <span class="en">R′ = 1.5 / 400 × 10⁻⁶ = 3750 Ω</span> ← نظبط <span class="en">R<sub>v</sub> = 500 Ω</span>.</p>
+        <div class="cl-table"><table>
+          <tr><th>R<sub>x</sub></th><th>total</th><th>current</th></tr>
+          <tr><td>0 (probes together)</td><td>R′</td><td>I<sub>g</sub> (full scale)</td></tr>
+          <tr><td>R′/3 = 1250 Ω</td><td>4R′/3</td><td>¾ I<sub>g</sub></td></tr>
+          <tr><td>R′ = 3750 Ω</td><td>2R′</td><td>½ I<sub>g</sub></td></tr>
+          <tr><td>2R′</td><td>3R′</td><td>⅓ I<sub>g</sub></td></tr>
+          <tr><td>3R′ = 11250 Ω</td><td>4R′</td><td>¼ I<sub>g</sub></td></tr>
+          <tr><td>∞ (open)</td><td>∞</td><td>0</td></tr>
+        </table></div>
+        <div class="cl-check">I / I<sub>g</sub> = R′ / (R′ + R<sub>x</sub>) → <b>reversed</b> (0 on the right) and <b>non-uniform</b>, because I ∝ 1 / (R′ + R<sub>x</sub>), not 1/R<sub>x</sub>.</div>
+      </section>
+
+      <section data-step="example" data-title="Example: the calibrating resistor">
+        <h2>Worked example · 5 <span class="cl-muted" style="font-size:.6em">p. 168–169</span></h2>
+        <p>A milliammeter of <b>50 Ω</b> gives full scale at <b>1 mA</b>. With a <b>2 V</b> cell (r = 0), which resistor calibrates it as an ohmmeter?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="R′">R′ = 2 / 10⁻³ = <b>2000 Ω</b></li>
+          <li data-label="Answer">R = 2000 − 50 = <span class="cl-answer">1950 Ω</span> → (b)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: fractions of the scale">
+        <h2>Worked example · 6 <span class="cl-muted" style="font-size:.6em">p. 169–170</span></h2>
+        <p><b>(i)</b> <b>300 Ω</b> deflects the pointer to <b>¼</b> of the scale. Which resistance gives <b>⅙</b>?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="R′">¼ = R′/(R′ + 300) → R′ = <b>100 Ω</b></li>
+          <li data-label="Answer">⅙ = 100/(100 + R<sub>x</sub>) → R<sub>x</sub> = <span class="cl-answer">500 Ω</span> → (d)</li>
+        </ol>
+        <p style="margin-top:10px"><b>(ii)</b> <b>600 Ω</b> gives <b>⅓</b> of the scale. (a) Which resistance gives <b>¾</b>? (b) The emf if I<sub>g</sub> = <b>10 mA</b>?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="R′">⅓ = R′/(R′ + 600) → R′ = <b>300 Ω</b></li>
+          <li data-label="(a)">¾ = 300/(300 + R<sub>x</sub>) → R<sub>x</sub> = <span class="cl-answer">100 Ω</span></li>
+          <li data-label="(b)">V<sub>B</sub> = I<sub>g</sub>R′ = 10⁻² × 300 = <span class="cl-answer">3 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: the ohmmeter">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">Test yourself p. 170</span></h2>
+        <p>An ohmmeter's microammeter reads up to <b>400 μA</b>. Its current scale has <b>4 equal divisions</b>, and <b>12 kΩ</b> is written at the first division from the ∞ end. The emf of its cell = ? (a) 1.4 (b) 1.8 (c) 1.2 (d) 1.6 V</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>first division from ∞ → I = ¼ I<sub>g</sub> → R<sub>x</sub> = 3R′ → R′ = 4 kΩ → V<sub>B</sub> = 400 × 10⁻⁶ × 4000 = <b>1.6 V</b> (d)</p></details>
+      </section>
+
+      <section data-step="concept" data-title="Ammeter vs voltmeter vs ohmmeter">
+        <h2>Comparison <span class="cl-muted" style="font-size:.6em">p. 171</span></h2>
+        <div class="cl-table"><table>
+          <tr><th></th><th>Ammeter</th><th>Voltmeter</th><th>Ohmmeter</th></tr>
+          <tr><td>measures</td><td>large DC currents</td><td>potential difference</td><td>an unknown resistance</td></tr>
+          <tr><td>added to the coil</td><td>small R<sub>s</sub> in parallel</td><td>large R<sub>m</sub> in series</td><td>R<sub>c</sub> + R<sub>v</sub> + a cell in series</td></tr>
+          <tr><td>connected</td><td>in series</td><td>in parallel</td><td>across R<sub>x</sub> (out of the circuit)</td></tr>
+          <tr><td>law</td><td>R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub>/(I − I<sub>g</sub>)</td><td>R<sub>m</sub> = (V − V<sub>g</sub>)/I<sub>g</sub></td><td>I = V<sub>B</sub>/(R′ + R<sub>x</sub>)</td></tr>
+          <tr><td>scale</td><td>uniform</td><td>uniform</td><td>reversed, non-uniform</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="explore" data-title="Meter Workshop">
+        <h2>Lab · Meter Workshop</h2>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Meter Workshop · one galvanometer, three meters</div>
+          <div data-fk="meter" data-modes="voltmeter,ohmmeter,ammeter" data-rg="50" data-ig="0.001" data-tasks></div>
+        </div>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🔧</div>
+        <h2>Physics IRL · the analog multimeter</h2>
+        <p class="ar">الملتيميتر أبو إبرة اللي مع الكهربائي جوّاه جلفانومتر واحد بس، ومفتاح دوّار بيختار: شنتات مختلفة للأمبير، مضاعفات مختلفة للفولت، وبطارية للأوم. عشان كده قبل ما تقيس مقاومة لازم تلمّس الطرفين في بعض وتلف زرار «<span class="en">0 Ω ADJ</span>»: ده هو <span class="en">R<sub>v</sub></span> بالظبط.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">لو الأوميتر قعد فترة والبطارية ضعفت، التصفير بيبوظ والقراءات كلها تطلع أكبر من الحقيقة. الحل: تعيد التصفير قبل كل قياس، ولو الإبرة مش عايزة توصل لآخر التدريج يبقى البطارية محتاجة تتغيّر.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="LdAb3hUDTRY" data-title="Galvanometer → ammeter, voltmeter &amp; ohmmeter"></div><figcaption class="ar">إنجليزي · تحويل الجلفانومتر لأميتر وفولتميتر وأوميتر</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · shunt or multiplier?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الفولتميتر بيتوصّل على التوازي، يبقى المقاومة اللي معاه برضه على التوازي»</div>
+          <div class="ar"><b>✓ الصح</b>الجهاز <strong>كله</strong> بيتوصّل على التوازي مع الحاجة اللي بنقيسها، لكن المضاعف جوّاه <strong>على التوالي</strong> مع الملف. والأميتر العكس: الجهاز على التوالي، والشنت جوّاه على التوازي.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: the ohm scale">
+        <h2>Exam trap! · half scale</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الإبرة عند نص التدريج ← R<sub>x</sub> نص أكبر مقاومة يقيسها الجهاز»</div>
+          <div class="ar"><b>✓ الصح</b>تدريج الأوم مقلوب ومش منتظم. نص التدريج معناه <span class="en">R<sub>x</sub> = R′</span> (مقاومة الأوميتر نفسه). واستخدم دايمًا <span class="en">I/I<sub>g</sub> = R′/(R′ + R<sub>x</sub>)</span>.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>Why is the ohm scale backwards and uneven?</b><span class="ar" style="display:block">التيار <span class="en">I = V<sub>B</sub>/(R′ + R<sub>x</sub>)</span>: لما <span class="en">R<sub>x</sub> = 0</span> التيار أكبر حاجة (آخر التدريج يمين)، ولما <span class="en">R<sub>x</sub> → ∞</span> التيار صفر (شمال). ولأن التيار مش متناسب عكسيًا مع <span class="en">R<sub>x</sub></span> لوحدها، الأقسام بتتزحم ناحية ∞.</span></div>
+        <ul class="cl-summary">
+          <li>Voltmeter = galvanometer + large R<sub>m</sub> in series · connected in parallel</li>
+          <li>R<sub>m</sub> = (V − I<sub>g</sub>R<sub>g</sub>)/I<sub>g</sub> · R<sub>V</sub> = V/I<sub>g</sub> · larger R<sub>V</sub> → more accurate</li>
+          <li>Ohmmeter: galvanometer + R<sub>c</sub> + R<sub>v</sub> + cell · zero first (probes together → full scale)</li>
+          <li>I/I<sub>g</sub> = R′/(R′ + R<sub>x</sub>) · half scale → R<sub>x</sub> = R′</li>
+          <li>Ammeter & voltmeter scales uniform · ohmmeter scale reversed & non-uniform</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>One galvanometer (<b>100 Ω</b>, full scale <b>1 mA</b>) must become (a) a <b>1 A</b> ammeter (b) a <b>10 V</b> voltmeter (c) an ohmmeter with a <b>1.5 V</b> cell. Find the resistor needed each time, and the R<sub>x</sub> that gives half scale in (c).</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) R<sub>s</sub> = 10⁻³ × 100 / 0.999 ≈ <b>0.1 Ω</b> in parallel</p>
+          <p>(b) R<sub>m</sub> = 10 / 10⁻³ − 100 = <b>9900 Ω</b> in series</p>
+          <p>(c) R′ = 1.5 / 10⁻³ = 1500 Ω → R<sub>c</sub> + R<sub>v</sub> = <b>1400 Ω</b> · half scale at R<sub>x</sub> = R′ = <b>1500 Ω</b></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>To convert a galvanometer into a voltmeter we connect:</p>
+            <div class="cl-opts"><button class="cl-opt">a small resistance in parallel</button><button class="cl-opt" data-right>a large resistance in series</button><button class="cl-opt">a cell in series</button></div>
+            <div class="cl-why ar">المضاعف مقاومة كبيرة على التوالي مع الملف.</div>
+          </div>
+          <div class="cl-q" data-hint="Rm = V/Ig − Rg">
+            <p>A galvanometer of 20 Ω reads 5 mA full scale. The multiplier for 5 V is:</p>
+            <div class="cl-opts"><button class="cl-opt">1000 Ω</button><button class="cl-opt" data-right>980 Ω</button><button class="cl-opt">1020 Ω</button><button class="cl-opt">25 Ω</button></div>
+            <div class="cl-why ar">5 / 0.005 − 20 = 980 Ω.</div>
+          </div>
+          <div class="cl-q">
+            <p>The best voltmeter has a resistance that is:</p>
+            <div class="cl-opts"><button class="cl-opt">very small</button><button class="cl-opt" data-right>very large</button><button class="cl-opt">equal to the resistor it measures</button></div>
+            <div class="cl-why ar">على التوازي ← لازم يسحب تيار مهمل.</div>
+          </div>
+          <div class="cl-q">
+            <p>Before measuring with an ohmmeter, the probes are joined and R<sub>v</sub> is adjusted until the pointer is at:</p>
+            <div class="cl-opts"><button class="cl-opt">zero current</button><button class="cl-opt">half scale</button><button class="cl-opt" data-right>full scale (0 Ω)</button></div>
+            <div class="cl-why ar">طرفين ملزوقين ← R<sub>x</sub> = 0 ← لازم I = I<sub>g</sub>، وده صفر الأوم.</div>
+          </div>
+          <div class="cl-q" data-hint="I/Ig = R′/(R′ + Rx)">
+            <p>An ohmmeter has R′ = 2000 Ω. R<sub>x</sub> = 6000 Ω makes the pointer go to:</p>
+            <div class="cl-opts"><button class="cl-opt">⅓ of the scale</button><button class="cl-opt" data-right>¼ of the scale</button><button class="cl-opt">¾ of the scale</button></div>
+            <div class="cl-why ar">2000 / 8000 = ¼.</div>
+          </div>
+          <div class="cl-q">
+            <p>The ohmmeter scale is non-uniform because the current is inversely proportional to:</p>
+            <div class="cl-opts"><button class="cl-opt">R<sub>x</sub> only</button><button class="cl-opt" data-right>the total resistance R′ + R<sub>x</sub></button><button class="cl-opt">the emf</button></div>
+            <div class="cl-why ar">I = V<sub>B</sub>/(R′ + R<sub>x</sub>) ← مش ∝ 1/R<sub>x</sub> لوحدها.</div>
+          </div>
+        </div>
+      </section>
+    </article>

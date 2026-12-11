@@ -24,7 +24,7 @@
   const arrowHead = (g, x, y, ang, col, size) => { const s = size || 7, a1 = ang + 2.55, a2 = ang - 2.55; el('path', { d: `M${x + s * Math.cos(a1)} ${y + s * Math.sin(a1)} L${x} ${y} L${x + s * Math.cos(a2)} ${y + s * Math.sin(a2)}`, fill: 'none', stroke: col, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); };
 
   // ============ mounting (when the step is shown, so sizes are real) ============
-  const MOUNT = { map: mountMap, flux: mountFlux, fluxmove: mountFluxMove, oersted: mountOersted, coil: mountCoil, ring: mountRing };
+  const MOUNT = { map: mountMap, flux: mountFlux, fluxmove: mountFluxMove, oersted: mountOersted, coil: mountCoil, ring: mountRing, force: mountForce, torque: mountTorque, meter: mountMeter };
   function mountIn(root) {
     let added = 0;
     root.querySelectorAll('[data-fk]').forEach(n => { if (n._fk) return; const f = MOUNT[n.dataset.fk]; if (f) { n._fk = true; f(n); added++; } });
@@ -52,7 +52,7 @@
     const gLines = el('g', {}, svg), gSep = el('g', {}, svg), gObj = el('g', {}, svg), gTop = el('g', {}, svg);
     let gsvg = null; if (def.graph) gsvg = el('svg', { viewBox: `0 0 ${W} 120`, class: 'fk-graph', 'aria-label': 'B along the line through the wires' }, n);
     const bar = h('<div class="ek-bar"></div>'), read = h('<div class="ek-read" hidden></div>');
-    const st = () => { const m = src.map(toM); return { src, probe, B: p => F.B(m, [p[0] / 100, p[1] / 100]), neutral: neutralPts() } };
+    const st = () => { const m = src.map(toM); return { src, probe, B: p => F.B(m, [p[0] / 100, p[1] / 100]), neutral: neutralPts(), forces: F.wireForces(m) } };
     let nCache = null;
     const neutralPts = () => nCache || (nCache = F.neutral(src.filter(o => o.type !== 'line' && o.type !== 'loop').map(toM), [x0 / 100, y0 / 100, x1 / 100, y1 / 100]).map(p => [p[0] * 100, p[1] * 100]));
 
@@ -86,6 +86,13 @@
           el('text', { x: lx, y: ly, class: 'fk-lab', fill: COL.yel, 'text-anchor': 'start' }, gObj, (o.label ? o.label + ' ' : '') + fmt(Math.abs(o.I)) + ' A');
         }
       });
+      if (def.forces) {   // force per metre on each wire ⟂ page from everything else (mint arrows, length ∝ |F|)
+        const fs = F.wireForces(m), mx = Math.max(...fs.map(q => Math.hypot(q.f[0], q.f[1]))) || 1;
+        fs.forEach((q, i) => { const o = src.filter(z => z.type === 'wire')[i], f = Math.hypot(q.f[0], q.f[1]); if (f < mx * 1e-6) return;
+          const X = sx(o.at[0]), Y = sy(o.at[1]), ux_ = q.f[0] / f, uy_ = -q.f[1] / f, L = 22 + 40 * f / mx, x2 = X + ux_ * (14 + L), y2 = Y + uy_ * (14 + L);
+          el('line', { x1: X + ux_ * 14, y1: Y + uy_ * 14, x2, y2, stroke: COL.mint, 'stroke-width': 4, 'stroke-linecap': 'round' }, gTop); arrowHead(gTop, x2, y2, Math.atan2(uy_, ux_), COL.mint, 9);
+          if (def.forces === 'label') { const hz = Math.abs(ux_) > .5; el('text', { x: hz ? (X + x2) / 2 + ux_ * 7 : x2 + 8, y: hz ? Y + 26 : y2 + (uy_ > 0 ? 12 : 0), class: 'fk-lab fk-lab--s', fill: COL.mint, 'text-anchor': hz ? 'middle' : 'start' }, gTop, fmt(f) + ' N/m'); } });
+      }
       const ext = src.find(o => o.type === 'uniform' && o.show !== false);
       if (ext) { const t = (ext.name || 'B ext') + ' = ' + fmt(F.mag(ext.B)) + ' T ' + (ext.B[2] > 0 ? '⊙' : ext.B[2] < 0 ? '⊗' : ''); el('rect', { x: 4, y: H - 24, width: t.length * 6.6 + 10, height: 20, rx: 6, fill: COL.navy, stroke: COL.dim }, gTop); el('text', { x: 10, y: H - 9, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, gTop, t); }
       // named points
@@ -431,6 +438,245 @@
     inp.addEventListener('input', () => { th = +inp.value; draw(); });
     bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; thick = b.dataset.t === '1'; draw(); });
     draw();
+  }
+
+  // ============ force on a straight wire (lesson 2-3a) ============
+  //   data-mode="angle": wire in the page at θ to a field in the page → F ⊙ / ⊗ (Fleming's left hand rule), F–θ graph
+  //   data-mode="hang":  a horizontal wire in a field ⊗ / ⊙ — magnetic force against its weight
+  function mountForce(n) {
+    n.classList.add('ek-board');
+    const mode = n.dataset.mode || 'angle';
+    let I = +(n.dataset.i || 3), Bv = +(n.dataset.b || 0.02), L = +(n.dataset.l || 20) / 100, th = +(n.dataset.theta != null ? n.dataset.theta : 90), sI = 1, sB = 1, y = 0, timer = null;
+    const H = mode === 'hang' ? 250 : 230, svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': mode === 'hang' ? 'A horizontal wire in a magnetic field: magnetic force against weight' : 'A straight wire at an angle to a uniform magnetic field' }, n);
+    let gsv = null; if (mode === 'angle' && n.dataset.graph != null) gsv = el('svg', { viewBox: `0 0 ${W} 96`, class: 'fk-graph', 'aria-label': 'F against the angle' }, n);
+    const sl = (k, lab, min, max, step, v) => { const e = h(`<label class="ek-slider"><span>${lab}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${v}"><b></b></label>`); e._k = k; n.appendChild(e); return e; };
+    const sliders = mode === 'hang'
+      ? [sl('I', 'I', 0, 25, 1, I), sl('B', 'B', 0, 60, 2, Bv * 1000)]
+      : [sl('t', 'θ', 0, 180, 15, th), sl('I', 'I', 1, 10, 1, I)];
+    if (n.dataset.lite != null) sliders.slice(1).forEach(e => e.remove());
+    const bar = h(`<div class="ek-bar"><button class="ek-pill" data-k="I">Reverse I</button><button class="ek-pill" data-k="B">Reverse B</button></div>`);
+    const read = h('<div class="ek-read"></div>'); n.append(bar, read);
+    if (n.dataset.hint !== '0') n.appendChild(h(`<p class="ek-hint">${mode === 'hang' ? 'غيّر <bdi>I</bdi> و<bdi>B</bdi> لحد ما السلك يفضل معلّق في الهوا · اعكس التيار أو المجال وشوف هيحصل إيه' : 'لف السلك بـ <bdi>θ</bdi>: القوة بتطلع من الصفحة ⊙ أو بتدخل فيها ⊗ · اعكس التيار أو المجال'}</p>`));
+    const mass = mode === 'hang' ? (+(n.dataset.a || 0.2) * 1e-4) * L * (+(n.dataset.rho || 2700)) : 0, g = 10, Fg = mass * g;
+
+    function drawAngle() {
+      svg.innerHTML = ''; const cx = 210, cy = 112, len = 150, t = th * Math.PI / 180;
+      for (let i = 0; i < 6; i++) { const Y = 18 + i * 40; el('line', { x1: 10, y1: Y, x2: W - 12, y2: Y, stroke: COL.line, 'stroke-width': 1.6 }, svg); arrowHead(svg, sB > 0 ? W - 12 : 10, Y, sB > 0 ? 0 : Math.PI, COL.line, 7); }
+      el('text', { x: sB > 0 ? W - 22 : 22, y: 12, class: 'fk-lab', fill: COL.sky, 'text-anchor': sB > 0 ? 'end' : 'start' }, svg, sB > 0 ? 'B →' : '← B');
+      const ux = Math.cos(t) * sI, uy = -Math.sin(t) * sI, x1 = cx - len / 2 * Math.cos(t), y1 = cy + len / 2 * Math.sin(t), x2 = cx + len / 2 * Math.cos(t), y2 = cy - len / 2 * Math.sin(t);
+      el('line', { x1, y1, x2, y2, stroke: COL.cur, 'stroke-width': 6, 'stroke-linecap': 'round' }, svg);
+      for (const k of [-.3, .3]) { const px = cx + ux * len * k, py = cy + uy * len * k; arrowHead(svg, px + ux * 6, py + uy * 6, Math.atan2(uy, ux), COL.yel, 10); }
+      el('text', { x: (sI > 0 ? x2 : x1) + 10, y: (sI > 0 ? y2 : y1) - 6, class: 'fk-lab', fill: COL.cur, 'text-anchor': 'start' }, svg, 'I');
+      if (th > 0 && th < 180) { const r = 34; el('path', { d: `M${cx + r} ${cy}A${r} ${r} 0 0 0 ${cx + r * Math.cos(t)} ${cy - r * Math.sin(t)}`, fill: 'none', stroke: COL.yel, 'stroke-width': 2 }, svg); el('text', { x: cx + 48 * Math.cos(t / 2), y: cy - 48 * Math.sin(t / 2) + 5, class: 'fk-lab', fill: COL.yel }, svg, 'θ'); }
+      // F = I ℓ × B → z-component = −sin θ · sI · sB (B along ±x, wire at θ)
+      const Fv = F.force(Bv, I, L, th), fz = -Math.sin(t) * sI * sB, X = 70, Y = cy + 58;
+      el('circle', { cx: X, cy: Y, r: 20, fill: COL.navy, stroke: Fv > 1e-12 ? COL.mint : COL.dim, 'stroke-width': 3 }, svg);
+      if (Fv > 1e-12) { if (fz > 0) el('circle', { cx: X, cy: Y, r: 6, fill: COL.mint }, svg); else el('path', { d: `M${X - 9} ${Y - 9}L${X + 9} ${Y + 9}M${X + 9} ${Y - 9}L${X - 9} ${Y + 9}`, stroke: COL.mint, 'stroke-width': 3.4, 'stroke-linecap': 'round' }, svg); }
+      el('text', { x: X + 28, y: Y + 5, class: 'fk-lab', fill: Fv > 1e-12 ? COL.mint : COL.sky, 'text-anchor': 'start' }, svg, Fv > 1e-12 ? 'F ' + (fz > 0 ? 'out of the page' : 'into the page') : 'F = 0');
+      read.innerHTML = `F = BIℓ sin θ = ${Bv} × ${I} × ${L} × sin ${th}° = <b>${Fv < 1e-12 ? '0' : fmt(Fv) + ' N'}</b>` + (th === 90 ? ' <span class="ar">(أكبر قيمة)</span>' : th % 180 === 0 ? ' <span class="ar">(السلك موازي للمجال)</span>' : '');
+      read.classList.toggle('is-ok', th === 90);
+      if (gsv) { gsv.innerHTML = ''; const X0 = 24, X1 = 404, gy = v => 84 - v * 64, gx = a => X0 + a / 180 * (X1 - X0);
+        el('line', { x1: X0, y1: 84, x2: X1 + 6, y2: 84, stroke: COL.sky, 'stroke-width': 1.5 }, gsv); el('line', { x1: X0, y1: 84, x2: X0, y2: 10, stroke: COL.sky, 'stroke-width': 1.5 }, gsv);
+        el('text', { x: X0 + 6, y: 14, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, gsv, 'F'); el('text', { x: X1, y: 78, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, 'θ');
+        [90, 180].forEach(a => el('text', { x: gx(a), y: 95, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, a + '°'));
+        let d = ''; for (let a = 0; a <= 180; a += 3) d += (a ? 'L' : 'M') + gx(a).toFixed(1) + ' ' + gy(Math.sin(a * Math.PI / 180)).toFixed(1);
+        el('path', { d, fill: 'none', stroke: COL.yel, 'stroke-width': 2.6 }, gsv); el('circle', { cx: gx(th), cy: gy(Math.sin(t)), r: 5, fill: COL.yel }, gsv); }
+    }
+    function drawHang() {
+      svg.innerHTML = ''; const cx = 210, mid = 130, wy = mid + y, half = 120;
+      for (let X = 40; X < W - 20; X += 36) for (let Y = 26; Y < H - 16; Y += 36) { if (sB > 0) { const k = 4.5; el('path', { d: `M${X - k} ${Y - k}L${X + k} ${Y + k}M${X + k} ${Y - k}L${X - k} ${Y + k}`, stroke: COL.line, 'stroke-width': 1.6 }, svg); } else { el('circle', { cx: X, cy: Y, r: 5, fill: 'none', stroke: COL.line, 'stroke-width': 1.4 }, svg); el('circle', { cx: X, cy: Y, r: 1.6, fill: COL.line }, svg); } }
+      el('text', { x: 12, y: 16, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, svg, 'B ' + (sB > 0 ? '⊗ into the page' : '⊙ out of the page') + ' = ' + fmt(Bv) + ' T');
+      // the two contacts the wire rests on
+      [cx - half, cx + half].forEach(X => el('line', { x1: X, y1: 30, x2: X, y2: H - 10, stroke: COL.dim, 'stroke-width': 3, 'stroke-dasharray': '6 5' }, svg));
+      el('line', { x1: cx - half, y1: wy, x2: cx + half, y2: wy, stroke: COL.cur, 'stroke-width': 7, 'stroke-linecap': 'round' }, svg);
+      arrowHead(svg, cx + 40 * sI + 6 * sI, wy, sI > 0 ? 0 : Math.PI, COL.yel, 11);
+      el('text', { x: cx - half - 8, y: wy + 5, class: 'fk-lab', fill: COL.mint, 'text-anchor': 'end' }, svg, 'X'); el('text', { x: cx + half + 8, y: wy + 5, class: 'fk-lab', fill: COL.mint, 'text-anchor': 'start' }, svg, 'Y');
+      const Fm = Bv * I * L, up = sI * sB > 0, sc = 60 / Math.max(Fg * 2, 1e-9);   // current → (+x), B ⊗ (−z): x̂ × (−ẑ) = +ŷ → up
+      const fl = Math.min(80, Fm * sc), gl = Math.min(80, Fg * sc);
+      if (fl > 1) { const y2 = wy + (up ? -1 : 1) * (8 + fl); el('line', { x1: cx - 50, y1: wy + (up ? -8 : 8), x2: cx - 50, y2, stroke: COL.mint, 'stroke-width': 4 }, svg); arrowHead(svg, cx - 50, y2, up ? -Math.PI / 2 : Math.PI / 2, COL.mint, 9); el('text', { x: cx - 60, y: y2 + (up ? 4 : 10), class: 'fk-lab', fill: COL.mint, 'text-anchor': 'end' }, svg, 'F'); }
+      { const y2 = wy + 8 + gl; el('line', { x1: cx + 50, y1: wy + 8, x2: cx + 50, y2, stroke: COL.sky, 'stroke-width': 4 }, svg); arrowHead(svg, cx + 50, y2, Math.PI / 2, COL.sky, 9); el('text', { x: cx + 60, y: y2 + 4, class: 'fk-lab', fill: COL.sky, 'text-anchor': 'start' }, svg, 'F_g'); }
+      const net = (up ? Fm : -Fm) - Fg, ok = Math.abs(net) <= Fg * .04;
+      read.innerHTML = `F = BIℓ = ${fmt(Bv)} × ${I} × ${L} = <b>${fmt(Fm)} N</b> ${up ? '↑' : '↓'} · F<sub>g</sub> = mg = <b>${fmt(Fg)} N</b> ↓<br>` + (ok ? '<span class="ar">القوتين متساويين ← السلك <b>معلّق في الهوا</b> ✓</span>' : net > 0 ? '<span class="ar">F أكبر من الوزن ← السلك <b>بيطلع لفوق</b></span>' : '<span class="ar">المحصلة لتحت ← السلك <b>بيقع</b></span>');
+      read.classList.toggle('is-ok', ok);
+      const target = ok ? 0 : net > 0 ? -80 : 80;
+      if (Math.abs(target - y) > .5 && !timer) timer = setInterval(() => { y += Math.sign(target - y) * Math.min(4, Math.abs(target - y)); drawHang(); if (Math.abs(target - y) < .5) { clearInterval(timer); timer = null; } }, 16);
+    }
+    const draw = () => { sliders.forEach(e => { const v = +e.querySelector('input').value, b = e.querySelector('b'); if (e._k === 't') { th = v; b.textContent = v + '°'; } else if (e._k === 'I') { I = v; b.textContent = v + ' A'; } else { Bv = v / 1000; b.textContent = fmt(Bv) + ' T'; } }); mode === 'hang' ? drawHang() : drawAngle(); };
+    n.addEventListener('input', e => { if (e.target.type === 'range') { clearInterval(timer); timer = null; draw(); } });
+    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k === 'I') sI = -sI; else sB = -sB; clearInterval(timer); timer = null; draw(); });
+    draw();
+  }
+
+  // ============ torque on a rectangular coil (lesson 2-3b) — seen from above, looking down the axis of rotation ============
+  function mountTorque(n) {
+    n.classList.add('ek-board');
+    const Bv = +(n.dataset.b || 0.5), A = +(n.dataset.a || 50) * 1e-4, N = +(n.dataset.n || 100);
+    let I = +(n.dataset.i || 1.2), th = +(n.dataset.theta != null ? n.dataset.theta : 90), w = 0, timer = null;
+    const H = 230, svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A coil seen from above in a uniform field, with the forces on its two sides' }, n);
+    const gsv = n.dataset.graph != null ? el('svg', { viewBox: `0 0 ${W} 96`, class: 'fk-graph', 'aria-label': 'Torque against the angle' }, n) : null;
+    const lab = h(`<label class="ek-slider"><span>θ</span><input type="range" min="0" max="180" step="5" value="${th}"><b></b></label>`), inp = lab.querySelector('input'), out = lab.querySelector('b');
+    const bar = h(`<div class="ek-bar"><button class="ek-pill ek-pill--y" data-k="go">▶ Release the coil</button></div>`);
+    const read = h('<div class="ek-read"></div>'); n.append(lab, bar, read);
+    if (n.dataset.hint !== '0') n.appendChild(h(`<p class="ek-hint">θ = الزاوية بين <b>العمودي على الملف</b> (m<sub>d</sub>) والمجال · القوتين ثابتين، اللي بيتغيّر هو <b>البُعد العمودي بينهم</b> (الخط المتقطع)</p>`));
+    function draw() {
+      svg.innerHTML = ''; const cx = 210, cy = 118, hw = 78, t = th * Math.PI / 180;
+      for (let i = 0; i < 6; i++) { const Y = 16 + i * 41; el('line', { x1: 10, y1: Y, x2: W - 12, y2: Y, stroke: COL.line, 'stroke-width': 1.5 }, svg); arrowHead(svg, W - 12, Y, 0, COL.line, 7); }
+      el('text', { x: W - 24, y: 11, class: 'fk-lab', fill: COL.sky, 'text-anchor': 'end' }, svg, 'B →');
+      const nx = Math.cos(t), ny = Math.sin(t), px = -ny, py = nx;                      // normal and the coil's edge-on direction (math axes)
+      const A_ = [cx + hw * px, cy - hw * py], B_ = [cx - hw * px, cy + hw * py];
+      el('line', { x1: A_[0], y1: A_[1], x2: B_[0], y2: B_[1], stroke: COL.cur, 'stroke-width': 7, 'stroke-linecap': 'round' }, svg);
+      el('circle', { cx, cy, r: 4, fill: COL.sky }, svg);
+      // lines of action (vertical through each side) and the perpendicular distance between them
+      const Fpx = 46; [A_, B_].forEach(([X]) => el('line', { x1: X, y1: 18, x2: X, y2: H - 14, stroke: COL.dim, 'stroke-width': 1.4, 'stroke-dasharray': '4 5' }, svg));
+      if (Math.abs(A_[0] - B_[0]) > 4) { const yy = H - 18; el('line', { x1: A_[0], y1: yy, x2: B_[0], y2: yy, stroke: COL.yel, 'stroke-width': 2.4, 'stroke-dasharray': '6 4' }, svg); el('text', { x: (A_[0] + B_[0]) / 2, y: yy - 6, class: 'fk-lab fk-lab--s', fill: COL.yel }, svg, 'ℓ sin θ'); }
+      // side A: current out of the page ⊙ → force up; side B: into ⊗ → force down (F = I ℓ × B)
+      [[A_, true], [B_, false]].forEach(([[X, Y], outp]) => {
+        el('circle', { cx: X, cy: Y, r: 11, fill: COL.navy, stroke: COL.cur, 'stroke-width': 3 }, svg);
+        if (outp) el('circle', { cx: X, cy: Y, r: 3.6, fill: COL.cur }, svg); else el('path', { d: `M${X - 5} ${Y - 5}L${X + 5} ${Y + 5}M${X + 5} ${Y - 5}L${X - 5} ${Y + 5}`, stroke: COL.cur, 'stroke-width': 2.6 }, svg);
+        const d = outp ? -1 : 1, y2 = Y + d * (12 + Fpx); el('line', { x1: X, y1: Y + d * 12, x2: X, y2, stroke: COL.mint, 'stroke-width': 4 }, svg); arrowHead(svg, X, y2, d * Math.PI / 2, COL.mint, 9);
+        el('text', { x: X + 9, y: y2 + (outp ? 10 : -2), class: 'fk-lab', fill: COL.mint, 'text-anchor': 'start' }, svg, 'F'); });
+      const mx = cx + nx * 58, my = cy - ny * 58; el('line', { x1: cx, y1: cy, x2: mx, y2: my, stroke: COL.yel, 'stroke-width': 3 }, svg); arrowHead(svg, mx, my, Math.atan2(-ny, nx), COL.yel, 9);
+      el('text', { x: mx + nx * 14, y: my - ny * 14 + 5, class: 'fk-lab', fill: COL.yel }, svg, 'm_d');
+      if (th > 0 && th < 180) { const r = 26; el('path', { d: `M${cx + r} ${cy}A${r} ${r} 0 0 0 ${cx + r * nx} ${cy - r * ny}`, fill: 'none', stroke: COL.yel, 'stroke-width': 2 }, svg); }
+      const tau = F.torque(Bv, I, A, N, th); out.textContent = Math.round(th) + '°';
+      read.innerHTML = `τ = BIAN sin θ = ${Bv} × ${I} × ${fmt(A)} × ${N} × sin ${Math.round(th)}° = <b>${Math.abs(tau) < 1e-9 ? '0' : fmt(Math.abs(tau)) + ' N·m'}</b> · |m<sub>d</sub>| = IAN = ${fmt(F.dipole(I, A, N))} A·m²` + (Math.abs(Math.sin(t)) < .02 ? '<br><span class="ar">مستوى الملف ⟂ المجال ← القوتين على <b>خط واحد</b> ← مفيش عزم</span>' : Math.abs(th - 90) < 1 ? '<br><span class="ar">مستوى الملف ∥ المجال ← <b>أكبر عزم</b></span>' : '');
+      read.classList.toggle('is-ok', Math.abs(th - 90) < 1);
+      if (gsv) { gsv.innerHTML = ''; const X0 = 24, X1 = 404, gy = v => 84 - v * 64, gx = a => X0 + a / 180 * (X1 - X0);
+        el('line', { x1: X0, y1: 84, x2: X1 + 6, y2: 84, stroke: COL.sky, 'stroke-width': 1.5 }, gsv); el('line', { x1: X0, y1: 84, x2: X0, y2: 10, stroke: COL.sky, 'stroke-width': 1.5 }, gsv);
+        el('text', { x: X0 + 6, y: 14, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, gsv, 'τ'); el('text', { x: X1, y: 78, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, 'θ');
+        [90, 180].forEach(a => el('text', { x: gx(a), y: 95, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, a + '°'));
+        let d = ''; for (let a = 0; a <= 180; a += 3) d += (a ? 'L' : 'M') + gx(a).toFixed(1) + ' ' + gy(Math.sin(a * Math.PI / 180)).toFixed(1);
+        el('path', { d, fill: 'none', stroke: COL.yel, 'stroke-width': 2.6 }, gsv); el('circle', { cx: gx(th), cy: gy(Math.sin(t)), r: 5, fill: COL.yel }, gsv); }
+    }
+    const stop = () => { if (timer) { cancelAnimationFrame(timer); timer = null; } bar.querySelector('button').textContent = '▶ Release the coil'; };
+    inp.addEventListener('input', () => { stop(); th = +inp.value; draw(); });
+    bar.querySelector('button').onclick = () => {
+      if (timer) return stop(); w = 0; bar.querySelector('button').textContent = '■ Stop';
+      const step = () => { w += -0.9 * Math.sin(th * Math.PI / 180); w *= 0.93; th = Math.max(0, Math.min(180, th + w)); inp.value = Math.round(th / 5) * 5; draw();
+        if (Math.abs(w) < .05 && Math.abs(Math.sin(th * Math.PI / 180)) < .02) { th = Math.round(th); draw(); return stop(); } timer = requestAnimationFrame(step); };
+      timer = requestAnimationFrame(step); };
+    draw();
+  }
+
+  // ============ moving-coil galvanometer and the meters built from it (lesson 2-4) ============
+  //   data-mode = galvo | ammeter | voltmeter | ohmmeter · data-modes="ammeter,voltmeter,ohmmeter" adds tabs (lab)
+  //   data-rg (Ω) · data-ig (A, full scale) · data-lite → the dial only
+  function mountMeter(n) {
+    n.classList.add('ek-board', 'fk-meter');
+    const modes = (n.dataset.modes || '').split(',').filter(Boolean), lite = n.dataset.lite != null;
+    let mode = n.dataset.mode || modes[0] || 'galvo';
+    const P = {   // per-mode state (book values)
+      galvo: { Rg: 50, Ig: 50e-6, I: 20e-6 },
+      ammeter: { Rg: +(n.dataset.rg || 40), Ig: +(n.dataset.ig || 0.1), Rs: Infinity, I: Math.min(0.05, +(n.dataset.ig || 0.1) / 2) },
+      voltmeter: { Rg: +(n.dataset.rg || 50), Ig: +(n.dataset.ig || 1e-3), Rm: 0, V: 0.02 },
+      ohmmeter: { Rg: 250, Ig: 400e-6, VB: 1.5, Rc: 3000, Rv: 6565, Rx: 0, probes: 'short' },
+    };
+    if (mode === 'ammeter' && n.dataset.rs) P.ammeter.Rs = +n.dataset.rs;
+    if (mode === 'voltmeter' && n.dataset.rm) P.voltmeter.Rm = +n.dataset.rm;
+    if (mode === 'ohmmeter' && n.dataset.rv) P.ohmmeter.Rv = +n.dataset.rv;
+    const H = lite ? 175 : 305, svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A moving-coil meter: dial and circuit' }, n);
+    const tabs = modes.length > 1 ? h(`<div class="ek-bar">${modes.map(m => `<button class="ek-pill" data-m="${m}">${{ galvo: 'Galvanometer', ammeter: 'Ammeter', voltmeter: 'Voltmeter', ohmmeter: 'Ohmmeter' }[m]}</button>`).join('')}</div>`) : null;
+    if (tabs) n.insertBefore(tabs, svg);
+    const ctr = h('<div></div>'), read = h('<div class="ek-read"></div>'), hint = h('<p class="ek-hint"></p>');
+    let taskList = null; const done = new Set();
+    n.append(ctr, read); if (n.dataset.tasks != null) { taskList = h('<ol class="fk-tasks"></ol>'); n.appendChild(taskList); } n.appendChild(hint);
+    // log slider helpers: position 0..100 ↔ value
+    const logS = (lo, hi, k) => ({ to: v => Math.round(k * Math.log(v / lo) / Math.log(hi / lo)), from: p => lo * Math.pow(hi / lo, p / k) });
+    const nice = v => +(v < 10 ? v.toPrecision(3) : v < 1000 ? v.toPrecision(3) : v.toPrecision(4));
+    const ohm = v => v === Infinity ? '∞' : v >= 1000 ? nice(v / 1000) + ' kΩ' : nice(v) + ' Ω', amp = v => Math.abs(v) >= 1 ? nice(v) + ' A' : Math.abs(v) >= 1e-3 ? nice(v * 1e3) + ' mA' : nice(v * 1e6) + ' μA';
+    const TASKS = {
+      ammeter: [{ t: 'حوّل الجلفانومتر لأميتر يقيس لحد <b>10 A</b>', ok: s => Math.abs(F.ammeterRange(s.Ig, s.Rg, s.Rs) - 10) / 10 < .03 }, { t: 'قيس تيار <b>7 A</b> من غير ما الإبرة تخبط', ok: s => Math.abs(s.I - 7) < .15 && s.I * s.Rs / (s.Rg + s.Rs) <= s.Ig * 1.001 }],
+      voltmeter: [{ t: 'حوّله لفولتميتر يقيس لحد <b>50 V</b>', ok: s => Math.abs(F.voltmeterRange(s.Ig, s.Rg, s.Rm) - 50) / 50 < .03 }, { t: 'قيس فرق جهد <b>30 V</b> بأمان', ok: s => Math.abs(s.V - 30) < .6 && s.V / (s.Rg + s.Rm) <= s.Ig * 1.001 }],
+      ohmmeter: [{ t: 'اعمل <b>تصفير</b>: وصّل الطرفين واظبط R<sub>v</sub> لحد ما الإبرة توصل لآخر التدريج', ok: s => s.probes === 'short' && Math.abs(s.Rv - 500) <= 15 }, { t: 'بعد التصفير، قيس مقاومة تخلّي الإبرة عند <b>نص</b> التدريج', ok: s => s.probes === 'rx' && Math.abs(s.Rv - 500) <= 15 && Math.abs(s.Rx - 3750) / 3750 < .04 }],
+    };
+    function controls() {
+      ctr.innerHTML = ''; const s = P[mode];
+      const add = (lab, min, max, val, on) => { const e = h(`<label class="ek-slider"><span>${lab}</span><input type="range" min="${min}" max="${max}" step="1" value="${val}"><b></b></label>`); e.querySelector('input').addEventListener('input', ev => { on(+ev.target.value); draw(); }); ctr.appendChild(e); return e.querySelector('b'); };
+      if (mode === 'galvo') { const o = add('I', -70, 70, s.I * 1e6, v => s.I = v * 1e-6); s._o = [o]; }
+      if (mode === 'ammeter') { const L = logS(1e-3, 1e3, 1200); s._o = [add('R<sub>s</sub>', 0, 1201, s.Rs === Infinity ? 1201 : L.to(s.Rs), v => s.Rs = v > 1200 ? Infinity : L.from(v)), add('I', 0, 240, Math.round(s.I * 20), v => s.I = v / 20)]; }
+      if (mode === 'voltmeter') { const L = logS(10, 1e5, 1200); s._o = [add('R<sub>m</sub>', 0, 1200, s.Rm ? L.to(s.Rm) : 0, v => s.Rm = v === 0 ? 0 : L.from(v)), add('V', 0, 120, Math.round(s.V * 2), v => s.V = v / 2)]; }
+      if (mode === 'ohmmeter') {
+        s._o = [add('R<sub>v</sub>', 0, 6565, s.Rv, v => s.Rv = v), add('R<sub>x</sub>', 0, 400, Math.round(400 * Math.log10(1 + s.Rx / 100) / 3), v => s.Rx = Math.round(100 * (Math.pow(10, v * 3 / 400) - 1)))];
+        const b = h(`<div class="ek-bar"><button class="ek-pill" data-p="short">Short the probes</button><button class="ek-pill" data-p="rx">Connect R<sub>x</sub></button><button class="ek-pill" data-p="open">Open</button></div>`);
+        b.addEventListener('click', e => { const z = e.target.closest('button'); if (z) { s.probes = z.dataset.p; draw(); } }); ctr.appendChild(b); s._b = b; }
+      hint.innerHTML = { galvo: 'حرّك التيار يمين وشمال: الصفر في <b>النص</b>، والإبرة بتلف ناحية اتجاه التيار · زوّد التيار عن آخر التدريج وشوف', ammeter: 'صغّر مقاومة المجزّئ <bdi>R<sub>s</sub></bdi>: التيار الأكبر بيعدّي فيها، والجلفانومتر بياخد جزء صغير بس', voltmeter: 'كبّر مقاومة المضاعف <bdi>R<sub>m</sub></bdi>: المدى بيكبر، والتيار اللي بيسحبه الجهاز بيقل', ohmmeter: 'الأول وصّل الطرفين ببعض واظبط <bdi>R<sub>v</sub></bdi> (تصفير)، وبعدين حط <bdi>R<sub>x</sub></bdi>' }[mode];
+      if (taskList) { taskList.innerHTML = (TASKS[mode] || []).map(t => `<li>${t.t}</li>`).join(''); done.clear(); }
+      if (tabs) tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
+    }
+    // ---- drawing helpers ----
+    const PX = 210, PY = lite ? 158 : 150, R = 122, A0 = 150, A1 = 30;   // dial arc from 150° (left) to 30° (right)
+    const ang = f => (A0 + (A1 - A0) * f) * Math.PI / 180, at = (f, r) => [PX + r * Math.cos(ang(f)), PY - r * Math.sin(ang(f))];
+    function dial(ticks, frac, over, ohmTicks, unit) {
+      el('path', { d: `M${at(0, R)[0]} ${at(0, R)[1]}A${R} ${R} 0 0 1 ${at(1, R)[0]} ${at(1, R)[1]}`, fill: 'none', stroke: COL.sky, 'stroke-width': 2.5 }, svg);
+      for (let i = 0; i <= 20; i++) { const f = i / 20, [x1, y1] = at(f, R), [x2, y2] = at(f, R - (i % 5 ? 7 : 13)); el('line', { x1, y1, x2, y2, stroke: COL.sky, 'stroke-width': i % 5 ? 1.4 : 2.4 }, svg); }
+      ticks.forEach(([f, t]) => { const [x, y] = at(f, R + 13); el('text', { x, y: y + 4, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, t); });
+      if (unit) el('text', { x: PX + 16, y: PY + 5, class: 'fk-lab', fill: COL.sky, 'text-anchor': 'start' }, svg, unit);
+      if (ohmTicks) { el('path', { d: `M${at(0, R - 30)[0]} ${at(0, R - 30)[1]}A${R - 30} ${R - 30} 0 0 1 ${at(1, R - 30)[0]} ${at(1, R - 30)[1]}`, fill: 'none', stroke: COL.yel, 'stroke-width': 2 }, svg);
+        ohmTicks.forEach(([f, t]) => { const [x1, y1] = at(f, R - 30), [x2, y2] = at(f, R - 39), [x, y] = at(f, R - 52); el('line', { x1, y1, x2, y2, stroke: COL.yel, 'stroke-width': 2 }, svg); el('text', { x, y: y + 4, class: 'fk-lab fk-lab--s', fill: COL.yel }, svg, t); }); }
+      const f = Math.max(-0.03, Math.min(1.03, frac)), [x, y] = at(f, R - 6);
+      el('line', { x1: PX, y1: PY, x2: x, y2: y, stroke: over ? COL.cur : COL.yel, 'stroke-width': 3.4, 'stroke-linecap': 'round' }, svg);
+      el('circle', { cx: PX, cy: PY, r: 7, fill: COL.navy, stroke: COL.sky, 'stroke-width': 2.4 }, svg);
+      if (over) el('text', { x: PX, y: PY - 62, class: 'fk-lab', fill: COL.cur }, svg, '⚠ over the full scale!');
+    }
+    const wire = (pts, col, wd) => el('path', { d: 'M' + pts.map(p => p.join(' ')).join('L'), fill: 'none', stroke: col || COL.sky, 'stroke-width': wd || 2.6, 'stroke-linejoin': 'round' }, svg);
+    const res = (x, y, len, lab, col, variable) => { let d = `M${x} ${y}`; const k = len / 8; for (let i = 1; i <= 7; i++) d += `L${x + i * k} ${y + (i % 2 ? -7 : 7)}`; d += `L${x + len} ${y}`; el('path', { d, fill: 'none', stroke: col || COL.sky, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, svg);
+      if (variable) { el('line', { x1: x + 4, y1: y + 14, x2: x + len - 4, y2: y - 14, stroke: COL.yel, 'stroke-width': 2 }, svg); arrowHead(svg, x + len - 4, y - 14, Math.atan2(-28, len - 8), COL.yel, 7); }
+      if (lab) el('text', { x: x + len / 2, y: y + 24, class: 'fk-lab fk-lab--s', fill: col || COL.sky }, svg, lab); };
+    const gal = (x, y, lab) => { el('circle', { cx: x, cy: y, r: 17, fill: COL.navy, stroke: COL.sky, 'stroke-width': 2.6 }, svg); el('text', { x, y: y + 5, class: 'fk-lab', fill: COL.sky }, svg, 'G'); if (lab) el('text', { x, y: y - 24, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, lab); };
+    const cur = (x, y, dir, txt, col) => { arrowHead(svg, x, y, dir, col || COL.cur, 8); if (txt) el('text', { x, y: y - 10, class: 'fk-lab fk-lab--s', fill: col || COL.cur }, svg, txt); };
+    const term = (x, y, t) => { el('circle', { cx: x, cy: y, r: 5, fill: COL.navy, stroke: COL.mint, 'stroke-width': 2.4 }, svg); if (t) el('text', { x, y: y + 20, class: 'fk-lab fk-lab--s', fill: COL.mint }, svg, t); };
+
+    function draw() {
+      svg.innerHTML = ''; const s = P[mode]; let msg = '', ok = false;
+      if (mode === 'galvo') {
+        const frac = .5 + s.I / (2 * s.Ig), over = Math.abs(s.I) > s.Ig;
+        dial([[0, '−50'], [.25, '−25'], [.5, '0'], [.75, '25'], [1, '50']], frac, over, null, 'μA');
+        if (!lite) { wire([[60, 240], [193, 240]]); wire([[227, 240], [360, 240]]); gal(210, 240, 'Rg = 50 Ω'); term(60, 240, '+'); term(360, 240, '−');
+          if (Math.abs(s.I) > 1e-9) cur(s.I > 0 ? 130 : 290, 240, s.I > 0 ? 0 : Math.PI, amp(Math.abs(s.I))); }
+        const th = Math.max(-1, Math.min(1, s.I / s.Ig)) * 60;
+        msg = `I = ${amp(s.I)} → θ = <b>${Math.round(th)}°</b> ${s.I > 0 ? '(right)' : s.I < 0 ? '(left)' : ''} · sensitivity = θ / I = <b>${nice(60 / (s.Ig * 1e6))} deg/μA</b>` + (over ? '<br><span class="ar" style="color:#FF8A7A">التيار أكبر من أقصى تيار ← الإبرة بتخبط والسوستة ممكن تبوظ والملف يسخن</span>' : '');
+        s._o[0].textContent = amp(s.I);
+      }
+      if (mode === 'ammeter') {
+        const Ig = s.Rs === Infinity ? s.I : s.I * s.Rs / (s.Rg + s.Rs), Is = s.I - Ig, rng = s.Rs === Infinity ? s.Ig : F.ammeterRange(s.Ig, s.Rg, s.Rs), over = Ig > s.Ig * 1.001;
+        dial([[0, '0'], [.5, nice(rng / 2)], [1, nice(rng)]], Ig / s.Ig, over, null, 'A');
+        if (!lite) { term(40, 240, ''); wire([[40, 240], [92, 240]], COL.cur); wire([[92, 240], [92, 205], [193, 205]], COL.cur, 1.6 + 5 * Ig / Math.max(s.I, 1e-9)); wire([[227, 205], [330, 205], [330, 240]], COL.cur, 1.6 + 5 * Ig / Math.max(s.I, 1e-9)); gal(210, 205, '');
+          el('text', { x: 210, y: 236, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'Rg = ' + ohm(s.Rg));
+          if (s.Rs !== Infinity) { wire([[92, 240], [92, 272], [170, 272]], COL.cur, 1.6 + 5 * Is / Math.max(s.I, 1e-9)); res(170, 272, 80, '', COL.mint); wire([[250, 272], [330, 272], [330, 240]], COL.cur, 1.6 + 5 * Is / Math.max(s.I, 1e-9)); el('text', { x: 210, y: 298, class: 'fk-lab fk-lab--s', fill: COL.mint }, svg, 'Rs = ' + ohm(s.Rs) + ' · Is = ' + amp(Is)); }
+          wire([[330, 240], [380, 240]], COL.cur); term(380, 240, ''); cur(66, 240, 0, 'I = ' + amp(s.I)); cur(150, 205, 0, 'Ig = ' + amp(Ig)); }
+        msg = s.Rs === Infinity ? `<span class="ar">من غير مجزّئ الجهاز يستحمل لحد</span> <b>${amp(s.Ig)}</b> <span class="ar">بس</span>` : `Rs = IgRg / (I − Ig) → range = Ig(Rg + Rs) / Rs = <b>${amp(rng)}</b> · R<sub>ammeter</sub> = ${ohm(F.parallel(s.Rg, s.Rs))}`;
+        if (over) msg += '<br><span class="ar" style="color:#FF8A7A">التيار اللي في الملف أكبر من I<sub>g</sub> ← الإبرة بتخبط في الآخر، صغّر R<sub>s</sub></span>';
+        s._o[0].textContent = ohm(s.Rs); s._o[1].textContent = amp(s.I); ok = !over && s.I > 0;
+      }
+      if (mode === 'voltmeter') {
+        const Rt = s.Rg + s.Rm, Ig = s.V / Rt, rng = F.voltmeterRange(s.Ig, s.Rg, s.Rm), over = Ig > s.Ig * 1.001;
+        dial([[0, '0'], [.5, nice(rng / 2)], [1, nice(rng)]], Ig / s.Ig, over, null, 'V');
+        if (!lite) { term(40, 222, 'a'); wire([[40, 222], [133, 222]], COL.cur); gal(150, 222, 'Rg = ' + ohm(s.Rg)); wire([[167, 222], [215, 222]], COL.cur);
+          if (s.Rm > 0) res(215, 222, 90, 'Rm = ' + ohm(s.Rm), COL.mint); else wire([[215, 222], [305, 222]], COL.cur); wire([[305, 222], [380, 222]], COL.cur); term(380, 222, 'b'); cur(95, 222, 0, 'Ig = ' + amp(Ig));
+          el('path', { d: `M40 262L40 278L380 278L380 262`, fill: 'none', stroke: COL.dim, 'stroke-width': 1.6 }, svg); el('text', { x: 210, y: 296, class: 'fk-lab fk-lab--s', fill: COL.yel }, svg, `V = ${nice(s.V)} V = Vg (${nice(Ig * s.Rg)} V) + Vm (${nice(Ig * s.Rm)} V)`); }
+        msg = s.Rm === 0 ? `<span class="ar">من غير مضاعف الجهاز يقيس لحد</span> V = IgRg = <b>${nice(s.Ig * s.Rg)} V</b> <span class="ar">بس</span>` : `range = Ig(Rg + Rm) = <b>${nice(rng)} V</b> · R<sub>voltmeter</sub> = ${ohm(Rt)}`;
+        if (over) msg += '<br><span class="ar" style="color:#FF8A7A">الجهد أكبر من مدى الجهاز ← كبّر R<sub>m</sub></span>';
+        s._o[0].textContent = ohm(s.Rm); s._o[1].textContent = nice(s.V) + ' V'; ok = !over && s.V > 0;
+      }
+      if (mode === 'ohmmeter') {
+        const R0 = s.Rg + s.Rc + s.Rv, Rx = s.probes === 'short' ? 0 : s.probes === 'open' ? Infinity : s.Rx, I = Rx === Infinity ? 0 : s.VB / (R0 + Rx), over = I > s.Ig * 1.001;
+        dial([[0, '0'], [.5, '200'], [1, '400']], I / s.Ig, over, [[0, '∞'], [.25, '11.25k'], [.5, '3750'], [.75, '1250'], [1, '0']], 'μA');
+        if (!lite) { const y = 208; el('line', { x1: 60, y1: y - 12, x2: 60, y2: y + 12, stroke: COL.sky, 'stroke-width': 3 }, svg); el('line', { x1: 68, y1: y - 6, x2: 68, y2: y + 6, stroke: COL.sky, 'stroke-width': 5 }, svg);
+          el('text', { x: 64, y: y - 18, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, '1.5 V'); wire([[40, y], [60, y]]); wire([[68, y], [92, y]]); res(92, y, 64, 'Rc 3000'); wire([[156, y], [172, y]]); res(172, y, 64, 'Rv ' + Math.round(s.Rv), COL.yel, true); wire([[236, y], [262, y]]); gal(279, y, ''); el('text', { x: 279, y: y + 34, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'Rg 250');
+          wire([[296, y], [380, y], [380, 262]]); wire([[40, y], [40, 262]]); term(40, 262, ''); term(380, 262, '');
+          if (s.probes === 'short') wire([[40, 262], [40, 284], [380, 284], [380, 262]], COL.mint, 3);
+          if (s.probes === 'rx') { wire([[40, 262], [40, 284], [170, 284]], COL.mint); res(170, 284, 80, '', COL.mint); wire([[250, 284], [380, 284], [380, 262]], COL.mint); el('text', { x: 210, y: 270, class: 'fk-lab fk-lab--s', fill: COL.mint }, svg, 'Rx = ' + ohm(s.Rx)); }
+          if (I > 0) cur(330, y, 0, amp(I)); }
+        const zeroed = Math.abs(s.Rv - 500) <= 15;
+        msg = `R' = Rg + Rc + Rv = ${ohm(R0)} · I = V<sub>B</sub> / (R' + Rx) = <b>${amp(I)}</b> → ${(I / s.Ig).toFixed(2)} of the scale` + (s.probes === 'rx' ? (zeroed ? ` → reads <b>${ohm(s.Rx)}</b>` : '<br><span class="ar" style="color:#FFA94D">الجهاز مش متصفّر ← القراية على تدريج الأوم غلط. صفّره الأول</span>') : s.probes === 'short' ? (zeroed ? ' <span class="ar">← اتصفّر ✓</span>' : '') : ' <span class="ar">(دايرة مفتوحة ← ∞)</span>');
+        s._o[0].textContent = Math.round(s.Rv) + ' Ω'; s._o[1].textContent = ohm(s.Rx); ok = s.probes === 'short' ? zeroed : s.probes === 'rx' && zeroed;
+        s._b.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === s.probes));
+      }
+      read.innerHTML = msg; read.classList.toggle('is-ok', ok);
+      if (taskList) { (TASKS[mode] || []).forEach((t, i) => { if (t.ok(s)) done.add(i); }); taskList.querySelectorAll('li').forEach((li, i) => li.classList.toggle('is-done', done.has(i))); }
+    }
+    if (tabs) tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; controls(); draw(); });
+    controls(); draw();
   }
 
   window.FieldKit = { mountIn };

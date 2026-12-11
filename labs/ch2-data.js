@@ -145,5 +145,47 @@
       read: st => `x = ${f(st.probe[0])} cm → B = <b>${T(tot(st, st.probe))}</b>`,
       hint: 'البداية: تيارين متساويين وعكس بعض، فمفيش نقطة تعادل. اسحب السلك يمين وشمال · دوس عليه يعكس التيار · غيّر التيار من الشريط',
     },
+
+    // ---------- 2-3a · forces ----------
+    catapult: {   // p.130 fig 2 · a wire ⊙ in a uniform field: lines crowd on one side → the wire is pushed to the other side
+      aria: 'A current-carrying wire in a uniform field: the combined field lines and the force on the wire',
+      view: [-9, -5.5, 9, 5.5], density: .5, sources: [W('w1', 0, 0, 10), { type: 'uniform', B: [5e-5, 0, 0], name: 'B ext →' }], flip: true, forces: true,
+      sliders: [{ id: 'w1', min: 2, max: 20, label: 'I' }],
+      read: st => { const q = st.forces[0].f; return `F/ℓ = B<sub>ext</sub> I = <b>${f(Math.hypot(...q))} N/m</b> ${q[1] > 0 ? '↑' : '↓'} <span class="ar">(من ناحية الخطوط الكتير لناحية الخطوط القليلة)</span>`; },
+      hint: 'دوس على السلك يعكس التيار، وشوف الخطوط اتزحمت فين والقوة راحت فين',
+    },
+    pair: {   // p.137 · two parallel wires: same direction attract, opposite repel
+      aria: 'Two long parallel wires seen end-on, with the force on each', view: [-12, -6, 12, 6], density: .4,
+      sources: [W('w1', -4, 0, 10, 'I₁'), W('w2', 4, 0, 10, 'I₂')], flip: true, drag: 'x', forces: 'label',
+      sliders: [{ id: 'w1', min: 1, max: 20, label: 'I₁' }, { id: 'w2', min: 1, max: 20, label: 'I₂' }],
+      read: st => { const [a, b] = st.src, d = Math.abs(a.at[0] - b.at[0]), same = a.I * b.I > 0; return `d = ${f(d)} cm → F/ℓ = μI₁I₂ / 2πd = <b>${f(F.mutual(Math.abs(a.I), Math.abs(b.I), d / 100, 1))} N/m</b> · <span class="ar">${same ? 'نفس الاتجاه ← <b>تجاذب</b>' : 'عكس بعض ← <b>تنافر</b>'}</span>`; },
+      hint: 'دوس على سلك يعكس تياره · اسحبه يمين وشمال · القوة على الاتنين <b>متساوية</b> حتى لو التيارين مختلفين',
+    },
+    ex140: {   // p.140 example · two wires 8 cm apart, x in the middle
+      aria: 'Two parallel wires 8 cm apart with point x between them', view: [-9, -6, 9, 6], density: .4,
+      sources: [W('w1', 0, 4, 2, 'I₁'), W('w2', 0, -4, 4, 'I₂')], points: { x: [0, 0] }, forces: 'label',
+    },
+    three142: {   // p.142 · three wires a, b, c: 40 cm and 20 cm apart, 5 A each
+      aria: 'Three parallel wires a, b and c with the force on each', view: [-52, -16, 32, 16], density: .28,
+      sources: [W('a', -40, 0, 5, 'a'), W('b', 0, 0, 5, 'b'), W('c', 20, 0, 5, 'c')], flip: true, forces: 'label',
+      read: st => { const fb = st.forces[1].f[0]; return `force on b = <b>${f(Math.abs(fb))} N/m</b> ${fb > 0 ? '→' : '←'} · <span class="ar">${st.src[0].I * st.src[2].I > 0 ? 'a و c نفس الاتجاه ← بيطرحوا' : 'a و c عكس بعض ← بيتجمعوا'}</span>`; },
+      hint: 'دوس على <bdi>c</bdi> عشان تعكس تياره وتشوف الحالة (b)',
+    },
+    pqr: {   // p.143 TY4 · P and R into the page, Q out
+      aria: 'Three wires P, Q and R with the net force on P', view: [-4, -6, 8, 2.5], density: .45,
+      sources: [W('P', 0, 0, -5, 'P'), W('Q', 5, 0, 5, 'Q'), W('R', 0, -5, -5, 'R')], forces: true,
+    },
+    wiresLab: {   // Parallel Wires Lab (full screen)
+      aria: 'Parallel Wires Lab: move wires, flip currents and watch the forces', view: [-18, -8, 18, 8], density: .3,
+      sources: [W('w1', -9, 0, 6, 'I₁'), W('w2', 0, 0, 6, 'I₂'), W('w3', 9, 0, 3, 'I₃')], flip: true, drag: 'x', forces: 'label',
+      sliders: [{ id: 'w1', min: 1, max: 12, label: 'I₁' }, { id: 'w2', min: 1, max: 12, label: 'I₂' }, { id: 'w3', min: 1, max: 12, label: 'I₃' }],
+      tasks: [
+        { t: 'خلّي السلكين اللي على الأطراف <b>يتزقّوا لبرّه</b> الاتنين', ok: st => st.forces[0].f[0] < 0 && st.forces[2].f[0] > 0 },
+        { t: 'خلّي السلك الأوسط <b>مفيش عليه قوة</b>', ok: st => { const m = Math.max(...st.forces.map(q => Math.hypot(...q.f))); return Math.hypot(...st.forces[1].f) < m * .02; } },
+        { t: 'خلّي السلك الأوسط <b>مفيش عليه قوة</b> والتيارات <b>مش متساوية</b>', ok: st => { const m = Math.max(...st.forces.map(q => Math.hypot(...q.f))); const I = st.src.map(o => Math.abs(o.I)); return Math.hypot(...st.forces[1].f) < m * .02 && I[0] !== I[2]; } },
+      ],
+      read: st => 'F/ℓ on I₂ = <b>' + f(Math.hypot(...st.forces[1].f)) + ' N/m</b>',
+      hint: 'اسحب أي سلك · دوس عليه يعكس التيار · غيّر التيارات من الشرائط',
+    },
   });
 })();

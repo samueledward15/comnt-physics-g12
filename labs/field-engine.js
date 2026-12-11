@@ -113,6 +113,19 @@
       const B1 = (mu || MU0) * (theta1 / 360) * I1 / (2 * r), B2 = (mu || MU0) * ((360 - theta1) / 360) * I2 / (2 * r);
       return { I1, I2, B1, B2, Bt: Math.abs(B1 - B2) };
     },
+    // force per metre on every wire ⟂ page from all the OTHER sources (wires + uniform fields): f = I ẑ × B → [−I·By, I·Bx] (N/m)
+    wireForces: (src, mu) => src.filter(s => s.type === 'wire').map(w => {
+      const b = B(src.filter(o => o !== w), w.at, mu); return { id: w.id, f: [-w.I * b[1], w.I * b[0]] };
+    }),
+    // ---- measuring instruments (lesson 2-4) ----
+    sensitivity: (theta, I) => theta / I,                                          // deg per unit current
+    shunt: (Ig, Rg, I) => Ig * Rg / (I - Ig),                                      // Rs = IgRg / (I − Ig)
+    ammeterRange: (Ig, Rg, Rs) => Ig * (Rg + Rs) / Rs,                             // I = Ig + IgRg/Rs
+    multiplier: (Ig, Rg, V) => V / Ig - Rg,                                        // Rm = (V − IgRg) / Ig
+    voltmeterRange: (Ig, Rg, Rm) => Ig * (Rg + Rm),                                // V = Ig(Rg + Rm)
+    parallel: (a, b) => a * b / (a + b),
+    ohmmeter: (VB, Ig) => VB / Ig,                                                 // R' = VB / Ig (probes shorted, full scale)
+    ohmFraction: (R0, Rx) => R0 / (R0 + Rx),                                       // I / Ig = R' / (R' + Rx)
   };
   F.fmt = (v, sig) => { if (v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))); if (e >= -2 && e < 4) return String(+v.toPrecision(sig || 3)); const m = v / 10 ** e; return (+m.toPrecision(sig || 3)) + ' × 10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
 

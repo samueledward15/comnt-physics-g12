@@ -89,6 +89,71 @@ near(Math.hypot(F.wireB(50, .2), F.solenoidB(100, .7, 1)), 1.01e-4, 3e-3, 'p128 
 near(8e-4 / 40 / F.MU0, 16, 1e-2, 'p129 TY1 I from the B–n slope ≈ 16 A');
 near(F.solenoidB(200, 2, .2), 2.51e-3, 2e-3, '2-2b challenge');
 
+// ---- Lesson 2-3 · force on a wire & between wires ----
+near(F.force(2e-2, 3, .2, 0), 0, 1e-9, 'p133 wire ∥ B → F = 0');
+near(F.force(2e-2, 3, .2, 90), 12e-3, 1e-9, 'p133 wire ⟂ B → 12 × 10⁻³ N');
+near(F.force(2e-2, 3, .2, 30), 6e-3, 1e-9, 'p133 wire at 30° → 6 × 10⁻³ N');
+near(0.8 / 4 / 2, 0.1, 1e-9, 'p134 F–ℓ slope = BI → B = 0.1 T');
+near(0.2e-4 * 2700 * 10 / 15, 3.6e-2, 1e-9, 'p135–136 hung Al wire: B = Aρg / I');
+{ const w = [{ type: 'line', a: [-1, 0], b: [1, 0], I: 15 }]; const F0 = [1, 0, 0], B0 = [0, 0, -1];   // current +x, B into the page → force up
+  const c = [F0[1] * B0[2] - F0[2] * B0[1], F0[2] * B0[0] - F0[0] * B0[2], F0[0] * B0[1] - F0[1] * B0[0]]; near(c[1], 1, 1e-9, 'p136 current X→Y, B ⊗ → F up (I ℓ × B)'); }
+near(0.2 / (20 * 0.2), 0.05, 1e-9, 'p136 TY1 balance 2 → 2.2 N: B = 0.05 T'); near(2 - 0.2, 1.8, 1e-9, 'p136 TY1 field reversed → 1.8 N');
+near(0.1 * 2, 0.2, 1e-9, 'p136 TY2 F = B(V/R)ℓ = 0.1 × 2 → 0.2 N (ℓ cancels)');
+near(F.mutual(20, 20, 2, 1), 4e-5, 1e-9, 'p138 B = 0 at the midpoint → equal 20 A, F/ℓ = 4 × 10⁻⁵');
+near(0.2 / 2, 0.1, 1e-9, 'p139 d → 2d: F halves');
+near(F.MU0 / (2 * Math.PI * 20e-5 / 16), 0.016, 1e-9, 'p139 F/ℓ–I² slope → d = 1.6 cm');
+{ const s = [{ id: 1, type: 'wire', at: [0, .04], I: 2 }, { id: 2, type: 'wire', at: [0, -.04], I: 4 }];   // same direction
+  near(Math.abs(F.B(s, [0, 0])[0]), 1e-5, 1e-9, 'p140 B at x = 10⁻⁵ T (I₂ = 4 A)'); near(Math.hypot(...F.wireForces(s)[0].f) * 2, 4e-5, 1e-9, 'p140 force on 2 m = 4 × 10⁻⁵ N');
+  near(F.wireForces(s)[0].f[1], -Math.hypot(...F.wireForces(s)[0].f), 1e-9, 'p140 same direction → attract'); }
+near(4.5e-3 * 10 / (2e-7 * 50 * .25 * (1 / .01 - 1 / .10)), 200, 1e-9, 'p140–141 frame under a wire: I₂ = 200 A');
+{ const s = [{ type: 'wire', at: [-.4, 0], I: 5 }, { id: 'b', type: 'wire', at: [0, 0], I: 5 }, { type: 'wire', at: [.2, 0], I: 5 }];
+  near(Math.abs(F.wireForces(s)[1].f[0]), 12.5e-6, 1e-9, 'p142 three wires, a ∥ c → 12.5 × 10⁻⁶ N/m');
+  s[2].I = -5; s[1].I = 5; s[0].I = 5; }
+{ const s = [{ type: 'wire', at: [-.4, 0], I: 5 }, { id: 'b', type: 'wire', at: [0, 0], I: 5 }, { type: 'wire', at: [.2, 0], I: -5 }];
+  // book: a and c anti-parallel, b parallel to a → both pull/push b the same way
+  near(Math.abs(F.wireForces(s)[1].f[0]), 37.5e-6, 1e-9, 'p142 three wires, a anti-∥ c → 37.5 × 10⁻⁶ N/m'); }
+near(F.mutual(25, 25, .07, 35), 62.5e-3, 1e-9, 'p142 TY1 → 62.5 × 10⁻³ N (attractive)');
+{ const s = [{ type: 'wire', at: [0, 0], I: 2 }, { type: 'wire', at: [1, 0], I: 1 }, { type: 'wire', at: [2, 0], I: 3 }], f = F.wireForces(s);
+  near(Math.abs(f[0].f[0]) / Math.abs(f[2].f[0]), 5 / 6, 1e-9, 'p143 TY2 F_x / F_z = 5/6'); }
+near(0.12e-3 * 10 / (2e-7 * 20 / .1), 30, 1e-9, 'p143 TY3 → I₂ = 30 A');
+{ const s = [{ type: 'wire', at: [0, 0], I: -1 }, { type: 'wire', at: [1, 0], I: 1 }, { type: 'wire', at: [0, -1], I: -1 }], f = F.wireForces(s)[0].f;
+  near(+(f[0] < 0 && f[1] < 0), 1, 0, 'p143 TY4 force on P points down-left (C)'); }
+
+// ---- Lesson 2-3 · torque & dipole moment ----
+near(F.torque(5, 1.2, 50e-4, 100, 90), 3, 1e-9, 'p146 plane ∥ B → τ = 3 N·m');
+near(F.torque(5, 1.2, 50e-4, 100, 0), 0, 1e-9, 'p146 plane ⟂ B → τ = 0');
+near(F.torque(5, 1.2, 50e-4, 100, 70), 2.82, 2e-3, 'p146 plane at 20° to B → 2.82 N·m');
+{ const N = 7, R = 7e-7 * 4 * .04 * N / (Math.PI * 1e-6), I = 21 / R; near(F.torque(.2, I, .04 * .04, N, 90), 0.19, 1e-2, 'p146 ex2 square coil on 21 V → 0.19 N·m (N cancels)'); }
+{ const NI = 2 * 2e-4 * .1 / F.MU0; near(F.dipole(NI, Math.PI * .01, 1), 1, 1e-3, 'p148 m_d from B at the centre → 1 A·m²'); }
+near(F.dipole(1, .1 * .1, 1) / F.dipole(1, .01 * .01, 10), 10, 1e-9, 'p149 ex2 1 turn vs 10 turns → 10/1');
+near(8 / 4 / 100 * 1e4, 200, 1e-9, 'p149 TY2 m–I slope = AN → A = 200 cm²');
+near(12 / .3, 40, 1e-9, 'p149 TY essay m_d = τ / B → 40 A·m²');
+
+// ---- Lesson 2-4 · galvanometer, ammeter, voltmeter, ohmmeter ----
+near(F.sensitivity(60, 30), 2, 1e-9, 'p153 sensitivity = 2 deg/μA');
+near(0.1e-3 * 50, 5e-3, 1e-9, 'p153 50 div × 0.1 mA = 5 mA');
+near(F.shunt(5e-3, 2, 10), 1.0005e-3, 1e-4, 'p155 shunt 2 Ω / 5 mA → 10 A');
+near(F.ammeterRange(.01, 96, 4), .25, 1e-9, 'p155–156 switch open: Rs = 4 Ω → 0.25 A (Ig = 0.01 A)');
+near(F.ammeterRange(.01, 96, F.parallel(4, 12)), .33, 1e-9, 'p156 switch closed: Rs = 3 Ω → 0.33 A');
+near((150 - 1) * .1, 14.9, 1e-9, 'p156 I–Ig slope = 1 + Rg/Rs → Rg = 14.9 Ω');
+near(.5 / 50, .01, 1e-9, 'p157 Is–(1/Rs) slope = IgRg → Ig = 0.01 A');
+near((1 / (10 + 15 + 2)) / (1 / (10 + F.parallel(10, 15) + 2)), 2 / 3, 1e-9, 'p157–158 before / after the shunt = 2/3');
+near(F.shunt(.1, 40, 10), .404, 2e-3, 'p158 Rg 40 Ω, 10 div × 10 mA → Rs = 0.404 Ω'); near(F.parallel(40, .404), .4, 1e-2, 'p159 R ammeter ≈ 0.4 Ω');
+{ const Rg = .1 * (10 - 1); near(Rg, .9, 1e-9, 'p159 1/10 sensitivity → Rg = 0.9 Ω'); near(F.shunt(1, Rg, 4), .3, 1e-9, 'p159 1/4 sensitivity → Rs = 0.3 Ω'); }
+near(F.shunt(1, 1, 5), .25, 1e-9, 'p160 TY3 1/5 sensitivity → Rs = Rg/4');
+near(F.multiplier(1e-3, 50, 50), 49950, 1e-9, 'p162 multiplier 50 V → 49950 Ω');
+{ const V = 1.2 * F.parallel(300, 20); near(V, 22.5, 1e-9, 'p162 ex2 voltmeter reading 22.5 V'); near(F.voltmeterRange(V / 300, 300, 5700), 450, 1e-9, 'p162 + 5700 Ω → 450 V'); }
+near(400 / 2000, .2, 1e-9, 'p163 V–R slope = Ig = 0.2 A'); near(8 / 800, .01, 1e-9, 'p163 (V − Vg)–Rm slope = Ig = 0.01 A');
+{ const Rs = 10, I = F.ammeterRange(10e-3, 150, Rs); near(I, .16, 1e-9, 'p164 Ig 10 mA, 150 Ω ∥ 10 Ω → 0.16 A'); near(I * (F.parallel(150, Rs) + 1000), 161.5, 1e-9, 'p164 + 1000 Ω → 161.5 V'); }
+near(F.multiplier(.02, 250, 75), 3500, 1e-9, 'p165 Rm = 3500 Ω'); near(F.voltmeterRange(.02, 250, 3500 + 3750), 150, 1e-9, 'p165 + 3750 Ω → 150 V');
+near(F.multiplier(.05, 50, 10), 150, 1e-9, 'p165 TY2 → 150 Ω'); near(100 / 4e-2 - 50, 2450, 1e-9, 'p165 TY4 V–Ig slope → Rm = 2450 Ω');
+near(F.ohmmeter(1.5, 400e-6), 3750, 1e-9, 'p167 calibration R\' = 3750 Ω (Rv = 500 Ω)');
+near(F.ohmFraction(3750, 1250), .75, 1e-9, 'p167 1250 Ω → ¾ scale'); near(F.ohmFraction(3750, 3750), .5, 1e-9, 'p167 3750 Ω → ½ scale'); near(F.ohmFraction(3750, 11250), .25, 1e-9, 'p167 11250 Ω → ¼ scale');
+near(F.ohmmeter(2, 1e-3) - 50, 1950, 1e-9, 'p168 milliammeter → 1950 Ω');
+{ const R0 = 300 / 3; near(F.ohmFraction(R0, 300), .25, 1e-9, 'p169 ¼ at 300 Ω → R\' = 100 Ω'); near(R0 * 6 - R0, 500, 1e-9, 'p169 ⅙ → 500 Ω'); }
+{ const R0 = 600 / 2; near(F.ohmFraction(R0, 600), 1 / 3, 1e-9, 'p170 ⅓ at 600 Ω → R\' = 300 Ω'); near(R0 / .75 - R0, 100, 1e-9, 'p170 ¾ → 100 Ω'); near(10e-3 * R0, 3, 1e-9, 'p170 emf = 3 V'); }
+near(400e-6 * 12e3 / 3, 1.6, 1e-9, 'p170 TY 4 equal divisions, 12 kΩ at ¼ → emf = 1.6 V');
+
 // ---- formula helpers used later in the chapter ----
 near(F.loopB(20, 1.4, 0.11), 1.6e-4, 1e-3, 'p111 loop B = μNI/2r');
 near(F.solenoidB(800, 0.7, 0.2), 3.52e-3, 1e-3, 'p123 solenoid B = μNI/L');
