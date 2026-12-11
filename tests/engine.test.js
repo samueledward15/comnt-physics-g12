@@ -109,4 +109,12 @@ near(s.parts.B.I, 3, 1e-9, 'current = 9/(2+1)');
   r = C.solve(E.aid.parts()); near(r.parts.B1.V, 9, 1e-6, 'p71 aiding V1'); near(r.parts.B2.V, 11, 1e-6, 'p71 aiding V2');
   r = C.solve(E.oppose.parts()); near(r.parts.B1.V, 22, 1e-6, 'p71 opposing V1'); near(r.parts.B2.V, 13, 1e-6, 'p72 charging V2 = VB + Ir');
 }
+
+// ---- lesson 1-4 (book pp. 80–84)
+{
+  const E = window.EK.circuits;
+  let r = C.solve(E.ex82.parts()); near(r.parts.R1.I, 1.226, 5e-4, 'p84 I1'); near(r.parts.R2.I, -0.516, 5e-4, 'p84 I2 (negative)'); near(r.nodes['0,0'] - r.nodes['0,2.6'], 3.548, 5e-3, 'p84 V_ab');
+  r = C.solve(E.ex84.parts()); near(r.parts.B2.I, 8, 1e-6, 'p84 three-branch I2 = 8 A'); near(r.parts.R3.I, 6, 1e-6, 'p84 three-branch I3 = 6 A');
+  r = C.solve(E.ex80.parts()); near(r.parts.R4.I, 1.5, 1e-6, 'p81 I1 = 1.5 A'); near(r.parts.R2.I, 0.5, 1e-6, 'p81 |I2| = 0.5 A'); near(r.parts.R3.I, 2, 1e-6, 'p81 I3 = 2 A');
+}
 console.log(fails ? fails + ' FAILED' : 'ALL PASS');

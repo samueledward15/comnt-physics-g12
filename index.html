@@ -1479,7 +1479,240 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l14" data-num="1-4" data-title="Kirchhoff's Laws" data-soon></article>
+    <!-- ===================== LESSON 1-4 · book p.75–87 ===================== -->
+    <article class="cl-unit" data-id="l14" data-num="1-4" data-title="Kirchhoff's Laws"
+             data-teaser="Two batteries, three branches: which way does the current really go?">
+
+      <section data-step="hook">
+        <span class="cl-num">1-4</span>
+        <h1>Kirchhoff's Laws</h1>
+        <div class="cl-mint ar" data-pose="wink">لما عربية بطاريتها فاضية، بنوصّلها ببطارية عربية تانية علشان تدور. التيار بيدخل البطارية الفاضية ويشحنها. بس الدايرة فيها مصدرين وكذا فرع، وقانون أوم لوحده مش كفاية!</div>
+        <div class="cl-question"><b>Lesson question</b>With two batteries and several branches, how do we find the current in every branch, and its real direction?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>State and use <b>Kirchhoff's first law</b> (current law) at any node.</li>
+          <li>State and use <b>Kirchhoff's second law</b> (voltage law) around any closed loop, with the sign rules.</li>
+          <li>Solve a circuit with several sources by writing and solving three equations.</li>
+          <li>Explain what a <b>negative</b> answer for a current means.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>At a junction, <b>3 A</b> and <b>2 A</b> flow in, and <b>4 A</b> flows out along one wire. The fourth wire carries:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">1 A into the junction</button>
+            <button class="cl-opt" data-right>1 A out of the junction</button>
+            <button class="cl-opt">9 A out of the junction</button>
+          </div>
+          <div class="cl-why ar">الشحنة ما بتتجمعش عند النقطة ولا بتختفي: اللي داخل = اللي خارج. داخل 5 A، خارج 4 A، يبقى لازم 1 A كمان <strong>خارج</strong>.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Kirchhoff's first law">
+        <h2>Kirchhoff's first law (current law)</h2>
+        <div data-ek="circuit" data-c="parallel3"></div>
+        <div class="cl-check"><b>First law:</b> at any node in a closed circuit, the sum of the currents entering = the sum of the currents leaving. (The algebraic sum of the currents at a node = zero.)</div>
+        <div class="cl-formula">ΣI<sub>in</sub> = ΣI<sub>out</sub> · ΣI = 0<small>a result of the conservation of electric charge</small></div>
+      </section>
+
+      <section data-step="example" data-title="Example: a node">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 76</span></h2>
+        <p>At node c, currents of <b>4 A, 5 A, 2 A</b> and the unknown <b>I</b> flow in, and <b>8 A</b> flows out. Find I and its direction.</p>
+        <div class="ek-board"><svg viewBox="0 0 420 210" role="img" aria-label="A node c with five wires: 4, 5 and 2 ampere and I flowing in, 8 ampere flowing out">
+          <g stroke="#C9E6FF" stroke-width="3"><line x1="210" y1="105" x2="60" y2="40"/><line x1="210" y1="105" x2="60" y2="170"/><line x1="210" y1="105" x2="210" y2="10"/><line x1="210" y1="105" x2="360" y2="40"/><line x1="210" y1="105" x2="360" y2="170"/></g>
+          <g fill="#FF8A7A"><polygon points="143.3,76.1 125.8,76.1 131.4,63.3"/><polygon points="143.3,133.9 131.4,146.7 125.8,133.9"/><polygon points="210.0,66.5 203.0,50.5 217.0,50.5"/><polygon points="276.7,76.1 288.6,63.3 294.2,76.1"/><polygon points="293.3,141.1 275.8,141.1 281.4,128.3"/></g>
+          <circle cx="210" cy="105" r="8" fill="#7FE0A8"/><text x="224" y="124" fill="#7FE0A8" font-size="18" font-weight="800">c</text>
+          <g fill="#EFD349" font-size="17" font-weight="800" font-family="DM Sans"><text x="40" y="34">4 A in</text><text x="40" y="196">5 A in</text><text x="222" y="22">2 A in</text><text x="300" y="196">8 A out</text><text x="330" y="34">I = ?</text></g>
+        </svg></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Assume">Assume I flows <b>into</b> c</li>
+          <li data-label="Law">ΣI<sub>in</sub> = ΣI<sub>out</sub> → 4 + 5 + 2 + I = 8</li>
+          <li data-label="Solve">I = 8 − 11 = <b>−3 A</b></li>
+          <li data-label="Answer"><span class="cl-answer">3 A out of c</span> <span class="ar">(الإشارة السالبة = الاتجاه عكس اللي فرضناه)</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Kirchhoff's second law">
+        <h2>Kirchhoff's second law (voltage law)</h2>
+        <div class="cl-check"><b>Second law:</b> around any closed loop, the algebraic sum of the emfs = the algebraic sum of the potential differences across the resistors. (The algebraic sum of the potential differences in a closed loop = zero.)</div>
+        <div class="cl-formula">ΣV<sub>B</sub> = ΣI R · ΣV = 0<small>a result of the conservation of energy</small></div>
+        <p class="ar">لفّة كاملة في أي مسار مقفول بترجعك لنفس النقطة، يعني لنفس الجهد. فالطاقة اللي المصادر ادّتها للشحنة = الطاقة اللي ضاعت في المقاومات.</p>
+      </section>
+
+      <section data-step="concept" data-title="Sign rules">
+        <h2>Sign rules for ΣV<sub>B</sub> = ΣI R</h2>
+        <div class="ek-vs">
+          <div><b>Battery</b><span class="ar">مسارك داخل البطارية من <span class="en">−</span> لـ <span class="en">+</span> ← <span class="en">+V<sub>B</sub></span><br>من <span class="en">+</span> لـ <span class="en">−</span> ← <span class="en">−V<sub>B</sub></span></span></div>
+          <div><b>Resistor</b><span class="ar">مسارك مع اتجاه التيار المفروض ← <span class="en">+I R</span><br>عكس التيار ← <span class="en">−I R</span></span></div>
+        </div>
+        <p class="ar cl-muted">اختار اتجاه اللفّة زي ما تحب (مع عقارب الساعة أو عكسها)، بس التزم بيه للآخر في نفس الحلقة.</p>
+      </section>
+
+      <section data-step="explore" data-title="Kirchhoff Loop Lab">
+        <h2>Explore · Kirchhoff Loop Lab</h2>
+        <p class="ar">غيّر القوة الدافعة للعمودين. الأسهم بترسم التيار في <strong>اتجاهه الحقيقي</strong>، والمعادلات بتتحسب تحت. خلّي V₂ كبيرة وشوف I₂ بتقلب.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Kirchhoff Loop Lab</div>
+          <div data-ek="circuit" data-c="kirLab"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="How to solve a circuit">
+        <h2>How to solve a circuit with Kirchhoff's laws</h2>
+        <ol class="cl-goals">
+          <li>Combine any simple series or parallel resistors first.</li>
+          <li>Name the unknown currents (I₁, I₂, I₃) and <b>assume</b> a direction for each.</li>
+          <li>First law at a node → one equation.</li>
+          <li>Second law around loops (with the sign rules) until you have as many equations as unknowns.</li>
+          <li>Solve. A <b>negative</b> current means its real direction is opposite to the one you assumed.</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: three branches">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">based on pp. 80–81</span></h2>
+        <p>Find the current in each branch.</p>
+        <div data-ek="circuit" data-c="ex80"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Node" data-hl="R3,R4,R2">I₃ = I₁ + I₂ (I₃ up the 12 V branch, I₁ and I₂ down the others)</li>
+          <li data-label="Loop 1" data-hl="B1,R3,R4">12 = 3 I₃ + 4 I₁</li>
+          <li data-label="Loop 2" data-hl="R4,R2,B2">−5 = 2 I₂ − 4 I₁ <span class="ar">(البطارية 5 V بنعدّيها من + لـ −)</span></li>
+          <li data-label="Solve">I₁ = <span class="cl-answer">1.5 A</span> · I₂ = <span class="cl-answer">0.5 A</span> · I₃ = <span class="cl-answer">2 A</span> <span class="ar">(والـ 5 V بتتشحن)</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: two cells">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">pp. 82–84</span></h2>
+        <p>Find (a) the current in each branch, (b) V<sub>ab</sub>, (c) the total power used in the resistors.</p>
+        <div data-ek="circuit" data-c="ex82"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Equations" data-hl="R1,R2,R3">I₃ = I₁ + I₂ · 6 = 2 I₁ + 5 I₃ · 2 = 3 I₂ + 5 I₃</li>
+          <li data-label="(a)" data-hl="R1,R2">I₁ = <span class="cl-answer">1.226 A</span> · I₂ = <span class="cl-answer">−0.516 A</span> · I₃ = <span class="cl-answer">0.71 A</span></li>
+          <li data-label="(b)" data-hl="B1,R1">V<sub>ab</sub> = 6 − 1.226 × 2 = <span class="cl-answer">3.548 V</span> <span class="ar">(= 5 × 0.71 كمان)</span></li>
+          <li data-label="(c)">P = 1.226² × 2 + 0.516² × 3 + 0.71² × 5 = <span class="cl-answer">6.33 W</span> <span class="ar">(بالتيارات المقرّبة؛ القيمة الدقيقة 6.32 W)</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Solving with the calculator">
+        <h2>Solving three equations with the calculator</h2>
+        <ol class="cl-goals">
+          <li>Write each equation in the form a I₁ + b I₂ + c I₃ = d (put 0 for a missing current).</li>
+          <li>Press <b>MODE</b> → <b>5 (EQN)</b> → <b>2</b> (a X + b Y + c Z = d).</li>
+          <li>Enter a, b, c, d of each equation, pressing <b>=</b> after each number.</li>
+          <li>Press <b>=</b> again to read X = I₁, then Y = I₂, then Z = I₃.</li>
+        </ol>
+        <div class="cl-formula">−I₁ − I₂ + I₃ = 0 · 2 I₁ + 0 I₂ + 5 I₃ = 6 · 0 I₁ + 3 I₂ + 5 I₃ = 2<small>example 3 ready for the calculator</small></div>
+      </section>
+
+      <section data-step="example" data-title="Example: three sources">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 84</span></h2>
+        <p>Three cells with internal resistances, as shown. The current I₂ through the 10 V cell equals: (a) 2 A (b) 4 A (c) 6 A (d) 8 A</p>
+        <div data-ek="circuit" data-c="ex84"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Node" data-hl="R1,B2,R3">I₂ = I₁ + I₃</li>
+          <li data-label="Loop 1" data-hl="B1,R1,B2">15 + 10 = (1 + 9.5) I₁ + 0.5 I₂</li>
+          <li data-label="Loop 2" data-hl="B3,R3,B2">3 + 10 = (0.1 + 1.4) I₃ + 0.5 I₂</li>
+          <li data-label="Solve">I₁ = 2 A · I₃ = 6 A · I₂ = <span class="cl-answer">8 A</span> → (d)</li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this">
+        <h2>Try this!</h2>
+        <p><b>1)</b> At a node, 5 A and 3 A flow in, 2 A flows out, and a fourth wire carries I. Find I and its direction.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>Assume I flows out: 5 + 3 = 2 + I → I = <b>6 A out</b> of the node.</p></details>
+        <p style="margin-top:10px"><b>2)</b> In the Kirchhoff Loop Lab, set V₁ = 6 V. What value of V₂ makes the current in the 3 Ω branch zero?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>If I₂ = 0, the 3 Ω drops nothing, so V₂ equals the voltage across the 5 Ω. Then I₁ = I₃ = 6 / (2 + 5) = 6/7 A → V₂ = 5 × 6/7 ≈ <b>4.3 V</b>. <span class="ar">(في المعمل، V₂ = 4 V تدّيك تيار صغير بالسالب، و V₂ = 5 V تدّيك تيار صغير بالموجب.)</span></p></details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">🔋</div>
+        <h2>Physics IRL · jump-starting a car</h2>
+        <p class="ar">لما توصّل بطارية عربية سليمة ببطارية فاضية (الموجب مع الموجب، والسالب مع السالب)، الاتنين متعاكسين زي مثال الدرس اللي فات. البطارية الأقوى بتفرّغ، والفاضية <strong>بتتشحن</strong>. وكيرشوف بيقولك قد إيه التيار في كل فرع لما المارش كمان يبقى متوصل.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">كيرشوف كتب قوانينه دي سنة 1845 وهو لسه <strong>طالب</strong> عنده 21 سنة! وبعدها بسنين، اشتغل مع بنزن، واكتشفوا عناصر جديدة من ألوان الطيف بتاعها.</p>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap!</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«التيار طلع بالسالب، يبقى أكيد في غلط في الحل.» أو: «أغيّر الإشارة وأكمل بالقيمة الموجبة في باقي المعادلات.»</div>
+          <div class="ar"><b>✓ الصح</b>السالب معناه بس إن الاتجاه الحقيقي <strong>عكس</strong> اللي فرضته، والمقدار صح. ولو هتستخدمه في حساب تاني (زي V<sub>ab</sub>)، عوّض بيه <strong>بإشارته</strong> في نفس المعادلات.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: battery signs">
+        <h2>Exam trap! · the sign of V<sub>B</sub></h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«القوة الدافعة دايمًا موجبة في ΣV<sub>B</sub>.»</div>
+          <div class="ar"><b>✓ الصح</b>الإشارة بتعتمد على <strong>اتجاه لفّتك</strong>: لو عدّيت البطارية من − لـ + تبقى موجبة، ومن + لـ − تبقى سالبة. ده اللي حصل مع الـ 5 V في المثال 2.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>How do we find every current?</b><span class="ar" style="display:block">نفرض تيار واتجاه لكل فرع، ونكتب معادلة <strong>عقدة</strong> من القانون الأول، ومعادلات <strong>حلقات</strong> من القانون التاني لحد ما عدد المعادلات = عدد المجاهيل، ونحلّهم. أي تيار يطلع بالسالب يبقى اتجاهه الحقيقي عكس اللي فرضناه.</span></div>
+        <ul class="cl-summary">
+          <li>First law (charge conservation): ΣI<sub>in</sub> = ΣI<sub>out</sub></li>
+          <li>Second law (energy conservation): ΣV<sub>B</sub> = ΣI R around any closed loop</li>
+          <li>Signs: battery − → + is +V<sub>B</sub>; with the current through R is +I R</li>
+          <li>Calculator: MODE → EQN → aX + bY + cZ = d</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>In example 3 (6 V + 2 Ω, 2 V + 3 Ω, 5 Ω), the 2 V cell is replaced by a <b>wire</b> (0 V, still with the 3 Ω). Find the current in each branch.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>Now 3 Ω ∥ 5 Ω = 15/8 Ω, in series with 2 Ω → R′ = 2 + 1.875 = 3.875 Ω → I₁ = 6 / 3.875 = <b>1.548 A</b></p>
+          <p>V across the pair = 1.548 × 1.875 = 2.903 V → I₃ = 2.903 / 5 = <b>0.581 A</b> · through 3 Ω: 2.903 / 3 = <b>0.968 A</b>, so I₂ = <b>−0.968 A</b> <span class="ar">(جرّبها في المعمل: V₂ = 0)</span></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>Kirchhoff's first law is a result of the conservation of:</p>
+            <div class="cl-opts"><button class="cl-opt">energy</button><button class="cl-opt" data-right>electric charge</button><button class="cl-opt">momentum</button><button class="cl-opt">mass</button></div>
+            <div class="cl-why ar">الشحنة ما بتتجمعش عند العقدة ولا بتختفي.</div>
+          </div>
+          <div class="cl-q">
+            <p>Kirchhoff's second law is a result of the conservation of:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>energy</button><button class="cl-opt">electric charge</button><button class="cl-opt">current</button></div>
+            <div class="cl-why ar">طاقة المصادر في الحلقة = الطاقة المستهلكة في المقاومات.</div>
+          </div>
+          <div class="cl-q">
+            <p>At a node, 6 A and 2 A flow in and 3 A flows out. The fourth wire carries:</p>
+            <div class="cl-opts"><button class="cl-opt">11 A out</button><button class="cl-opt" data-right>5 A out</button><button class="cl-opt">5 A in</button><button class="cl-opt">1 A in</button></div>
+            <div class="cl-why ar">داخل 8، خارج 3 ← لازم 5 A تخرج كمان.</div>
+          </div>
+          <div class="cl-q">
+            <p>Solving a circuit gives I₂ = −0.4 A. This means:</p>
+            <div class="cl-opts"><button class="cl-opt">the solution is wrong</button><button class="cl-opt">no current flows</button><button class="cl-opt" data-right>0.4 A flows opposite to the assumed direction</button></div>
+            <div class="cl-why ar">السالب = الاتجاه عكس المفروض، والمقدار 0.4 A.</div>
+          </div>
+          <div class="cl-q" data-hint="Going from + to − inside the battery.">
+            <p>Your loop passes through a 9 V battery from its + terminal to its − terminal. In ΣV<sub>B</sub> = ΣIR it is written as:</p>
+            <div class="cl-opts"><button class="cl-opt">+9 V</button><button class="cl-opt" data-right>−9 V</button><button class="cl-opt">0</button></div>
+            <div class="cl-why ar">من + لـ − جوّه البطارية ← سالب.</div>
+          </div>
+          <div class="cl-q" data-hint="Write the loop: emf = sum of IR.">
+            <p>A single loop has a 12 V battery (r = 0) and resistors of 2 Ω and 4 Ω. Using the second law, the current is:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>2 A</button><button class="cl-opt">6 A</button><button class="cl-opt">3 A</button><button class="cl-opt">0.5 A</button></div>
+            <div class="cl-why ar">12 = 2 I + 4 I ← I = 2 A (نفس نتيجة قانون أوم).</div>
+          </div>
+        </div>
+      </section>
+    </article>
   </section>
   <!-- CH1:END -->
 
@@ -3718,7 +3951,7 @@
 <script src="comnt/comnt-nav.js?v=3"></script>
 <script src="labs/circuit-engine.js?v=1"></script>
 <script src="labs/circuit-draw.js?v=3"></script>
-<script src="labs/ch1-data.js?v=7"></script>
+<script src="labs/ch1-data.js?v=8"></script>
 <script src="labs/elec-kit.js?v=6"></script>
 <script src="labs/field-engine.js?v=3"></script>
 <script src="labs/ch2-data.js?v=4"></script>

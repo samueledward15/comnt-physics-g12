@@ -435,4 +435,53 @@
       read: r => `I = (24 − 12) / (9 + 2 + 1) = <b>${f(Math.abs(r.parts.R.I), 'A')}</b><br>V₁ = ${f(r.parts.B1.V, 'V')} (discharging) · V₂ = ${f(r.parts.B2.V, 'V')} (charging) · V<sub>R</sub> = ${f(Math.abs(r.parts.R.V), 'V')}`,
     },
   });
+
+  // ---------------- 1-4 ----------------
+  const kir82 = (e1, e2) => () => [   // pp. 82–84: 6 V + 2 Ω | 2 V + 3 Ω | 5 Ω, both cells + toward the top rail
+    { id: 'B1', type: 'battery', a: [0, 2.6], b: [0, 1.4], emf: e1, label: e1 + ' V', side: '-' },
+    { id: 'R1', type: 'resistor', a: [0, 1.4], b: [0, 0], R: 2, label: '2 Ω', Iname: 'I1', side: '-' },
+    { id: 'B2', type: 'battery', a: [2, 2.6], b: [2, 1.4], emf: e2, label: e2 + ' V' },
+    { id: 'R2', type: 'resistor', a: [2, 1.4], b: [2, 0], R: 3, label: '3 Ω', Iname: 'I2' },
+    { id: 'R3', type: 'resistor', a: [4, 0], b: [4, 2.6], R: 5, label: '5 Ω', Iname: 'I3' },
+    W('t1', [0, 0], [2, 0]), W('t2', [2, 0], [4, 0]), W('b1', [0, 2.6], [2, 2.6]), W('b2', [2, 2.6], [4, 2.6])];
+  const loops = (r, v) => {
+    const e1 = v.parts[0].emf, e2 = v.parts[2].emf, I1 = r.parts.R1.I, I2 = r.parts.R2.I, I3 = r.parts.R3.I, n = x => (+x.toFixed(3));
+    return `node: I₁ + I₂ = ${n(I1)} + (${n(I2)}) = <b>${n(I1 + I2)} A</b> = I₃ ✓<br>`
+      + `loop 1: ${e1} = 2 × ${n(I1)} + 5 × ${n(I3)} = <b>${n(2 * I1 + 5 * I3)} V</b> ✓<br>`
+      + `loop 2: ${e2} = 3 × (${n(I2)}) + 5 × ${n(I3)} = <b>${n(3 * I2 + 5 * I3)} V</b> ✓`;
+  };
+  Object.assign(EK.circuits, {
+    kirLab: {
+      aria: 'Two cells in parallel branches with 2 and 3 ohm resistors, and a 5 ohm load',
+      parts: kir82(6, 2), arrows: 'R1,R2,R3',
+      sliders: [{ id: 'B1', prop: 'emf', label: 'V₁', min: 0, max: 12, step: 1, unit: 'V' }, { id: 'B2', prop: 'emf', label: 'V₂', min: 0, max: 12, step: 1, unit: 'V' }],
+      read: loops,
+    },
+    ex82: { aria: 'Kirchhoff example: 6 V with 2 ohm, 2 V with 3 ohm, and 5 ohm', parts: kir82(6, 2), arrows: 'R1,R2,R3', points: [['a', [0, 0], -16, -12], ['b', [0, 2.6], -16, 24]] },
+    // based on pp. 80–81: 12 V + 3 Ω | 4 Ω | 5 V + 2 Ω (the 5 V cell is charged)
+    ex80: {
+      aria: 'Three branches: 12 V with 3 ohm, 4 ohm alone, 5 V with 2 ohm',
+      parts: () => [
+        { id: 'B1', type: 'battery', a: [0, 2.6], b: [0, 1.3], emf: 12, label: '12 V', side: '-' },
+        { id: 'R3', type: 'resistor', a: [0, 1.3], b: [0, 0], R: 3, label: '3 Ω', Iname: 'I3', side: '-' },
+        W('t1', [0, 0], [2, 0]), W('t2', [2, 0], [4, 0]),
+        { id: 'R4', type: 'resistor', a: [2, 0], b: [2, 2.6], R: 4, label: '4 Ω', Iname: 'I1' },
+        { id: 'R2', type: 'resistor', a: [4, 0], b: [4, 1.3], R: 2, label: '2 Ω', Iname: 'I2' },
+        { id: 'B2', type: 'battery', a: [4, 2.6], b: [4, 1.3], emf: 5, label: '5 V' },
+        W('b1', [4, 2.6], [2, 2.6]), W('b0', [2, 2.6], [0, 2.6])],
+      arrows: 'R3,R4,R2', opts: { batteryState: true },
+    },
+    // p. 84: 15 V (1 Ω) + 9.5 Ω | 10 V (0.5 Ω) | 3 V (0.1 Ω) + 1.4 Ω
+    ex84: {
+      aria: 'Three branches: 15 V with 1 ohm internal and 9.5 ohm, 10 V with 0.5 ohm internal, 3 V with 0.1 ohm internal and 1.4 ohm',
+      parts: () => [
+        { id: 'B1', type: 'battery', a: [0, 2.6], b: [0, 1.4], emf: 15, r: 1, label: '15 V · 1 Ω', side: '-' },
+        { id: 'R1', type: 'resistor', a: [0, 1.4], b: [0, 0], R: 9.5, label: '9.5 Ω', Iname: 'I1', side: '-' },
+        { id: 'B2', type: 'battery', a: [2, 0], b: [2, 2.6], emf: 10, r: 0.5, label: '10 V · 0.5 Ω', Iname: 'I2' },
+        { id: 'B3', type: 'battery', a: [4, 2.6], b: [4, 1.4], emf: 3, r: 0.1, label: '3 V · 0.1 Ω' },
+        { id: 'R3', type: 'resistor', a: [4, 1.4], b: [4, 0], R: 1.4, label: '1.4 Ω', Iname: 'I3' },
+        W('t1', [0, 0], [2, 0]), W('t2', [2, 0], [4, 0]), W('b1', [0, 2.6], [2, 2.6]), W('b2', [2, 2.6], [4, 2.6])],
+      arrows: 'R1,B2,R3', tall: true,
+    },
+  });
 })();
