@@ -228,4 +228,138 @@
       flow: 'off',
     },
   });
+
+  // ---------------- 1-2b ----------------
+  const lampP = r => k => r.parts[k].P;
+  Object.assign(EK.circuits, {
+    // like p. 50: two equal branches; the 20 Ω joins two points at the same potential → no current
+    bridge: {
+      aria: 'Two branches of two 10 ohm resistors with a 20 ohm resistor between their midpoints, on 30 V',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.4], b: [0, 0], emf: 30, label: '30 V' },
+        W('t0', [0, 0], [1, 0]), W('t1', [1, 0], [3.4, 0]), W('b1', [3.4, 2.4], [1, 2.4]), W('b0', [1, 2.4], [0, 2.4]),
+        { id: 'R1', type: 'resistor', a: [1, 0], b: [1, 1.2], R: 10, label: '10 Ω', side: '-' },
+        { id: 'R2', type: 'resistor', a: [1, 1.2], b: [1, 2.4], R: 10, label: '10 Ω', side: '-' },
+        { id: 'R3', type: 'resistor', a: [3.4, 0], b: [3.4, 1.2], R: 10, label: '10 Ω' },
+        { id: 'R4', type: 'resistor', a: [3.4, 1.2], b: [3.4, 2.4], R: 10, label: '10 Ω' },
+        { id: 'R5', type: 'resistor', a: [1, 1.2], b: [3.4, 1.2], R: 20, label: '20 Ω' }],
+      points: [['x', [1, 1.2], -16, -10], ['y', [3.4, 1.2], 16, -10]],
+      read: r => `V<sub>x</sub> = ${f(r.nodes['1,1.2'] , 'V')} · V<sub>y</sub> = ${f(r.nodes['3.4,1.2'], 'V')} → I in 20 Ω = <b>${f(Math.abs(r.parts.R5.I), 'A')}</b><br>R′ = 30 / ${f(r.parts.B.I, 'A')} = <b>${+(30 / r.parts.B.I).toFixed(2)} Ω</b>`,
+    },
+    // a switch across a resistor (p. 51 case 4): closed → that resistor carries no current
+    kshort: {
+      aria: 'A 4 ohm and an 8 ohm resistor in series; switch K is connected across the 8 ohm',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.2], b: [0, 0], emf: 12, label: '12 V' },
+        { id: 'A', type: 'ammeter', a: [0, 0], b: [1.4, 0] },
+        { id: 'R1', type: 'resistor', a: [1.4, 0], b: [3, 0], R: 4, label: '4 Ω' },
+        { id: 'R2', type: 'resistor', a: [3, 0], b: [3, 2.2], R: 8, label: '8 Ω', side: '-' },
+        W('k1', [3, 0], [4.2, 0]), { id: 'K', type: 'switch', a: [4.2, 0], b: [4.2, 2.2], closed: false }, W('k2', [4.2, 2.2], [3, 2.2]),
+        W('w', [3, 2.2], [0, 2.2])],
+      read: r => `K ${r.parts.K.I ? '<b>closed</b>: the 8 Ω is shorted (no current in it)' : '<b>open</b>'} → R′ = <b>${+(12 / r.parts.B.I).toFixed(2)} Ω</b> · I = <b>${f(r.parts.A.reading, 'A')}</b>`,
+      hint: 'دوس على المفتاح <bdi>K</bdi>',
+    },
+    // p. 56 example: 4 Ω in series; 6 Ω (with the ammeter) in parallel with 12 Ω (with K)
+    ex56: {
+      aria: 'A 4 ohm resistor in series with a 6 ohm branch holding the ammeter and a 12 ohm branch holding switch K, on 12 V',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.6], b: [0, 0], emf: 12, label: '12 V' },
+        { id: 'R1', type: 'resistor', a: [0, 0], b: [1.6, 0], R: 4, label: '4 Ω' },
+        W('l', [1.6, 0], [1.6, 1.3]),
+        { id: 'A', type: 'ammeter', a: [1.6, 0], b: [2.5, 0] }, { id: 'R2', type: 'resistor', a: [2.5, 0], b: [4, 0], R: 6, label: '6 Ω' },
+        { id: 'K', type: 'switch', a: [1.6, 1.3], b: [2.5, 1.3], closed: false }, { id: 'R3', type: 'resistor', a: [2.5, 1.3], b: [4, 1.3], R: 12, label: '12 Ω', side: '-' },
+        W('r', [4, 0], [4, 1.3]), W('rd', [4, 1.3], [4, 2.6]), W('bt', [4, 2.6], [0, 2.6])],
+      read: r => `K ${r.parts.K.I ? 'closed' : 'open'} → ammeter reads <b>${f(r.parts.A.reading, 'A')}</b>`,
+      hint: 'دوس على المفتاح <bdi>K</bdi> وقارن قراءة الأميتر',
+    },
+    // p. 54 example: 3 Ω ∥ 6 Ω, then 7 Ω in series, 18 V
+    ex54: {
+      aria: 'A 3 ohm and a 6 ohm resistor in parallel, in series with 7 ohm, on 18 V',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.4], b: [0, 0], emf: 18, label: '18 V' },
+        W('t', [0, 0], [1, 0]), W('l', [1, 0], [1, 1.2]), W('r', [3, 0], [3, 1.2]),
+        { id: 'RA', type: 'resistor', a: [1, 0], b: [3, 0], R: 3, label: 'RA = 3 Ω', Iname: 'IA' },
+        { id: 'RB', type: 'resistor', a: [1, 1.2], b: [3, 1.2], R: 6, label: 'RB = 6 Ω', Iname: 'IB', side: '-' },
+        W('rd', [3, 1.2], [3, 2.4]), { id: 'RC', type: 'resistor', a: [3, 2.4], b: [0, 2.4], R: 7, label: '7 Ω', side: '-' }],
+      arrows: 'RA,RB',
+    },
+    // pp. 55–56 example: 18 Ω in parallel with [4 Ω + (12 Ω ∥ 24 Ω)], 10.8 V
+    ex55: {
+      aria: 'An 18 ohm branch in parallel with a 4 ohm resistor in series with 12 ohm and 24 ohm in parallel, on 10.8 V',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 3.2], b: [0, 0], emf: 10.8, label: '10.8 V' },
+        W('t', [0, 0], [1, 0]), W('l', [1, 0], [1, 1.4]),
+        { id: 'R18', type: 'resistor', a: [1, 0], b: [4.2, 0], R: 18, label: '18 Ω', Iname: 'I18' },
+        { id: 'R4', type: 'resistor', a: [1, 1.4], b: [2.2, 1.4], R: 4, label: '4 Ω', side: '-' },
+        W('m', [2.2, 1.4], [2.2, 2.4]),
+        { id: 'R12', type: 'resistor', a: [2.2, 1.4], b: [4.2, 1.4], R: 12, label: '12 Ω', Iname: 'I12' },
+        { id: 'R24', type: 'resistor', a: [2.2, 2.4], b: [4.2, 2.4], R: 24, label: '24 Ω', Iname: 'I24', side: '-' },
+        W('r1', [4.2, 0], [4.2, 1.4]), W('r2', [4.2, 1.4], [4.2, 2.4]), W('rd', [4.2, 2.4], [4.2, 3.2]), W('bt', [4.2, 3.2], [0, 3.2])],
+    },
+    // p. 57: voltmeter V₁ across the variable resistor S, V₂ across the source (r = 0)
+    vrheo: {
+      aria: 'A fixed resistor R and a variable resistor S in series; voltmeter V1 across S and V2 across the source',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.2], b: [0, 0], emf: 12, label: '12 V' },
+        { id: 'R', type: 'resistor', a: [0, 0], b: [2.4, 0], R: 6, label: 'R = 6 Ω' },
+        { id: 'S', type: 'rheostat', a: [2.4, 0], b: [2.4, 2.2], R: 6, label: 'S', side: '-' },
+        { id: 'V1', type: 'voltmeter', a: [3.6, 0], b: [3.6, 2.2] }, W('v1', [2.4, 0], [3.6, 0]), W('v2', [2.4, 2.2], [3.6, 2.2]),
+        W('w', [2.4, 2.2], [0, 2.2]),
+        { id: 'V2', type: 'voltmeter', a: [-1.3, 2.2], b: [-1.3, 0], side: '-' }, W('u1', [0, 0], [-1.3, 0]), W('u2', [0, 2.2], [-1.3, 2.2])],
+      sliders: [{ id: 'S', prop: 'R', label: 'S', min: 2, max: 30, step: 2, unit: 'Ω' }],
+      read: r => `V₁ (across S) = <b>${f(r.parts.V1.reading, 'V')}</b> · V₂ (across the source) = <b>${f(r.parts.V2.reading, 'V')}</b>`,
+    },
+    // p. 62: bulb x in series with S on one branch, bulb y straight across the source
+    xy: {
+      aria: 'Bulb x in series with variable resistor S, and bulb y in parallel, on a 12 V source',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.4], b: [0, 0], emf: 12, label: '12 V' },
+        W('t', [0, 0], [1, 0]), W('l', [1, 0], [1, 1.4]), W('r', [3.6, 0], [3.6, 1.4]),
+        { id: 'Ly', type: 'lamp', a: [1, 0], b: [3.6, 0], R: 12, P0: 12, label: 'y' },
+        { id: 'Lx', type: 'lamp', a: [1, 1.4], b: [2.3, 1.4], R: 12, P0: 12, label: 'x', side: '-' },
+        { id: 'S', type: 'rheostat', a: [2.3, 1.4], b: [3.6, 1.4], R: 6, label: 'S', side: '-' },
+        W('rd', [3.6, 1.4], [3.6, 2.4]), W('bt', [3.6, 2.4], [0, 2.4])],
+      sliders: [{ id: 'S', prop: 'R', label: 'S', min: 0, max: 36, step: 4, unit: 'Ω' }],
+      read: r => `P<sub>x</sub> = <b>${f(r.parts.Lx.P, 'W')}</b> · P<sub>y</sub> = <b>${f(r.parts.Ly.P, 'W')}</b>`,
+    },
+    // p. 60: identical bulbs; x and y in series, z across the source
+    xyz: {
+      aria: 'Identical bulbs: x and y in series on one branch, z on its own branch',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.4], b: [0, 0], emf: 12, label: '12 V' },
+        W('t', [0, 0], [1, 0]), W('l', [1, 0], [1, 1.4]), W('r', [3.6, 0], [3.6, 1.4]),
+        { id: 'Lx', type: 'lamp', a: [1, 0], b: [2.3, 0], R: 12, P0: 12, label: 'x' },
+        { id: 'Ly', type: 'lamp', a: [2.3, 0], b: [3.6, 0], R: 12, P0: 12, label: 'y' },
+        { id: 'Lz', type: 'lamp', a: [1, 1.4], b: [3.6, 1.4], R: 12, P0: 12, label: 'z', side: '-' },
+        W('rd', [3.6, 1.4], [3.6, 2.4]), W('bt', [3.6, 2.4], [0, 2.4])],
+      read: r => { const P = lampP(r); return `P<sub>x</sub> : P<sub>y</sub> : P<sub>z</sub> = ${f(P('Lx'), 'W')} : ${f(P('Ly'), 'W')} : ${f(P('Lz'), 'W')} = <b>1 : 1 : 4</b>`; },
+    },
+    // based on p. 63: four identical bulbs; B in series; closing K adds the C + D branch beside A
+    four: {
+      aria: 'Bulb B in series with bulb A; switch K adds a branch with bulbs C and D in parallel with A',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.4], b: [0, 0], emf: 12, label: '12 V' },
+        { id: 'LB', type: 'lamp', a: [0, 0], b: [1.4, 0], R: 12, P0: 12, label: 'B' },
+        W('l', [1.4, 0], [1.4, 1.3]), W('r', [4.2, 0], [4.2, 1.3]),
+        { id: 'LA', type: 'lamp', a: [1.4, 0], b: [4.2, 0], R: 12, P0: 12, label: 'A' },
+        { id: 'K', type: 'switch', a: [1.4, 1.3], b: [2.2, 1.3], closed: false, side: '-' },
+        { id: 'LC', type: 'lamp', a: [2.2, 1.3], b: [3.2, 1.3], R: 12, P0: 12, label: 'C', side: '-' },
+        { id: 'LD', type: 'lamp', a: [3.2, 1.3], b: [4.2, 1.3], R: 12, P0: 12, label: 'D', side: '-' },
+        W('rd', [4.2, 1.3], [4.2, 2.4]), W('bt', [4.2, 2.4], [0, 2.4])],
+      read: r => `P<sub>B</sub> = <b>${f(r.parts.LB.P, 'W')}</b> · P<sub>A</sub> = <b>${f(r.parts.LA.P, 'W')}</b>`,
+      hint: 'دوس على المفتاح <bdi>K</bdi> وراقب B و A',
+    },
+    // p. 58 example: 40 Ω + 60 Ω in series, in parallel with 20 Ω, on 50 V
+    ex58: {
+      aria: '40 and 60 ohm in series, in parallel with 20 ohm, on 50 V',
+      parts: () => [
+        { id: 'B', type: 'battery', a: [0, 2.4], b: [0, 0], emf: 50, label: '50 V' },
+        W('t', [0, 0], [1, 0]), W('l', [1, 0], [1, 1.3]), W('r', [4, 0], [4, 1.3]),
+        { id: 'R40', type: 'resistor', a: [1, 0], b: [2.5, 0], R: 40, label: '40 Ω' },
+        { id: 'R60', type: 'resistor', a: [2.5, 0], b: [4, 0], R: 60, label: '60 Ω' },
+        { id: 'R20', type: 'resistor', a: [1, 1.3], b: [4, 1.3], R: 20, label: '20 Ω', side: '-' },
+        W('rd', [4, 1.3], [4, 2.4]), W('bt', [4, 2.4], [0, 2.4])],
+      read: r => `V<sub>20</sub> = ${f(Math.abs(r.parts.R20.V), 'V')} · V<sub>40</sub> = ${f(Math.abs(r.parts.R40.V), 'V')} · V<sub>60</sub> = ${f(Math.abs(r.parts.R60.V), 'V')} → R′ = <b>${+(50 / r.parts.B.I).toFixed(2)} Ω</b>`,
+    },
+  });
 })();

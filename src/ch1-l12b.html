@@ -1,0 +1,278 @@
+    <article class="cl-unit" data-id="l12b" data-num="1-2b" data-title="Switches, Meters &amp; Lamps in Circuits"
+             data-teaser="Close one switch: one lamp gets brighter and another gets dimmer. How?">
+
+      <section data-step="hook">
+        <span class="cl-num">1-2b</span>
+        <h1>Switches, Meters &amp; Lamps in Circuits</h1>
+        <div class="cl-mint ar" data-pose="wow">نفس البطارية، ونفس اللمبات. تقفل مفتاح واحد، فلمبة تنوّر أكتر ولمبة تانية تضلّم! ده مش سحر، ده تيار بيعيد توزيع نفسه.</div>
+        <div class="cl-question"><b>Lesson question</b>Closing switch K makes lamp B brighter but lamp A dimmer, with the same battery. Why?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Spot resistors that carry <b>no current</b> and remove them from the circuit.</li>
+          <li>Predict what opening or closing a <b>switch</b> does to R′ and to meter readings.</li>
+          <li>Find the current in one branch and the reading of a voltmeter across a variable resistor.</li>
+          <li>Compare the <b>power</b> and <b>brightness</b> of lamps in series and in parallel.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A resistor is connected between two points that are at the <b>same potential</b>. The current through it is:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">large, because both ends are connected</button>
+            <button class="cl-opt" data-right>zero</button>
+            <button class="cl-opt">half the total current</button>
+          </div>
+          <div class="cl-why ar">التيار محتاج <strong>فرق جهد</strong>. لو الطرفين على نفس الجهد، يبقى <span class="en">V = 0 → I = V/R = 0</span>، ونقدر نشيل المقاومة دي من الحساب خالص.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Resistors with no current">
+        <h2>Resistors that carry no current</h2>
+        <div data-ek="circuit" data-c="bridge" data-nodev></div>
+        <p class="ar">المقاومة <strong>ما تدخلش</strong> في حساب R′ لو مفيش فيها تيار، ودي بتحصل في حالتين: لو هي في <strong>فرع مفتوح</strong>، أو لو طرفيها على <strong>نفس الجهد</strong>. هنا x و y كل واحدة منهم في نص فرع متساوي، فالـ 20 Ω مفيهاش تيار.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: same potential">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">like p. 50</span></h2>
+        <p>Four 10 Ω resistors and a 20 Ω resistor are connected as shown to <b>30 V</b> (r = 0). Find R′ and the total current.</p>
+        <div data-ek="circuit" data-c="bridge"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Spot it" data-hl="R5">x and y are both halfway along equal branches → same potential → <b>no current</b> in 20 Ω</li>
+          <li data-label="Branches" data-hl="R1,R2">Remove it: left branch = 10 + 10 = 20 Ω</li>
+          <li data-label="R′" data-hl="R3,R4">Right branch = 20 Ω → R′ = 20 / 2 = <span class="cl-answer">10 Ω</span></li>
+          <li data-label="I" data-hl="B">I = 30 / 10 = <span class="cl-answer">3 A</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Switches">
+        <h2>What does a switch do?</h2>
+        <div data-ek="circuit" data-c="kshort"></div>
+        <ul class="cl-summary">
+          <li><span class="ar">مفتاح في <strong>الطريق الرئيسي</strong>: بيشغّل أو بيقطع الدايرة كلها.</span></li>
+          <li><span class="ar">مفتاح <strong>على طرفي مقاومة</strong>: لما يتقفل بيعمل short عليها، فما يعدّيش فيها تيار.</span></li>
+          <li><span class="ar">مفتاح في <strong>فرع</strong>: لما يتقفل بيضيف الفرع ده توازي.</span></li>
+          <li><span class="ar">مفتاح بين نقطتين <strong>على نفس الجهد</strong>: ما بيغيّرش حاجة.</span></li>
+        </ul>
+      </section>
+
+      <section data-step="example" data-title="Example: ammeter and switch">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 56</span></h2>
+        <p>Find the ratio of the ammeter readings <b>before</b> and <b>after</b> closing switch K. (V<sub>B</sub> = 12 V, r = 0)</p>
+        <div data-ek="circuit" data-c="ex56"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="K open" data-hl="R1,A,R2">Only 4 Ω and 6 Ω carry current: I₁ = 12 / (4 + 6) = <b>1.2 A</b></li>
+          <li data-label="K closed" data-hl="R2,R3">6 ∥ 12 = 4 Ω → R′ = 4 + 4 = 8 Ω → I = 12 / 8 = 1.5 A</li>
+          <li data-label="Ammeter" data-hl="A,R2">It reads only the 6 Ω branch: I₂ = 1.5 × 12 / 18 = <b>1 A</b></li>
+          <li data-label="Answer">I₁ / I₂ = <span class="cl-answer">6 / 5</span> <span class="ar">(دوس K فوق واتأكد)</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Current in one branch">
+        <h2>The current in one parallel branch</h2>
+        <div data-ek="circuit" data-c="ex54"></div>
+        <ol class="cl-goals">
+          <li>Find R′ of the whole circuit, then the total current I = V<sub>B</sub> / R′.</li>
+          <li>Find the voltage across the parallel group: V = I × R′<sub>group</sub>.</li>
+          <li>Each branch: I<sub>branch</sub> = V / R<sub>branch</sub>.</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: branch currents">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 54</span></h2>
+        <p>R<sub>A</sub> = 3 Ω and R<sub>B</sub> = 6 Ω are in parallel, in series with 7 Ω, on <b>18 V</b>. Find R′, I, I<sub>A</sub> and I<sub>B</sub>.</p>
+        <div data-ek="circuit" data-c="ex54"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="R′" data-hl="RA,RB,RC">3 ∥ 6 = 2 Ω → R′ = 2 + 7 = <span class="cl-answer">9 Ω</span></li>
+          <li data-label="I" data-hl="B">I = 18 / 9 = <span class="cl-answer">2 A</span></li>
+          <li data-label="V<sub>AB</sub>" data-hl="RA,RB">V across the pair = 2 × 2 = 4 V</li>
+          <li data-label="Branches" data-hl="RA,RB">I<sub>A</sub> = 4 / 3 = <span class="cl-answer">1.33 A</span> · I<sub>B</sub> = 4 / 6 = <span class="cl-answer">0.67 A</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: a bigger network">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">pp. 55–56</span></h2>
+        <p>Find the current in each resistor. (V<sub>B</sub> = 10.8 V, r = 0)</p>
+        <div data-ek="circuit" data-c="ex55" data-flow="off"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="R′" data-hl="R4,R12,R24,R18">12 ∥ 24 = 8 Ω → + 4 = 12 Ω → 12 ∥ 18 = 7.2 Ω → I = 10.8 / 7.2 = <b>1.5 A</b></li>
+          <li data-label="18 Ω" data-hl="R18">It has the full 10.8 V: I₁₈ = 10.8 / 18 = <span class="cl-answer">0.6 A</span></li>
+          <li data-label="4 Ω" data-hl="R4">I₄ = 1.5 − 0.6 = <span class="cl-answer">0.9 A</span> → V across the pair = 0.9 × 8 = 7.2 V</li>
+          <li data-label="12, 24 Ω" data-hl="R12,R24">I₁₂ = 7.2 / 12 = <span class="cl-answer">0.6 A</span> · I₂₄ = 7.2 / 24 = <span class="cl-answer">0.3 A</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Voltmeter across a variable resistor">
+        <h2>A voltmeter across a variable resistor</h2>
+        <div data-ek="circuit" data-c="vrheo"></div>
+        <p class="ar">زوّد S: R′ تكبر، فالتيار يقل، فالجهد على R الثابتة يقل، والجهد على S <strong>يزيد</strong> (لأن الجمع ثابت = 12 V). أما V₂ اللي على المصدر فـ <strong>ثابت</strong>، لأن مقاومة المصدر الداخلية مهملة <span class="en">(p. 57)</span>.</p>
+      </section>
+
+      <section data-step="explore" data-title="Bright or dim? Lab">
+        <h2>Explore · Bright or dim?</h2>
+        <p class="ar">اللمبة x متوصلة توالي مع الريوستات S، واللمبة y لوحدها على المصدر. قبل ما تحرّك S، توقّع: إيه اللي هيحصل لكل لمبة؟ وبعدين جرّب.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Bright or dim? (p. 62)</div>
+          <div data-ek="circuit" data-c="xy"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Connecting three resistors">
+        <h2>Three resistors, four ways</h2>
+        <div class="cl-table"><table><tr><th>Connection</th><th>Clue in the question</th></tr>
+          <tr><td>All in series</td><td>I₁ = I₂ = I₃ · V = V₁ + V₂ + V₃</td></tr>
+          <tr><td>All in parallel</td><td>V₁ = V₂ = V₃ · I = I₁ + I₂ + I₃</td></tr>
+          <tr><td>(2 ∥) then in series with 1</td><td>I₁ = I₂ + I₃ · V₂ = V₃</td></tr>
+          <tr><td>(2 in series) ∥ 1</td><td>I₁ = I₂ · V₁ + V₂ = V₃</td></tr></table></div>
+        <p class="ar cl-muted">في المسألة، شوف الأرقام: لو تيارين متساويين يبقوا توالي، ولو جهد واحد = مجموع جهدين يبقى ده متوصل توازي مع الاتنين دول.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: find the connection">
+        <h2>Worked example · 5 <span class="cl-muted" style="font-size:.6em">p. 58</span></h2>
+        <p><b>20 Ω, 40 Ω, 60 Ω</b> have <b>50 V, 20 V, 30 V</b> across them. Draw how they are connected and find R′.</p>
+        <div data-ek="circuit" data-c="ex58"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Currents" data-hl="R40,R60">I₄₀ = 20/40 = 0.5 A · I₆₀ = 30/60 = 0.5 A → equal → 40 and 60 in <b>series</b></li>
+          <li data-label="Voltages" data-hl="R20">V₂₀ = 50 V = 20 + 30 → the 20 Ω is in <b>parallel</b> with the pair</li>
+          <li data-label="R′">R′ = (100 × 20) / (100 + 20)</li>
+          <li data-label="Answer">R′ = <span class="cl-answer">16.67 Ω</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Comparing power">
+        <h2>Comparing the power in two resistors</h2>
+        <div class="ek-vs">
+          <div><b>Same I (series)</b><span class="ar">استخدم <span class="en">P = I² R</span><br><span class="en">P₁ / P₂ = R₁ / R₂</span><br>المقاومة الأكبر بتستهلك أكتر</span></div>
+          <div><b>Same V (parallel)</b><span class="ar">استخدم <span class="en">P = V² / R</span><br><span class="en">P₁ / P₂ = R₂ / R₁</span><br>المقاومة الأصغر بتستهلك أكتر</span></div>
+        </div>
+        <p class="ar">وإضاءة اللمبة بتعتمد على <strong>القدرة</strong> اللي بتستهلكها، مش على مقاومتها لوحدها: زوّد الجهد أو التيار فيها تنوّر أكتر، قللهم تضلّم، ولو بقوا صفر تطفي.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: three bulbs">
+        <h2>Worked example · 6 <span class="cl-muted" style="font-size:.6em">p. 60</span></h2>
+        <p>Three identical bulbs: x and y in series, z across the source (r = 0). P<sub>x</sub> : P<sub>y</sub> : P<sub>z</sub> = ? (a) 1:4:1 (b) 1:2:4 (c) 1:4:2 (d) 1:1:4</p>
+        <div data-ek="circuit" data-c="xyz"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="x, y" data-hl="Lx,Ly">x and y share V<sub>B</sub>: each gets V<sub>B</sub> / 2</li>
+          <li data-label="z" data-hl="Lz">z gets the full V<sub>B</sub></li>
+          <li data-label="Power">P = V² / R → (V/2)² : (V/2)² : V² = ¼ : ¼ : 1</li>
+          <li data-label="Answer"><span class="cl-answer">1 : 1 : 4</span> → (d)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: closing K">
+        <h2>Worked example · 7 <span class="cl-muted" style="font-size:.6em">based on p. 63</span></h2>
+        <p>Four identical bulbs. What happens to the brightness of A and B when K is closed?</p>
+        <div data-ek="circuit" data-c="four"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="R′" data-hl="K,LC,LD">Closing K adds a branch beside A → the group's resistance drops → R′ drops</li>
+          <li data-label="B" data-hl="LB">Total current rises → P<sub>B</sub> = I² R rises → <span class="cl-answer">B brighter</span></li>
+          <li data-label="A" data-hl="LA">V<sub>B</sub> = V(B) + V(A): V(B) went up, so V(A) went down</li>
+          <li data-label="Answer">P<sub>A</sub> = V² / R falls → <span class="cl-answer">A dimmer</span> <span class="ar">(دوس K واتأكد بالأرقام)</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this">
+        <h2>Try this! <span class="cl-muted" style="font-size:.6em">pp. 62–63</span></h2>
+        <p><b>1)</b> Two bulbs with R₁ &gt; R₂. Which glows brighter when they are connected (a) in series? (b) in parallel?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>(a) Series, same I: P ∝ R → <b>bulb 1</b> (the bigger R). (b) Parallel, same V: P ∝ 1/R → <b>bulb 2</b> (the smaller R).</p></details>
+        <p style="margin-top:10px"><b>2)</b> Two bulbs in parallel on 220 V work at 40 W and 80 W. The total resistance is: (a) 364.2 Ω (b) 380.5 Ω (c) 403.3 Ω (d) 502.6 Ω</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>R = V² / P: R₁ = 220² / 40 = 1210 Ω, R₂ = 220² / 80 = 605 Ω → R′ = 1210 × 605 / 1815 = <b>403.3 Ω</b> → (c). <span class="ar">(أو P الكلية = 120 W → R′ = 220² / 120)</span></p></details>
+      </section>
+
+      <section data-step="irl">
+        <div class="cl-irl-pic" aria-hidden="true">💡</div>
+        <h2>Physics IRL · the dimmer switch</h2>
+        <p class="ar">مفتاح الإضاءة اللي بتلفه علشان النور يهدى، كان زمان ريوستات متوصل توالي مع اللمبة، زي اللمبة x في المعمل: كل ما المقاومة تزيد، التيار يقل والنور يضلّم. اللمبة y اللي على المصدر مباشرة، زي باقي لمبات البيت، ما بتتأثرش.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">الدائرة اللي فيها مقاومة بين نقطتين على نفس الجهد ليها اسم: <span class="en">Wheatstone bridge</span>. المهندسين بيستخدموها في الموازين الإلكترونية وحساسات الحرارة: أي تغيير صغير جدًا في مقاومة واحدة يبوّظ التوازن، فيعدّي تيار في المقاومة اللي في النص، فالجهاز يعرف إن في حاجة اتغيرت.</p>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap!</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«مفتاح مقفول على طرفي مقاومة، يبقى المقاومة والمفتاح توازي والتيار يتقسم بينهم.»</div>
+          <div class="ar"><b>✓ الصح</b>المفتاح المقفول = سلك مقاومته <strong>صفر</strong>. التيار كله بيعدّي فيه، والمقاومة اللي جنبه <strong>بتتلغي</strong> (short). علشان كده R′ في المثال قلّت من 12 لـ 4 Ω.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: which bulb is brighter?">
+        <h2>Exam trap! · which bulb is brighter?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«اللمبة اللي مقاومتها أكبر دايمًا هي اللي بتنوّر أكتر.»</div>
+          <div class="ar"><b>✓ الصح</b>ده في <strong>التوالي</strong> بس (نفس التيار، <span class="en">P ∝ R</span>). في <strong>التوازي</strong> العكس: اللمبة اللي مقاومتها أصغر بتنوّر أكتر (نفس الجهد، <span class="en">P ∝ 1/R</span>). اسأل نفسك الأول: إيه الثابت، التيار ولا الجهد؟</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>Why does B brighten and A dim?</b><span class="ar" style="display:block">قفل K ضاف فرع توازي جنب A، فـ R′ قلت والتيار الكلي زاد. B متوصلة توالي، فتيارها زاد ونوّرت أكتر. بس الجهد على B زاد، والجهد الكلي ثابت، فالجهد على A <strong>قل</strong>، فضلّمت.</span></div>
+        <ul class="cl-summary">
+          <li>No current in a resistor in an open branch or between two points at the same potential → remove it</li>
+          <li>Closed switch across a resistor = short → that resistor is cancelled</li>
+          <li>Branch current: I → V across the group → I<sub>branch</sub> = V / R<sub>branch</sub></li>
+          <li>Voltmeter across a variable resistor: on its own across the source → constant; with other resistors → rises as S rises</li>
+          <li>Same I: P ∝ R · same V: P ∝ 1/R · brightness follows the power</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>In the four-bulb circuit (each bulb 12 Ω, source 12 V, r = 0), find the power of A and of B with K open and with K closed. By what factor does each change?</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p><b>K open:</b> B + A = 24 Ω → I = 0.5 A → P<sub>B</sub> = P<sub>A</sub> = 0.5² × 12 = <b>3 W</b></p>
+          <p><b>K closed:</b> A ∥ (C + D) = 12 ∥ 24 = 8 Ω → R′ = 20 Ω → I = 0.6 A → P<sub>B</sub> = 0.36 × 12 = <b>4.32 W</b> (× 1.44)</p>
+          <p>V(A) = 0.6 × 8 = 4.8 V → P<sub>A</sub> = 4.8² / 12 = <b>1.92 W</b> (× 0.64)</p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>A resistor connected between two points at the same potential:</p>
+            <div class="cl-opts"><button class="cl-opt">carries the largest current</button><button class="cl-opt" data-right>carries no current and can be removed</button><button class="cl-opt">doubles R′</button></div>
+            <div class="cl-why ar">مفيش فرق جهد → مفيش تيار → نشيلها من الحساب.</div>
+          </div>
+          <div class="cl-q" data-hint="A closed switch is a wire of zero resistance.">
+            <p>A 6 Ω and a 3 Ω are in series. A switch is connected across the 3 Ω. When the switch is closed, R′ becomes:</p>
+            <div class="cl-opts"><button class="cl-opt">9 Ω</button><button class="cl-opt">2 Ω</button><button class="cl-opt" data-right>6 Ω</button><button class="cl-opt">3 Ω</button></div>
+            <div class="cl-why ar">الـ 3 Ω عليها short فاتلغت، وفضل 6 Ω.</div>
+          </div>
+          <div class="cl-q">
+            <p>Two lamps in series: R₁ = 2R₂. The ratio P₁ : P₂ is:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>2 : 1</button><button class="cl-opt">1 : 2</button><button class="cl-opt">4 : 1</button><button class="cl-opt">1 : 1</button></div>
+            <div class="cl-why ar">توالي = نفس التيار → P ∝ R → 2 : 1.</div>
+          </div>
+          <div class="cl-q">
+            <p>The same two lamps (R₁ = 2R₂) are now in parallel. P₁ : P₂ is:</p>
+            <div class="cl-opts"><button class="cl-opt">2 : 1</button><button class="cl-opt" data-right>1 : 2</button><button class="cl-opt">1 : 4</button><button class="cl-opt">1 : 1</button></div>
+            <div class="cl-why ar">توازي = نفس الجهد → P ∝ 1/R → 1 : 2.</div>
+          </div>
+          <div class="cl-q" data-hint="r = 0: the source keeps its terminal voltage.">
+            <p>A bulb is connected directly across a source of negligible internal resistance. A variable resistor in another branch is increased. The bulb's brightness:</p>
+            <div class="cl-opts"><button class="cl-opt">increases</button><button class="cl-opt">decreases</button><button class="cl-opt" data-right>does not change</button></div>
+            <div class="cl-why ar">الجهد على اللمبة = جهد المصدر، وده ثابت، فإضاءتها ثابتة.</div>
+          </div>
+          <div class="cl-q">
+            <p>R and a variable resistor S are in series with a source (r = 0). A voltmeter is across S. When S is increased, the voltmeter reading:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>increases</button><button class="cl-opt">decreases</button><button class="cl-opt">does not change</button></div>
+            <div class="cl-why ar">التيار يقل → الجهد على R يقل → والجهد على S = V<sub>B</sub> − V<sub>R</sub> يزيد.</div>
+          </div>
+          <div class="cl-q" data-hint="Use the clue table: which two share V, and whose current is the sum?">
+            <p>For three resistors, V₁ = V₂ and I₃ = I₁ + I₂. They are connected as:</p>
+            <div class="cl-opts"><button class="cl-opt">all in series</button><button class="cl-opt">all in parallel</button><button class="cl-opt">1 and 2 in series, in parallel with 3</button><button class="cl-opt" data-right>1 and 2 in parallel, in series with 3</button></div>
+            <div class="cl-why ar">V₁ = V₂ ← 1 و 2 توازي. وتيار 3 = مجموع تياراتهم ← 3 متوصلة توالي مع المجموعة.</div>
+          </div>
+        </div>
+      </section>
+    </article>

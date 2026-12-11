@@ -86,4 +86,16 @@ near(s.parts.B.I, 3, 1e-9, 'current = 9/(2+1)');
   r = C.solve(E.exParallel.parts()); near(r.parts.B.I, 2.972, 1e-3, 'p41 parallel total I'); near(45 / r.parts.B.I, 15.14, 5e-3, "p41 R'");
   r = C.solve(E.tyxyz.parts()); near(r.parts.R1.I / r.parts.R3.I, 3, 1e-9, 'p43 TY 6:3:2');
 }
+
+// ---- lesson 1-2b (book pp. 50–63)
+{
+  const E = window.EK.circuits, sw = (c, on) => { const p = c.parts(); p.find(x => x.id === 'K').closed = on; return C.solve(p); };
+  let r = C.solve(E.bridge.parts()); near(r.parts.B.I, 3, 1e-6, 'p50 total I'); near(r.parts.R5.I, 0, 1e-9, 'p50 no current in 20 Ω');
+  near(sw(E.ex56, false).parts.A.reading / sw(E.ex56, true).parts.A.reading, 1.2, 1e-6, 'p56 ammeter ratio 6/5');
+  r = C.solve(E.ex54.parts()); near(r.parts.RA.I, 4 / 3, 1e-6, 'p54 I_A'); near(r.parts.RB.I, 2 / 3, 1e-6, 'p54 I_B');
+  r = C.solve(E.ex55.parts()); near(r.parts.B.I, 1.5, 1e-6, 'p55 total I'); near(r.parts.R24.I, 0.3, 1e-6, 'p56 I in 24 Ω');
+  r = C.solve(E.xyz.parts()); near(r.parts.Lz.P / r.parts.Lx.P, 4, 1e-6, 'p60 bulbs 1:1:4');
+  r = C.solve(E.ex58.parts()); near(50 / r.parts.B.I, 16.667, 1e-3, "p58 R'");
+  near(sw(E.four, true).parts.LA.P, 1.92, 1e-6, 'p63 A dims'); near(sw(E.four, true).parts.LB.P, 4.32, 1e-6, 'p63 B brightens');
+}
 console.log(fails ? fails + ' FAILED' : 'ALL PASS');
