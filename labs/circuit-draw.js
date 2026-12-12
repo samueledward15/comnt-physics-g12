@@ -150,7 +150,8 @@
       const xs = [], ys = [];
       parts.forEach(p => { [p.a, p.b].forEach(q => { xs.push(q[0] * U); ys.push(q[1] * U); }); });
       const pad = opts.pad != null ? opts.pad : 56;
-      const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - Math.min(...xs) + 2 * pad, hh = Math.max(...ys) - Math.min(...ys) + 2 * pad;
+      // opts.box = [x0, y0, w, h] in px: a fixed board (the Circuit Builder) that never resizes
+      const [x0, y0, w, hh] = opts.box || [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
       svg.setAttribute('viewBox', `${x0} ${y0} ${w} ${hh}`);
       const cw = svg.getBoundingClientRect().width || w;
       ts = Math.max(1, Math.min(2.6, (w / cw) * 1.1));
@@ -272,6 +273,7 @@
     // grow the viewBox so nothing drawn is cut off (never shrink it while the circuit is live, so it doesn't jump)
     let box = null;
     function fit() {
+      if (opts.box) return;
       let b; try { b = svg.getBBox(); } catch (e) { return; }
       if (!b || !b.width) return;
       const m = 14, nb = { x: b.x - m, y: b.y - m, r: b.x + b.width + m, btm: b.y + b.height + m };

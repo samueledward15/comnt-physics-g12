@@ -69,6 +69,7 @@
     for (let c = 0; c < M; c++) A[g][c] = 0; A[g][g] = 1; z[g] = 0;
 
     const x = gauss(A, z);
+    if (!x && !opts.soft) return softSolve(parts, opts);
     if (!x) return { ok: false, error: 'This circuit cannot be solved (a loop of ideal wires or batteries?)' };
 
     const V = n => x[n], out = {}, nodes = {};
@@ -100,6 +101,28 @@
       out[p.id] = r;
     });
     return { ok: true, nodes, parts: out, shorted };
+  }
+
+  /* A loop made only of 0-Ω parts (two wires side by side, a wire across a closed switch…) leaves the
+   * exact system singular. Then every wire, closed switch and ideal ammeter gets a tiny resistance and the
+   * circuit is solved again; currents below a millionth of the largest one are read as zero. */
+  const SOFT = 1e-6;
+  function softSolve(parts, opts) {
+    const soft = parts.map(p => (p.type === 'wire' || (p.type === 'switch' && p.closed) || (p.type === 'ammeter' && !(p.r > 0)))
+      ? Object.assign({}, p, { type: 'resistor', R: SOFT, _was: p.type }) : p);
+    const res = solve(soft, Object.assign({}, opts, { soft: true }));
+    if (!res.ok) return res;
+    const Imax = Math.max(0, ...Object.values(res.parts).map(r => Math.abs(r.I)));
+    parts.forEach(p => {
+      const r = res.parts[p.id];
+      if (Math.abs(r.I) < 1e-6 * Imax) { r.I = 0; r.P = 0; if (p.type !== 'battery') r.V = clean(r.V); }
+      if (p.type === 'battery' && !(p.r > 0) && Math.abs(r.I) > 1e5) res.shorted = true;
+      if (p.type === 'wire' || p.type === 'switch' || p.type === 'ammeter') { r.V = 0; r.P = 0; }
+      if (p.type === 'ammeter') r.reading = Math.abs(r.I);
+      if (p.type === 'lamp') r.glow = Math.min(1, Math.abs(r.P) / (p.P0 || 1));
+    });
+    res.soft = true;
+    return res;
   }
 
   function gauss(A, b) {

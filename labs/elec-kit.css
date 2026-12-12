@@ -62,3 +62,9 @@ body.ek-noscroll { overflow: hidden; }
 
 .ek-lamps svg { max-height: 28vh; }
 @media (min-width: 900px) { .ek-lamps svg { max-height: 36vh; } }
+
+/* link to the Circuit Builder (end of every Ch 1 lesson) */
+.ek-open { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; margin-top: 14px; padding: 10px 14px; border-radius: 14px; background: var(--cl-yellow, #EFD349); color: #013869; text-decoration: none; border: 3px solid #013869; }
+.ek-open > span { grid-row: span 2; font-size: 26px; }
+.ek-open b { font-size: 16px; }
+.ek-open small { font-size: 13.5px; text-align: start; }

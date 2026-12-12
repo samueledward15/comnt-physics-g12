@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Circuit Builder · Comnt Physics G12</title>
+  <meta name="description" content="Build any DC circuit and watch it work: batteries, resistors, lamps, switches, rheostats, ammeters and voltmeters, solved live.">
+  <meta name="theme-color" content="#013869">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy:#013869; --yel:#EFD349; --sky:#C9E6FF; --red:#D82B35; --green:#2C9B5E; --cur:#FF8A7A; --mint:#7FE0A8; --org:#FFA94D; --paper:#FFF8EC; --line:#DCE9F5; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--paper); color: var(--navy); min-height: 100dvh; }
+    .ar { font-family: 'IBM Plex Sans Arabic', 'DM Sans', sans-serif; direction: rtl; text-align: right; }
+    .en { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    bdi { unicode-bidi: isolate; }
+    button, select, input { font: inherit; color: inherit; }
+
+    /* header */
+    .bd-top { background: var(--navy); color: #fff; }
+    .bd-top__in { display: flex; align-items: center; gap: 12px; padding: 10px 14px; max-width: 1400px; margin: auto; }
+    .bd-top img { height: 30px; width: auto; display: block; }
+    .bd-top a:first-child { flex-shrink: 0; }
+    .bd-top h1 { font-size: 18px; margin: 0; font-weight: 800; }
+    .bd-top .sp { flex: 1; }
+    .bd-back { display: inline-flex; align-items: center; gap: 6px; color: var(--yel); font-weight: 700; text-decoration: none; font-size: 14px; border: 2px solid var(--yel); border-radius: 999px; padding: 5px 12px; }
+
+    /* layout */
+    .bd { max-width: 1400px; margin: auto; padding: 10px 12px 18px; display: grid; gap: 10px; grid-template-columns: 1fr; }
+    @media (min-width: 900px) {
+      .bd { grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "bar side" "board side" "tray side"; align-items: start; }
+      .bd-bar { grid-area: bar; } .bd-stage { grid-area: board; } .bd-tray { grid-area: tray; } .bd-side { grid-area: side; position: sticky; top: 10px; }
+    }
+
+    /* toolbar */
+    .bd-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .bd-ibtn, .bd-bar select { border: 2px solid var(--navy); background: #fff; border-radius: 12px; height: 40px; padding: 0 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .bd-ibtn:disabled { opacity: .35; cursor: default; }
+    .bd-ibtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .bd-bar select { max-width: 52vw; }
+    @media (max-width: 520px) { .bd-bar select { flex: 1; min-width: 0; max-width: none; } .bd-bar .sp { display: none; } .bd-share b { display: none; } }
+    .bd-bar .sp { flex: 1; }
+    .bd-share { background: var(--yel) !important; }
+    .bd-share b { font-weight: 700; }
+
+    /* board */
+    .bd-stage { display: flex; justify-content: center; }
+    .bd-board { position: relative; width: 100%; aspect-ratio: 608 / 528; max-width: calc((100dvh - 250px) * 608 / 528); min-width: 0; background-color: var(--navy); background-image: linear-gradient(rgba(201,230,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(201,230,255,.06) 1px, transparent 1px); background-size: 60px 60px; border-radius: 18px; overflow: hidden; touch-action: manipulation; }
+    @media (max-width: 899px) { .bd-board { max-width: none; } }
+    .bd-board svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #bd-ov { cursor: crosshair; }
+
+    /* tray */
+    .bd-tray { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+    .bd-tool { flex: 0 0 auto; width: 74px; border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 6px 4px 5px; display: grid; justify-items: center; gap: 2px; cursor: pointer; font-size: 11.5px; font-weight: 700; color: var(--navy); }
+    .bd-tool svg { width: 44px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .bd-tool[aria-pressed=true] { background: var(--navy); color: var(--yel); border-color: var(--navy); }
+    .bd-tool--util { background: #F1F6FB; }
+
+    /* side */
+    .bd-side { display: grid; gap: 10px; }
+    #bd-mint { display: grid; gap: 6px; }
+    .bd-m { margin: 0; padding: 10px 12px 10px 44px; border-radius: 14px; font-family: 'IBM Plex Sans Arabic', sans-serif; direction: rtl; text-align: right; font-size: 14.5px; line-height: 1.7; position: relative; background: #fff; border: 2px solid var(--line); }
+    .bd-m::after { content: ''; position: absolute; left: 10px; top: 10px; width: 26px; height: 26px; background: url(comnt/mint/explain.svg) center / contain no-repeat; }
+    .bd-m--warn { border-color: var(--org); background: #FFF3E6; }
+    .bd-m--ok { border-color: var(--mint); background: #EEFBF3; }
+    .bd-m--info { border-color: var(--sky); background: #F2F8FE; }
+    .bd-card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+    .bd-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .bd-card h3 small { color: #4A6B8A; font-weight: 700; }
+    .bd-card p { margin: 0; font-size: 14.5px; line-height: 1.7; }
+    .bd-small { font-size: 13px !important; color: #4A6B8A; margin-top: 6px !important; }
+    .bd-field { display: grid; grid-template-columns: 62px 1fr 70px 18px; align-items: center; gap: 8px; margin: 6px 0; font-weight: 700; font-size: 14px; }
+    .bd-field input[type=range] { accent-color: var(--navy); width: 100%; }
+    .bd-field input[type=number] { width: 70px; border: 2px solid var(--line); border-radius: 10px; padding: 5px 6px; font-weight: 700; }
+    .bd-field i { font-style: normal; color: #4A6B8A; }
+    .bd-read { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid #EEF3F8; font-size: 15px; }
+    .bd-read span { font-weight: 800; color: #9A7B00; background: #FFF8D6; border-radius: 8px; padding: 0 8px; }
+    .bd-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .bd-acts button { border: 2px solid var(--navy); background: #fff; border-radius: 10px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+    .bd-acts .bd-del { border-color: var(--red); color: var(--red); }
+    .bd-view { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; font-weight: 700; }
+    .bd-view span { margin-right: 4px; color: #4A6B8A; }
+    .bd-view button { border: 2px solid var(--navy); background: #fff; border-radius: 999px; padding: 4px 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .bd-view button[aria-pressed=true] { background: var(--navy); color: #fff; }
+    .bd-view .grp { display: inline-flex; gap: 4px; margin-right: 6px; }
+
+    #bd-toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: .25s; pointer-events: none; z-index: 9; }
+    #bd-toast.on { opacity: 1; transform: translate(-50%, 0); }
+    :focus-visible { outline: 3px solid var(--yel); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+<header class="bd-top">
+  <div class="bd-top__in">
+    <a href="index.html" aria-label="Comnt Physics home"><img src="comnt/logo-reverse.svg" alt="Comnt Academy" width="112" height="30"></a>
+    <h1>Circuit Builder</h1>
+    <span class="sp"></span>
+    <a class="bd-back" href="index.html#f-ch1">← Ch 1</a>
+  </div>
+</header>
+
+<main class="bd">
+  <div class="bd-bar">
+    <button class="bd-ibtn" id="bd-undo" type="button" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="bd-ibtn" id="bd-redo" type="button" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button class="bd-ibtn" id="bd-clear" type="button" aria-label="Clear the board" title="Clear"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+    <select id="bd-presets" aria-label="Open a ready circuit"></select>
+    <span class="sp"></span>
+    <button class="bd-ibtn bd-share" id="bd-share" type="button" aria-label="Share this circuit"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><b>Share</b></button>
+  </div>
+
+  <div class="bd-stage">
+    <div class="bd-board">
+      <svg id="bd-svg" role="img" aria-label="Your circuit"></svg>
+      <svg id="bd-ov" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <div class="bd-tray" role="toolbar" aria-label="Parts">
+    <button class="bd-tool bd-tool--util" type="button" data-tool="select" aria-pressed="false"><svg viewBox="0 0 44 24"><path d="M17 3v13l3.5-3 2.6 6 2.4-1-2.6-6H28z" fill="currentColor" stroke="none"/></svg>Edit</button>
+    <button class="bd-tool" type="button" data-tool="wire" aria-pressed="false"><svg viewBox="0 0 44 24"><path d="M3 12h38"/><circle cx="3" cy="12" r="2" fill="currentColor"/><circle cx="41" cy="12" r="2" fill="currentColor"/></svg>Wire</button>
+    <button class="bd-tool" type="button" data-tool="battery" aria-pressed="false"><svg viewBox="0 0 44 24"><path d="M3 12h16M25 12h16M19 3v18"/><path d="M25 7v10" stroke-width="5"/></svg>Battery</button>
+    <button class="bd-tool" type="button" data-tool="resistor" aria-pressed="true"><svg viewBox="0 0 44 24"><path d="M3 12h7l2.5-6 5 12 5-12 5 12 5-12 2.5 6h7"/></svg>Resistor</button>
+    <button class="bd-tool" type="button" data-tool="lamp" aria-pressed="false"><svg viewBox="0 0 44 24"><path d="M3 12h10M31 12h10"/><circle cx="22" cy="12" r="9"/><path d="m15.6 5.6 12.8 12.8M28.4 5.6 15.6 18.4"/></svg>Lamp</button>
+    <button class="bd-tool" type="button" data-tool="switch" aria-pressed="false"><svg viewBox="0 0 44 24"><path d="M3 16h10M31 16h10M13 16l17-10"/><circle cx="13" cy="16" r="2" fill="currentColor"/><circle cx="31" cy="16" r="2" fill="currentColor"/></svg>Switch</button>
+    <button class="bd-tool" type="button" data-tool="rheostat" aria-pressed="false"><svg viewBox="0 0 44 24"><path d="M3 12h7l2.5-5 5 10 5-10 5 10 5-10 2.5 5h7"/><path d="M12 21 33 3M33 3l-6 1M33 3l-1 6"/></svg>Rheostat</button>
+    <button class="bd-tool" type="button" data-tool="ammeter" aria-pressed="false"><svg viewBox="0 0 44 24"><path d="M3 12h10M31 12h10"/><circle cx="22" cy="12" r="9"/><text x="22" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" stroke="none" font-family="DM Sans">A</text></svg>Ammeter</button>
+    <button class="bd-tool" type="button" data-tool="voltmeter" aria-pressed="false"><svg viewBox="0 0 44 24"><path d="M3 12h10M31 12h10"/><circle cx="22" cy="12" r="9"/><text x="22" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" stroke="none" font-family="DM Sans">V</text></svg>Voltmeter</button>
+    <button class="bd-tool bd-tool--util" type="button" data-tool="probe" aria-pressed="false"><svg viewBox="0 0 44 24"><circle cx="10" cy="12" r="5"/><circle cx="34" cy="12" r="5"/><path d="M15 12h14" stroke-dasharray="2 3"/></svg>Probe</button>
+    <button class="bd-tool bd-tool--util" type="button" data-tool="erase" aria-pressed="false"><svg viewBox="0 0 44 24"><path d="m14 18 10-12 8 7-8 8h-8z"/><path d="M14 21h16"/></svg>Eraser</button>
+  </div>
+
+  <aside class="bd-side">
+    <div id="bd-mint" aria-live="polite"></div>
+    <div class="bd-card" id="bd-panel"></div>
+    <div class="bd-card bd-view">
+      <span>Current</span>
+      <span class="grp"><button type="button" data-opt="flow:conv">Conventional</button><button type="button" data-opt="flow:electron">Electrons</button><button type="button" data-opt="flow:off">Off</button></span>
+      <button type="button" data-opt="values">Values</button>
+      <button type="button" data-opt="nodeV">Node volts</button>
+    </div>
+  </aside>
+</main>
+<div id="bd-toast" role="status"></div>
+
+<script src="labs/circuit-engine.js?v=4"></script>
+<script src="labs/circuit-draw.js?v=4"></script>
+<script src="labs/builder.js?v=1"></script>
+</body>
+</html>

@@ -272,7 +272,7 @@
     const parent = f.parentElement.closest('.cl-folder');
     return {
       id: f.dataset.id, title: f.dataset.title || '', sub: f.dataset.sub || '', lead: f.dataset.lead || '', icon: f.dataset.icon || '📂',
-      big: f.hasAttribute('data-big'), soon: f.hasAttribute('data-soon'), parent: parent ? parent.dataset.id : undefined,
+      big: f.hasAttribute('data-big'), href: f.dataset.href, soon: f.hasAttribute('data-soon'), parent: parent ? parent.dataset.id : undefined,
       units: $$(':scope > .cl-unit:not([data-soon])', f).map(u => u.dataset.id || u.id),
       soonRows: $$(':scope > .cl-unit[data-soon]', f).map(u => ({ num: u.dataset.num || '', title: u.dataset.title || '' })),
       children: $$(':scope > .cl-folder', f).map(c => c.dataset.id || ''),
