@@ -109,7 +109,7 @@ section[data-step] ul, section[data-step] ol { padding-inline-start: 22px; }
 
 /* Dr. Mint with a speech bubble */
 .cl-mint { display: flex; align-items: flex-end; gap: 12px; margin: 8px 0 16px; }
-.cl-mint img { width: 86px; flex: none; }
+.cl-mint img { height: 150px; width: auto; flex: none; }
 .cl-mint .cl-bubble { position: relative; background: #FFFFFF; color: #22375C; border: 3px solid var(--k-board-line); border-radius: 22px; padding: 10px 16px; font-weight: 700; font-size: 16px; line-height: 1.6; margin-bottom: 36px; max-width: 46ch; }
 [data-kit="physics"] .cl-mint .cl-bubble { border-color: #FFFFFF; }
 .cl-mint .cl-bubble::after { content: ""; position: absolute; bottom: 14px; inset-inline-start: -11px; width: 16px; height: 16px; background: inherit; border: inherit; border-top: 0; border-inline-end: 0; transform: rotate(45deg); }
@@ -247,7 +247,7 @@ details.cl-reveal > :not(summary) { padding: 0 16px 14px; }
   section[data-step] { padding: 20px 16px 22px; border-radius: 24px; }
   .cl-top .cl-logo { height: 34px; }
   .cl-app { font-size: 13px; padding: 5px 10px; }
-  .cl-mint img { width: 66px; }
+  .cl-mint img { height: 116px; width: auto; }
   .cl-mint .cl-bubble { font-size: 15px; margin-bottom: 26px; }
   .cl-steps > li { padding-inline-start: 52px; }
   .cl-formula { font-size: 19px; }
