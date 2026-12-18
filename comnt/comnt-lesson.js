@@ -283,7 +283,7 @@
   window.COMNT_NAV = {
     title: course.dataset.title || document.title,
     storeKey: STORE + ':nav',
-    hubUrl: course.dataset.hub || 'https://comnt-academy.vercel.app/',
+    hubUrl: course.dataset.hub || 'https://comnt.samueledward.com/',
     fabIcon: 'icons/icon-192.png',
     mountAfter: '.cl-top',
     home: { eyebrow: course.dataset.eyebrow || '', title: course.dataset.title || '', lead: course.dataset.lead || '', foldersTitle: course.dataset.foldersTitle || (AR ? 'اختار هتذاكر إيه' : 'Pick what to study'), art: '#cl-home-art' },

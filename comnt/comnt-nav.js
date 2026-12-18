@@ -24,7 +24,7 @@
   if (C.fabOnly) {
     if (C.fabBottom) document.documentElement.style.setProperty('--cn-fab-bottom', C.fabBottom);
     const fab = document.createElement('a');
-    fab.id = 'cn-fab'; fab.href = C.hubUrl || 'https://comnt-academy.vercel.app/'; fab.setAttribute('aria-label', (C.text && C.text.hub) || 'كل تطبيقات Comnt');
+    fab.id = 'cn-fab'; fab.href = C.hubUrl || 'https://comnt.samueledward.com/'; fab.setAttribute('aria-label', (C.text && C.text.hub) || 'كل تطبيقات Comnt');
     fab.innerHTML = `<img src="${C.fabIcon || 'icons/icon-192.png'}" alt="" width="54" height="54"><span class="cn-fab__tip">${(C.text && C.text.hub) || 'كل تطبيقات Comnt'}</span>`;
     document.body.appendChild(fab); autoHideFab(fab);
     return;
