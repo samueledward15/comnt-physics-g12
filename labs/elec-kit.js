@@ -417,15 +417,20 @@
   // ============ full-screen labs ============
   function fsButton(lab) {
     if (lab._fs) return; lab._fs = true;
-    lab.style.position = lab.style.position || 'relative';
     const b = h(`<button class="ek-pill ek-pill--y ek-fsbtn" type="button">${AR ? '⤢ ملء الشاشة' : '⤢ Full screen'}</button>`);
+    // move the lab to <body> while it is full screen (inside the step, position:fixed was not covering the page), then put it back
+    const spot = document.createComment('lab');
     b.onclick = () => {
       const on = !lab.classList.contains('ek-fs');
+      if (on) { lab.before(spot); document.body.appendChild(lab); } else spot.replaceWith(lab);
       lab.classList.toggle('ek-fs', on); document.body.classList.toggle('ek-noscroll', on);
       b.textContent = on ? (AR ? '✕ رجوع للدرس' : '✕ Back') : (AR ? '⤢ ملء الشاشة' : '⤢ Full screen');
       b.classList.toggle('is-on', on);
+      requestAnimationFrame(() => dispatchEvent(new Event('resize')));
     };
     lab.prepend(b);
+    document.addEventListener('comnt:step', () => { if (lab.classList.contains('ek-fs')) b.onclick(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && lab.classList.contains('ek-fs')) b.onclick(); });
   }
 
   // ============ worked examples: highlight parts as each line is revealed ============

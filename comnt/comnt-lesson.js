@@ -105,7 +105,8 @@
     if (grp) frag.appendChild(grp);
     block.textContent = ''; block.appendChild(frag);
   }
-  $$('.ar, [lang="ar"]', course).forEach(el => { if (!el.parentElement.closest('.ar, [lang="ar"]')) fixBidi(el); });
+  // (html[lang=ar] is the page itself, not an Arabic block: skip it when looking for an Arabic parent)
+  $$('.ar, [lang="ar"]', course).forEach(el => { if (!el.parentElement.closest('.ar, [lang="ar"]:not(html)')) fixBidi(el); });
 
   // Lab instructions fold away on phones so the lab fits the screen
   $$('section[data-step="explore"]', course).forEach(sec => {
@@ -253,9 +254,24 @@
     });
   });
 
-  // Fullscreen button (optional): <button data-cl-fullscreen>
+  // Fullscreen button (optional): <button data-cl-fullscreen>. Uses the webkit API on Safari/iPad; where the browser has no
+  // full screen at all (iPhone Safari), it hides the app's top bar instead and tells the student how to get the real thing.
   $$('[data-cl-fullscreen]').forEach(b => b.addEventListener('click', () => {
-    if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+    const cur = document.fullscreenElement || document.webkitFullscreenElement, exit = document.exitFullscreen || document.webkitExitFullscreen;
+    const focus = () => {
+      const on = !el.classList.contains('cl-focus'); el.classList.toggle('cl-focus', on); dispatchEvent(new Event('resize'));
+      if (on && !matchMedia('(display-mode: standalone)').matches) {
+        let m = document.querySelector('.cl-toast'); if (!m) { m = document.createElement('div'); m.className = 'cl-toast'; document.body.appendChild(m); }
+        m.textContent = AR ? 'خبّينا الشريط اللي فوق. لملء الشاشة بالكامل على الآيفون: Share ← Add to Home Screen. ودوس ⤢ تاني عشان يرجع.' : 'Top bar hidden. For true full screen on iPhone: Share → Add to Home Screen. Tap ⤢ again to bring it back.';
+        clearTimeout(m._t); m.hidden = false; m._t = setTimeout(() => { m.hidden = true; }, 5000);
+      }
+    };
+    try {
+      if (cur) { exit.call(document); return; }
+      if (el.classList.contains('cl-focus') || !req) { focus(); return; }
+      const r = req.call(el); if (r && r.catch) r.catch(focus);
+    } catch (e) { focus(); }
   }));
 
   // Reference pages (components.html) skip the navigation layer
