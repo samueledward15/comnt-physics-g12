@@ -7,27 +7,51 @@
   'use strict';
   if (window.ComntBidi) return;
   const ARB = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;
-  const LAT = /[A-Za-z0-9Ͱ-Ͽ⁰-₟°²³¹½¼¾⅐-⅟∞⊙⊗√]/;
-  const RUN = /[A-Za-z0-9Ͱ-Ͽ⁰-₟°²³¹¼-¾⅐-⅟←-⇿∀-⋿⟹×·−\-+=\/().,:;%'’"~^*|\[\]√ ]+/g;
+  const LAT = /[A-Za-z0-9ℓͰ-Ͽ⁰-₟°²³¹½¼¾⅐-⅟∞⊙⊗√]/;
+  const RUN = /[A-Za-z0-9ℓ′″Ͱ-Ͽ⁰-₟°²³¹¼-¾⅐-⅟←-⇿∀-⋿⟹×·−\-+=\/().,:;%'’"~^*|\[\]√ ]+/g;
   const INLINE = /^(SUB|SUP|B|STRONG|I|EM|SPAN|CODE|SMALL|A|U|MARK|ABBR|BDI|Q|S|VAR|KBD|SAMP|TIME|DATA)$/;
   const SKIP = 'script,style,svg,canvas,textarea,input,select,option,code,pre,math,[contenteditable="true"],[data-nobidi]';
   const done = new WeakSet();
   const isRtl = el => { try { return getComputedStyle(el).direction === 'rtl'; } catch (e) { return false; } };
   const ltrEl = n => n.nodeType === 1 && (n.classList.contains('cl-ltr') || n.getAttribute('dir') === 'ltr' || n.tagName === 'BDI');
 
+  // Which brackets belong to a formula? Pair them over the whole block ("(I<sub>1</sub> + I<sub>2</sub>)" spans several nodes):
+  // a pair with no Arabic between is part of the formula; any other bracket stays with the Arabic text ("ص 13 (جـ)", "(الكلي 3.6 s)").
+  function formulaBrackets(kids) {
+    const s = kids.map(n => n.nodeType === 1 || n.nodeType === 3 ? n.textContent : '').join(''), own = new Set(), open = [];
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === '(') open.push(i);
+      else if (s[i] === ')' && open.length) { const a = open.pop(); if (!ARB.test(s.slice(a, i))) own.add(a).add(i); }
+    }
+    return own;
+  }
   function fixBlock(block) {
     if (done.has(block)) return; done.add(block);
-    const out = [];
-    Array.from(block.childNodes).forEach(n => {
+    // in a flex/grid box every child is its own item: never merge or split them (it would glue two formulas together or spread
+    // the words of a button apart). Treat each piece of text as one item and fix it from the inside.
+    if (/flex|grid/.test(getComputedStyle(block).display)) {
+      Array.from(block.childNodes).forEach(n => {
+        if (n.nodeType === 3 && LAT.test(n.nodeValue) && ARB.test(n.nodeValue)) { const w = document.createElement('span'); n.replaceWith(w); w.appendChild(n); fixBlock(w); }
+        else if (n.nodeType === 1 && !n.matches(SKIP) && !ltrEl(n) && LAT.test(n.textContent) && isRtl(n)) fixBlock(n);
+      });
+      return;
+    }
+    const kids = Array.from(block.childNodes), own = formulaBrackets(kids), out = []; let off = 0;
+    kids.forEach(n => {
+      const base = off; if (n.nodeType === 1 || n.nodeType === 3) off += n.textContent.length;
       if (n.nodeType === 3) {
         const t = n.nodeValue; let last = 0, m; RUN.lastIndex = 0;
         while ((m = RUN.exec(t))) {
-          if (!LAT.test(m[0])) continue;
-          const lead = m[0].match(/^[\s.,:;]*/)[0], trail = m[0].match(/[\s.,:;]*$/)[0];
-          const st = m.index + lead.length, en = m.index + m[0].length - trail.length;
-          if (en <= st) continue;
-          if (st > last) out.push({ t: t.slice(last, st) });
-          out.push({ t: t.slice(st, en), lat: true }); last = en;
+          // cut the run at every bracket that belongs to the Arabic text, then keep the pieces that hold letters, numbers or formula brackets
+          const cuts = [m.index - 1]; for (let i = 0; i < m[0].length; i++) if (/[()]/.test(m[0][i]) && !own.has(base + m.index + i)) cuts.push(m.index + i);
+          cuts.push(m.index + m[0].length);
+          for (let c = 1; c < cuts.length; c++) {
+            const p = t.slice(cuts[c - 1] + 1, cuts[c]); if (!LAT.test(p) && !/[()]/.test(p)) continue;
+            const st = cuts[c - 1] + 1 + p.match(/^[\s.,:;]*/)[0].length, en = cuts[c] - p.match(/[\s.,:;]*$/)[0].length;
+            if (en <= st) continue;
+            if (st > last) out.push({ t: t.slice(last, st) });
+            out.push({ t: t.slice(st, en), lat: true }); last = en;
+          }
         }
         if (last < t.length) out.push({ t: t.slice(last) });
       } else if (n.nodeType === 1) {
