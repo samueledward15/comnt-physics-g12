@@ -225,7 +225,7 @@
     const bats = parts.filter(p => p.type === 'battery');
     const name = p => `<bdi>${p.id.replace(/(\d+)$/, '<sub>$1</sub>')}</bdi>`;
     if (!parts.length) say('tip', 'اختار قطعة من الدرج اللي تحت، ودوس على الخط بين أي نقطتين علشان تتحط. أو افتح دايرة جاهزة من <strong>Presets</strong>.');
-    else if (!bats.length) say('tip', 'مفيش بطارية: حط 🔋 علشان يمشي تيار.');
+    else if (!bats.length) say('tip', 'مفيش بطارية: حط واحدة علشان يمشي تيار.');
     else if (!result || !result.ok || bats.some(b => Math.abs(result.parts[b.id].I) > 500)) say('warn', '<strong>Short circuit!</strong> في سلك (أو أميتر) واصل قطبين البطارية ببعض من غير مقاومة، فالتيار نظريًا ملوش نهاية. شيله أو حط مقاومة في طريقه.');
     else {
       const R = result.parts, live = bats.some(b => Math.abs(R[b.id].I) > 1e-9);

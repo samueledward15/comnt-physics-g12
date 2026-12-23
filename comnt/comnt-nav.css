@@ -157,3 +157,7 @@ html.cn-has-bar #cn-fab { bottom: calc(var(--cn-bar-h) + 30px + env(safe-area-in
 
 /* Room under the last card so the floating Comnt button never sits on top of it */
 .cn-view:not(:empty) { padding-bottom: 84px; }
+
+/* icons from comnt-icons.js */
+.cn-folder__icon .ci-spot { width: 38px; height: 38px; } .cn-num .ci-spot { width: 36px; height: 36px; } .cn-folder--soon .ci-spot { opacity: .75; }
+@media (max-width: 640px) { .cn-folder__icon .ci-spot, .cn-num .ci-spot { width: 32px; height: 32px; } }

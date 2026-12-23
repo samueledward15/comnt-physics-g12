@@ -282,7 +282,7 @@
     }
     function warn(s) {
       const vb = svg.viewBox.baseVal;
-      el('text', { x: vb.x + vb.width / 2, y: vb.y + 22, fill: COL.org, 'font-size': FS(15), 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'DM Sans' }, topLayer, '⚠ ' + s);
+      el('text', { x: vb.x + vb.width / 2, y: vb.y + 22, fill: COL.org, 'font-size': FS(15), 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'DM Sans' }, topLayer, s);
     }
 
     // ---------- current animation ----------

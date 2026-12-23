@@ -18,21 +18,21 @@
 
   // ---------- Step names (Arabic / English) ----------
   const STEP = {
-    hook:      ['❓', 'سؤال الدرس', 'Lesson question'],
-    goals:     ['🎯', 'الأهداف', 'Objectives'],
-    predict:   ['🤔', 'توقّع الأول', 'Predict first'],
-    explore:   ['🧪', 'استكشف بإيدك', 'Explore'],
-    concept:   ['💡', 'المفهوم', 'Concept'],
-    example:   ['✍️', 'مثال محلول', 'Worked example'],
-    try:       ['✋', 'جرّب!', 'Try this!'],
-    irl:       ['🌍', 'في حياتك', 'In real life'],
-    khamseena: ['🍵', 'في الخمسينة', 'Tea break'],
-    trap:      ['⚠️', 'فخ امتحان!', 'Exam trap!'],
-    summary:   ['📌', 'الملخص', 'Summary'],
-    challenge: ['🏆', 'تحدّي!', 'Challenge!'],
-    quiz:      ['✅', 'الكويز', 'Quiz'],
-    video:     ['▶️', 'فيديوهات', 'Videos'],
-    comment:   ['💬', 'سيب كومنت', 'Leave a comment'],
+    hook:      ['question', 'سؤال الدرس', 'Lesson question'],
+    goals:     ['target', 'الأهداف', 'Objectives'],
+    predict:   ['think', 'توقّع الأول', 'Predict first'],
+    explore:   ['flask', 'استكشف بإيدك', 'Explore'],
+    concept:   ['bulb', 'المفهوم', 'Concept'],
+    example:   ['steps', 'مثال محلول', 'Worked example'],
+    try:       ['pencil', 'جرّب!', 'Try this!'],
+    irl:       ['globe', 'في حياتك', 'In real life'],
+    khamseena: ['tea', 'في الخمسينة', 'Tea break'],
+    trap:      ['warning', 'فخ امتحان!', 'Exam trap!'],
+    summary:   ['bookmark', 'الملخص', 'Summary'],
+    challenge: ['trophy', 'تحدّي!', 'Challenge!'],
+    quiz:      ['quiz', 'الكويز', 'Quiz'],
+    video:     ['video', 'فيديوهات', 'Videos'],
+    comment:   ['comment', 'سيب كومنت', 'Leave a comment'],
   };
   const stepName = k => (STEP[k] || ['', k, k])[AR ? 1 : 2];
   const T = AR
@@ -57,7 +57,7 @@
       if (!sec.id) sec.id = uid + '-' + k + (seen[k] > 1 ? '-' + seen[k] : '');
       if (!sec.hasAttribute('data-notag') && !$(':scope > .cl-tag', sec)) {
         const tag = document.createElement('span');
-        tag.className = 'cl-tag'; tag.textContent = `${(STEP[k] || [''])[0]} ${sec.dataset.tag || stepName(k)}`.trim();
+        tag.className = 'cl-tag'; tag.innerHTML = (window.ComntIcons ? ComntIcons.line((STEP[k] || [''])[0]) : '') + `<span>${sec.dataset.tag || stepName(k)}</span>`;
         sec.prepend(tag);
       }
     });
@@ -278,7 +278,7 @@
       const on = !el.classList.contains('cl-focus'); el.classList.toggle('cl-focus', on); dispatchEvent(new Event('resize'));
       if (on && !matchMedia('(display-mode: standalone)').matches) {
         let m = document.querySelector('.cl-toast'); if (!m) { m = document.createElement('div'); m.className = 'cl-toast'; document.body.appendChild(m); }
-        m.textContent = AR ? 'خبّينا الشريط اللي فوق. لملء الشاشة بالكامل على الآيفون: Share ← Add to Home Screen. ودوس ⤢ تاني عشان يرجع.' : 'Top bar hidden. For true full screen on iPhone: Share → Add to Home Screen. Tap ⤢ again to bring it back.';
+        m.textContent = AR ? 'خبّينا الشريط اللي فوق. لملء الشاشة بالكامل على الآيفون: Share ← Add to Home Screen. ودوس تاني عشان يرجع.' : 'Top bar hidden. For true full screen on iPhone: Share → Add to Home Screen. Tap again to bring it back.';
         clearTimeout(m._t); m.hidden = false; m._t = setTimeout(() => { m.hidden = true; }, 5000);
       }
     };
@@ -302,7 +302,7 @@
     if (!f.dataset.id) f.dataset.id = 'f' + (i + 1);
     const parent = f.parentElement.closest('.cl-folder');
     return {
-      id: f.dataset.id, title: f.dataset.title || '', sub: f.dataset.sub || '', lead: f.dataset.lead || '', icon: f.dataset.icon || '📂',
+      id: f.dataset.id, title: f.dataset.title || '', sub: f.dataset.sub || '', lead: f.dataset.lead || '', icon: f.dataset.icon || 'folder',
       big: f.hasAttribute('data-big'), href: f.dataset.href, soon: f.hasAttribute('data-soon'), parent: parent ? parent.dataset.id : undefined,
       units: $$(':scope > .cl-unit:not([data-soon])', f).map(u => u.dataset.id || u.id),
       soonRows: $$(':scope > .cl-unit[data-soon]', f).map(u => ({ num: u.dataset.num || '', title: u.dataset.title || '' })),

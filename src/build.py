@@ -4,7 +4,7 @@ until every new lesson that replaces it is built. Run: python3 src/build.py"""
 import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CH = {
-  1: dict(icon='🔋', title="Ch 1 · Electric Current &amp; Ohm's Law", sub='{n} lessons · live circuits you can play with',
+  1: dict(icon='battery', title="Ch 1 · Electric Current &amp; Ohm's Law", sub='{n} lessons · live circuits you can play with',
           lead='كل دائرة هنا شغالة بجد: دوس على المفتاح، حرّك الريوستات، وشوف التيار بيمشي. الشرح بالعامية، والأسئلة والمصطلحات بالإنجليزي زي الامتحان.',
           lessons=[  # (id, number, title, source file, book pages, old file it replaces)
     ('l11a', '1-1a', 'Electric Current &amp; Potential Difference', 'ch1-l11a.html', '14–21', None),
@@ -13,7 +13,7 @@ CH = {
     ('l12b', '1-2b', 'Switches, Meters &amp; Lamps in Circuits', 'ch1-l12b.html', '48–63', None),
     ('l13', '1-3', 'Ohm\'s Law for the Closed Circuit', 'ch1-l13.html', '64–74', None),
     ('l14', '1-4', 'Kirchhoff\'s Laws', 'ch1-l14.html', '75–87', None)]),
-  2: dict(icon='🧲', title='Ch 2 · Magnetic Effects of the Electric Current &amp; Measuring Instruments', sub='{n} lessons · live field maps you can play with',
+  2: dict(icon='magnet', title='Ch 2 · Magnetic Effects of the Electric Current &amp; Measuring Instruments', sub='{n} lessons · live field maps you can play with',
           lead='كل خط مجال هنا محسوب بجد: حرّك السلك، اعكس التيار، واسحب البوصلة. الشرح بالعامية، والأسئلة والمصطلحات بالإنجليزي زي الامتحان.',
           lessons=[
     ('l21a', '2-1a', 'Magnetic Flux &amp; the Field of a Straight Wire', 'ch2-l21a.html', '89–100', 'ch2-old-l21.html'),

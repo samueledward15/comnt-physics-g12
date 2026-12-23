@@ -138,7 +138,7 @@ section[data-step] ul, section[data-step] ol { padding-inline-start: 22px; }
 /* Terms (tap to hear) */
 .cl-term { font-family: var(--cl-latin); font-weight: 700; color: var(--k-accent-text); border-bottom: 2px dotted currentColor; cursor: pointer; unicode-bidi: isolate; }
 [data-kit="physics"] .cl-term { color: var(--pen-formula); }
-.cl-term::after { content: " 🔊"; font-size: .75em; }
+.cl-term::after { content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z'/%3E%3Cpath d='M15.3 9.3a4 4 0 0 1 0 5.4M18 6.8a7.5 7.5 0 0 1 0 10.4'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z'/%3E%3Cpath d='M15.3 9.3a4 4 0 0 1 0 5.4M18 6.8a7.5 7.5 0 0 1 0 10.4'/%3E%3C/svg%3E") center / contain no-repeat; font-size: .8em; margin-inline-start: .25em; opacity: .85; }
 
 /* Predict */
 .cl-predict { display: grid; gap: 10px; }
@@ -406,7 +406,7 @@ html.cn-has-bar .cl-top .cl-logo { height: 32px; }
 .cl-howto { margin: 0 0 6px; }
 .cl-howto summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--pen-formula); list-style: none; }
 .cl-howto summary::-webkit-details-marker { display: none; }
-.cl-howto summary::before { content: "ℹ️ "; }
+.cl-howto summary::before { content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11.3v5M12 7.8h.01'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11.3v5M12 7.8h.01'/%3E%3C/svg%3E") center / contain no-repeat; margin-inline-end: .35em; }
 .cl-howto[open] summary { margin-bottom: 4px; }
 .cl-howto p { margin: 0; font-size: 14px; line-height: 1.6; }
 .cl-lab svg text { font-family: var(--cl-latin); }
@@ -430,3 +430,10 @@ section[data-step] p:last-child, section[data-step] .ar > :last-child { margin-b
 html.cl-focus .cl-top { display: none; }
 .cl-toast { position: fixed; inset-inline: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 1100; padding: 10px 14px; border-radius: 14px; background: #013869; color: #FFFFFF; border: 2px solid #EFD349; font: 600 14px/1.6 "IBM Plex Sans Arabic", "DM Sans", sans-serif; text-align: center; }
 .cl-toast[hidden] { display: none; }
+
+/* icons from comnt-icons.js */
+.cl-tag .ci { width: 15px; height: 15px; stroke-width: 2.6; }
+.cl-irl-pic .ci-spot { width: 64px; height: 64px; display: block; }
+@media (max-width: 640px) { .cl-irl-pic .ci-spot { width: 50px; height: 50px; } }
+[data-kit="physics"] .cl-irl-pic i { display: inline-block; background: #FFF6E8; border-radius: 18px; padding: 6px; }
+.cl-lab svg.ci { display: inline-block; width: 1.15em; height: 1.15em; max-height: none; background: none; border-radius: 0; }

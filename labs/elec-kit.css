@@ -69,3 +69,5 @@ body.ek-noscroll { overflow: hidden; }
 .ek-open > span { grid-row: span 2; font-size: 26px; }
 .ek-open b { font-size: 16px; }
 .ek-open small { font-size: 13.5px; text-align: start; }
+.ek-board svg.ci, .ek-bar svg.ci { display: inline-block; width: 1.15em; height: 1.15em; max-height: none; }
+.ek-open .ci-spot { width: 40px; height: 40px; display: block; }

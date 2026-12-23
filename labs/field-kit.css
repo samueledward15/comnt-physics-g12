@@ -8,7 +8,7 @@
 .ek-board svg.fk-graph { max-height: 15vh; margin-top: 4px; border-top: 1px solid rgba(201,230,255,.18); }
 .fk-tasks { margin: 8px 6px 2px; padding-inline-start: 22px; font: 600 14px/1.6 "IBM Plex Sans Arabic", sans-serif; direction: rtl; color: #C9E6FF; }
 .fk-tasks li.is-done { color: #7FE0A8; }
-.fk-tasks li.is-done::after { content: " ✓"; }
+.fk-tasks li.is-done::after { content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.8l5 5L19.5 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.8l5 5L19.5 7'/%3E%3C/svg%3E") center / contain no-repeat; margin-inline-start: .35em; }
 @media (min-width: 900px) { .ek-board svg.fk-graph { max-height: 13vh; } }
 .ek-board svg.fk-graph { max-height: 13vh; }
 .cl-reveal .ek-board svg { max-height: 26vh; }

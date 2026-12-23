@@ -91,6 +91,7 @@
   };
 
   // ---------- Icons ----------
+  const pic = n => (window.ComntIcons && (ComntIcons.any(n) || ComntIcons.any('folder'))) || '';   // icon names from comnt-icons.js
   const ICO = {
     arrow: '<svg class="cn-ico cn-flip" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     back: '<svg class="cn-ico cn-flip" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
@@ -166,7 +167,7 @@
         const p = f.soon ? null : folderProgress(f);
         return `<a class="cn-folder ${f.big ? 'cn-folder--big' : ''} ${f.soon ? 'cn-folder--soon' : ''}" href="${f.href || '#f-' + f.id}" ${f.soon ? 'aria-disabled="true" tabindex="-1"' : ''}>
           ${f.soon ? `<span class="cn-tag">${T.soon}</span>` : ''}
-          <span class="cn-folder__icon" aria-hidden="true">${f.icon || '📂'}</span>
+          <span class="cn-folder__icon" aria-hidden="true">${pic(f.icon)}</span>
           <b>${esc(f.title)}</b><small>${esc(f.sub || '')}</small>${p ? meter(p) : ''}</a>`;
       }).join('')}</div>`;
     if (H.art) { const a = $(H.art); if (a) $('[data-art]', viewEl).appendChild(a.cloneNode(true)); }
@@ -189,7 +190,7 @@
         const c = folderById(cid); if (!c) return '';
         const p = folderProgress(c);
         const st = p && p.n === p.total && p.total ? `<span class="cn-state cn-state--done">${ICO.check}</span>` : p && p.n ? `<span class="cn-state cn-state--go">${ICO.play}</span>` : '<span class="cn-state"></span>';
-        return `<li><a class="cn-row" href="#f-${c.id}"><span class="cn-num">${c.icon || '📂'}</span><span><b>${esc(c.title)}</b>${c.sub ? `<small>${esc(c.sub)}</small>` : ''}${p && p.total ? meter(p) : ''}</span>${st}</a></li>`;
+        return `<li><a class="cn-row" href="#f-${c.id}"><span class="cn-num">${pic(c.icon)}</span><span><b>${esc(c.title)}</b>${c.sub ? `<small>${esc(c.sub)}</small>` : ''}${p && p.total ? meter(p) : ''}</span>${st}</a></li>`;
       }).join('') + (f.soonRows || []).map(r => `<li><span class="cn-row cn-row--soon"><span class="cn-num">${esc(r.num || '')}</span><span><b>${esc(r.title)}</b><small>${T.soon}</small></span><span class="cn-state"></span></span></li>`).join('');
     } else if (f.unit) {
       const u = unitById(f.unit);

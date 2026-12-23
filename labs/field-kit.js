@@ -616,7 +616,7 @@
       const f = Math.max(-0.03, Math.min(1.03, frac)), [x, y] = at(f, R - 6);
       el('line', { x1: PX, y1: PY, x2: x, y2: y, stroke: over ? COL.cur : COL.yel, 'stroke-width': 3.4, 'stroke-linecap': 'round' }, svg);
       el('circle', { cx: PX, cy: PY, r: 7, fill: COL.navy, stroke: COL.sky, 'stroke-width': 2.4 }, svg);
-      if (over) el('text', { x: PX, y: PY - 62, class: 'fk-lab', fill: COL.cur }, svg, '⚠ over the full scale!');
+      if (over) el('text', { x: PX, y: PY - 62, class: 'fk-lab', fill: COL.cur }, svg, 'over the full scale!');
     }
     const wire = (pts, col, wd) => el('path', { d: 'M' + pts.map(p => p.join(' ')).join('L'), fill: 'none', stroke: col || COL.sky, 'stroke-width': wd || 2.6, 'stroke-linejoin': 'round' }, svg);
     const res = (x, y, len, lab, col, variable) => { let d = `M${x} ${y}`; const k = len / 8; for (let i = 1; i <= 7; i++) d += `L${x + i * k} ${y + (i % 2 ? -7 : 7)}`; d += `L${x + len} ${y}`; el('path', { d, fill: 'none', stroke: col || COL.sky, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, svg);

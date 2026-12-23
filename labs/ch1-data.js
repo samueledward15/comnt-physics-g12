@@ -16,7 +16,7 @@
         W('w1', [1.6, 0], [3, 0]),
         { id: 'L', type: 'lamp', a: [3, 0], b: [3, 2.2], R: 12, P0: 3, label: 'lamp' },
         W('w2', [3, 2.2], [0, 2.2])],
-      read: r => r.parts.K.I ? '<span class="ar">الدائرة <b>مقفولة</b> ← التيار بيمشي واللمبة بتنوّر 💡</span>' : '<span class="ar">الدائرة <b>مفتوحة</b> ← مفيش تيار، واللمبة مطفية</span>',
+      read: r => r.parts.K.I ? '<span class="ar">الدائرة <b>مقفولة</b> ← التيار بيمشي واللمبة بتنوّر</span>' : '<span class="ar">الدائرة <b>مفتوحة</b> ← مفيش تيار، واللمبة مطفية</span>',
       hint: 'دوس على المفتاح <bdi>K</bdi> عشان تفتحه أو تقفله',
     },
     // 1-1a · conventional current vs electrons
