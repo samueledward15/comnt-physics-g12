@@ -87,24 +87,32 @@
     if (shown.length) v.highlight(shown[shown.length - 1].dataset.hl.split(','));
   }
 
+  // ---- one look for every graph: soft grid, ticks, axis arrows, big readable numbers ----
+  function axes(g, o) {   // o: {L, T, PW, PH, X, Y, xs:[values], ys:[values], xl, yl, fx, fy}
+    const { L, T, PW, PH, X, Y } = o, FS = o.fs || 15;
+    el('rect', { x: L, y: T, width: PW, height: PH, fill: 'rgba(201,230,255,.035)' }, g);
+    o.xs.forEach(x => { el('line', { x1: X(x), y1: T, x2: X(x), y2: T + PH, stroke: 'rgba(201,230,255,.16)', 'stroke-width': 1 }, g); el('line', { x1: X(x), y1: T + PH, x2: X(x), y2: T + PH + 5, stroke: COL.sky, 'stroke-width': 2 }, g); if (o.fx !== false) el('text', { x: X(x), y: T + PH + 8 + FS, fill: COL.sky, 'font-size': FS, 'text-anchor': 'middle', 'font-weight': 700 }, g, o.fx ? o.fx(x) : +(+x).toFixed(3)); });
+    o.ys.forEach(y => { el('line', { x1: L, y1: Y(y), x2: L + PW, y2: Y(y), stroke: 'rgba(201,230,255,.16)', 'stroke-width': 1 }, g); el('line', { x1: L - 5, y1: Y(y), x2: L, y2: Y(y), stroke: COL.sky, 'stroke-width': 2 }, g); if (y && o.fy !== false) el('text', { x: L - 9, y: Y(y) + FS * .35, fill: COL.sky, 'font-size': FS, 'text-anchor': 'end', 'font-weight': 700 }, g, o.fy ? o.fy(y) : +(+y).toFixed(3)); });
+    el('line', { x1: L, y1: T + PH, x2: L + PW + 14, y2: T + PH, stroke: COL.sky, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, g);
+    el('line', { x1: L, y1: T + PH, x2: L, y2: T - 12, stroke: COL.sky, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, g);
+    el('path', { d: `M${L + PW + 22} ${T + PH} l-10 -5.5 v11 Z M${L} ${T - 20} l-5.5 10 h11 Z`, fill: COL.sky }, g);
+    if (o.xl) el('text', { x: L + PW + 22, y: T + PH - 10, fill: COL.sky, 'font-size': FS + 1, 'font-weight': 800, 'text-anchor': 'end' }, g, o.xl);
+    if (o.yl) el('text', { x: L + 12, y: T - 8, fill: COL.sky, 'font-size': FS + 1, 'font-weight': 800 }, g, o.yl);
+  }
+  const range = (a, b, st) => { const r = []; for (let v = a; v <= b + 1e-9; v += st) r.push(+v.toFixed(6)); return r; };
+
   // ============ graph widget ============
   function mountGraph(n) {
     const g = EK.graphs[n.dataset.g]; if (!g) { n.textContent = 'missing graph ' + n.dataset.g; return; }
     n.classList.add('ek-board', 'ek-graph');
-    const W = 380, H = 260, L = 52, T = 22, PW = 300, PH = 190;
+    const W = 390, H = 262, L = 50, T = 30, PW = 296, PH = 184;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': g.aria || 'Graph' }, n);
     const X = x => L + x / g.x.max * PW, Y = y => T + PH - y / g.y.max * PH;
-    // grid + axes
-    for (let x = 0; x <= g.x.max + 1e-9; x += g.x.step) { el('line', { x1: X(x), y1: T, x2: X(x), y2: T + PH, stroke: COL.dim }, svg); el('text', { x: X(x), y: T + PH + 18, fill: COL.sky, 'font-size': 13, 'text-anchor': 'middle', 'font-weight': 700 }, svg, g.noNums ? '' : +x.toFixed(3)); }
-    for (let y = 0; y <= g.y.max + 1e-9; y += g.y.step) { el('line', { x1: L, y1: Y(y), x2: L + PW, y2: Y(y), stroke: COL.dim }, svg); if (y) el('text', { x: L - 8, y: Y(y) + 4.5, fill: COL.sky, 'font-size': 13, 'text-anchor': 'end', 'font-weight': 700 }, svg, g.noNums ? '' : +y.toFixed(3)); }
-    el('line', { x1: L, y1: T + PH, x2: L + PW + 12, y2: T + PH, stroke: COL.sky, 'stroke-width': 2.5 }, svg);
-    el('line', { x1: L, y1: T + PH, x2: L, y2: T - 10, stroke: COL.sky, 'stroke-width': 2.5 }, svg);
-    el('text', { x: L + PW + 10, y: T + PH - 8, fill: COL.sky, 'font-size': 14, 'font-weight': 800, 'text-anchor': 'end' }, svg, g.x.label);
-    el('text', { x: L + 6, y: T - 8, fill: COL.sky, 'font-size': 14, 'font-weight': 800 }, svg, g.y.label);
+    axes(svg, { L, T, PW, PH, X, Y, xs: range(0, g.x.max, g.x.step), ys: range(0, g.y.max, g.y.step), xl: g.x.label, yl: g.y.label, fx: g.noNums ? false : null, fy: g.noNums ? false : null });
     const fx = el('g', {}, svg);
     g.lines.forEach(ln => {
-      el('polyline', { points: ln.pts.map(([a, b]) => X(a) + ',' + Y(b)).join(' '), fill: 'none', stroke: ln.col || COL.cur, 'stroke-width': 3.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
-      if (ln.name) { const [a, b] = ln.pts[ln.pts.length - 1]; el('text', { x: X(a) + 8, y: Y(b) + 4, fill: ln.col || COL.cur, 'font-size': 15, 'font-weight': 800 }, svg, ln.name); }
+      el('polyline', { points: ln.pts.map(([a, b]) => X(a) + ',' + Y(b)).join(' '), fill: 'none', stroke: ln.col || COL.cur, 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (ln.name) { const [a, b] = ln.pts[ln.pts.length - 1]; el('text', { x: Math.min(X(a) + 8, W - 4), y: Y(b) + 5, fill: ln.col || COL.cur, 'font-size': 16, 'font-weight': 800, 'text-anchor': X(a) + 30 > W ? 'end' : 'start' }, svg, ln.name); }
       if (ln.angle) {   // angle arc at the origin
         const r = ln.r || 40, a = ln.angle * Math.PI / 180;
         el('path', { d: `M${L + r} ${T + PH} A${r} ${r} 0 0 0 ${L + r * Math.cos(a)} ${T + PH - r * Math.sin(a)}`, fill: 'none', stroke: ln.col, 'stroke-width': 2 }, svg);
@@ -126,8 +134,8 @@
         el('polygon', { points: pts.map(([a, b]) => X(a) + ',' + Y(b)).join(' '), fill: COL.yel, opacity: .3 }, fx);
       } else {
         el('path', { d: `M${X(0)} ${Y(0)} L${X(t)} ${Y(0)} L${X(t)} ${Y(y)}`, fill: 'none', stroke: COL.yel, 'stroke-width': 2.5, 'stroke-dasharray': '6 5' }, fx);
-        el('text', { x: (X(0) + X(t)) / 2, y: Y(0) - 8, fill: COL.yel, 'font-size': 14, 'font-weight': 800, 'text-anchor': 'middle' }, fx, 'Δt');
-        el('text', { x: X(t) + 8, y: (Y(0) + Y(y)) / 2 + 5, fill: COL.yel, 'font-size': 14, 'font-weight': 800 }, fx, 'Δ' + (g.dy || 'Q'));
+        el('text', { x: (X(0) + X(t)) / 2, y: Y(0) - 8, fill: COL.yel, 'font-size': 16, 'font-weight': 800, 'text-anchor': 'middle' }, fx, 'Δt');
+        el('text', { x: X(t) + 8, y: (Y(0) + Y(y)) / 2 + 5, fill: COL.yel, 'font-size': 16, 'font-weight': 800 }, fx, 'Δ' + (g.dy || 'Q'));
       }
       handle.innerHTML = '';
       el('line', { x1: X(t), y1: T, x2: X(t), y2: T + PH, stroke: COL.yel, 'stroke-width': 1.5, opacity: .5 }, handle);
@@ -230,7 +238,7 @@
     const ui = h(`<div>
       <label class="ek-slider"><span>Rheostat</span><input type="range" min="0" max="30" step="2" value="10"><b>10 Ω</b></label>
       <div class="ek-bar"><button class="ek-pill ek-pill--y" data-rec>＋ Record reading</button><button class="ek-pill" data-clr>Clear</button></div>
-      <svg class="ek-iv" viewBox="0 0 380 230" role="img" aria-label="Your I–V graph"></svg>
+      <svg class="ek-iv" viewBox="0 0 380 172" role="img" aria-label="Your I–V graph"></svg>
       <div class="ek-read"></div></div>`);
     wrap.appendChild(ui);
     const g = ui.querySelector('.ek-iv'), read = ui.querySelector('.ek-read');
@@ -243,14 +251,9 @@
     ui.querySelector('[data-clr]').onclick = () => { pts = []; plot(); };
     function plot() {
       g.innerHTML = '';
-      const L = 48, T = 16, PW = 300, PH = 170, Vm = emf, Im = emf / Rx;
+      const L = 50, T = 24, PW = 300, PH = 118, Vm = emf, Im = emf / Rx;
       const X = x => L + x / Vm * PW, Y = y => T + PH - y / Im * PH;
-      for (let x = 0; x <= Vm; x += 2) { el('line', { x1: X(x), y1: T, x2: X(x), y2: T + PH, stroke: COL.dim }, g); el('text', { x: X(x), y: T + PH + 17, fill: COL.sky, 'font-size': 12, 'text-anchor': 'middle', 'font-weight': 700 }, g, x); }
-      for (let y = 0; y <= Im + 1e-9; y += Im / 6) { el('line', { x1: L, y1: Y(y), x2: L + PW, y2: Y(y), stroke: COL.dim }, g); if (y) el('text', { x: L - 6, y: Y(y) + 4, fill: COL.sky, 'font-size': 12, 'text-anchor': 'end', 'font-weight': 700 }, g, +y.toFixed(2)); }
-      el('line', { x1: L, y1: T + PH, x2: L + PW + 10, y2: T + PH, stroke: COL.sky, 'stroke-width': 2.5 }, g);
-      el('line', { x1: L, y1: T + PH, x2: L, y2: T - 6, stroke: COL.sky, 'stroke-width': 2.5 }, g);
-      el('text', { x: L + PW + 8, y: T + PH - 8, fill: COL.sky, 'font-size': 13, 'font-weight': 800, 'text-anchor': 'end' }, g, 'V (V)');
-      el('text', { x: L + 6, y: T + 4, fill: COL.sky, 'font-size': 13, 'font-weight': 800 }, g, 'I (A)');
+      axes(g, { L, T, PW, PH, X, Y, xs: range(0, Vm, 2), ys: range(0, Im, Im / 3), fy: y => +y.toFixed(2), xl: 'V (V)', yl: 'I (A)' });
       let txt;
       if (pts.length >= 2) {
         const k = pts.reduce((s, p) => s + p.I * p.V, 0) / pts.reduce((s, p) => s + p.V * p.V, 0);   // best line through the origin
@@ -383,7 +386,7 @@
     const ui = h(`<div>
       <label class="ek-slider"><span>R</span><input data-r type="range" min="0" max="20" step="1" value="4"><b></b></label>
       <label class="ek-slider"><span>r</span><input data-ri type="range" min="0" max="4" step="0.5" value="2"><b></b></label>
-      <svg class="ek-iv" viewBox="0 0 380 230" role="img" aria-label="Terminal voltage V against current I"></svg>
+      <svg class="ek-iv" viewBox="0 0 380 172" role="img" aria-label="Terminal voltage V against current I"></svg>
       <div class="ek-read"></div></div>`);
     wrap.appendChild(ui);
     const g = ui.querySelector('.ek-iv'), read = ui.querySelector('.ek-read'), $ = q => ui.querySelector(q);
@@ -396,17 +399,12 @@
     sync();
     function plot() {
       g.innerHTML = '';
-      const L = 48, T = 16, PW = 300, PH = 170, Vm = emf, Im = 12;
+      const L = 50, T = 24, PW = 300, PH = 118, Vm = emf, Im = 12;
       const X = x => L + x / Im * PW, Y = y => T + PH - y / Vm * PH;
-      for (let x = 0; x <= Im; x += 2) { el('line', { x1: X(x), y1: T, x2: X(x), y2: T + PH, stroke: COL.dim }, g); el('text', { x: X(x), y: T + PH + 17, fill: COL.sky, 'font-size': 12, 'text-anchor': 'middle', 'font-weight': 700 }, g, x); }
-      for (let y = 0; y <= Vm; y += 2) { el('line', { x1: L, y1: Y(y), x2: L + PW, y2: Y(y), stroke: COL.dim }, g); if (y) el('text', { x: L - 6, y: Y(y) + 4, fill: COL.sky, 'font-size': 12, 'text-anchor': 'end', 'font-weight': 700 }, g, y); }
-      el('line', { x1: L, y1: T + PH, x2: L + PW + 10, y2: T + PH, stroke: COL.sky, 'stroke-width': 2.5 }, g);
-      el('line', { x1: L, y1: T + PH, x2: L, y2: T - 6, stroke: COL.sky, 'stroke-width': 2.5 }, g);
-      el('text', { x: L + PW + 8, y: T + PH - 8, fill: COL.sky, 'font-size': 13, 'font-weight': 800, 'text-anchor': 'end' }, g, 'I (A)');
-      el('text', { x: L + 6, y: T + 4, fill: COL.sky, 'font-size': 13, 'font-weight': 800 }, g, 'V (V)');
+      axes(g, { L, T, PW, PH, X, Y, xs: range(0, Im, 2), ys: range(0, Vm, Vm / 3), xl: 'I (A)', yl: 'V (V)' });
       const r = st.r, Iend = r > 0 ? Math.min(Im, emf / r) : Im;
-      el('line', { x1: X(0), y1: Y(emf), x2: X(Iend), y2: Y(emf - r * Iend), stroke: COL.yel, 'stroke-width': 3 }, g);
-      el('circle', { cx: X(Math.min(st.I, Im)), cy: Y(st.V), r: 7, fill: COL.cur }, g);
+      el('line', { x1: X(0), y1: Y(emf), x2: X(Iend), y2: Y(emf - r * Iend), stroke: COL.yel, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, g);
+      el('circle', { cx: X(Math.min(st.I, Im)), cy: Y(st.V), r: 8, fill: COL.cur, stroke: COL.navy, 'stroke-width': 2.5 }, g);
       read.innerHTML = st.closed
         ? `I = V<sub>B</sub> / (R + r) = <b>${fmt(st.I, 'A')}</b> · V = V<sub>B</sub> − I r = <b>${fmt(st.V, 'V')}</b><br>lost inside the cell: I r = <b>${fmt(emf - st.V, 'V')}</b> · line: cuts V at V<sub>B</sub> = ${emf} V, slope = −r = <b>−${r} Ω</b>`
         : `K open → I = 0 → the voltmeter reads the emf: V = V<sub>B</sub> = <b>${emf} V</b>`;

@@ -229,7 +229,9 @@
     else if (!result || !result.ok || bats.some(b => Math.abs(result.parts[b.id].I) > 500)) say('warn', '<strong>Short circuit!</strong> في سلك (أو أميتر) واصل قطبين البطارية ببعض من غير مقاومة، فالتيار نظريًا ملوش نهاية. شيله أو حط مقاومة في طريقه.');
     else {
       const R = result.parts, live = bats.some(b => Math.abs(R[b.id].I) > 1e-9);
-      if (!live) {
+      const resist0 = parts.filter(p => RESIST.has(p.type));
+      const vmBlocks = parts.some(vm => { if (vm.type !== 'voltmeter') return false; const s = solveQuiet(clean().map(q => q.id === vm.id ? Object.assign(q, { type: 'wire' }) : q)); return s.ok && resist0.some(q => Math.abs(R[q.id].I) < 1e-9 && Math.abs(s.parts[q.id].I) > 1e-6); });
+      if (!live && !vmBlocks) {
         const open = parts.find(p => p.type === 'switch' && !p.closed);
         if (open) say('tip', `المفتاح ${name(open)} مفتوح: اختاره ودوس عليه تاني علشان يقفل الدايرة، أو استخدم زرار <strong><bdi>Close it</bdi></strong>.`);
         else say('tip', 'مفيش تيار: الدايرة مفتوحة. لازم يبقى في مسار مقفول يطلع من <span class="en">+</span> ويرجع لـ <span class="en">−</span>.');
@@ -237,7 +239,8 @@
       const resist = parts.filter(p => RESIST.has(p.type)), reported = new Set();
       parts.filter(p => p.type === 'voltmeter').forEach(vm => {
         const alt = clean().map(q => q.id === vm.id ? Object.assign(q, { type: 'wire' }) : q), s = solveQuiet(alt);
-        if (s.ok && resist.some(q => Math.abs(s.parts[q.id].I - R[q.id].I) > Math.max(1e-6, 0.01 * Math.abs(s.parts[q.id].I)))) say('warn', `الفولتميتر ${name(vm)} متوصّل <strong>على التوالي</strong>: مقاومته كبيرة جدًا فبيقطع التيار. وصّله <strong>على التوازي</strong> مع الجزء اللي عايز تقيس جهده.`);
+        // in series it blocks the path: some part carries no current now and would carry it through a wire; across a part (correct) a wire would short that part instead
+        if (s.ok && resist.some(q => Math.abs(R[q.id].I) < 1e-9 && Math.abs(s.parts[q.id].I) > 1e-6) && !resist.some(q => Math.abs(R[q.id].I) > 1e-6 && Math.abs(s.parts[q.id].I) < 1e-9)) say('warn', `الفولتميتر ${name(vm)} متوصّل <strong>على التوالي</strong>: مقاومته كبيرة جدًا فبيقطع التيار. وصّله <strong>على التوازي</strong> مع الجزء اللي عايز تقيس جهده.`);
       });
       parts.filter(p => p.type === 'ammeter').forEach(am => {
         const s = solveQuiet(clean().filter(q => q.id !== am.id));

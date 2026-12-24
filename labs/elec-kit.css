@@ -17,6 +17,7 @@
 .ek-pill--y[aria-pressed="true"], .ek-pill--y.is-on { background: #EFD349; color: #013869; }
 .ek-read { margin: 8px 4px 2px; padding: 8px 12px; border-radius: 14px; border: 2px solid #EFD349; color: #EFD349; font: 700 15px/1.5 "DM Sans", sans-serif; text-align: center; }
 .ek-read .ar, .ek-read[dir=rtl] { font-family: "IBM Plex Sans Arabic", sans-serif; }
+.ek-read .ar { direction: rtl; unicode-bidi: isolate; display: inline-block; max-width: 100%; }   /* an Arabic note is its own run: Latin letters inside it (a و c) stay in Arabic order */
 .ek-read.is-ok { border-color: #7FE0A8; color: #7FE0A8; }
 .ek-slider, .cl-lab label.ek-slider { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 4px 8px; font: 700 14px/1 "DM Sans", sans-serif; color: #C9E6FF; }
 .ek-slider input { accent-color: #EFD349; width: 100%; }

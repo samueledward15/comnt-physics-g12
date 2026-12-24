@@ -264,12 +264,12 @@
       gsvg.innerHTML = ''; const comp = plane ? 2 : 1, xs = [], ys = [];
       for (let X = 0; X <= W; X += 2) { xs.push(X); ys.push(Bt([ux(X), 0])[comp]); }
       const sorted = ys.map(Math.abs).sort((a, b) => a - b), cap = (sorted[Math.floor(sorted.length * .55)] || 1) * 3, mid = 62, k = 50 / cap;
-      el('line', { x1: 0, y1: mid, x2: W, y2: mid, stroke: COL.dim, 'stroke-width': 1.5 }, gsvg);
+      el('rect', { x: 0, y: 4, width: W, height: 112, rx: 8, fill: 'rgba(201,230,255,.035)' }, gsvg); el('line', { x1: 0, y1: mid, x2: W, y2: mid, stroke: COL.sky, 'stroke-width': 2, opacity: .7 }, gsvg); el('text', { x: W - 6, y: mid - 6, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'end' }, gsvg, 'x');
       el('text', { x: 6, y: 14, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, gsvg, plane ? 'B on the dashed line   + ⊙ / − ⊗' : 'B on the line through the wires   + ↑ / − ↓');
       let d = '', pen = false;
       xs.forEach((X, i) => { const v = ys[i]; if (!isFinite(v) || Math.abs(v) > cap * 1.15) { pen = false; return; } d += (pen ? 'L' : 'M') + X + ' ' + (mid - v * k).toFixed(1); pen = true; });
-      el('path', { d, fill: 'none', stroke: COL.yel, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, gsvg);
-      for (let i = 1; i < ys.length; i++) if (ys[i - 1] * ys[i] < 0 && Math.abs(ys[i - 1]) < cap && Math.abs(ys[i]) < cap) el('circle', { cx: xs[i], cy: mid, r: 5, fill: COL.mint }, gsvg);
+      el('path', { d, fill: 'none', stroke: COL.yel, 'stroke-width': 3.2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, gsvg);
+      for (let i = 1; i < ys.length; i++) if (ys[i - 1] * ys[i] < 0 && Math.abs(ys[i - 1]) < cap && Math.abs(ys[i]) < cap) el('circle', { cx: xs[i], cy: mid, r: 6.5, fill: COL.mint, stroke: COL.navy, 'stroke-width': 2.5 }, gsvg);
       src.forEach(o => { const X = o.type === 'wire' ? (Math.abs(o.at[1]) < 1e-9 ? sx(o.at[0]) : null) : (o.type === 'line' && o.a[0] === o.b[0] ? sx(o.a[0]) : null); if (X != null) el('line', { x1: X, y1: 8, x2: X, y2: 116, stroke: COL.cur, 'stroke-width': 1.5, 'stroke-dasharray': '3 4' }, gsvg); });
       if (probe && Math.abs(probe[1]) < 1e-9) el('line', { x1: sx(probe[0]), y1: 8, x2: sx(probe[0]), y2: 116, stroke: COL.sky, 'stroke-width': 1.5 }, gsvg);
     }
@@ -364,11 +364,11 @@
       arrowHead(svg, x + R + 18, cy, 0, COL.sky, 7); el('line', { x1: x + R + 4, y1: cy, x2: x + R + 18, y2: cy, stroke: COL.sky, 'stroke-width': 2.4 }, svg);
       // graph: whole path dim, travelled part yellow
       const X0 = 20, X1 = 400, gx = cx => X0 + (cx - 40) / (380 - 40) * (X1 - X0), gy = A => GH - 16 - A / maxA() * (GH - 34);
-      el('line', { x1: X0, y1: GH - 16, x2: X1 + 8, y2: GH - 16, stroke: COL.sky, 'stroke-width': 1.5 }, gsv); el('line', { x1: X0, y1: GH - 16, x2: X0, y2: 8, stroke: COL.sky, 'stroke-width': 1.5 }, gsv);
-      el('text', { x: X0 + 6, y: 16, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, gsv, 'φm'); el('text', { x: X1 + 4, y: GH - 2, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, 't');
+      el('rect', { x: X0, y: 8, width: X1 - X0, height: GH - 24, fill: 'rgba(201,230,255,.035)' }, gsv); el('line', { x1: X0, y1: GH - 16, x2: X1 + 8, y2: GH - 16, stroke: COL.sky, 'stroke-width': 2.4 }, gsv); el('line', { x1: X0, y1: GH - 16, x2: X0, y2: 6, stroke: COL.sky, 'stroke-width': 2.4 }, gsv);
+      el('text', { x: X0 + 6, y: 16, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, gsv, 'φ_m'); el('text', { x: X1 + 4, y: GH - 2, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, 't');
       let dAll = '', dNow = ''; for (let c = 40; c <= 380; c += 2) { const s = `${c === 40 ? 'M' : 'L'}${gx(c).toFixed(1)} ${gy(area(c)).toFixed(1)}`; dAll += s; if (c <= x) dNow += s; }
-      el('path', { d: dAll, fill: 'none', stroke: COL.dim, 'stroke-width': 2 }, gsv); el('path', { d: dNow, fill: 'none', stroke: COL.yel, 'stroke-width': 3 }, gsv);
-      el('circle', { cx: gx(x), cy: gy(area(x)), r: 4.5, fill: COL.yel }, gsv);
+      el('path', { d: dAll, fill: 'none', stroke: 'rgba(201,230,255,.35)', 'stroke-width': 2.4, 'stroke-dasharray': '5 5' }, gsv); el('path', { d: dNow, fill: 'none', stroke: COL.yel, 'stroke-width': 3.4, 'stroke-linecap': 'round' }, gsv);
+      el('circle', { cx: gx(x), cy: gy(area(x)), r: 6.5, fill: COL.yel, stroke: COL.navy, 'stroke-width': 2.5 }, gsv);
       bar.querySelectorAll('[data-s]').forEach(z => z.setAttribute('aria-pressed', z.dataset.s === shape));
     }
     bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return;
@@ -424,6 +424,27 @@
         for (let q = 0; q + 1 < P.length; q += 2) out[k].push(P[q], P[q + 1]); });
     }
     return out;
+  }
+
+  // a "quantity against angle" graph (F–θ, τ–θ): sin θ from 0° to 180°, a dot at the current angle with guides
+  function angleGraph(gsv, th, q) {
+    gsv.innerHTML = ''; gsv.setAttribute('viewBox', `0 0 ${W} 112`);
+    const X0 = 34, X1 = 392, B0 = 84, TOP = 18, gx = a => X0 + a / 180 * (X1 - X0), gy = v => B0 - v * (B0 - TOP), t = th * Math.PI / 180;
+    el('rect', { x: X0, y: TOP, width: X1 - X0, height: B0 - TOP, fill: 'rgba(201,230,255,.035)' }, gsv);
+    [45, 90, 135, 180].forEach(a => el('line', { x1: gx(a), y1: TOP, x2: gx(a), y2: B0, stroke: 'rgba(201,230,255,.14)' }, gsv));
+    el('line', { x1: X0, y1: TOP, x2: X1, y2: TOP, stroke: 'rgba(201,230,255,.14)' }, gsv);
+    el('line', { x1: X0, y1: B0, x2: X1 + 10, y2: B0, stroke: COL.sky, 'stroke-width': 2.4 }, gsv); el('line', { x1: X0, y1: B0, x2: X0, y2: 8, stroke: COL.sky, 'stroke-width': 2.4 }, gsv);
+    el('path', { d: `M${X1 + 17} ${B0} l-9 -5 v10 Z M${X0} 2 l-5 9 h10 Z`, fill: COL.sky }, gsv);
+    el('text', { x: X0 - 8, y: 18, class: 'fk-lab', fill: COL.sky, 'text-anchor': 'end' }, gsv, q);
+    el('text', { x: X0 - 8, y: TOP + 5, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'end', style: 'opacity:0' }, gsv, '');
+    el('text', { x: X1 + 14, y: B0 - 9, class: 'fk-lab', fill: COL.sky, 'text-anchor': 'end' }, gsv, 'θ');
+    [0, 90, 180].forEach(a => el('text', { x: gx(a), y: 104, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, a + '°'));
+    el('text', { x: gx(90), y: TOP - 5, class: 'fk-lab fk-lab--s', fill: COL.yel }, gsv, 'max');
+    let d = ''; for (let a = 0; a <= 180; a += 3) d += (a ? 'L' : 'M') + gx(a).toFixed(1) + ' ' + gy(Math.sin(a * Math.PI / 180)).toFixed(1);
+    el('path', { d, fill: 'none', stroke: COL.yel, 'stroke-width': 3.2, 'stroke-linecap': 'round' }, gsv);
+    const px = gx(th), py = gy(Math.sin(t));
+    el('path', { d: `M${px} ${B0}L${px} ${py}L${X0} ${py}`, fill: 'none', stroke: COL.yel, 'stroke-width': 1.6, 'stroke-dasharray': '4 4', opacity: .8 }, gsv);
+    el('circle', { cx: px, cy: py, r: 6.5, fill: COL.yel, stroke: COL.navy, 'stroke-width': 2.5 }, gsv);
   }
 
   // ============ a coil or a solenoid seen from the side (exact field lines from field-engine.loopPsi) ============
@@ -571,12 +592,7 @@
       el('text', { x: X + 28, y: Y + 5, class: 'fk-lab', fill: Fv > 1e-12 ? COL.mint : COL.sky, 'text-anchor': 'start' }, svg, Fv > 1e-12 ? 'F ' + (fz > 0 ? 'out of the page' : 'into the page') : 'F = 0');
       read.innerHTML = `F = BIℓ sin θ = ${Bv} × ${I} × ${L} × sin ${th}° = <b>${Fv < 1e-12 ? '0' : fmt(Fv) + ' N'}</b>` + (th === 90 ? ' <span class="ar">(أكبر قيمة)</span>' : th % 180 === 0 ? ' <span class="ar">(السلك موازي للمجال)</span>' : '');
       read.classList.toggle('is-ok', th === 90);
-      if (gsv) { gsv.innerHTML = ''; const X0 = 24, X1 = 404, gy = v => 84 - v * 64, gx = a => X0 + a / 180 * (X1 - X0);
-        el('line', { x1: X0, y1: 84, x2: X1 + 6, y2: 84, stroke: COL.sky, 'stroke-width': 1.5 }, gsv); el('line', { x1: X0, y1: 84, x2: X0, y2: 10, stroke: COL.sky, 'stroke-width': 1.5 }, gsv);
-        el('text', { x: X0 + 6, y: 14, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, gsv, 'F'); el('text', { x: X1, y: 78, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, 'θ');
-        [90, 180].forEach(a => el('text', { x: gx(a), y: 95, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, a + '°'));
-        let d = ''; for (let a = 0; a <= 180; a += 3) d += (a ? 'L' : 'M') + gx(a).toFixed(1) + ' ' + gy(Math.sin(a * Math.PI / 180)).toFixed(1);
-        el('path', { d, fill: 'none', stroke: COL.yel, 'stroke-width': 2.6 }, gsv); el('circle', { cx: gx(th), cy: gy(Math.sin(t)), r: 5, fill: COL.yel }, gsv); }
+      if (gsv) angleGraph(gsv, th, 'F');
     }
     function drawHang() {
       svg.innerHTML = ''; const cx = 210, mid = 130, wy = mid + y, half = 120;
@@ -637,12 +653,7 @@
       const tau = F.torque(Bv, I, A, N, th); out.textContent = Math.round(th) + '°';
       read.innerHTML = `τ = BIAN sin θ = ${Bv} × ${I} × ${fmt(A)} × ${N} × sin ${Math.round(th)}° = <b>${Math.abs(tau) < 1e-9 ? '0' : fmt(Math.abs(tau)) + ' N·m'}</b> · |m<sub>d</sub>| = IAN = ${fmt(F.dipole(I, A, N))} A·m²` + (Math.abs(Math.sin(t)) < .02 ? '<br><span class="ar">مستوى الملف ⟂ المجال ← القوتين على <b>خط واحد</b> ← مفيش عزم</span>' : Math.abs(th - 90) < 1 ? '<br><span class="ar">مستوى الملف ∥ المجال ← <b>أكبر عزم</b></span>' : '');
       read.classList.toggle('is-ok', Math.abs(th - 90) < 1);
-      if (gsv) { gsv.innerHTML = ''; const X0 = 24, X1 = 404, gy = v => 84 - v * 64, gx = a => X0 + a / 180 * (X1 - X0);
-        el('line', { x1: X0, y1: 84, x2: X1 + 6, y2: 84, stroke: COL.sky, 'stroke-width': 1.5 }, gsv); el('line', { x1: X0, y1: 84, x2: X0, y2: 10, stroke: COL.sky, 'stroke-width': 1.5 }, gsv);
-        el('text', { x: X0 + 6, y: 14, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, gsv, 'τ'); el('text', { x: X1, y: 78, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, 'θ');
-        [90, 180].forEach(a => el('text', { x: gx(a), y: 95, class: 'fk-lab fk-lab--s', fill: COL.sky }, gsv, a + '°'));
-        let d = ''; for (let a = 0; a <= 180; a += 3) d += (a ? 'L' : 'M') + gx(a).toFixed(1) + ' ' + gy(Math.sin(a * Math.PI / 180)).toFixed(1);
-        el('path', { d, fill: 'none', stroke: COL.yel, 'stroke-width': 2.6 }, gsv); el('circle', { cx: gx(th), cy: gy(Math.sin(t)), r: 5, fill: COL.yel }, gsv); }
+      if (gsv) angleGraph(gsv, th, 'τ');
     }
     const stop = () => { if (timer) { cancelAnimationFrame(timer); timer = null; } bar.querySelector('button').textContent = '▶ Release the coil'; };
     inp.addEventListener('input', () => { stop(); th = +inp.value; draw(); });
