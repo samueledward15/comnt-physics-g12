@@ -1,7 +1,7 @@
 /* Comnt Field Kit — Chapter 2 boards (uses the .ek-* board styles from elec-kit.css) */
-.fk-lab { font: 700 13px/1 "DM Sans", system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #013869; stroke-width: 3px; }
+.fk-lab { font: 700 14.5px/1 "DM Sans", system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #013869; stroke-width: 3px; }
 .fk-lab[text-anchor="start"] { text-anchor: start; }
-.fk-lab--s { font-size: 11.5px; }
+.fk-lab--s { font-size: 13px; }
 .fk-map svg { touch-action: none; }
 .fk-wire.is-tap, .fk-wire.is-drag, .fk-probe { cursor: pointer; }
 .fk-probe { cursor: grab; }
