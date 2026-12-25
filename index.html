@@ -6469,7 +6469,271 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l41b" data-num="4-1b" data-title="The Inductor in an AC Circuit" data-soon></article>
+    <!-- ===================== LESSON 4-1b · book p.261–269 ===================== -->
+    <article class="cl-unit" data-id="l41b" data-num="4-1b" data-title="The Inductor in an AC Circuit"
+             data-teaser="A coil with no resistance still holds back AC, and holds it back harder the faster the current changes.">
+
+      <section data-step="hook">
+        <span class="cl-num">4-1b</span>
+        <h1>The Inductor in an AC Circuit</h1>
+        <div class="cl-mint ar" data-pose="wave">خد ملف مقاومته الأومية <b>صفر</b>. على DC هيبقى كأنه سلك عادي. لكن وصّله بـ AC وهتلاقيه بيعطّل التيار جامد. مين اللي بيعطّل لو مفيش مقاومة؟ الـ emf العكسية بتاعة الحث الذاتي اللي خدناها في الفصل التالت.</div>
+        <div class="cl-question"><b>Lesson question</b>How can a coil with zero resistance oppose a current? And why does it block high-frequency AC almost completely while letting DC through freely?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Explain why the voltage across a pure inductor leads the current by 90°.</li>
+          <li>Define the inductive reactance and use <span class="cl-math">X<sub>L</sub> = 2πfL</span>.</li>
+          <li>Describe how X<sub>L</sub> depends on f, ω and L, and why it is zero for DC.</li>
+          <li>Find the total reactance of inductors in series and in parallel.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A pure inductor is connected to an AC source of fixed voltage. The frequency of the source is <b>doubled</b>. The current:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">doubles</button>
+            <button class="cl-opt" data-right>halves</button>
+            <button class="cl-opt">stays the same</button>
+          </div>
+          <div class="cl-why ar">كل ما التيار يتغير أسرع، الـ emf العكسية <span class="en">L ΔI/Δt</span> تكبر، فالملف يعطّل أكتر. المفاعلة الحثية ∝ f، فلما التردد يتضاعف المفاعلة تتضاعف والتيار يتقسم على 2.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="Inductor phasor lab">
+        <h2>Explore · a pure inductor on AC <span class="cl-muted" style="font-size:.6em">p. 261–263</span></h2>
+        <div data-ac="phasor" data-mode="L"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/phasor-l-lab.webp" width="720" height="790" alt="The inductor phasor lab with its parts numbered" loading="lazy">
+            <b style="left:6.4%;top:6.3%">1</b><b style="left:42.7%;top:6.3%">2</b><b style="left:92.7%;top:6.7%">3</b><b style="left:42.7%;top:31.2%">4</b><b style="left:5.9%;top:51.2%">5</b><b style="left:36.4%;top:51.2%">6</b><b style="left:30%;top:63.1%">7</b><b style="left:1.5%;top:69.8%">8</b><b style="left:1.5%;top:75.2%">9</b><b style="left:4%;top:88.5%">10</b></div>
+          <ol class="ar">
+            <li>المتجهات الطورية: <bdi>V<sub>L</sub></bdi> (سماوي) و<bdi>I</bdi> (مرجاني). شوف الزاوية بينهم 90° دايمًا.</li>
+            <li>موجة الجهد (صفرا) وموجة التيار (مرجاني).</li>
+            <li>زاوية الطور ومين متأخر عن مين.</li>
+            <li>منحنى <bdi>X<sub>L</sub></bdi> مع التردد: خط مستقيم من الصفر. النقطة = التردد الحالي.</li>
+            <li>المصدر (220 V فعّال).</li>
+            <li>الملف والجهد عليه.</li>
+            <li>إيقاف / تشغيل الدوران عشان تقرا كويس.</li>
+            <li>التردد f.</li>
+            <li>معامل الحث الذاتي L.</li>
+            <li>القراءات: <bdi>X<sub>L</sub></bdi> و<bdi>Z</bdi> و<bdi>I<sub>eff</sub></bdi>.</li>
+          </ol>
+        </figure>
+        <p class="ar">وقّف الدوران وبص على الموجتين: الصفرا بتوصل القمة <b>قبل</b> المرجاني بربع دورة. وبعدين زوّد التردد من 50 لـ 100 Hz: <bdi>X<sub>L</sub></bdi> تتضاعف والتيار يتقسم على 2.</p>
+      </section>
+
+      <section data-step="concept" data-title="Why V leads I">
+        <h2>Why does the voltage lead the current by 90°?</h2>
+        <p class="ar">الـ emf العكسية في الملف: <bdi>emf = −L ΔI/Δt</bdi>، ومع إهمال المقاومة الأومية، جهد المصدر بيساويها بالضبط:</p>
+        <div class="cl-formula">V<sub>L</sub> = L ΔI/Δt<small>the voltage depends on how fast the current changes: the slope of the I–t curve</small></div>
+        <div class="cl-table"><table>
+          <tr><th>the current I</th><th>slope ΔI/Δt</th><th>the voltage V<sub>L</sub></th></tr>
+          <tr><td>passes through zero</td><td>maximum</td><td>maximum</td></tr>
+          <tr><td>at its peak</td><td>zero</td><td>zero</td></tr>
+          <tr><td>decreasing</td><td>negative</td><td>negative</td></tr>
+        </table></div>
+        <div class="cl-formula">I = I<sub>max</sub> sin ωt · V<sub>L</sub> = V<sub>max</sub> sin (ωt + 90°)<small>V<sub>L</sub> leads I by ¼ cycle (90°) because of the self-induction of the coil</small></div>
+      </section>
+
+      <section data-step="concept" data-title="Inductive reactance">
+        <h2>The inductive reactance X<sub>L</sub></h2>
+        <div class="cl-check"><b>Inductive reactance:</b> the opposition to the flow of AC through a coil because of its self-induction. Measured in ohm (Ω).</div>
+        <div class="cl-formula">X<sub>L</sub> = ωL = 2πfL · I = V<sub>L</sub> / X<sub>L</sub></div>
+        <div class="cl-table"><table>
+          <tr><th>X<sub>L</sub> is directly proportional to</th><th>graph of X<sub>L</sub> against it</th></tr>
+          <tr><td>the angular frequency ω</td><td>straight line through the origin, slope = L</td></tr>
+          <tr><td>the frequency f</td><td>straight line through the origin, slope = 2πL</td></tr>
+          <tr><td>the inductance L</td><td>straight line through the origin, slope = ω = 2πf</td></tr>
+        </table></div>
+        <p class="ar">و<bdi>X<sub>L</sub></bdi> <b>مش</b> بتعتمد على الجهد على الملف ولا على التيار اللي فيه.</p>
+      </section>
+
+      <section data-step="concept" data-title="High f, DC, and energy">
+        <h2>Very high frequency, DC, and where the energy goes</h2>
+        <div class="cl-table"><table>
+          <tr><th>case</th><th>X<sub>L</sub></th><th>result</th></tr>
+          <tr><td>very high frequency</td><td>very large</td><td>the current almost vanishes: the circuit is as if open</td></tr>
+          <tr><td>DC (f = 0)</td><td>zero</td><td>the coil opposes nothing (only its ohmic resistance)</td></tr>
+        </table></div>
+        <div class="cl-table"><table>
+          <tr><th>inductive reactance</th><th>ohmic resistance</th></tr>
+          <tr><td>no energy lost: stored as a magnetic field, then given back to the source</td><td>energy lost as heat</td></tr>
+        </table></div>
+        <p class="ar"><b>ملحوظة:</b> لو الملف متوصّل بدينامو، وزوّدنا سرعة لف الدينامو، الـ emf بتزيد (<span class="en">∝ ω</span>) والمفاعلة بتزيد (<span class="en">∝ ω</span>) بنفس النسبة، فالتيار <b>مابيتغيرش</b>: <span class="en">I<sub>max</sub> = NBAω / ωL = NBA / L</span>.</p>
+        <div class="cl-formula">L = μAN² / ℓ<small>for a solenoid · more turns, bigger area, iron core → bigger L → bigger X<sub>L</sub></small></div>
+      </section>
+
+      <section data-step="example" data-title="Example: a 700 mH coil">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 263</span></h2>
+        <p>A coil of negligible resistance and inductance <b>700 mH</b> is connected to a <b>200 V, 50 Hz</b> source. The current is: (a) 0.33 A (b) 0.91 A (c) 1.51 A (d) 1.81 A <span class="cl-muted">(π = 22/7)</span></p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="X L">X<sub>L</sub> = 2πfL = 2 × (22/7) × 50 × 0.7 = <b>220 Ω</b></li>
+          <li data-label="I">I = V / X<sub>L</sub> = 200 / 220 = <span class="cl-answer">0.91 A</span> → (b)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: a solenoid on a dynamo">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 264</span></h2>
+        <p>A solenoid of length <b>25π cm</b> has <b>5000 turns</b>, each of area <b>10 cm²</b> (air core). It is connected to a dynamo turning at <b>50 rev/s</b> whose maximum emf is <b>150√2 V</b>. Find the effective current. <span class="cl-muted">(μ = 4π × 10⁻⁷ Wb/A·m)</span></p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="L">L = μAN²/ℓ = 4π×10⁻⁷ × 10×10⁻⁴ × 5000² / (25π×10⁻²) = <b>0.04 H</b></li>
+          <li data-label="X L">X<sub>L</sub> = 2πfL = 2π × 50 × 0.04 = <b>12.57 Ω</b></li>
+          <li data-label="V eff">V<sub>eff</sub> = 150√2 / √2 = <b>150 V</b></li>
+          <li data-label="I">I<sub>eff</sub> = 150 / 12.57 = <span class="cl-answer">11.93 A</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: two graphs">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 264</span></h2>
+        <p>Two coils a and b, whose inductance can be changed, are on dynamos of angular frequencies ω<sub>a</sub> and ω<sub>b</sub>. On a graph of X<sub>L</sub> against L, coil a reaches <b>200 Ω at 0.8 H</b> and coil b reaches <b>100 Ω at 0.8 H</b>. Find ω<sub>a</sub>/ω<sub>b</sub>.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Slope">X<sub>L</sub> = ωL → the slope of X<sub>L</sub>–L = ω</li>
+          <li data-label="Values">ω<sub>a</sub> = 200/0.8 = 250 rad/s · ω<sub>b</sub> = 100/0.8 = 125 rad/s</li>
+          <li data-label="Ratio">ω<sub>a</sub>/ω<sub>b</sub> = <span class="cl-answer">2</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Inductors together">
+        <h2>Inductors in series and in parallel</h2>
+        <p class="ar">(بعيد عن بعض، يعني نهمل الحث المتبادل.) نفس قواعد المقاومات بالظبط:</p>
+        <div class="cl-table"><table>
+          <tr><th></th><th>series</th><th>parallel</th></tr>
+          <tr><td>current</td><td>the same in each</td><td>I = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub></td></tr>
+          <tr><td>voltage</td><td>V = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub></td><td>the same across each</td></tr>
+          <tr><td>total X<sub>L</sub></td><td>X<sub>L</sub> = X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub></td><td>1/X<sub>L</sub> = 1/X<sub>1</sub> + 1/X<sub>2</sub> + 1/X<sub>3</sub></td></tr>
+          <tr><td>total L</td><td>L = L<sub>1</sub> + L<sub>2</sub> + L<sub>3</sub></td><td>1/L = 1/L<sub>1</sub> + 1/L<sub>2</sub> + 1/L<sub>3</sub></td></tr>
+          <tr><td>n equal coils</td><td>X<sub>L</sub> = n X<sub>1</sub> · L = n L<sub>1</sub></td><td>X<sub>L</sub> = X<sub>1</sub>/n · L = L<sub>1</sub>/n</td></tr>
+        </table></div>
+        <p class="ar">وفي التوازي، التيار بيتوزّع <b>عكس</b> المفاعلة (أو عكس L): <bdi>I<sub>1</sub>L<sub>1</sub> = I<sub>2</sub>L<sub>2</sub></bdi>.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: three coils on an iron rod">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 267</span></h2>
+        <p>Three identical coils, each <b>100 turns</b>, length <b>15 cm</b>, radius <b>2.2 cm</b>, on an iron rod of permeability <b>0.002 Wb/A·m</b>, are on a <b>50 Hz</b> source. Find the total X<sub>L</sub> (a) in series (b) in parallel. <span class="cl-muted">(π = 22/7)</span></p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="L each">L = μπr²N²/ℓ = 0.002 × (22/7) × (2.2×10⁻²)² × 100² / 0.15 ≈ <b>0.2 H</b></li>
+          <li data-label="X each">X<sub>1</sub> = 2πfL = 2 × (22/7) × 50 × 0.2 = <b>62.86 Ω</b></li>
+          <li data-label="(a)">series: 3 × 62.86 = <span class="cl-answer">188.58 Ω</span></li>
+          <li data-label="(b)">parallel: 62.86 / 3 = <span class="cl-answer">20.95 Ω</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this">
+        <h2>Try this!</h2>
+        <p><b>1)</b> <span class="cl-muted">(Test yourself p. 265)</span> The voltage across a pure inductor is V = 30 sin (120πt). If I<sub>max</sub> = <b>5 A</b>, L ≈ (a) 0.016 H (b) 0.032 H (c) 0.043 H (d) 0.064 H</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>X<sub>L</sub> = V<sub>max</sub>/I<sub>max</sub> = 30/5 = 6 Ω · ω = 120π → L = 6/(120π) ≈ <b>0.016 H</b> → (a).</p></details>
+        <p style="margin-top:10px"><b>2)</b> <span class="cl-muted">(Test yourself p. 265)</span> The number of turns of an inductor is increased (same length and area). Its X<sub>L</sub>: (a) increases (b) decreases (c) stays the same (d) vanishes</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>L ∝ N² → X<sub>L</sub> = 2πfL <b>increases</b> → (a).</p></details>
+        <p style="margin-top:10px"><b>3)</b> <span class="cl-muted">(Test yourself p. 269)</span> An inductor's X<sub>L</sub> is <b>15 Ω</b> at f<sub>1</sub>. When the frequency rises by <b>20 Hz</b> to f<sub>2</sub>, X<sub>L</sub> = <b>25 Ω</b>. f<sub>2</sub> = (a) 30 Hz (b) 40 Hz (c) 50 Hz (d) 60 Hz</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>X<sub>L</sub> ∝ f → 15/25 = f<sub>1</sub>/(f<sub>1</sub> + 20) → f<sub>1</sub> = 30 Hz → f<sub>2</sub> = <b>50 Hz</b> → (c).</p></details>
+        <p style="margin-top:10px"><b>4)</b> <span class="cl-muted">(Test yourself p. 265)</span> A pure inductor is on a dynamo whose speed of rotation can be changed. How does the effective current change as the speed ω increases?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>emf ∝ ω and X<sub>L</sub> ∝ ω → I = NBA/L: the graph of I against ω is a <b>horizontal line</b>.</p></details>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: the speaker that splits the music">
+        <h2>Physics IRL · how a speaker box splits bass from treble</h2>
+        <p class="ar">في أي سماعة كبيرة فيه "وُفر" للصوت الغليظ و"تويتر" للصوت الرفيع. مين بيوزّع الموسيقى عليهم؟ دايرة اسمها <b>crossover</b>. الملف بيتحط قبل الوُفر: الترددات العالية <bdi>X<sub>L</sub></bdi> بتاعتها كبيرة فبيوقفها، والغليظة بتعدّي. والتويتر قبله مكثف بيعمل العكس (هنشوفه الدرس الجاي). الملفات الصغيرة دي كمان بتمنع "الشوشرة" عالية التردد في الشواحن والكمبيوتر.</p>
+        <div class="cl-photos">
+          <figure class="cl-photo"><img src="photos/ch4/speaker-crossover.webp" width="600" height="500" alt="A loudspeaker crossover board with round copper coils and grey capacitors" loading="lazy">
+            <figcaption class="ar"><b>دايرة crossover لسماعة:</b> الدواير النحاس دي ملفات (لكل سماعة فرع)، والمستطيلات الرمادي مكثفات.<small class="cl-credit">Christian Herzog · CC BY 2.0 · Commons</small></figcaption></figure>
+          <figure class="cl-photo"><img src="photos/ch4/toroidal-inductor.webp" width="720" height="540" alt="A copper wire coil wound on a ring-shaped core" loading="lazy">
+            <figcaption class="ar"><b>ملف حلقي (toroidal):</b> سلك نحاس ملفوف على قلب على شكل حلقة، بيمنع الترددات العالية في مزودات الطاقة.<small class="cl-credit">Peripitus · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">المفاعلة الحثية مش "بتحرق" طاقة زي المقاومة: في ربع دورة الملف بياخد طاقة ويخزّنها مجال مغناطيسي، وفي الربع اللي بعده بيرجّعها للمصدر. يعني ملف مثالي على AC بياخد تيار بس متوسط القدرة اللي بيستهلكها <b>صفر</b>! عشان كده شركات الكهربا بتحط مكثفات في المصانع اللي فيها موتورات كتير: عشان التيار "الرايح جاي" ده مايتقلش على الشبكة.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="PWqEgx69xDA" data-title="Solve Physics · Inductive reactance explained (animation)"></div><figcaption class="ar">إنجليزي · أنيميشن: ليه الملف بيقاوم الـ AC (3 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="f-SEFiXeSqE" data-title="Dave Gordon · Effect of inductive reactance (live demo)"></div><figcaption class="ar">إنجليزي · تجربة حقيقية: بكرة سلك على 120 V، وكل ما يدخّل قلب حديد التيار يقل (5 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · who leads?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«في الملف التيار بيسبق الجهد بـ 90°»</div>
+          <div class="ar"><b>✓ الصح</b>في الملف <strong>الجهد بيسبق</strong> التيار بـ 90° (أو: التيار متأخر عن الجهد). احفظها: الملف <bdi>L</bdi> بيأخّر التيار. والمكثف (الدرس الجاي) العكس.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: reactance and DC">
+        <h2>Exam trap! · X<sub>L</sub> on DC</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الملف بيعطّل الـ DC أكتر من الـ AC»</div>
+          <div class="ar"><b>✓ الصح</b>الـ DC تردده صفر ← <span class="en">X<sub>L</sub> = 0</span>: الملف المثالي ماعندوش أي معاوقة للتيار المستمر. اللي بيعطّل الـ DC هي المقاومة الأومية بس.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>How does a zero-resistance coil oppose AC?</b><span class="ar" style="display:block">بالحث الذاتي: التيار المتغير بيولّد emf عكسية <span class="en">L ΔI/Δt</span>. كل ما التردد يزيد التغيير يسرع والمعاوقة <span class="en">X<sub>L</sub> = 2πfL</span> تكبر. والـ DC تردده صفر، فـ <span class="en">X<sub>L</sub> = 0</span>.</span></div>
+        <ul class="cl-summary">
+          <li>Pure inductor: V<sub>L</sub> leads I by 90° (¼ cycle)</li>
+          <li>X<sub>L</sub> = 2πfL = ωL, in Ω · I = V/X<sub>L</sub></li>
+          <li>X<sub>L</sub> ∝ f, ∝ ω, ∝ L · independent of V and I · zero for DC</li>
+          <li>Reactance stores energy and gives it back (no heat) · resistance loses heat</li>
+          <li>Series: add X and L · parallel: add reciprocals · n equal: ×n or ÷n</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>Two pure coils, <b>0.2 H</b> and <b>0.3 H</b>, are in parallel, and the pair is in series with a <b>0.08 H</b> coil, all on a <b>100 V, 50 Hz</b> source. Find (a) the total inductance (b) the total X<sub>L</sub> (c) the current in each coil.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) parallel: 0.2 × 0.3 / 0.5 = 0.12 H → total L = 0.12 + 0.08 = <b>0.2 H</b></p>
+          <p>(b) X<sub>L</sub> = 2π × 50 × 0.2 ≈ <b>62.8 Ω</b></p>
+          <p>(c) I = 100 / 62.8 ≈ <b>1.59 A</b> in the 0.08 H coil · it splits inversely to L: I<sub>0.2</sub> = 1.59 × 0.3/0.5 ≈ <b>0.95 A</b>, I<sub>0.3</sub> ≈ <b>0.64 A</b></p>
+        </details>
+        <a class="ek-open" href="practice.html#l41b"><span aria-hidden="true"><i data-ci="target"></i></span><b>Practice this lesson</b><small class="ar">أسئلة بأرقام جديدة كل مرة، وحل خطوة بخطوة</small></a>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>In a pure inductor on an AC source:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>the voltage leads the current by 90°</button><button class="cl-opt">the current leads the voltage by 90°</button><button class="cl-opt">they are in phase</button></div>
+            <div class="cl-why ar">الجهد ∝ ميل منحنى التيار، فبيوصل القمة قبله بربع دورة.</div>
+          </div>
+          <div class="cl-q" data-hint="X_L = 2πfL">
+            <p>A pure coil of 0.1 H on a 50 Hz source has X<sub>L</sub> ≈</p>
+            <div class="cl-opts"><button class="cl-opt">5 Ω</button><button class="cl-opt" data-right>31.4 Ω</button><button class="cl-opt">314 Ω</button></div>
+            <div class="cl-why ar">2π × 50 × 0.1 = 31.4 Ω.</div>
+          </div>
+          <div class="cl-q">
+            <p>The graph of X<sub>L</sub> against f for a coil is:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>a straight line through the origin</button><button class="cl-opt">a curve that falls as f rises</button><button class="cl-opt">a horizontal line</button></div>
+            <div class="cl-why ar">X<sub>L</sub> = 2πL × f: تناسب طردي.</div>
+          </div>
+          <div class="cl-q">
+            <p>A pure inductor carrying DC has an inductive reactance of:</p>
+            <div class="cl-opts"><button class="cl-opt">infinity</button><button class="cl-opt" data-right>zero</button><button class="cl-opt">2πL</button></div>
+            <div class="cl-why ar">f = 0 → X<sub>L</sub> = 0.</div>
+          </div>
+          <div class="cl-q">
+            <p>Three equal coils, each X<sub>L</sub> = 30 Ω, are connected in parallel. The total X<sub>L</sub> is:</p>
+            <div class="cl-opts"><button class="cl-opt">90 Ω</button><button class="cl-opt" data-right>10 Ω</button><button class="cl-opt">30 Ω</button></div>
+            <div class="cl-why ar">n متساويين على التوازي: 30/3.</div>
+          </div>
+          <div class="cl-q">
+            <p>Compared with an ohmic resistance, the inductive reactance of a pure coil:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>stores energy and gives it back, so no heat is lost</button><button class="cl-opt">turns energy into heat</button><button class="cl-opt">does not depend on frequency</button></div>
+            <div class="cl-why ar">الطاقة بتتخزن مجال مغناطيسي وترجع للمصدر.</div>
+          </div>
+        </div>
+      </section>
+    </article>
     <article class="cl-unit" data-id="l41c" data-num="4-1c" data-title="The Capacitor in an AC Circuit" data-soon></article>
     <article class="cl-unit" data-id="l42a" data-num="4-2a" data-title="RL and RC Circuits" data-soon></article>
     <article class="cl-unit" data-id="l42b" data-num="4-2b" data-title="The RLC Circuit" data-soon></article>

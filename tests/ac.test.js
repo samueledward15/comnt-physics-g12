@@ -15,5 +15,13 @@ near(A.resonance(0.1, 1e-6), 503.29, 1e-4, 'f₀ = 1/2π√(LC)');
 // ---- Lesson One (a) · hot-wire ammeter ----
 near(1 * (2 / 1) ** 2, 4, 1e-12, 'p258 ex · 2 A deflects 4 divisions when 1 A deflects 1');
 
+// ---- Lesson One (b) · inductor ----
+near(A.xl(50, 0.7) * (22 / 7) / Math.PI, 220, 1e-9, 'p263 ex · X_L = 220 Ω (π = 22/7)'); near(200 / 220, 0.909, 1e-3, 'p263 ex · I = 0.91 A');
+{ const L = 4 * Math.PI * 1e-7 * 10e-4 * 5000 ** 2 / (0.25 * Math.PI); near(L, 0.04, 1e-12, 'p264 ex · L = 0.04 H'); near(A.xl(50, L), 12.57, 1e-3, 'p264 ex · X_L = 12.57 Ω'); near(150 / A.xl(50, L), 11.93, 1e-3, 'p264 ex · I = 11.93 A'); }
+near((200 / 0.8) / (100 / 0.8), 2, 1e-12, 'p264 ex · ω_a/ω_b = 2');
+near(30 / 5 / (120 * Math.PI), 0.016, 0.01, 'p265 TY1 · L ≈ 0.016 H');
+{ const L = 0.002 * (22 / 7) * 0.022 ** 2 * 100 ** 2 / 0.15, X = 2 * (22 / 7) * 50 * 0.2; near(L, 0.2, 0.02, 'p267 ex · L ≈ 0.2 H'); near(X, 62.86, 1e-3, 'p267 ex · X each 62.86 Ω'); near(3 * X, 188.58, 1e-3, 'p267 ex · series 188.58 Ω'); near(X / 3, 20.95, 1e-3, 'p267 ex · parallel 20.95 Ω'); }
+near(20 / (25 / 15 - 1) + 20, 50, 1e-12, 'p269 TY3 · f2 = 50 Hz');
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);
