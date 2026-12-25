@@ -1,7 +1,7 @@
 // Every practice template, 300 draws each: a finite answer, exactly one right choice, no duplicate choices,
 // and no trap that equals the right answer (a trap must never mark a right answer as a slip).
 global.window = global; global.addEventListener = () => {}; global.localStorage = { getItem: () => null, setItem: () => {} };
-require('../labs/practice.js'); ['ch1', 'ch2'].forEach(c => { try { require('../labs/practice-' + c + '.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; } });
+require('../labs/practice.js'); ['ch1', 'ch2', 'ch3'].forEach(c => { try { require('../labs/practice-' + c + '.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; } });
 const P = window.ComntPractice; let bad = 0, n = 0;
 for (const [lid, b] of Object.entries(P.BANK)) for (const q of b.qs) for (let s = 1; s <= 300; s++) {
   n++; const d = q.make(P.rng(s * 7919)), err = m => { if (bad++ < 25) console.log('FAIL', q.id, 'seed', s, m); };

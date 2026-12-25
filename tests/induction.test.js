@@ -79,5 +79,18 @@ yes(I.motor(24, 2, 0).I === 12, 'at start (no back emf) the current is largest: 
   let area = 0; for (let j = 1; j < sim.length; j++) area += sim[j].emf * (sim[j].t - sim[j - 1].t);
   near(area, -(sim[sim.length - 1].link - sim[0].link), 1e-9, '∫ emf dt = −Δ(Nφ)'); }
 
+
+// ================= Part 2 · El-Moasser 2027, Chapter 3 (printed pages) =================
+// ---- Lesson One · Faraday's law ----
+near(Math.abs(I.faraday(200, 5e-3 - 7e-3, 0.1)), 4, 1e-12, 'p178 ex · 200 turns, 7→5 × 10⁻³ Wb in 0.1 s → 4 V');
+{ const A = 0.01, N = 500, B = 0.1;
+  near(Math.abs(I.faraday(N, -2 * B * A, 0.05)), 20, 1e-12, 'p182 (a) inverted in 0.05 s (Δφ = −2BA) → 20 V');
+  near(Math.abs(I.faraday(N, -B * A, 0.025)), 20, 1e-12, 'p182 (b) quarter turn in 0.025 s → 20 V');
+  near(Math.abs(I.faraday(N, -B * A, 0.15)), 3.33, 2e-3, 'p182 (c) flux fades in 0.15 s → 3.33 V');
+  near(Math.abs(I.faradayRate(N, A, (0.3 - 0.1) / 0.75)), 1.33, 3e-3, 'p182 (d) B 0.1 → 0.3 T in 0.75 s → 1.33 V'); }
+near(Math.abs(I.faradayArea(20, 0.2, (0.077 - 0.385) / 1.4)), 0.88, 1e-9, 'p188 TY2 · area 0.385 → 0.077 m² in 1.4 s, 20 turns, 0.2 T → 0.88 V');
+// p185: frames of side L and 2L from the same wire, same dB/dt: emf ∝ L², R ∝ 4L → I ∝ L
+{ const I_ = L => (L * L) / (4 * L); near(I_(1) / I_(2), 0.5, 1e-12, 'p185 ex · I_a / I_b = 1/2'); }
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

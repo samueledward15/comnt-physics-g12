@@ -24,6 +24,17 @@ CH = {
     ('l23b', '2-3b', 'Torque on a Coil &amp; the Dipole Moment', 'ch2-l23b.html', '144–149', 'ch2-old-l23.html'),
     ('l24a', '2-4a', 'The Galvanometer &amp; the Ammeter', 'ch2-l24a.html', '150–160', 'ch2-old-l24.html'),
     ('l24b', '2-4b', 'The Voltmeter &amp; the Ohmmeter', 'ch2-l24b.html', '161–171', 'ch2-old-l24.html')]),
+  3: dict(icon='induction', title='Ch 3 · Electromagnetic Induction', sub='{n} lessons · live induction labs you can play with',
+          lead='هنا المغناطيس هو اللي بيعمل كهربا: زقّه جوّه الملف، لف المولّد، وشوف الـ emf بتتولّد قدّامك. الشرح بالعامية، والأسئلة والمصطلحات بالإنجليزي زي الامتحان.',
+          lessons=[
+    ('l31a', '3-1a', 'Faraday\'s Law &amp; Lenz\'s Rule', 'ch3-l31a.html', '173–188', None),
+    ('l31b', '3-1b', 'Induced emf in a Moving Straight Wire', 'ch3-l31b.html', '189–196', None),
+    ('l32a', '3-2a', 'Mutual Induction', 'ch3-l32a.html', '197–204', None),
+    ('l32b', '3-2b', 'Self Induction', 'ch3-l32b.html', '205–212', None),
+    ('l33a', '3-3a', 'The AC Generator (Dynamo)', 'ch3-l33a.html', '213–229', None),
+    ('l33b', '3-3b', 'Effective Value &amp; the DC Generator', 'ch3-l33b.html', '230–236', None),
+    ('l34a', '3-4a', 'The Transformer', 'ch3-l34a.html', '237–248', None),
+    ('l34b', '3-4b', 'The Electric Motor', 'ch3-l34b.html', '249–254', None)]),
 }
 ex = lambda f: os.path.exists(os.path.join(ROOT, 'src', f))
 rd = lambda f: open(os.path.join(ROOT, 'src', f), encoding='utf8').read().rstrip() + '\n'
