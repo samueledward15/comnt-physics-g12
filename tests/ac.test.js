@@ -31,5 +31,15 @@ near(A.CSeries(A.CParallel(9, 9), 9), 6, 1e-12, 'p279 ex · network → 6 μF pa
 { const C = A.CSeries(6, A.CParallel(4, 8)); near(C, 4, 1e-12, 'p280 ex · C total 4 μF'); near(C * 300, 1200, 1e-9, 'p280 ex · Q_x = 1200 μC'); near(4 * (300 - 1200 / 6), 400, 1e-9, 'p280 ex · Q_y = 400 μC'); }
 near(A.CParallel(6, A.CSeries(6, 6)), 9, 1e-12, 'p282 TY1 · 9 μF from 6 μF capacitors');
 
+// ---- Lesson Two (a) · RL and RC ----
+{ const c = A.circuit({ V: 80, f: 50, R: 40, L: 3 / (10 * Math.PI) }); near(c.Z, 50, 1e-9, 'p285 ex · Z = 50 Ω'); near(c.VR, 64, 1e-9, 'p285 ex · V_R 64 V'); near(c.VL, 48, 1e-9, 'p285 ex · V_L 48 V'); near(c.phi, 36.87, 1e-4, 'p286 ex · θ = 36.87°'); }
+{ const I = Math.sqrt(400 / 25), Z = 220 / I, X = Math.sqrt(Z * Z - 625); near(X / (2 * Math.PI * 60), 0.13, 0.01, 'p287 ex · L ≈ 0.13 H'); }
+near(Math.sqrt(40 ** 2 - 10 ** 2) / (2 * Math.PI * 50), 0.12, 0.03, 'p288 ex · L ≈ 0.12 H');
+near(Math.sqrt(20 ** 2 - 12 ** 2), 16, 1e-12, 'p289 TY1 · V_R = 16 V'); near(A.phase(1, 2, 0), 63.43, 1e-4, 'p289 TY2 · θ = 63.43°');
+{ const c = A.circuit({ V: 10, f: 50, R: 30, L: 40 / (2 * Math.PI * 50) }); near(c.P, 1.2, 1e-9, 'p289 TY3 · P = 1.2 W'); }
+{ const c = A.circuit({ V: 200, f: 62.5, R: 6000, C: 1e-6 / Math.PI }); near(c.XC, 8000, 1e-9, 'p292 ex · X_C = 8000 Ω'); near(c.VC, 160, 1e-9, 'p292 ex · V_C 160 V'); near(c.VR, 120, 1e-9, 'p292 ex · V_R 120 V'); }
+near(Math.sqrt(500 ** 2 - 100 ** 2), 490, 0.001, 'p292 ex · R ≈ 490 Ω'); near(Math.tan(Math.PI / 4) / Math.tan(Math.PI / 6), Math.sqrt(3), 1e-12, 'p293 ex · C2 = √3 C1');
+{ const c = A.circuit({ V: 1, f: 60, R: 500, C: 12e-6 }); near(c.Z, 546.7, 0.002, 'p294 TY1 · Z ≈ 547 Ω'); near(-c.phi, 23.8, 0.01, 'p294 TY1 · θ ≈ 23.8°'); }
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

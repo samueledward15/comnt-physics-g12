@@ -104,4 +104,48 @@
       { q: 'The capacitive reactance of a capacitor:', choices: [{ t: 'stores energy as an electric field and gives it back, so no energy is lost', ok: true }, { t: 'turns electric energy into heat', why: 'دي المقاومة الأومية.' }, { t: 'increases with frequency', why: 'X<sub>C</sub> ∝ 1/f.' }], sol: ['charging: energy stored in the field', 'discharging: given back → <b>no loss</b>'] },
     ]) },
   ]);
+
+  // ===================== 4-2a · RL and RC circuits =====================
+  const triples = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [30, 40, 50], [40, 30, 50], [60, 80, 100], [24, 7, 25]];
+  P.add('ch4', 'l42a', 'RL and RC Circuits', '4-2a', [
+    { type: 'num', make: R => { const [r, x, z] = R.pick(triples), k = R.pick([1, 2, 10]), cap = R.pick([true, false]);
+      return { q: `A <b>${r * k} Ω</b> resistor is in series with a ${cap ? 'capacitor' : 'pure coil'} of reactance <b>${x * k} Ω</b>. Find the impedance.`, ask: 'Z =', unit: 'Ω', ans: z * k,
+        traps: [{ v: (r + x) * k, ar: 'المقاومة والمفاعلة بيتجمعوا <strong>اتجاهيًا</strong>: <span class="en">Z = √(R² + X²)</span>.' }],
+        sol: ['Z = √(R² + X²)', `= √(${r * k}² + ${x * k}²) = <b>${z * k} Ω</b>`] }; } },
+    { type: 'num', make: R => { const [a, b, c] = R.pick(triples), k = R.pick([1, 2, 4]);
+      return { q: `A <b>${c * k} V</b> AC source feeds R and a pure coil in series. The voltage across the coil is <b>${b * k} V</b>. Find the voltage across R.`, ask: 'V<sub>R</sub> =', unit: 'V', ans: a * k,
+        traps: [{ v: (c - b) * k, ar: 'مش طرح عادي: <span class="en">V<sub>R</sub> = √(V² − V<sub>L</sub>²)</span>.' }],
+        sol: ['V² = V<sub>R</sub>² + V<sub>L</sub>²', `V<sub>R</sub> = √(${c * k}² − ${b * k}²) = <b>${a * k} V</b>`] }; } },
+    { type: 'num', make: R => { const Rr = R.pick([10, 20, 30, 40]), X = R.pick([10, 20, 30, 40, 60]), cap = R.pick([true, false]), th = Math.atan(X / Rr) * 180 / Math.PI;
+      return { q: `R = <b>${Rr} Ω</b> and ${cap ? 'X<sub>C</sub>' : 'X<sub>L</sub>'} = <b>${X} Ω</b> in series. Find the size of the phase angle between the total voltage and the current.`, ask: 'θ =', unit: '°', ans: th,
+        traps: [{ v: Math.atan(Rr / X) * 180 / Math.PI, ar: 'النسبة مقلوبة: <span class="en">tan θ = X/R</span>.' }],
+        sol: [`tan θ = X/R = ${X}/${Rr} = ${F(X / Rr)}`, `θ = <b>${F(th)}°</b> (${cap ? 'V lags I' : 'V leads I'})`] }; } },
+    { type: 'num', make: R => { const [r, x, z] = R.pick([[30, 40, 50], [60, 80, 100], [6, 8, 10], [5, 12, 13]]), V = R.pick([10, 20, 50, 100]), I = V / z, P = I * I * r;
+      return { q: `A coil of resistance <b>${r} Ω</b> and reactance <b>${x} Ω</b> is on a <b>${V} V</b> AC source. Find the power it uses.`, ask: 'P =', unit: 'W', ans: P,
+        traps: [{ v: V * V / r, ar: 'التيار بيتحدد من Z مش R: <span class="en">I = V/Z</span>.' }, { v: I * I * z, ar: 'القدرة بتتستهلك في R بس: <span class="en">P = I²R</span>.' }],
+        sol: [`Z = ${z} Ω → I = ${V}/${z} = ${F(I)} A`, `P = I²R = ${F(I)}² × ${r} = <b>${F(P)} W</b>`] }; } },
+    { type: 'num', make: R => { const Rr = R.pick([5, 8, 10, 20]), Vd = R.pick([10, 20, 40]), Id = Vd / Rr, [a, b, c] = R.pick([[3, 4, 5], [5, 12, 13], [8, 15, 17]]), k = Rr / a, Z = c * k, X = b * k, Ia = R.pick([2, 4, 5]), Va = Ia * Z, f = 50, L = X / (2 * Math.PI * f);
+      return { q: `A coil takes <b>${F(Id)} A</b> from a <b>${Vd} V</b> DC source and <b>${Ia} A</b> from a <b>${F(Va)} V, ${f} Hz</b> AC source. Find its inductance.`, ask: 'L =', unit: 'H', ans: L,
+        traps: [{ v: Z / (2 * Math.PI * f), ar: 'استخدمت Z مكان <span class="en">X<sub>L</sub></span>. اطرح R الأول: <span class="en">X<sub>L</sub> = √(Z² − R²)</span>.' }],
+        sol: [`DC: R = ${Vd}/${F(Id)} = ${Rr} Ω · AC: Z = ${F(Va)}/${Ia} = ${F(Z)} Ω`, `X<sub>L</sub> = √(${F(Z)}² − ${Rr}²) = ${F(X)} Ω → L = X<sub>L</sub>/(2π × ${f}) = <b>${F(L)} H</b>`] }; } },
+    { type: 'num', make: R => { const Rr = R.pick([25, 30, 40]), V = R.pick([100, 220]), P = R.pick([100, 160, 250, 400]), I = Math.sqrt(P / Rr), Z = V / I, f = R.pick([50, 60]);
+      if (Z <= Rr * 1.05) return { q: `A coil of resistance <b>${Rr} Ω</b> uses <b>${P} W</b>. Find the current.`, ask: 'I =', unit: 'A', ans: I, traps: [], sol: ['P = I²R', `I = √(${P}/${Rr}) = <b>${F(I)} A</b>`] };
+      const X = Math.sqrt(Z * Z - Rr * Rr), L = X / (2 * Math.PI * f);
+      return { q: `A coil of resistance <b>${Rr} Ω</b> on a <b>${V} V, ${f} Hz</b> source uses <b>${P} W</b>. Find its inductance.`, ask: 'L =', unit: 'H', ans: L,
+        traps: [{ v: Z / (2 * Math.PI * f), ar: 'Z فيها المقاومة؛ <span class="en">X<sub>L</sub> = √(Z² − R²)</span>.' }],
+        sol: [`P = I²R → I = √(${P}/${Rr}) = ${F(I)} A → Z = ${V}/${F(I)} = ${F(Z)} Ω`, `X<sub>L</sub> = √(Z² − R²) = ${F(X)} Ω → L = <b>${F(L)} H</b>`] }; } },
+    { type: 'num', make: R => { const V = R.pick([100, 200]), Xc = R.pick([100, 300, 400]), I = R.pick([0.2, 0.25, 0.4]), Z = V / I;
+      if (Z <= Xc) return { q: `A capacitor of reactance <b>${Xc} Ω</b> alone on <b>${V} V</b>. Find the current.`, ask: 'I =', unit: 'A', ans: V / Xc, traps: [], sol: ['I = V/X<sub>C</sub>', `= <b>${F(V / Xc)} A</b>`] };
+      const Rr = Math.sqrt(Z * Z - Xc * Xc);
+      return { q: `On a <b>${V} V</b> source, a capacitor of X<sub>C</sub> = <b>${Xc} Ω</b> is in series with R. The current is <b>${I} A</b>. Find R.`, ask: 'R =', unit: 'Ω', ans: Rr,
+        traps: [{ v: Z - Xc, ar: 'مش طرح عادي: <span class="en">R = √(Z² − X<sub>C</sub>²)</span>.' }, { v: Z, ar: 'ده Z كلها.' }],
+        sol: [`Z = V/I = ${V}/${I} = ${F(Z)} Ω`, `R = √(${F(Z)}² − ${Xc}²) = <b>${F(Rr)} Ω</b>`] }; } },
+    { type: 'mcq', make: R => R.pick([
+      { q: 'In an RC series circuit, the total voltage:', choices: [{ t: 'lags the current by an angle between 0° and 90°', ok: true }, { t: 'leads the current', why: 'ده في RL.' }, { t: 'lags the current by exactly 90°', why: '90° بالظبط في المكثف لوحده بس.' }], sol: ['V<sub>C</sub> lags I by 90°, V<sub>R</sub> in phase', 'resultant V <b>lags</b> by θ, 0 &lt; θ &lt; 90°'] },
+      { q: 'An AC source is replaced by a DC source equal to its effective voltage, in an RL circuit. The current:', choices: [{ t: 'increases', ok: true }, { t: 'decreases', why: 'على DC مفيش X<sub>L</sub>، فالمعاوقة أقل.' }, { t: 'stays the same', why: 'Z = R على DC بس.' }], sol: ['DC: f = 0 → X<sub>L</sub> = 0 → only R', 'R &lt; Z → <b>bigger current</b>'] },
+      { q: 'The graph of Z² against ω² for an RL circuit is a straight line whose slope equals:', choices: [{ t: 'L²', ok: true }, { t: 'R²', why: 'R² هو الجزء المقطوع.' }, { t: '1/C²', why: 'ده لدايرة RC مع 1/ω².' }], sol: ['Z² = R² + ω²L²', 'slope = <b>L²</b>, intercept = R²'] },
+      { q: 'In an RL circuit, increasing the frequency makes the phase angle:', choices: [{ t: 'larger', ok: true }, { t: 'smaller', why: 'X<sub>L</sub> ∝ f فبتكبر.' }, { t: 'zero', why: 'العكس.' }], sol: ['tan θ = X<sub>L</sub>/R, X<sub>L</sub> ∝ f', 'θ <b>increases</b>'] },
+      { q: 'Every real coil can be represented as:', choices: [{ t: 'a pure inductor in series with a resistor', ok: true }, { t: 'a pure inductor in parallel with a resistor', why: 'المقاومة بتاعة السلك نفسه، فهي على التوالي.' }, { t: 'a pure inductor only', why: 'السلك ليه مقاومة أومية.' }], sol: ['the wire of the coil has resistance', '<b>L and R in series</b>'] },
+    ]) },
+  ]);
 })();

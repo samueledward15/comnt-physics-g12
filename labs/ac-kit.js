@@ -133,7 +133,7 @@
       if (hasC) part(c.VC, -Math.PI / 2, COL.org, 'V_C');
       const nParts = [hasR, hasL, hasC].filter(Boolean).length;
       if (nParts > 1) { const [vx, vy] = dir(wt + phi); vec(svg, OX, OY, OX + vx * st.V * sc, OY + vy * st.V * sc, COL.yel, 3, 'V'); }
-      const iL = 40; vec(svg, OX, OY, OX + ix * iL, OY + iy * iL, COL.cur, 3, 'I');
+      const iL = 40; vec(svg, OX, OY, OX + ix * iL, OY + iy * iL, COL.cur, 3, 'I', OX + ix * iL * 0.55 + iy * 13, OY + iy * iL * 0.55 - ix * 13 + 4);
       el('text', { x: OX, y: OY + RR + 22, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'phasors');
       // ---- waves: total voltage and current over two cycles, ending "now"
       const gL = 190, gT = 12, gW = 222, gH = 112, mid = gT + gH / 2;
@@ -176,21 +176,21 @@
       const bits = [];
       if (hasL) bits.push(`X<sub>L</sub> = 2πfL = <b>${f3(c.XL)} Ω</b>`);
       if (hasC) bits.push(`X<sub>C</sub> = 1/(2πfC) = <b>${f3(c.XC)} Ω</b>`);
-      if (nParts > 1 || !hasR) bits.push(`Z = <b>${f3(c.Z)} Ω</b>`);
+      if (nParts > 1 || !hasR) bits.push(`Z = <b>${f3(c.Z)} Ω</b>`); if (nParts > 1) bits.push(`θ = <b>${Math.abs(c.phi).toFixed(1)}°</b>`);
       bits.push(`I<sub>eff</sub> = <b>${isFinite(Ief) ? f3(Ief, 2) : '∞'} A</b>`);
       let msg;
       if (mode === 'R') msg = 'المقاومة الأومية: الجهد والتيار <b>في نفس الطور</b>، بيكبروا مع بعض ويصفّروا مع بعض. والتردد مش بيأثر على المقاومة.';
       else if (mode === 'L') msg = 'الملف: التيار <b>متأخر</b> عن الجهد بزاوية 90° (ربع دورة). زوّد التردد وشوف <bdi>X<sub>L</sub></bdi> تكبر خطيًا والتيار يقل.';
       else if (mode === 'C') msg = 'المكثف: التيار <b>متقدم</b> عن الجهد بزاوية 90°. زوّد التردد وشوف <bdi>X<sub>C</sub></bdi> تقل والتيار يزيد.';
       else if (c.kind === 'ohmic') msg = '<bdi>X<sub>L</sub> = X<sub>C</sub></bdi>: الدايرة <b>أومية</b> (رنين)، التيار أكبر ما يكون وفي نفس طور الجهد.';
-      else msg = `الدايرة <b>${c.kind === 'inductive' ? 'حثية' : 'سعوية'}</b>: الجهد الكلي مش مجموع الجهود جبريًا، هو مجموعهم <b>اتجاهيًا</b>: <bdi>V = √(V<sub>R</sub>² + (V<sub>L</sub> − V<sub>C</sub>)²)</bdi>.`;
+      else msg = `الدايرة <b>${c.kind === 'inductive' ? 'حثية' : 'سعوية'}</b>: الجهد الكلي مش مجموع الجهود جبريًا، هو مجموعهم <b>اتجاهيًا</b>: <bdi>${mode === 'RL' ? 'V = √(V<sub>R</sub>² + V<sub>L</sub>²)' : mode === 'RC' ? 'V = √(V<sub>R</sub>² + V<sub>C</sub>²)' : 'V = √(V<sub>R</sub>² + (V<sub>L</sub> − V<sub>C</sub>)²)'}</bdi> · <bdi>tan θ = ${mode === 'RL' ? 'X<sub>L</sub>/R' : mode === 'RC' ? 'X<sub>C</sub>/R' : '(X<sub>L</sub> − X<sub>C</sub>)/R'}</bdi>.`;
       read.innerHTML = bits.join(' · ') + `<br><span class="ar">${msg}</span>`;
       sl.forEach(l => { const k = l.querySelector('input').dataset.k, b = l.querySelector('b');
         b.textContent = k === 'f' ? st.f + ' Hz' : k === 'R' ? st.R + ' Ω' : k === 'L' ? st.L.toFixed(2) + ' H' : Math.round(st.C * 1e6) + ' μF'; });
       bar.querySelector('[data-k=run]').textContent = st.run ? 'Pause' : 'Play';
     }
     const go = loop(n, dt => { if (st.run) st.ph += 2 * Math.PI * 0.25 * dt; draw(); return st.run; });
-    bar.addEventListener('click', e => { if (!e.target.closest('[data-k=run]')) return; st.run = !st.run; draw(); go(); });
+    bar.addEventListener('click', e => { if (!e.target.closest('[data-k=run]')) return; st.run = !st.run; if (!st.run) st.ph = 0; draw(); go(); });
     sl.forEach(l => l.querySelector('input').addEventListener('input', e => { const k = e.target.dataset.k; st[k] = k === 'C' ? +e.target.value * 1e-6 : +e.target.value; draw(); }));
     draw(); go();
   }

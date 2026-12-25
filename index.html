@@ -7055,7 +7055,296 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l42a" data-num="4-2a" data-title="RL and RC Circuits" data-soon></article>
+    <!-- ===================== LESSON 4-2a · book p.283–294 ===================== -->
+    <article class="cl-unit" data-id="l42a" data-num="4-2a" data-title="RL and RC Circuits"
+             data-teaser="A 64 V resistor and a 48 V coil on an 80 V source. 64 + 48 = 112, not 80. Welcome to adding voltages as arrows.">
+
+      <section data-step="hook">
+        <span class="cl-num">4-2a</span>
+        <h1>RL and RC Circuits</h1>
+        <div class="cl-mint ar" data-pose="wave">وصّل مقاومة وملف على التوالي بمصدر 80 V. حط فولتميتر على المقاومة: 64 V. وعلى الملف: 48 V. اجمع: 112 V! أكتر من المصدر نفسه؟! مفيش غلط: الجهود في الـ AC <b>مش في نفس الطور</b>، فبتتجمع زي الأسهم مش زي الأرقام.</div>
+        <div class="cl-question"><b>Lesson question</b>How can the voltages across two parts in series add up to more than the source voltage? And what is the "impedance" of a circuit that has both resistance and reactance?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Define the impedance Z and find it for RL and RC series circuits.</li>
+          <li>Add voltages as phasors: <span class="cl-math">V = √(V<sub>R</sub>² + V<sub>L</sub>²)</span>.</li>
+          <li>Find the phase angle θ from tan θ, and say whether V leads or lags I.</li>
+          <li>Calculate the power used in an AC circuit, and use a DC test to find a coil's resistance.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A <b>30 Ω</b> resistor and a pure coil with X<sub>L</sub> = <b>40 Ω</b> are in series. The opposition of the whole circuit (the impedance) is:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">70 Ω</button>
+            <button class="cl-opt" data-right>50 Ω</button>
+            <button class="cl-opt">10 Ω</button>
+          </div>
+          <div class="cl-why ar">الجهد على المقاومة والجهد على الملف بينهم 90°، فبنجمع زي أضلاع مثلث قائم: <span class="en">√(30² + 40²) = 50 Ω</span>.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Impedance">
+        <h2>The impedance Z</h2>
+        <div class="cl-check"><b>Impedance:</b> the opposition to the flow of AC caused by the ohmic resistance and the reactance in an AC circuit. Measured in ohm (Ω).</div>
+        <p class="ar">عمليًا مفيش ملف مقاومته صفر، لأنه معمول من سلك. فأي ملف حقيقي بنرسمه <b>ملف مثالي + مقاومة على التوالي</b>. يعني دايرة RL دي في كل ملف بنستخدمه.</p>
+        <div class="cl-table"><table>
+          <tr><th>in a series circuit</th><th>the same for all parts</th><th>different</th></tr>
+          <tr><td>RL or RC</td><td>the current I (value and phase)</td><td>the voltages: each has its own phase</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="explore" data-title="RL lab">
+        <h2>Explore · resistor + coil <span class="cl-muted" style="font-size:.6em">p. 284–286</span></h2>
+        <div data-ac="phasor" data-mode="RL"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/phasor-rl-lab.webp" width="720" height="830" alt="The RL phasor lab with its parts numbered" loading="lazy">
+            <b style="left:6.4%;top:5.9%">1</b><b style="left:42.7%;top:5.9%">2</b><b style="left:92.7%;top:6.3%">3</b><b style="left:42.7%;top:29.6%">4</b><b style="left:5.9%;top:48.5%">5</b><b style="left:25%;top:48.5%">6</b><b style="left:55%;top:48.5%">7</b><b style="left:30%;top:59.9%">8</b><b style="left:1.5%;top:66.3%">9</b><b style="left:1.5%;top:71.4%">10</b><b style="left:1.5%;top:76.5%">11</b><b style="left:4%;top:89.1%">12</b></div>
+          <ol class="ar">
+            <li>المتجهات: <bdi>V<sub>R</sub></bdi> (أخضر) على نفس اتجاه <bdi>I</bdi>، و<bdi>V<sub>L</sub></bdi> (سماوي) عمودي عليه لفوق، و<bdi>V</bdi> الكلي (أصفر) هو المحصلة.</li>
+            <li>موجة الجهد الكلي وموجة التيار.</li>
+            <li>زاوية الطور θ: التيار متأخر.</li>
+            <li><bdi>X<sub>L</sub></bdi> مع التردد، والخط المتقطع هو R.</li>
+            <li>المصدر 220 V.</li>
+            <li>المقاومة والجهد عليها.</li>
+            <li>الملف والجهد عليه. اجمعهم وقارن بـ 220!</li>
+            <li>إيقاف: المتجهات تقف والتيار أفقي زي رسمة الكتاب.</li>
+            <li>التردد.</li>
+            <li>المقاومة R.</li>
+            <li>معامل الحث L.</li>
+            <li>القراءات: <bdi>X<sub>L</sub></bdi>، <bdi>Z</bdi>، <bdi>θ</bdi>، <bdi>I</bdi>.</li>
+          </ol>
+        </figure>
+        <p class="ar">اجمع <bdi>V<sub>R</sub> + V<sub>L</sub></bdi> المكتوبين على الدايرة: هتلاقيه أكبر من 220. وبعدين صغّر L لحد ما <bdi>X<sub>L</sub></bdi> تبقى قريبة من الصفر: θ تقرب من صفر والدايرة تبقى أومية.</p>
+      </section>
+
+      <section data-step="concept" data-title="The RL circuit">
+        <h2>Resistor and coil in series (RL)</h2>
+        <div class="cl-table"><table>
+          <tr><th>in the resistor</th><th>in the coil</th></tr>
+          <tr><td>V<sub>R</sub> in phase with I</td><td>V<sub>L</sub> leads I by 90°</td></tr>
+        </table></div>
+        <div class="cl-formula">V = √(V<sub>R</sub>² + V<sub>L</sub>²) · Z = √(R² + X<sub>L</sub>²) · I = V/Z</div>
+        <div class="cl-formula">tan θ = V<sub>L</sub>/V<sub>R</sub> = X<sub>L</sub>/R<small>θ positive (0° &lt; θ &lt; 90°): the total voltage leads the current</small></div>
+        <div class="cl-formula">P = I²R = V<sub>R</sub>²/R<small>only the resistance uses power (as heat) · I and V are effective values</small></div>
+      </section>
+
+      <section data-step="example" data-title="Example: 80 V, 40 Ω and a coil">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 285–286</span></h2>
+        <p>An <b>80 V, 50 Hz</b> source is in series with a <b>40 Ω</b> resistor and a pure coil of L = <b>3/(10π) H</b>. Find (a) Z (b) V<sub>R</sub> and V<sub>L</sub>: does their sum give 80 V? (c) θ.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">X<sub>L</sub> = 2π × 50 × 3/(10π) = 30 Ω → Z = √(40² + 30²) = <span class="cl-answer">50 Ω</span> → I = 80/50 = 1.6 A</li>
+          <li data-label="(b)">V<sub>R</sub> = 1.6 × 40 = <b>64 V</b> · V<sub>L</sub> = 1.6 × 30 = <b>48 V</b> · algebraic sum = 112 V ≠ 80 V</li>
+          <li data-label="Vector">√(64² + 48²) = <span class="cl-answer">80 V</span> ✓ voltages add as vectors</li>
+          <li data-label="(c)">tan θ = 30/40 = 0.75 → θ = <span class="cl-answer">36.87°</span> (V leads I)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: power gives L">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 287</span></h2>
+        <p>A coil of resistance <b>25 Ω</b> is on a <b>220 V, 60 Hz</b> source and uses <b>400 W</b>. Its L = (a) 0.05 H (b) 0.08 H (c) 0.13 H (d) 0.18 H</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="I">P = I²R → 400 = I² × 25 → I = <b>4 A</b></li>
+          <li data-label="Z">Z = 220/4 = <b>55 Ω</b> → X<sub>L</sub> = √(55² − 25²) ≈ <b>49 Ω</b></li>
+          <li data-label="L">L = 49/(2π × 60) ≈ <span class="cl-answer">0.13 H</span> → (c)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: the DC test">
+        <h2>Worked example · 3 · the DC trick <span class="cl-muted" style="font-size:.6em">p. 287–288</span></h2>
+        <p class="ar">على DC الملف <span class="en">X<sub>L</sub> = 0</span>، فالتيار بيقيس المقاومة الأومية لوحدها: <span class="en">R = V<sub>DC</sub>/I<sub>DC</sub></span>. وبعدين على AC نحسب Z ومنها <bdi>X<sub>L</sub></bdi>.</p>
+        <p>A coil takes <b>2 A</b> from a <b>20 V</b> DC source, and <b>5 A</b> from a <b>200 V, 50 Hz</b> AC source. Find L.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="DC">R = 20/2 = <b>10 Ω</b></li>
+          <li data-label="AC">Z = 200/5 = <b>40 Ω</b> → X<sub>L</sub> = √(40² − 10²) = <b>38.73 Ω</b></li>
+          <li data-label="L">L = 38.73/(2π × 50) = <span class="cl-answer">0.12 H</span></li>
+        </ol>
+        <p class="ar" style="margin-top:8px">ولو استبدلنا مصدر AC بمصدر DC جهده = القيمة الفعّالة: <span class="en">I<sub>AC</sub>/I<sub>DC</sub> = R/Z &lt; 1</span>، لأن الملف بيعطّل الـ AC بس.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: shorting one coil">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 286</span></h2>
+        <p>Two identical coils (each L, resistance R) are in series with a resistor R on an AC source. A switch K, when closed, shorts out one coil. The current and the phase angle:</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Before">total resistance 3R, reactance 2X → Z<sub>1</sub> = √(4X² + 9R²) · tan θ<sub>1</sub> = 2X/3R ≈ 0.67 X/R</li>
+          <li data-label="After">resistance 2R, reactance X → Z<sub>2</sub> = √(X² + 4R²) · tan θ<sub>2</sub> = X/2R = 0.5 X/R</li>
+          <li data-label="Answer">Z falls → <span class="cl-answer">I increases</span> · tan θ falls → <span class="cl-answer">θ decreases</span></li>
+        </ol>
+      </section>
+
+      <section data-step="explore" data-title="RC lab">
+        <h2>Explore · resistor + capacitor <span class="cl-muted" style="font-size:.6em">p. 290–293</span></h2>
+        <div data-ac="phasor" data-mode="RC"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/phasor-rc-lab.webp" width="720" height="830" alt="The RC phasor lab with its parts numbered" loading="lazy">
+            <b style="left:6.4%;top:5.9%">1</b><b style="left:42.7%;top:5.9%">2</b><b style="left:92.7%;top:6.3%">3</b><b style="left:42.7%;top:29.6%">4</b><b style="left:25%;top:48.5%">5</b><b style="left:55%;top:48.5%">6</b><b style="left:1.5%;top:76.5%">7</b><b style="left:4%;top:89.1%">8</b></div>
+          <ol class="ar">
+            <li>المتجهات: <bdi>V<sub>C</sub></bdi> (برتقالي) عمودي <b>لتحت</b>، فالجهد الكلي <bdi>V</bdi> متأخر عن التيار.</li>
+            <li>الموجتين: التيار (مرجاني) بيسبق.</li>
+            <li>θ: التيار متقدم.</li>
+            <li><bdi>X<sub>C</sub></bdi> مع التردد. زوّد f: <bdi>X<sub>C</sub></bdi> وθ يقلّوا (عكس RL).</li>
+            <li>المقاومة والجهد عليها.</li>
+            <li>المكثف والجهد عليه.</li>
+            <li>السعة C.</li>
+            <li>القراءات.</li>
+          </ol>
+        </figure>
+      </section>
+
+      <section data-step="concept" data-title="The RC circuit">
+        <h2>Resistor and capacitor in series (RC)</h2>
+        <div class="cl-table"><table>
+          <tr><th>in the resistor</th><th>in the capacitor</th></tr>
+          <tr><td>V<sub>R</sub> in phase with I</td><td>V<sub>C</sub> lags I by 90°</td></tr>
+        </table></div>
+        <div class="cl-formula">V = √(V<sub>R</sub>² + V<sub>C</sub>²) · Z = √(R² + X<sub>C</sub>²) · tan θ = X<sub>C</sub>/R<small>θ negative: the total voltage lags the current</small></div>
+        <div class="cl-table"><table>
+          <tr><th></th><th>RL</th><th>RC</th></tr>
+          <tr><td>Z²</td><td>R² + (2πfL)²</td><td>R² + 1/(2πfC)²</td></tr>
+          <tr><td>straight-line graph</td><td>Z² against ω²: slope L², intercept R²</td><td>Z² against 1/ω²: slope 1/C², intercept R²</td></tr>
+          <tr><td>V relative to I</td><td>leads</td><td>lags</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="example" data-title="Example: two voltmeters">
+        <h2>Worked example · 5 <span class="cl-muted" style="font-size:.6em">p. 291–292</span></h2>
+        <p>A <b>200 V, 62.5 Hz</b> source feeds a <b>6000 Ω</b> resistor in series with a capacitor of C = <b>1/π μF</b>. Find the voltmeter readings across C and across R.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="X C">X<sub>C</sub> = 1/(2π × 62.5 × 10⁻⁶/π) = <b>8000 Ω</b></li>
+          <li data-label="Z">Z = √(6000² + 8000²) = <b>10 000 Ω</b> → I = 200/10 000 = <b>0.02 A</b></li>
+          <li data-label="V">V<sub>C</sub> = 0.02 × 8000 = <span class="cl-answer">160 V</span> · V<sub>R</sub> = 0.02 × 6000 = <span class="cl-answer">120 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: R from the current">
+        <h2>Worked example · 6 <span class="cl-muted" style="font-size:.6em">p. 292–293</span></h2>
+        <p>(1) On a <b>100 V, 50 Hz</b> source, a capacitor of X<sub>C</sub> = <b>100 Ω</b> is in series with R. The current is <b>0.2 A</b>. R ≈ (a) 100 Ω (b) 290 Ω (c) 490 Ω (d) 500 Ω</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(1)">Z = 100/0.2 = 500 Ω → R = √(500² − 100²) ≈ <span class="cl-answer">490 Ω</span> → (c)</li>
+        </ol>
+        <p style="margin-top:10px">(2) In an RC circuit θ = <b>45°</b> with capacitance C<sub>1</sub>, and <b>30°</b> with C<sub>2</sub> (same R and f). Then C<sub>2</sub> = ?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(2)">tan θ = X<sub>C</sub>/R ∝ 1/C → tan 45°/tan 30° = C<sub>2</sub>/C<sub>1</sub> = √3 → <span class="cl-answer">C<sub>2</sub> = √3 C<sub>1</sub></span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this">
+        <h2>Try this!</h2>
+        <p><b>1)</b> <span class="cl-muted">(Test yourself p. 289)</span> A <b>20 V</b> AC source feeds R and a pure coil in series. The voltage across the coil is <b>12 V</b>. Across R: (a) 4 V (b) 8 V (c) 16 V (d) 32 V</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>V<sub>R</sub> = √(20² − 12²) = <b>16 V</b> → (c).</p></details>
+        <p style="margin-top:10px"><b>2)</b> <span class="cl-muted">(Test yourself p. 289)</span> R = X and X<sub>L</sub> = 2X in series. θ = (a) 26.57° (b) 30° (c) 60° (d) 63.43°</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>tan θ = 2X/X = 2 → θ = <b>63.43°</b> → (d).</p></details>
+        <p style="margin-top:10px"><b>3)</b> <span class="cl-muted">(Test yourself p. 289)</span> A coil of resistance <b>30 Ω</b> and X<sub>L</sub> = <b>40 Ω</b> is on a <b>10 V</b> source. The power used is: (a) 0.8 W (b) 1.2 W (c) 2 W (d) 2.8 W</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>Z = 50 Ω → I = 0.2 A → P = I²R = 0.04 × 30 = <b>1.2 W</b> → (b).</p></details>
+        <p style="margin-top:10px"><b>4)</b> <span class="cl-muted">(Test yourself p. 294)</span> A <b>12 μF</b> capacitor and a <b>500 Ω</b> resistor are in series at <b>60 Hz</b>. Find Z and θ.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>X<sub>C</sub> = 1/(2π × 60 × 12×10⁻⁶) ≈ 221 Ω → Z = √(500² + 221²) ≈ <b>547 Ω</b> · tan θ = 221/500 → θ ≈ <b>23.8°</b> (V lags I).</p></details>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: the factory's capacitor box">
+        <h2>Physics IRL · why factories install boxes of capacitors</h2>
+        <p class="ar">المصانع مليانة موتورات، وكل موتور ملف ← الدايرة كلها RL، والتيار <b>متأخر</b> عن الجهد بزاوية كبيرة. ده معناه إن الشبكة بتبعت تيار أكبر من اللازم عشان نفس القدرة (اللي بتتحسب من <bdi>I²R</bdi> بس)، وده فقد في الكابلات. الحل؟ يركّبوا <b>مكثفات</b>: المكثف بيعمل العكس (بيسبّق التيار)، فالزاوية الكلية تصغر. وشركات الكهربا بتغرّم المصنع لو الزاوية كبيرة!</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch4/capacitor-bank.webp" width="720" height="540" alt="An open electrical cabinet with a row of large cylindrical capacitors at the bottom, contactors and fuses above" loading="lazy">
+            <figcaption class="ar"><b>دولاب "تحسين معامل القدرة" في مصنع:</b> الأسطوانات اللي تحت (رقم 5) مكثفات كبيرة، والكونتاكتورات (4) بتدخّلها وتطلّعها حسب عدد الموتورات اللي شغالة.<small class="cl-credit">Beuhri · Public domain · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">ليه المهندسين بيحبوا المتجهات الطورية؟ لأن جمع موجتين جيبيتين مختلفين في الطور على الورق صعب جدًا (حساب مثلثات طويل). لكن لو مثّلت كل موجة بسهم بيلف، الجمع بقى جمع أسهم بالمسطرة! الفكرة دي اخترعها المهندس <b>تشارلز شتاينميتز</b> سنة 1893، وهي لحد النهارده الطريقة اللي بتتصمم بيها شبكات الكهربا في العالم كله.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="5uftqyvUKSc" data-title="Organic Chemistry Tutor · Inductive reactance, impedance &amp; power factor"></div><figcaption class="ar">إنجليزي · دايرة RL: <bdi>X<sub>L</sub></bdi> و<bdi>Z</bdi> والتيار والقدرة (12 دقيقة)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="ZOn0L42cyFE" data-title="Organic Chemistry Tutor · Capacitive reactance, impedance &amp; power factor"></div><figcaption class="ar">إنجليزي · دايرة RC بنفس الطريقة (12 دقيقة)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · adding voltages</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«<span class="en">V = V<sub>R</sub> + V<sub>L</sub></span> و<span class="en">Z = R + X<sub>L</sub></span>»</div>
+          <div class="ar"><b>✓ الصح</b>بينهم 90° ← جمع <strong>اتجاهي</strong>: <span class="en">V = √(V<sub>R</sub>² + V<sub>L</sub>²)</span> و<span class="en">Z = √(R² + X<sub>L</sub>²)</span>. الجمع الجبري بيدّي رقم أكبر من الحقيقي.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: power">
+        <h2>Exam trap! · which part uses the power?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«القدرة المستهلكة <span class="en">= I²Z</span> أو <span class="en">= VI</span>»</div>
+          <div class="ar"><b>✓ الصح</b>الملف المثالي والمكثف مابيستهلكوش طاقة. القدرة المستهلكة = <strong>القدرة في المقاومة بس</strong>: <span class="en">P = I²R = V<sub>R</sub>²/R</span>.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>Why 64 + 48 ≠ 80?</b><span class="ar" style="display:block">لأن <span class="en">V<sub>R</sub></span> و<span class="en">V<sub>L</sub></span> بينهم 90°، فمابيوصلوش القمة في نفس اللحظة. جمعهم الصح زي أضلاع المثلث القائم: <span class="en">√(64² + 48²) = 80 V</span>. ونفس الكلام للمعاوقة: <span class="en">Z = √(R² + X²)</span>.</span></div>
+        <ul class="cl-summary">
+          <li>Impedance Z (Ω): opposition from resistance + reactance</li>
+          <li>RL: Z = √(R² + X<sub>L</sub>²), tan θ = X<sub>L</sub>/R, V leads I</li>
+          <li>RC: Z = √(R² + X<sub>C</sub>²), tan θ = X<sub>C</sub>/R, V lags I</li>
+          <li>Voltages add as vectors · power used = I²R only</li>
+          <li>DC test: R = V/I (X<sub>L</sub> = 0), then AC gives Z and X<sub>L</sub></li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A coil takes <b>3 A</b> from a <b>24 V</b> battery. On a <b>100 V, 50 Hz</b> AC source it takes <b>5 A</b>. Find (a) its resistance (b) its L (c) the phase angle (d) the power it uses on AC.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) R = 24/3 = <b>8 Ω</b></p>
+          <p>(b) Z = 100/5 = 20 Ω → X<sub>L</sub> = √(20² − 8²) ≈ 18.33 Ω → L = 18.33/(2π × 50) ≈ <b>0.058 H</b></p>
+          <p>(c) tan θ = 18.33/8 → θ ≈ <b>66.4°</b></p>
+          <p>(d) P = I²R = 25 × 8 = <b>200 W</b></p>
+        </details>
+        <a class="ek-open" href="practice.html#l42a"><span aria-hidden="true"><i data-ci="target"></i></span><b>Practice this lesson</b><small class="ar">أسئلة بأرقام جديدة كل مرة، وحل خطوة بخطوة</small></a>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q" data-hint="Z = √(R² + X²)">
+            <p>R = 6 Ω and X<sub>C</sub> = 8 Ω in series. Z =</p>
+            <div class="cl-opts"><button class="cl-opt">14 Ω</button><button class="cl-opt" data-right>10 Ω</button><button class="cl-opt">2 Ω</button></div>
+            <div class="cl-why ar">√(36 + 64) = 10 Ω.</div>
+          </div>
+          <div class="cl-q">
+            <p>In an RL series circuit, the total voltage:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>leads the current by an angle between 0° and 90°</button><button class="cl-opt">lags the current</button><button class="cl-opt">is in phase with the current</button></div>
+            <div class="cl-why ar">V<sub>L</sub> بيسبق التيار، فالمحصلة بتسبقه بزاوية θ.</div>
+          </div>
+          <div class="cl-q">
+            <p>The power used in an RC circuit is used in:</p>
+            <div class="cl-opts"><button class="cl-opt">the capacitor only</button><button class="cl-opt" data-right>the resistor only</button><button class="cl-opt">both equally</button></div>
+            <div class="cl-why ar">المكثف بيخزّن ويرجّع؛ المقاومة بس اللي بتحوّل لحرارة.</div>
+          </div>
+          <div class="cl-q" data-hint="V_R = √(V² − V_L²)">
+            <p>V = 50 V and V<sub>L</sub> = 30 V in an RL circuit. V<sub>R</sub> =</p>
+            <div class="cl-opts"><button class="cl-opt">20 V</button><button class="cl-opt" data-right>40 V</button><button class="cl-opt">80 V</button></div>
+            <div class="cl-why ar">√(2500 − 900) = 40 V.</div>
+          </div>
+          <div class="cl-q">
+            <p>Raising the frequency in an RC series circuit makes the phase angle:</p>
+            <div class="cl-opts"><button class="cl-opt">larger</button><button class="cl-opt" data-right>smaller</button><button class="cl-opt">unchanged</button></div>
+            <div class="cl-why ar">X<sub>C</sub> بيقل → tan θ = X<sub>C</sub>/R بيقل.</div>
+          </div>
+          <div class="cl-q">
+            <p>A coil on DC draws 4 A from 20 V. Its ohmic resistance is:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>5 Ω</button><button class="cl-opt">80 Ω</button><button class="cl-opt">it can't be found without f</button></div>
+            <div class="cl-why ar">على DC مفيش X<sub>L</sub>: R = 20/4.</div>
+          </div>
+        </div>
+      </section>
+    </article>
     <article class="cl-unit" data-id="l42b" data-num="4-2b" data-title="The RLC Circuit" data-soon></article>
     <article class="cl-unit" data-id="l43" data-num="4-3" data-title="The Resonant &amp; Oscillating Circuits" data-soon></article>
   </section>
@@ -7077,7 +7366,7 @@
 <script src="labs/induction-engine.js?v=1"></script>
 <script src="labs/induction-kit.js?v=8"></script>
 <script src="labs/ac-engine.js?v=1"></script>
-<script src="labs/ac-kit.js?v=2"></script>
+<script src="labs/ac-kit.js?v=3"></script>
 <script src="comnt/comnt-bidi.js?v=2"></script>
 </body>
 </html>
