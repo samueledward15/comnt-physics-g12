@@ -50,5 +50,14 @@ near(Math.atan(Math.sqrt(50 ** 2 - 40 ** 2) / 40) * 180 / Math.PI, 36.87, 1e-3, 
 { const XL = 2 * Math.PI * 50 * 0.1, XC = 107.01; near(Math.hypot(50, XL) / Math.hypot(50, XC), 0.5, 0.01, 'p300 ex · ratio 1/2'); near(1 / (2 * Math.PI * 50 * XC) * 1e6, 29.7, 0.01, 'p301 ex · C ≈ 30 μF'); }
 near(Math.atan((3 - 2) / 1) * 180 / Math.PI, 45, 1e-12, 'p302 TY · θ = 45°');
 
+// ---- Lesson Three · resonance & oscillation ----
+near(A.resonance(16e-3, 4.9e-6), 568.18, 0.001, 'p305 ex · f = 568.18 Hz');
+near(220 / 5, 44, 1e-12, 'p306 ex · R = 44 Ω'); near(5 * 10, 50, 1e-12, 'p306 ex · V_C = 50 V');
+near(12 / 3, 4, 1e-12, 'p306 ex · I max = 4 A');
+near(18 * (2 / 3) ** 2, 8, 1e-12, 'p307 ex · C2 = 8 μF');
+near(A.resonance(1, 1) / A.resonance(1 / 4, 1 / 4), 1 / 4, 1e-12, 'p307 TY1 · quarter L and C → ×4');
+near(2 * Math.PI * Math.sqrt(0.25e-3 * 1e-6) / 4 * 1e6, 25, 0.01, 'p311 TY · T/4 ≈ 25 μs');
+{ const c = A.circuit({ V: 12, f: A.resonance(0.1, 2e-6), R: 20, L: 0.1, C: 2e-6 }); near(c.Z, 20, 1e-9, 'resonance · Z = R'); near(c.phi, 0, 1e-6, 'resonance · θ = 0'); }
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

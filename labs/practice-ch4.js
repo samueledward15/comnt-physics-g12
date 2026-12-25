@@ -186,4 +186,39 @@
       { q: 'With X<sub>C</sub> = 2X<sub>L</sub> = 2R, shorting the resistor leaves an impedance of:', choices: [{ t: 'R', ok: true }, { t: '3R', why: 'اطرح.' }, { t: '√5 R', why: 'ده لو شلت الملف.' }], sol: ['LC circuit: Z = |X<sub>L</sub> − X<sub>C</sub>|', '= |R − 2R| = <b>R</b>'] },
     ]) },
   ]);
+
+  // ===================== 4-3 · The resonant & oscillating circuits =====================
+  P.add('ch4', 'l43', 'The Resonant &amp; Oscillating Circuits', '4-3', [
+    { type: 'num', make: R => { const L = R.pick([4, 9, 16, 25, 36]) * 1e-3, C = R.pick([1, 2.5, 4.9, 10]) * 1e-6, f = 1 / (2 * Math.PI * Math.sqrt(L * C));
+      return { q: `An RLC circuit is at resonance with L = <b>${F(L * 1000)} mH</b> and C = <b>${F(C * 1e6)} μF</b>. Find its frequency.`, ask: 'f =', unit: 'Hz', ans: f,
+        traps: [{ v: 1 / (2 * Math.PI * L * C), ar: 'نسيت الجذر: <span class="en">f = 1/(2π√(LC))</span>.' }, { v: 1 / Math.sqrt(L * C), ar: 'نسيت تقسم على 2π.' }],
+        sol: [`√(LC) = √(${F(L)} × ${F(C * 1e6)}×10⁻⁶) = ${F(Math.sqrt(L * C) * 1e4)}×10⁻⁴ s`, `f = 1/(2π√(LC)) = <b>${F(f)} Hz</b>`] }; } },
+    { type: 'num', make: R => { const f = R.pick([50, 100, 500, 1000]), L = R.pick([0.05, 0.1, 0.2, 0.5]), C = 1 / (4 * Math.PI ** 2 * f * f * L);
+      return { q: `What capacitance makes a coil of L = <b>${L} H</b> resonate at <b>${f} Hz</b>?`, ask: 'C =', unit: 'μF', ans: C * 1e6,
+        traps: [{ v: 1 / (2 * Math.PI * f * L) * 1e6, ar: '<span class="en">C = 1/(4π²f²L)</span>: التردد متربّع.' }],
+        sol: ['f = 1/(2π√(LC)) → C = 1/(4π²f²L)', `C = 1/(4π² × ${f}² × ${L}) = <b>${F(C * 1e6)} μF</b>`] }; } },
+    { type: 'num', make: R => { const V = R.pick([12, 24, 220]), Rr = R.pick([3, 4, 6, 10, 44]), XL = R.pick([4, 8, 10, 20]);
+      return { q: `R = <b>${Rr} Ω</b>, a coil of X<sub>L</sub> = <b>${XL} Ω</b> and a <b>variable</b> capacitor on a <b>${V} V</b> source. Find the largest current that can flow.`, ask: 'I<sub>max</sub> =', unit: 'A', ans: V / Rr,
+        traps: [{ v: V / Math.hypot(Rr, XL), ar: 'المكثف متغيّر: أكبر تيار عند الرنين، وساعتها <span class="en">Z = R</span>.' }],
+        sol: ['largest current at resonance: X<sub>C</sub> = X<sub>L</sub> → Z = R', `I = V/R = ${V}/${Rr} = <b>${F(V / Rr)} A</b>`] }; } },
+    { type: 'num', make: R => { const C1 = R.pick([8, 12, 18, 27]), [a, b] = R.pick([[2, 3], [3, 2], [1, 2], [2, 1]]), f1 = a * 1000, f2 = b * 1000, C2 = C1 * (a / b) ** 2;
+      return { q: `A circuit with C<sub>1</sub> = <b>${C1} μF</b> resonates at <b>${f1} Hz</b>. With another capacitor C<sub>2</sub> and the same coil, it resonates at <b>${f2} Hz</b>. Find C<sub>2</sub>.`, ask: 'C<sub>2</sub> =', unit: 'μF', ans: C2,
+        traps: [{ v: C1 * a / b, ar: '<span class="en">f ∝ 1/√C</span> ← النسبة تتربّع.' }, { v: C1 * (b / a) ** 2, ar: 'مقلوبة: تردد أعلى يعني سعة أقل.' }],
+        sol: ['f<sub>1</sub>/f<sub>2</sub> = √(C<sub>2</sub>/C<sub>1</sub>)', `C<sub>2</sub> = ${C1} × (${a}/${b})² = <b>${F(C2)} μF</b>`] }; } },
+    { type: 'num', make: R => { const V = R.pick([100, 200, 220]), I = R.pick([2, 4, 5]), Xc = R.pick([10, 20, 30]);
+      return { q: `A <b>${V} V</b> source feeds R, L and C (X<sub>C</sub> = <b>${Xc} Ω</b>). The ammeter reads <b>${I} A</b> and a voltmeter across L and C together reads <b>zero</b>. Find the reading of a voltmeter across C alone.`, ask: 'V<sub>C</sub> =', unit: 'V', ans: I * Xc,
+        traps: [{ v: 0, ar: 'الصفر على L و C <b>مع بعض</b>، لكن كل واحد لوحده عليه جهد.' }, { v: V, ar: 'ده جهد المقاومة (= جهد المصدر عند الرنين).' }],
+        sol: ['V<sub>L</sub> − V<sub>C</sub> = 0 → resonance', `V<sub>C</sub> = I X<sub>C</sub> = ${I} × ${Xc} = <b>${I * Xc} V</b>`] }; } },
+    { type: 'num', make: R => { const L = R.pick([0.25, 1, 4]) * 1e-3, C = R.pick([1, 4]) * 1e-6, T = 2 * Math.PI * Math.sqrt(L * C), k = R.pick([4, 2]);
+      return { q: `An oscillating circuit has L = <b>${F(L * 1000)} mH</b> and a charged capacitor C = <b>${F(C * 1e6)} μF</b>. After the switch is closed, how long until the capacitor is ${k === 4 ? 'fully discharged for the first time' : 'fully charged the opposite way for the first time'}?`, ask: 't =', unit: 'μs', ans: T / k * 1e6,
+        traps: [{ v: T * 1e6, ar: 'ده زمن الدورة الكاملة T.' }, { v: T / (k === 4 ? 2 : 4) * 1e6, ar: k === 4 ? 'أول تفريغ كامل بعد <span class="en">T/4</span>.' : 'الشحن العكسي الكامل بعد <span class="en">T/2</span>.' }],
+        sol: [`T = 2π√(LC) = ${F(T * 1e6)} μs`, `${k === 4 ? 'first full discharge at T/4' : 'full opposite charge at T/2'} = <b>${F(T / k * 1e6)} μs</b>`] }; } },
+    { type: 'mcq', make: R => R.pick([
+      { q: 'The resonant frequency of a series RLC circuit does NOT depend on:', choices: [{ t: 'the ohmic resistance R', ok: true }, { t: 'the inductance L', why: 'f ∝ 1/√L.' }, { t: 'the capacitance C', why: 'f ∝ 1/√C.' }], sol: ['f = 1/(2π√(LC))', 'no R → <b>R</b>'] },
+      { q: 'At resonance, the phase angle between V and I is:', choices: [{ t: 'zero', ok: true }, { t: '90°', why: 'ده في ملف أو مكثف لوحده.' }, { t: '45°', why: 'ده لما المفاعلة الصافية = R.' }], sol: ['X<sub>L</sub> − X<sub>C</sub> = 0 → tan θ = 0', 'θ = <b>0</b>'] },
+      { q: 'A resonant circuit\'s frequency is made 4 times larger. To keep resonance:', choices: [{ t: 'make L and C each a quarter', ok: true }, { t: 'double L and C', why: 'كده f بتقل للنص.' }, { t: 'double C and quadruple L', why: 'كده f بتقل.' }], sol: ['f ∝ 1/√(LC): ×4 needs LC ÷ 16', '<b>¼ L and ¼ C</b>'] },
+      { q: 'Below the resonant frequency, a series RLC circuit is:', choices: [{ t: 'capacitive', ok: true }, { t: 'inductive', why: 'ده فوق تردد الرنين.' }, { t: 'ohmic', why: 'ده عند الرنين بس.' }], sol: ['low f → X<sub>C</sub> large, X<sub>L</sub> small', 'X<sub>C</sub> &gt; X<sub>L</sub> → <b>capacitive</b>'] },
+      { q: 'The oscillating circuit is used in:', choices: [{ t: 'signal-transmitting devices', ok: true }, { t: 'measuring DC currents', why: 'ده الأميتر.' }, { t: 'stepping up voltage', why: 'ده المحول.' }], sol: ['it makes a steady AC of one frequency', '<b>transmitters</b>'] },
+    ]) },
+  ]);
 })();

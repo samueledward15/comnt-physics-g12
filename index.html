@@ -7600,7 +7600,290 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l43" data-num="4-3" data-title="The Resonant &amp; Oscillating Circuits" data-soon></article>
+    <!-- ===================== LESSON 4-3 · book p.303–311 ===================== -->
+    <article class="cl-unit" data-id="l43" data-num="4-3" data-title="The Resonant &amp; Oscillating Circuits"
+             data-teaser="Dozens of radio stations hit your antenna at once. Turning one knob picks exactly one. That knob changes C until X_L = X_C.">
+
+      <section data-step="hook">
+        <span class="cl-num">4-3</span>
+        <h1>The Resonant &amp; Oscillating Circuits</h1>
+        <div class="cl-mint ar" data-pose="wave">إريال الراديو بيوصله في نفس اللحظة موجات من عشرات المحطات. ومع ذلك، لما بتلف زرار واحد بتسمع محطة واحدة بس! السر في دايرة صغيرة جوه الراديو فيها ملف ومكثف متغيّر: بتعدّي <b>تردد واحد بس</b>، اللي بيحقق <bdi>X<sub>L</sub> = X<sub>C</sub></bdi>.</div>
+        <div class="cl-question"><b>Lesson question</b>How does a radio pick one station out of many? And how can a capacitor and a coil keep a current going back and forth with no source at all?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Describe how R, X<sub>L</sub>, X<sub>C</sub>, Z and I change with frequency.</li>
+          <li>State the conditions of resonance and use <span class="cl-math">f = 1/(2π√(LC))</span>.</li>
+          <li>Explain the oscillating circuit: the energy swapping between the capacitor and the coil, and why it dies out.</li>
+          <li>Explain the tuning circuit and how a radio receiver picks one station.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>In a series RLC circuit, the frequency of the source is raised slowly from a very low value. The current:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">increases all the time</button>
+            <button class="cl-opt" data-right>increases to a maximum, then decreases</button>
+            <button class="cl-opt">decreases all the time</button>
+          </div>
+          <div class="cl-why ar">في الأول <bdi>X<sub>C</sub></bdi> كبيرة جدًا، ومع زيادة f بتقل و<bdi>X<sub>L</sub></bdi> بتزيد. لما يتساووا Z تبقى أقل حاجة (= R) والتيار أكبر حاجة، وبعدها <bdi>X<sub>L</sub></bdi> تكبّر Z تاني.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Everything against f">
+        <h2>R, X<sub>L</sub>, X<sub>C</sub>, Z and I against frequency <span class="cl-muted" style="font-size:.6em">p. 303–304</span></h2>
+        <div class="cl-table"><table>
+          <tr><th>quantity</th><th>as f increases</th></tr>
+          <tr><td>R</td><td>does not change</td></tr>
+          <tr><td>X<sub>L</sub> = 2πfL</td><td>increases (∝ f)</td></tr>
+          <tr><td>X<sub>C</sub> = 1/(2πfC)</td><td>decreases (∝ 1/f)</td></tr>
+          <tr><td>Z</td><td>falls to its least value (= R) at X<sub>L</sub> = X<sub>C</sub>, then rises</td></tr>
+          <tr><td>I</td><td>rises to its greatest value (V/R) at X<sub>L</sub> = X<sub>C</sub>, then falls</td></tr>
+        </table></div>
+        <p class="ar" style="margin-top:8px">قبل الرنين: <bdi>X<sub>C</sub> &gt; X<sub>L</sub></bdi> والدايرة <b>سعوية</b>. عند الرنين: <b>أومية</b>. بعد الرنين: <bdi>X<sub>L</sub> &gt; X<sub>C</sub></bdi> والدايرة <b>حثية</b>.</p>
+      </section>
+
+      <section data-step="explore" data-title="Tuning lab">
+        <h2>Explore · the tuning circuit <span class="cl-muted" style="font-size:.6em">p. 303–310</span></h2>
+        <div data-ac="resonance"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/resonance-lab.webp" width="720" height="838" alt="The tuning lab with its parts numbered" loading="lazy">
+            <b style="left:4%;top:4%">1</b><b style="left:40%;top:30.5%">2</b><b style="left:31%;top:9%">3</b><b style="left:6%;top:41%">4</b><b style="left:61%;top:37%">5</b><b style="left:84%;top:37%">6</b><b style="left:33%;top:51.1%">7</b><b style="left:1.5%;top:57.4%">8</b><b style="left:1.5%;top:62.5%">9</b><b style="left:1.5%;top:72.6%">10</b><b style="left:4%;top:87.1%">11</b></div>
+          <ol class="ar">
+            <li>منحنى التيار مع التردد (منحنى الرنين).</li>
+            <li>تردد الرنين <bdi>f₀</bdi>: قمة المنحنى، وفيها <bdi>I = V/R</bdi>.</li>
+            <li>شمال القمة الدايرة سعوية، ويمينها حثية.</li>
+            <li>مصدر متغيّر التردد. النقطة الصفرا على المنحنى = تردد المصدر الحالي.</li>
+            <li>المكثف المتغيّر (السهم عليه = بيتغيّر).</li>
+            <li>اللمبة: بتنوّر على الآخر عند الرنين.</li>
+            <li>زرار يضبط تردد المصدر على <bdi>f₀</bdi>.</li>
+            <li>تردد المصدر.</li>
+            <li>السعة C: غيّرها وشوف القمة بتتحرك (ده اللي بيحصل لما بتلف زرار الراديو).</li>
+            <li>المقاومة R: كبّرها وشوف القمة بتوطى وبتعرض.</li>
+            <li>القراءات وحالة الدايرة.</li>
+          </ol>
+        </figure>
+        <p class="ar">جرّب: ثبّت f على 500 Hz، وحرّك C لحد ما اللمبة تنوّر. انت كده "ظبطت المحطة"!</p>
+      </section>
+
+      <section data-step="concept" data-title="Resonance">
+        <h2>The state of resonance</h2>
+        <div class="cl-check"><b>At resonance:</b> (1) X<sub>L</sub> = X<sub>C</sub> and they cancel · (2) V<sub>L</sub> = V<sub>C</sub> · (3) V<sub>R</sub> = V of the source (the L and C together read zero) · (4) Z is least and equals R · (5) I is greatest: I = V/R · (6) I is in phase with V (θ = 0) · (7) the source frequency equals the resonant frequency of the circuit.</div>
+        <p class="ar">لو شرط واحد منهم اتحقق، الباقي كله بيتحقق.</p>
+        <div class="cl-formula">X<sub>L</sub> = X<sub>C</sub> → 2πfL = 1/(2πfC) → f = 1/(2π√(LC))</div>
+        <div class="cl-table"><table>
+          <tr><th>factor</th><th>relation</th><th>straight-line graph</th></tr>
+          <tr><td>L</td><td>f ∝ 1/√L</td><td>f against 1/√L: slope = 1/(2π√C)</td></tr>
+          <tr><td>C</td><td>f ∝ 1/√C</td><td>f against 1/√C: slope = 1/(2π√L)</td></tr>
+        </table></div>
+        <p class="ar" style="margin-top:6px">ولاحظ: <b>R مش بتأثر على تردد الرنين</b> (بتأثر على ارتفاع القمة بس).</p>
+      </section>
+
+      <section data-step="example" data-title="Example: 16 mH and 4.9 μF">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 305</span></h2>
+        <p>An RLC circuit is at resonance with L = <b>16 mH</b> and C = <b>4.9 μF</b>. Its frequency is: (a) 202.92 Hz (b) 568.18 Hz (c) 620.52 Hz (d) 840.43 Hz</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="LC">LC = 16×10⁻³ × 4.9×10⁻⁶ = 7.84×10⁻⁸ → √(LC) = 2.8×10⁻⁴ s</li>
+          <li data-label="f">f = 1/(2π × 2.8×10⁻⁴) = <span class="cl-answer">568.18 Hz</span> → (b)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: the zero voltmeter">
+        <h2>Worked example · 2 · a voltmeter that reads zero <span class="cl-muted" style="font-size:.6em">p. 305–306</span></h2>
+        <p>A <b>220 V</b> source feeds R, L and C (X<sub>C</sub> = <b>10 Ω</b>) in series. A hot-wire ammeter reads <b>5 A</b> and a voltmeter across L and C together reads <b>zero</b>. Find R and the reading across C.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Zero">V<sub>L</sub> − V<sub>C</sub> = 0 → X<sub>L</sub> = X<sub>C</sub> → <b>resonance</b></li>
+          <li data-label="R">Z = R = V/I = 220/5 = <span class="cl-answer">44 Ω</span></li>
+          <li data-label="V_C">V<sub>C</sub> = I X<sub>C</sub> = 5 × 10 = <span class="cl-answer">50 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: the largest current">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 306</span></h2>
+        <p>R = <b>3 Ω</b>, X<sub>L</sub> = <b>4 Ω</b> and a variable capacitor on a <b>12 V</b> source. The largest current that can flow is: (a) 3 A (b) 4 A (c) 5 A (d) 6 A</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="When?">the current is largest at resonance: X<sub>C</sub> = X<sub>L</sub> = 4 Ω → Z = R = 3 Ω</li>
+          <li data-label="I">I = 12/3 = <span class="cl-answer">4 A</span> → (b) <span class="cl-muted">(not 12/5 = 2.4 A!)</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: changing the capacitor">
+        <h2>Worked example · 4 · comparing two circuits <span class="cl-muted" style="font-size:.6em">p. 306–307</span></h2>
+        <div class="cl-formula">f<sub>1</sub>/f<sub>2</sub> = √(L<sub>2</sub>C<sub>2</sub>/L<sub>1</sub>C<sub>1</sub>)</div>
+        <p>A circuit with C<sub>1</sub> = <b>18 μF</b> resonates at <b>2×10³ Hz</b>. With C<sub>2</sub> it resonates at <b>3×10³ Hz</b> (same coil). C<sub>2</sub> = (a) 8 μF (b) 12 μF (c) 18 μF (d) 24 μF</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Ratio">f<sub>1</sub>/f<sub>2</sub> = √(C<sub>2</sub>/C<sub>1</sub>) → 2/3 = √(C<sub>2</sub>/18)</li>
+          <li data-label="C₂">C<sub>2</sub> = 18 × 4/9 = <span class="cl-answer">8 μF</span> → (a)</li>
+        </ol>
+      </section>
+
+      <section data-step="explore" data-title="Oscillating circuit lab">
+        <h2>Explore · the oscillating circuit <span class="cl-muted" style="font-size:.6em">p. 308–310</span></h2>
+        <div data-ac="lc"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/lc-lab.webp" width="720" height="768" alt="The oscillating-circuit lab with its parts numbered" loading="lazy">
+            <b style="left:2%;top:13%">1</b><b style="left:21%;top:3%">2</b><b style="left:28%;top:14%">3</b><b style="left:46%;top:3%">4</b><b style="left:69%;top:8%">5</b><b style="left:83%;top:3%">6</b><b style="left:4%;top:41%">7</b><b style="left:30%;top:66.1%">8</b><b style="left:4%;top:86.6%">9</b></div>
+          <ol class="ar">
+            <li>البطارية (مصدر DC) لشحن المكثف.</li>
+            <li>المفتاح a: يشحن المكثف من البطارية.</li>
+            <li>المكثف: الشحنات والمجال الكهربي بين اللوحين.</li>
+            <li>المفتاح b: يوصّل المكثف بالملف.</li>
+            <li>الملف (مقاومته صغيرة جدًا): الحلقات المتقطعة = المجال المغناطيسي حواليه.</li>
+            <li>الطاقة: برتقالي في المكثف (كهربية)، وسماوي في الملف (مغناطيسية).</li>
+            <li>الشحنة Q والتيار I مع الزمن.</li>
+            <li>الأزرار: شحن، توصيل بالملف، مقاومة الملف (اضمحلال)، إيقاف.</li>
+            <li>زمن الذبذبة الحقيقي وشرح اللحظة الحالية.</li>
+          </ol>
+        </figure>
+        <p class="ar">اشحن بالمفتاح a، وبعدين اضغط b. اقفل "Coil resistance" وشوف الذبذبة بتستمر بدون اضمحلال (دايرة مثالية). افتحها تاني وشوفها بتموت.</p>
+      </section>
+
+      <section data-step="concept" data-title="The oscillating circuit">
+        <h2>The oscillating circuit</h2>
+        <div class="cl-check"><b>Oscillating circuit:</b> an electric circuit in which the energy stored in the inductor as a magnetic field and the energy stored in the capacitor as an electric field are interchanged. <b>Use:</b> signal-transmitting devices.</div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="a on">the battery charges the capacitor until its voltage equals the battery's → energy stored as an <b>electric field</b></li>
+          <li data-label="b on">the capacitor discharges through the coil → the current and the <b>magnetic field</b> of the coil grow as the electric field shrinks</li>
+          <li data-label="T/4">capacitor empty, current greatest → all the energy is <b>magnetic</b>, in the coil</li>
+          <li data-label="T/2">the current falls → a forward induced emf in the coil keeps pushing charge → the capacitor charges the <b>opposite way</b></li>
+          <li data-label="Repeat">charging and discharging repeat → an AC of frequency f flows; the energy swaps between E and B</li>
+          <li data-label="Damping">the resistance of the coil and wires turns energy to heat → the oscillation <b>dies away</b> (damped). To keep it going, extra charge must be supplied regularly.</li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="The tuning circuit">
+        <h2>The tuning (resonant) circuit &amp; the radio</h2>
+        <div class="cl-check"><b>Tuning circuit:</b> an oscillating circuit of R, L, C and an AC source that lets through only the current whose frequency equals (or is very close to) its resonant frequency. <b>Use:</b> tuning radio receivers to one station.</div>
+        <p class="ar">مكوناتها: مكثف متغيّر السعة، ملف متغيّر معامل الحث ومقاومته صغيرة، ومصدر متغيّر التردد. الرنين ممكن يتظبط بتغيير <b>تردد المصدر</b> أو <b>C</b> أو <b>L</b>.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="1">الإريال بتوصله موجات كهرومغناطيسية من محطات كتير بترددات مختلفة</li>
+          <li data-label="2">كل موجة بتولّد في الإريال تيار بنفس ترددها</li>
+          <li data-label="3">دايرة التوليف بتعدّي بس التيار اللي تردده = ترددها</li>
+          <li data-label="4">لما بتلف الزرار بتغيّر C (أو L) فتغيّر تردد الدايرة وتختار محطة تانية</li>
+          <li data-label="5">التيار المختار بيتكبّر ويتوحّد، وبعدين تيار الصوت يروح للسماعة</li>
+        </ol>
+        <p class="ar" style="margin-top:8px">زي <b>الشوكة الرنانة</b>: لو شوكتين نفس التردد، واحدة بتهز التانية وتقوّي الصوت. ولو الترددين مختلفين جدًا مفيش تقوية.</p>
+      </section>
+
+      <section data-step="try" data-title="Try this">
+        <h2>Try this!</h2>
+        <p><b>1)</b> <span class="cl-muted">(Test yourself p. 307)</span> The frequency of a resonant circuit is made 4 times larger. To keep resonance: (a) double C and quadruple L (b) double C and halve L (c) double both (d) make both a quarter</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>f ∝ 1/√(LC): ×4 needs LC ÷ 16 → <b>both to a quarter</b> → (d).</p></details>
+        <p style="margin-top:10px"><b>2)</b> <span class="cl-muted">(Test yourself p. 307)</span> A resonant circuit stays at resonance despite a change in: (a) the dynamo's speed (b) C (c) R (d) L</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>f = 1/(2π√(LC)) has no R → <b>(c) the ohmic resistance</b>.</p></details>
+        <p style="margin-top:10px"><b>3)</b> <span class="cl-muted">(Test yourself p. 311)</span> L = <b>0.25 mH</b> and C = <b>1 μF</b> carrying a charge. After closing the switch, the capacitor discharges completely for the first time after: (a) 10 μs (b) 20 μs (c) 25 μs (d) 100 μs</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>T = 2π√(LC) = 2π × 1.58×10⁻⁵ ≈ 99.3 μs. The first full discharge is at T/4 ≈ <b>25 μs</b> → (c).</p></details>
+        <p style="margin-top:10px"><b>4)</b> <span class="cl-muted">(Test yourself p. 311)</span> Find the ratio between the impedance of a receiving circuit at resonance for a signal f and at resonance for a signal 2f.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>At resonance Z = R every time → <b>1 : 1</b>.</p></details>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: tuning a radio">
+        <h2>Physics IRL · the knob that picks a station</h2>
+        <p class="ar">مؤشر الراديو مكتوب عليه ترددات المحطات: <bdi>FM</bdi> بالميجاهرتز، و<bdi>AM</bdi> بالكيلوهرتز. الزرار اللي بتلفه متوصّل بمكثف متغيّر، فبيغيّر C وبالتالي تردد الرنين. وأبسط راديو في الدنيا (<b>راديو الكريستال</b>) مفيهوش غير ملف ومكثف متغيّر وسماعة، ومن غير بطارية خالص! الطاقة جاية من الموجة نفسها.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch4/radio-dial.webp" width="720" height="192" style="object-position:left center" alt="The dial of a portable radio with an FM scale from 87 to 108 and an AM scale from 53 to 160 times 10 kilocycles, and a red pointer" loading="lazy">
+            <figcaption class="ar"><b>مؤشر راديو:</b> الخط الأحمر بيتحرك لما بتغيّر C، ويقف عند التردد اللي الدايرة في رنين معاه.<small class="cl-credit">Joe Haupt · CC BY-SA 2.0 · Commons</small></figcaption></figure>
+        </div>
+        <div class="cl-photos cl-photos--one" style="margin-top:10px">
+          <figure class="cl-photo"><img src="photos/ch4/crystal-radio.webp" width="720" height="460" alt="A home-built crystal radio: a large ring coil wound with blue wire, a variable capacitor with a knob, and an earphone lead" loading="lazy" style="max-height:170px;object-fit:cover">
+            <figcaption class="ar"><b>راديو كريستال:</b> الحلقة الزرقا ملف كبير، وجنبه مكثف متغيّر بزرار. دول دايرة التوليف كلها.<small class="cl-credit">Eparrab · CC BY 4.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">الدايرة المهتزة دي هي <b>قلب أي جهاز إرسال</b>: لو عوّضت الطاقة اللي بتضيع (بدفعة صغيرة كل دورة، زي ما بتزق المرجيحة في التوقيت الصح) هتفضل تهتز بتردد ثابت للأبد، وتطلّع موجات راديو من الإريال. ونفس الفكرة في ساعة الكوارتز وفي معالج موبايلك: كله "بيدق" على تردد دايرة رنين.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="2_y_3_3V-so" data-title="The beauty of LC oscillations!"></div><figcaption class="ar">إنجليزي · أنيميشن ثلاثي الأبعاد للطاقة وهي بتتنقل بين المكثف والملف (3 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="Mq-PF1vo9QA" data-title="Eugene Khutoryansky · Resonance circuits: LC resonating circuits"></div><figcaption class="ar">إنجليزي · التيار والجهد عند تردد الرنين (7 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · the largest current</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«أكبر تيار = <span class="en">V/√(R² + X<sub>L</sub>²)</span>»</div>
+          <div class="ar"><b>✓ الصح</b>أكبر تيار بيحصل عند <strong>الرنين</strong>: <span class="en">Z = R</span> فـ <span class="en">I<sub>max</sub> = V/R</span>، مهما كانت قيمة <span class="en">X<sub>L</sub></span>.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: what changes f₀">
+        <h2>Exam trap! · what changes the resonant frequency?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«زوّدت R، فتردد الرنين قل» أو «زوّدت V فاتغيّر»</div>
+          <div class="ar"><b>✓ الصح</b><span class="en">f = 1/(2π√(LC))</span>: بيعتمد على <strong>L و C بس</strong>. R بتأثر على قيمة أقصى تيار وشكل القمة، مش على مكانها.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>How does a radio pick one station?</b><span class="ar" style="display:block">كل المحطات بتولّد تيارات في الإريال، بس دايرة التوليف بتسمح بأكبر تيار للتردد اللي بيحقق <span class="en">X<sub>L</sub> = X<sub>C</sub></span> بس. لف الزرار ← تتغير C ← يتغير <span class="en">f₀</span> ← محطة تانية. ولو مفيش مصدر، المكثف والملف بيتبادلوا الطاقة فيطلع تيار متردد بيضمحل بسبب المقاومة.</span></div>
+        <ul class="cl-summary">
+          <li>f ↑: X<sub>L</sub> ↑, X<sub>C</sub> ↓, R fixed; Z least (= R) and I greatest (= V/R) at resonance</li>
+          <li>Resonance: X<sub>L</sub> = X<sub>C</sub>, V<sub>L</sub> = V<sub>C</sub>, θ = 0, V<sub>R</sub> = V</li>
+          <li>f = 1/(2π√(LC)); R does not affect it</li>
+          <li>Oscillating circuit: E-field ↔ B-field energy swap; damped by resistance</li>
+          <li>Tuning circuit: passes only its own frequency → radio tuning by changing C or L</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A radio's tuning circuit has a coil of <b>2.5 μH</b>. (a) What capacitance tunes it to a station at <b>100 MHz</b>? (b) To move to <b>90 MHz</b>, should C be increased or decreased, and to what value? (c) If the coil had resistance 5 Ω and the signal gave 0.5 mV across the circuit, what current flows at resonance?</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) C = 1/(4π²f²L) = 1/(4π² × 10¹⁶ × 2.5×10⁻⁶) ≈ <b>1.01 pF</b></p>
+          <p>(b) lower f → larger C: C = 1/(4π² × 8.1×10¹⁵ × 2.5×10⁻⁶) ≈ <b>1.25 pF</b> (increase)</p>
+          <p>(c) at resonance Z = R: I = 0.5×10⁻³/5 = <b>1×10⁻⁴ A</b></p>
+        </details>
+        <a class="ek-open" href="practice.html#l43"><span aria-hidden="true"><i data-ci="target"></i></span><b>Practice this lesson</b><small class="ar">أسئلة بأرقام جديدة كل مرة، وحل خطوة بخطوة</small></a>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>At resonance, the impedance of a series RLC circuit is:</p>
+            <div class="cl-opts"><button class="cl-opt">zero</button><button class="cl-opt" data-right>equal to R</button><button class="cl-opt">greatest</button></div>
+            <div class="cl-why ar">X<sub>L</sub> و X<sub>C</sub> بيلغوا بعض.</div>
+          </div>
+          <div class="cl-q" data-hint="f ∝ 1/√C">
+            <p>The capacitance of a resonant circuit is made 4 times larger. The resonant frequency becomes:</p>
+            <div class="cl-opts"><button class="cl-opt">4 times</button><button class="cl-opt" data-right>half</button><button class="cl-opt">a quarter</button></div>
+            <div class="cl-why ar">f ∝ 1/√C → 1/√4 = ½.</div>
+          </div>
+          <div class="cl-q">
+            <p>When the capacitor of an LC circuit is fully discharged, the energy is:</p>
+            <div class="cl-opts"><button class="cl-opt">all lost</button><button class="cl-opt" data-right>all magnetic, in the coil</button><button class="cl-opt">all electric, in the capacitor</button></div>
+            <div class="cl-why ar">التيار أقصى قيمة والمجال المغناطيسي أقوى ما يكون.</div>
+          </div>
+          <div class="cl-q">
+            <p>The oscillations in an LC circuit die away because of:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>the resistance of the coil and wires</button><button class="cl-opt">the self-induction of the coil</button><button class="cl-opt">the capacitance</button></div>
+            <div class="cl-why ar">المقاومة بتحوّل جزء من الطاقة لحرارة كل دورة.</div>
+          </div>
+          <div class="cl-q">
+            <p>A radio receives the largest current from a station when the station's frequency is ......... the circuit's frequency.</p>
+            <div class="cl-opts"><button class="cl-opt">double</button><button class="cl-opt">half</button><button class="cl-opt" data-right>equal to</button></div>
+            <div class="cl-why ar">ده الرنين.</div>
+          </div>
+          <div class="cl-q" data-hint="f = 1/(2π√(LC))">
+            <p>L = 0.1 H and C = 10 μF. The resonant frequency is about:</p>
+            <div class="cl-opts"><button class="cl-opt">50 Hz</button><button class="cl-opt" data-right>159 Hz</button><button class="cl-opt">1000 Hz</button></div>
+            <div class="cl-why ar">√(10⁻⁶) = 10⁻³ → f = 1/(2π×10⁻³) ≈ 159 Hz.</div>
+          </div>
+        </div>
+      </section>
+    </article>
   </section>
   <!-- CH4:END -->
 </main>
@@ -7620,7 +7903,7 @@
 <script src="labs/induction-engine.js?v=1"></script>
 <script src="labs/induction-kit.js?v=8"></script>
 <script src="labs/ac-engine.js?v=1"></script>
-<script src="labs/ac-kit.js?v=3"></script>
+<script src="labs/ac-kit.js?v=4"></script>
 <script src="comnt/comnt-bidi.js?v=2"></script>
 </body>
 </html>
