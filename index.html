@@ -4544,7 +4544,267 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l32a" data-num="3-2a" data-title="Mutual Induction" data-soon></article>
+    <!-- ===================== LESSON 3-2a · book p.197–205 ===================== -->
+    <article class="cl-unit" data-id="l32a" data-num="3-2a" data-title="Mutual Induction"
+             data-teaser="How does a phone charge lying on a pad with no cable plugged in?">
+
+      <section data-step="hook">
+        <span class="cl-num">3-2a</span>
+        <h1>Mutual Induction</h1>
+        <div class="cl-mint ar" data-pose="wave">لحد دلوقتي كنا بنحرّك مغناطيس. طب لو استبدلناه <b>بملف فيه تيار</b>؟ أي تغيير في تيار الملف ده هيولّد تيار في ملف تاني جنبه، من غير ما يلمسوا بعض. ده سر الشاحن اللاسلكي والمحوّل.</div>
+        <div class="cl-question"><b>Lesson question</b>A phone charges just by lying on a flat pad, with no cable and no metal contacts touching. How does the energy cross the gap?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Describe the mutual induction experiment and when back or forward emf appears.</li>
+          <li>Use <span class="cl-math">emf₂ = −M ΔI₁ / Δt</span> and define the henry.</li>
+          <li>Find M from <span class="cl-math">M ΔI₁ = N₂ Δφ₂</span>, from a graph, and for coaxial solenoids.</li>
+          <li>List the factors that change the mutual inductance of two coils.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A primary coil carries a <b>steady</b> 3 A current and sits inside a secondary coil connected to a galvanometer. The galvanometer reads:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">a steady current, because the primary is on</button>
+            <button class="cl-opt" data-right>zero</button>
+            <button class="cl-opt">a current that keeps changing direction</button>
+          </div>
+          <div class="cl-why ar">التيار ثابت ← مجاله ثابت ← الفيض اللي بيقطع الثانوي ثابت ← مفيش emf. نفس قاعدة فاراداي: محتاجين <b>تغيّر</b>.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="Mutual induction lab">
+        <h2>Explore · two coils, no contact <span class="cl-muted" style="font-size:.6em">p. 197–198</span></h2>
+        <div data-ik="mutual"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/mutual-lab.webp" width="720" height="793" alt="The mutual induction lab with its parts numbered" loading="lazy">
+            <b style="left:27%;top:14.5%">1</b><b style="left:50%;top:56%">2</b><b style="left:56%;top:21%">3</b><b style="left:88%;top:37%">4</b><b style="left:92%;top:49%">5</b><b style="left:42%;top:6%">6</b><b style="left:26%;top:65%">7</b><b style="left:4%;top:83%">8</b></div>
+          <ol class="ar">
+            <li>الملف الابتدائي: الأسهم عليه = اتجاه تياره. تقدر تسحبه بصباعك يقرّب أو يبعد.</li>
+            <li>دايرة الابتدائي: بطارية 6 V، ومفتاح <bdi>K</bdi>، وريوستات بيتحكم في شدة التيار.</li>
+            <li>القلب الحديد: بيجمّع خطوط الفيض جوّه الملفين، فالتأثير بيكبر جدًا.</li>
+            <li>الملف الثانوي: أسهمه <b>عكس</b> الابتدائي = <bdi>back emf</bdi>، و<b>زيّه</b> = <bdi>forward emf</bdi>.</li>
+            <li>الجلفانومتر: الصفر في النص، فبيبيّن اتجاه التيار المستحث.</li>
+            <li>رسمة <bdi>emf₂</bdi> مع الزمن: كل نبضة = لحظة اتغيّر فيها التيار أو المكان.</li>
+            <li>المفتاح والقلب، وتحتهم الريوستات ومكان الابتدائي.</li>
+            <li>القراءة: تيار الابتدائي <bdi>I₁</bdi>، والحث المتبادل <bdi>M</bdi>، والـ <bdi>emf</bdi> في الثانوي، وجملة بتشرح.</li>
+          </ol>
+        </figure>
+        <p class="ar">جرّب بالترتيب ده: اقفل المفتاح وسيبه، افتحه، غيّر الريوستات والمفتاح مقفول، قرّب الابتدائي وبعّده، وشيل القلب الحديد. وكل مرة بُص: المؤشر راح يمين ولا شمال؟</p>
+      </section>
+
+      <section data-step="concept" data-title="Back and forward emf">
+        <h2>Back emf or forward emf?</h2>
+        <div class="ek-vs">
+          <div class="is-cur"><b>Back emf (عكسية)</b><span class="ar">الفيض اللي بيقطع الثانوي <b>بيزيد</b> ← التيار المستحث <b>عكس</b> تيار الابتدائي، ومجاله بيقاوم الزيادة</span></div>
+          <div class="is-ele"><b>Forward emf (طردية)</b><span class="ar">الفيض <b>بيقل</b> ← التيار المستحث <b>في نفس اتجاه</b> تيار الابتدائي، ومجاله بيعوّض النقص</span></div>
+        </div>
+        <div class="cl-table"><table>
+          <tr><th>back emf when…</th><th>forward emf when…</th></tr>
+          <tr><td>the primary is switched <b>on</b></td><td>the primary is switched <b>off</b></td></tr>
+          <tr><td>the primary current <b>increases</b> (less rheostat resistance)</td><td>the primary current <b>decreases</b> (more rheostat resistance)</td></tr>
+          <tr><td>the primary is brought <b>closer</b> or pushed into the secondary</td><td>the primary is moved <b>away</b> or pulled out</td></tr>
+          <tr><td>an iron core is <b>put in</b></td><td>the iron core is <b>taken out</b></td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="concept" data-title="Defining M">
+        <h2>The coefficient of mutual induction M</h2>
+        <div class="cl-check"><b>Mutual induction:</b> the electromagnetic interaction between two coils close to each other (or one inside the other): a changing current in the primary induces a current in the secondary that opposes the change.</div>
+        <div class="cl-formula">emf₂ = −M ΔI₁ / Δt<small>M = mutual inductance (henry, H = V·s/A) · ΔI₁ / Δt = rate of change of the primary current · minus sign = Lenz's rule</small></div>
+        <p class="ar"><b>M:</b> الـ emf المستحثة في ملف لما التيار في التاني يتغيّر بمعدل <span class="en">1 A/s</span>. و<b>الهنري:</b> الحث المتبادل بين ملفين لما تيار واحد منهم يتغيّر بمعدل <span class="en">1 A/s</span> فيتولّد <span class="en">1 V</span> في التاني.</p>
+      </section>
+
+      <section data-step="concept" data-title="What M depends on">
+        <h2>What does M depend on?</h2>
+        <div class="cl-table"><table>
+          <tr><th>factor</th><th>M gets bigger when…</th></tr>
+          <tr><td>number of turns N₁, N₂</td><td>the coils have more turns</td></tr>
+          <tr><td>size of the coils (length, cross-section area)</td><td>the area is bigger, the coil is shorter</td></tr>
+          <tr><td>the medium (permeability μ)</td><td>there is an iron core</td></tr>
+          <tr><td>the distance between the coils</td><td>they are closer (or one is inside the other)</td></tr>
+        </table></div>
+        <div class="cl-check"><b>Not on the current!</b> M is a property of the two coils and where they are. Changing I₁ or ΔI₁/Δt changes the emf, not M. So an M–(ΔI/Δt) graph is a <b>horizontal line</b>.</div>
+      </section>
+
+      <section data-step="example" data-title="Example: the current vanishes">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 200</span></h2>
+        <p>The mutual inductance of two adjacent coils x and y is <b>0.2 H</b>. A current of <b>4 A</b> in coil x vanishes in <b>0.01 s</b>. The average emf induced in coil y = (a) 20 V (b) 40 V (c) 60 V (d) 80 V</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="ΔI">ΔI₁ = 0 − 4 = <b>−4 A</b></li>
+          <li data-label="Substitute">emf = −M ΔI₁ / Δt = −0.2 × (−4) / 0.01</li>
+          <li data-label="Answer">emf = <span class="cl-answer">80 V</span> → (d), a <b>forward</b> emf (the current fell)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: I–t to emf–t">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 200–201</span></h2>
+        <p>The primary current rises uniformly from 0 to t₁, stays constant from t₁ to t₂, then falls uniformly to zero from t₂ to t₃ at <b>half</b> the rate it rose. What does the secondary's emf–t graph look like?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="0 → t₁"><span class="ar">التيار بيزيد بمعدل ثابت ←</span> emf = <b>constant negative</b> value</li>
+          <li data-label="t₁ → t₂"><span class="ar">التيار ثابت ←</span> emf = <b>zero</b></li>
+          <li data-label="t₂ → t₃"><span class="ar">التيار بيقل بنص المعدل ←</span> emf = <b>constant positive</b>, half the size of the first part</li>
+          <li data-label="Answer"><span class="cl-answer">a step down, then zero, then a smaller step up</span>: emf is −M × the <b>slope</b> of the I–t graph</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: which change?">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 201–202</span></h2>
+        <p>Coil y (circuit 1, with resistor R) faces coil x (circuit 2, with a battery and a rheostat). A back emf is induced in coil y when:</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a) both move right"><span class="ar">بيتحركوا مع بعض ← المسافة ثابتة ← الفيض ثابت ←</span> <b>no current</b></li>
+          <li data-label="(b) one approaches"><span class="ar">بيقرّبوا ← الفيض بيزيد ←</span> <b>back emf</b> ✓</li>
+          <li data-label="(c) rheostat ↑"><span class="ar">مقاومة أكبر ← تيار أقل ← الفيض بيقل ←</span> forward emf</li>
+          <li data-label="(d) core removed"><span class="ar">شيلنا القلب ← الفيض بيقل ←</span> forward emf</li>
+          <li data-label="Answer"><span class="cl-answer">(b) one circuit approaches the other</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="M without the time">
+        <h2>Finding M when the time is not given</h2>
+        <p class="ar">طبّق فاراداي على الثانوي، وساويها بقانون الحث المتبادل. الزمن بيروح من الناحيتين:</p>
+        <div class="cl-formula">M ΔI₁ = N₂ Δφ₂<small>Δφ₂ = the change in flux through <b>one turn</b> of the secondary · on a φ₂–I₁ graph, slope = Δφ₂ / ΔI₁ = M / N₂</small></div>
+        <p class="ar">ولو الملفين ملفوفين على بعض (الثانوي حوالين نص الابتدائي)، فكل فيض الابتدائي بيعدّي في الثانوي، ونقدر نحسب M من أبعاد الملفين:</p>
+        <div class="cl-formula">M = μ N₁ N₂ A / ℓ<small>coaxial solenoids · A = cross-section area · ℓ = length of the primary · μ = permeability of the core</small></div>
+      </section>
+
+      <section data-step="example" data-title="Example: M from flux">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 202–203</span></h2>
+        <p><b>(i)</b> Coil Y has <b>1500 turns</b>. Switching on coil X sends <b>5 A</b> through it and produces a flux of <b>3 × 10⁻³ Wb</b> in coil Y. M = (a) 0.3 (b) 0.6 (c) 0.9 (d) 1.2 H</p>
+        <p><b>(ii)</b> Coil b (<b>800 turns</b>) has a φ–I₁ graph that rises from 0 to <b>0.6 mWb</b> when I₁ goes from 0 to <b>6 A</b>. M = (a) 0.02 (b) 0.04 (c) 0.06 (d) 0.08 H</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(i)">M × 5 = 1500 × 3 × 10⁻³ → M = <span class="cl-answer">0.9 H</span> → (c)</li>
+          <li data-label="(ii) slope">slope = 0.6 × 10⁻³ / 6 = <b>10⁻⁴ Wb/A</b> = M / N₂</li>
+          <li data-label="(ii) M">M = 800 × 10⁻⁴ = <span class="cl-answer">0.08 H</span> → (d)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: coaxial solenoids">
+        <h2>Worked example · 5 <span class="cl-muted" style="font-size:.6em">p. 204</span></h2>
+        <p>Two solenoids, one inside the other, each <b>15 cm</b> long. The primary has <b>100 turns</b> on a core of permeability <b>2 × 10⁻³ Wb/A·m</b>; the secondary has <b>200 turns</b>, each of diameter <b>1.5 cm</b>. M = (a) 0.047 (b) 0.094 (c) 0.192 (d) 0.768 H</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="A">r = 0.75 cm → A = π (0.75 × 10⁻²)² = <b>1.77 × 10⁻⁴ m²</b></li>
+          <li data-label="Substitute">M = μ N₁ N₂ A / ℓ = 2 × 10⁻³ × 100 × 200 × 1.77 × 10⁻⁴ / 0.15</li>
+          <li data-label="Answer">M = <span class="cl-answer">0.047 H</span> → (a)</li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: mutual induction">
+        <h2>Try this!</h2>
+        <p><b>1)</b> <span class="cl-muted">(Test yourself p. 204)</span> The graph of M between two adjacent solenoids against ΔI₁/Δt is: (a) a rising line through the origin (b) a falling line (c) a horizontal line (d) a curve</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>M depends only on the coils (turns, size, core, distance), not on the current → <b>a horizontal line</b> → (c).</p></details>
+        <p style="margin-top:10px"><b>2)</b> A steady current flows in a primary coil with an iron core shared with a secondary coil. The core is pulled out quickly. The secondary gets: (a) a back emf (b) a forward emf (c) no emf, because the current is steady</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>Removing the core lowers the flux through the secondary, even though I₁ is steady → <b>forward emf</b> → (b).</p></details>
+        <p style="margin-top:10px"><b>3)</b> The current in a primary rises from 1 A to 5 A in 0.2 s and induces 6 V in the secondary. M = (a) 0.3 H (b) 1.2 H (c) 0.24 H (d) 3.3 H</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>M = emf × Δt / ΔI = 6 × 0.2 / 4 = <b>0.3 H</b> → (a).</p></details>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: wireless charging">
+        <h2>Physics IRL · the wireless charger</h2>
+        <div class="cl-photos">
+          <figure class="cl-photo"><img src="photos/ch3/phone-wireless-charge.webp" width="500" height="500" alt="A phone charging on a round wireless charging pad" loading="lazy">
+            <figcaption class="ar"><b>الموبايل على الشاحن اللاسلكي.</b> الشاحن = ملف ابتدائي، والموبايل جواه ملف ثانوي. مفيش أي سلك واصل بينهم.<small class="cl-credit">Seawhelan · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+          <figure class="cl-photo"><img src="photos/ch3/qi-coil.webp" width="556" height="560" alt="The flat copper coil from inside a Qi wireless charger" loading="lazy">
+            <figcaption class="ar"><b>الشاحن من جوّه:</b> ملف نحاس مسطّح، وتحته لوح فيرايت رمادي بيجمّع خطوط الفيض ناحية الموبايل (زي القلب الحديد في المعمل). فيه تيار متردد بيتغيّر حوالي 100 ألف مرة في الثانية، فالـ <bdi>emf</bdi> في ملف الموبايل ما بتقفش.<small class="cl-credit">Nostrils.ua · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+        </div>
+        <p class="ar">وعشان كده الموبايل لازم يتحط <b>في النص بالظبط</b>: لو بعدت الملفين أو زحزحتهم، <span class="en">M</span> بيقل والشحن يبطّأ أو يقف.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">فرشة الأسنان الكهربا بتتشحن على قاعدة من غير ما يبان أي معدن بينهم. ده مقصود: الفرشة بتتغسل بالمية كل يوم، فلو كان فيها نقط شحن معدن كانت هتصدّى أو تعمل قفلة. المصممين قفلوها بالبلاستيك تمامًا، وسابوا الحث المتبادل يعدّي الطاقة جوّه البلاستيك.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="MjvyhTpJ8nw" data-title="Visual Learning · Mutual induction, animated"></div><figcaption class="ar">إنجليزي · رسوم متحركة للتجربة نفسها (دقيقتين ونص)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="9UVu7DvaNMk" data-title="Khan Academy · Mutual induction &amp; inductance"></div><figcaption class="ar">إنجليزي · شرح M وقانونها على السبورة (9 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · steady current</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«طالما الابتدائي شغال وفيه تيار كبير، يبقى فيه تيار في الثانوي»</div>
+          <div class="ar"><b>✓ الصح</b>التيار في الثانوي بيظهر <strong>لحظة</strong> القفل أو الفتح أو أي تغيير بس. التيار المستمر الثابت ما بيولّدش حاجة، عشان كده المحوّل ما يشتغلش على بطارية ويحتاج تيار <strong>متردد</strong>.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: what changes M">
+        <h2>Exam trap! · what changes M?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«لو زوّدنا معدل تغيّر التيار، الحث المتبادل M بيزيد»</div>
+          <div class="ar"><b>✓ الصح</b>اللي بيزيد هو الـ <span class="en">emf</span>. لكن <span class="en">M</span> ثابت لنفس الملفين في نفس المكان، وبيتغيّر بس لو غيّرت عدد اللفات، أو المساحة، أو القلب، أو المسافة.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>How does the energy cross the gap to the phone?</b><span class="ar" style="display:block">بالحث المتبادل. ملف الشاحن فيه تيار متردد سريع، فمجاله بيتغيّر طول الوقت، والفيض المتغيّر ده بيعدّي في ملف الموبايل ويولّد فيه <span class="en">emf</span> بتشحن البطارية. الطاقة بتعدّي على هيئة مجال مغناطيسي متغيّر، من غير سلك.</span></div>
+        <ul class="cl-summary">
+          <li>A changing current in one coil induces an emf in a nearby coil · a steady current induces nothing</li>
+          <li>Flux into the secondary rising → back emf (opposite current) · falling → forward emf (same direction)</li>
+          <li>emf₂ = −M ΔI₁ / Δt · M in henry (V·s/A)</li>
+          <li>M ΔI₁ = N₂ Δφ₂ · coaxial solenoids: M = μ N₁ N₂ A / ℓ</li>
+          <li>M depends on turns, size, core and distance, not on the current</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A secondary of <b>500 turns</b> is wound around the middle of a primary solenoid <b>20 cm</b> long with <b>800 turns</b> and a cross-section of <b>10 cm²</b> (air, μ = 4π × 10⁻⁷). Find (a) M (b) the emf in the secondary when the primary current falls from 3 A to zero in 0.02 s (c) M if an iron core with μ = 1000 μ₀ is pushed in.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) M = μ N₁ N₂ A / ℓ = 4π × 10⁻⁷ × 800 × 500 × 10 × 10⁻⁴ / 0.2 = <b>2.51 × 10⁻³ H</b></p>
+          <p>(b) emf = M ΔI / Δt = 2.51 × 10⁻³ × 3 / 0.02 = <b>0.377 V</b> (forward, since the current fell)</p>
+          <p>(c) M ∝ μ → M = 1000 × 2.51 × 10⁻³ = <b>2.51 H</b>: the iron core multiplies the effect a thousand times.</p>
+        </details>
+        <a class="ek-open" href="practice.html#l32a"><span aria-hidden="true"><i data-ci="target"></i></span><b>Practice this lesson</b><small class="ar">أسئلة بأرقام جديدة كل مرة، وحل خطوة بخطوة</small></a>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>A primary coil inside a secondary coil is switched <b>off</b>. The induced current in the secondary is:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>forward: in the same direction as the primary current was</button><button class="cl-opt">back: opposite to the primary current</button><button class="cl-opt">zero</button></div>
+            <div class="cl-why ar">الفيض بيقل ← التيار المستحث بيحاول يعوّضه ← نفس الاتجاه (طردي).</div>
+          </div>
+          <div class="cl-q" data-hint="emf = M ΔI / Δt">
+            <p>M = 0.5 H. The primary current changes by 2 A in 0.1 s. The emf in the secondary is:</p>
+            <div class="cl-opts"><button class="cl-opt">1 V</button><button class="cl-opt">0.1 V</button><button class="cl-opt" data-right>10 V</button><button class="cl-opt">100 V</button></div>
+            <div class="cl-why ar">emf = 0.5 × 2 / 0.1 = 10 V.</div>
+          </div>
+          <div class="cl-q">
+            <p>The henry is equivalent to:</p>
+            <div class="cl-opts"><button class="cl-opt">V·A/s</button><button class="cl-opt" data-right>V·s/A</button><button class="cl-opt">A·s/V</button></div>
+            <div class="cl-why ar">M = emf / (ΔI/Δt) ← V ÷ (A/s) = V·s/A.</div>
+          </div>
+          <div class="cl-q">
+            <p>Which change does NOT change the mutual inductance of two coils?</p>
+            <div class="cl-opts"><button class="cl-opt">putting an iron core inside them</button><button class="cl-opt">moving them further apart</button><button class="cl-opt" data-right>doubling the primary current</button><button class="cl-opt">adding turns to the secondary</button></div>
+            <div class="cl-why ar">M بيعتمد على الملفين نفسهم ومكانهم، مش على التيار.</div>
+          </div>
+          <div class="cl-q" data-hint="M ΔI₁ = N₂ Δφ₂">
+            <p>A 2 A change in the primary changes the flux through each of the 400 turns of the secondary by 5 × 10⁻⁴ Wb. M =</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>0.1 H</button><button class="cl-opt">0.4 H</button><button class="cl-opt">2.5 × 10⁻⁴ H</button></div>
+            <div class="cl-why ar">M = N₂ Δφ₂ / ΔI₁ = 400 × 5 × 10⁻⁴ / 2 = 0.1 H.</div>
+          </div>
+          <div class="cl-q">
+            <p>The primary current is increased by lowering the rheostat's resistance. The secondary gets:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>a back emf</button><button class="cl-opt">a forward emf</button><button class="cl-opt">no emf</button></div>
+            <div class="cl-why ar">التيار بيزيد ← الفيض بيزيد ← emf عكسية بتقاوم الزيادة.</div>
+          </div>
+        </div>
+      </section>
+    </article>
     <article class="cl-unit" data-id="l32b" data-num="3-2b" data-title="Self Induction" data-soon></article>
     <article class="cl-unit" data-id="l33a" data-num="3-3a" data-title="The AC Generator (Dynamo)" data-soon></article>
     <article class="cl-unit" data-id="l33b" data-num="3-3b" data-title="Effective Value &amp; the DC Generator" data-soon></article>
@@ -4569,7 +4829,7 @@
 <script src="labs/ch2-data.js?v=4"></script>
 <script src="labs/field-kit.js?v=7"></script>
 <script src="labs/induction-engine.js?v=1"></script>
-<script src="labs/induction-kit.js?v=2"></script>
+<script src="labs/induction-kit.js?v=3"></script>
 <script src="comnt/comnt-bidi.js?v=2"></script>
 </body>
 </html>

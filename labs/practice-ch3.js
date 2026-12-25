@@ -99,4 +99,41 @@
       { q: 'A rod moving on rails is part of a circuit with a battery. Its induced emf opposes the battery. The lamp in the circuit:', choices: [{ t: 'gets dimmer', ok: true }, { t: 'gets brighter', why: 'الـ emf عكس البطارية ← بيتطرحوا ← التيار يقل.' }, { t: 'does not change', why: 'الـ emf المستحثة بتغيّر التيار الكلي.' }], sol: ['net emf = V<sub>B</sub> − emf<sub>induced</sub> → smaller current', 'the lamp <b>gets dimmer</b>'] },
     ]) },
   ]);
+
+  // ===================== 3-2a · Mutual induction =====================
+  P.add('ch3', 'l32a', 'Mutual Induction', '3-2a', [
+    { type: 'num', make: R => { const M = R.pick([0.1, 0.2, 0.25, 0.4, 0.5]), I1 = R.pick([2, 3, 4, 5]), I2 = R.pick([0, 1, 6, 8]), t = R.pick([0.01, 0.02, 0.05, 0.1]), e = M * Math.abs(I2 - I1) / t;
+      return { q: `The mutual inductance of two coils is <b>${M} H</b>. The current in the primary changes from <b>${I1} A</b> to <b>${I2} A</b> in <b>${t} s</b>. Find the average emf induced in the secondary.`, ask: 'emf =', unit: 'V', ans: e,
+        traps: [{ v: M * I1 / t, ar: 'استخدم <strong>التغيّر</strong> في التيار <span class="en">ΔI = I₂ − I₁</span>.' }, { v: M * Math.abs(I2 - I1) * t, ar: 'بنقسم على الزمن: <span class="en">emf = M ΔI / Δt</span>.' }],
+        sol: [`ΔI₁ = ${I2} − ${I1} = ${I2 - I1} A`, `emf = M |ΔI₁| / Δt = ${M} × ${Math.abs(I2 - I1)} / ${t}`, `emf = <b>${F(e)} V</b> (${I2 > I1 ? 'back' : 'forward'} emf)`] }; } },
+    { type: 'num', make: R => { const e = R.pick([2, 4, 6, 10, 12]), dI = R.pick([2, 4, 5]), t = R.pick([0.05, 0.1, 0.2, 0.4]), M = e * t / dI;
+      return { q: `A change of <b>${dI} A</b> in <b>${t} s</b> in the primary induces <b>${e} V</b> in the secondary. Find M.`, ask: 'M =', unit: 'H', ans: M,
+        traps: [{ v: e * dI / t, ar: '<span class="en">M = emf × Δt / ΔI</span>، مش العكس.' }, { v: e / dI, ar: 'نسيت الزمن: <span class="en">M = emf / (ΔI/Δt)</span>.' }],
+        sol: ['M = emf / (ΔI₁ / Δt) = emf × Δt / ΔI₁', `M = ${e} × ${t} / ${dI} = <b>${F(M)} H</b>`] }; } },
+    { type: 'num', make: R => { const N2 = R.pick([500, 800, 1000, 1500]), I = R.pick([2, 4, 5]), phi = R.pick([1, 2, 3, 5]), M = N2 * phi * 1e-3 / I;
+      return { q: `Coil Y has <b>${N2} turns</b>. A current of <b>${I} A</b> switched on in coil X produces a flux of <b>${phi} × 10⁻³ Wb</b> through coil Y. Find M.`, ask: 'M =', unit: 'H', ans: M,
+        traps: [{ v: phi * 1e-3 / I, ar: 'نسيت عدد لفات الثانوي: <span class="en">M ΔI₁ = N₂ Δφ₂</span>.' }, { v: N2 * phi * 1e-3 * I, ar: 'بنقسم على التيار مش نضرب.' }],
+        sol: ['M ΔI₁ = N₂ Δφ₂', `M × ${I} = ${N2} × ${phi} × 10⁻³`, `M = <b>${F(M)} H</b>`] }; } },
+    { type: 'num', make: R => { const N2 = R.pick([200, 400, 800]), phi = R.pick([0.4, 0.6, 1.2]), dI = R.pick([4, 6, 12]), slope = phi * 1e-3 / dI, M = N2 * slope;
+      return { q: `For a secondary of <b>${N2} turns</b>, the graph of the flux through it against the primary current is a straight line from (0, 0) to (<b>${dI} A</b>, <b>${phi} mWb</b>). Find M.`, ask: 'M =', unit: 'H', ans: M,
+        traps: [{ v: slope, ar: 'الميل = <span class="en">M / N₂</span>. اضربه في عدد لفات الثانوي.' }],
+        sol: [`slope = Δφ₂ / ΔI₁ = ${phi} × 10⁻³ / ${dI} = ${F(slope)} Wb/A`, `M = N₂ × slope = ${N2} × ${F(slope)} = <b>${F(M)} H</b>`] }; } },
+    { type: 'num', make: R => { const mu = R.pick([1e-3, 2e-3]), N1 = R.pick([100, 200, 300]), N2 = R.pick([200, 400, 500]), d = R.pick([1, 1.5, 2]), l = R.pick([10, 15, 20]), A = Math.PI * (d / 2 * 1e-2) ** 2, M = mu * N1 * N2 * A / (l * 1e-2);
+      return { q: `Two coaxial solenoids are each <b>${l} cm</b> long. The primary has <b>${N1} turns</b> on a core of permeability <b>${mu === 1e-3 ? '1' : '2'} × 10⁻³ Wb/A·m</b>; the secondary has <b>${N2} turns</b> of diameter <b>${d} cm</b>. Find M.`, ask: 'M =', unit: 'H', ans: M,
+        traps: [{ v: mu * N1 * N2 * Math.PI * (d * 1e-2) ** 2 / (l * 1e-2), ar: 'المساحة بنص القطر: <span class="en">r = d / 2</span>.' }, { v: mu * N1 * N2 * A / l, ar: 'الطول لازم بالمتر.' }],
+        sol: [`r = ${d / 2} cm → A = π r² = ${F(A)} m²`, `M = μ N₁ N₂ A / ℓ = ${mu} × ${N1} × ${N2} × ${F(A)} / ${n3(l * 1e-2)}`, `M = <b>${F(M)} H</b>`] }; } },
+    { type: 'mcq', make: R => { const c = R.pick([
+        ['the primary is switched on', 'back'], ['the primary is switched off', 'forward'], ['the rheostat resistance in the primary is decreased', 'back'], ['the rheostat resistance in the primary is increased', 'forward'],
+        ['the primary is pushed into the secondary', 'back'], ['the primary is pulled out of the secondary', 'forward'], ['the iron core is removed', 'forward'], ['an iron core is inserted', 'back']]);
+      const back = c[1] === 'back';
+      return { q: `A secondary coil is connected to a galvanometer next to a primary coil. Which emf is induced in the secondary when <b>${c[0]}</b>?`,
+        choices: [{ t: 'back emf: induced current opposite to the primary current', ok: back, why: back ? '' : 'الفيض هنا <strong>بيقل</strong> ← طردية، نفس الاتجاه.' }, { t: 'forward emf: induced current in the same direction', ok: !back, why: back ? 'الفيض هنا <strong>بيزيد</strong> ← عكسية بتقاوم الزيادة.' : '' }, { t: 'no emf', why: 'الفيض اللي بيقطع الثانوي بيتغيّر، فلازم يتولّد emf.' }],
+        sol: [back ? 'the flux through the secondary increases' : 'the flux through the secondary decreases', back ? '→ <b>back emf</b> (opposes the increase)' : '→ <b>forward emf</b> (makes up for the decrease)'] }; } },
+    { type: 'mcq', make: R => R.pick([
+      { q: 'Which change does NOT change the mutual inductance M of two coils?', choices: [{ t: 'doubling the rate of change of the primary current', ok: true }, { t: 'inserting an iron core', why: 'القلب بيغيّر μ، فبيغيّر M.' }, { t: 'moving the coils apart', why: 'المسافة من عوامل M.' }, { t: 'adding turns to the secondary', why: 'M ∝ N₂.' }], sol: ['M depends on turns, size, core and distance', 'it does <b>not</b> depend on the current or its rate of change'] },
+      { q: 'The graph of M between two fixed coils against the rate of change of the primary current is:', choices: [{ t: 'a horizontal line', ok: true }, { t: 'a rising line through the origin', why: 'اللي بيزيد مع المعدل هو الـ emf، مش M.' }, { t: 'a falling curve', why: 'M ثابت لنفس الملفين.' }], sol: ['M is fixed by the coils themselves', 'M–(ΔI/Δt) is <b>a horizontal line</b>'] },
+      { q: 'The henry is equivalent to:', choices: [{ t: 'V·s/A', ok: true }, { t: 'V·A/s', why: 'M = emf / (ΔI/Δt) ← V ÷ (A/s).' }, { t: 'A·s/V', why: 'ده مقلوب الوحدة.' }], sol: ['M = emf / (ΔI/Δt)', 'unit = V ÷ (A/s) = <b>V·s/A</b>'] },
+      { q: 'A steady current flows in the primary, and the two coils do not move. The galvanometer on the secondary reads:', choices: [{ t: 'zero', ok: true }, { t: 'a steady current', why: 'التيار الثابت ما بيغيّرش الفيض، فمفيش emf.' }, { t: 'a current that changes direction', why: 'ده يحصل لو تيار الابتدائي <strong>متردد</strong>.' }], sol: ['steady I₁ → constant flux in the secondary', 'Δφ = 0 → <b>no induced current</b>'] },
+    ]) },
+  ]);
 })();

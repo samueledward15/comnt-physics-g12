@@ -1,6 +1,7 @@
 /* Comnt Induction Kit — the Chapter 3 widgets, all driven by labs/induction-engine.js.
  *   <div data-ik="faraday"></div>    Faraday's experiment: move a bar magnet into / out of a coil, watch the galvanometer (Lenz's rule shown live)
  *   <div data-ik="rail"></div>     a rod sliding on two rails in a field: emf = Bℓv, Fleming's right hand, the Lenz drag F = BIℓ
+ *   <div data-ik="mutual"></div>   mutual induction: switch / rheostat / move / iron core on a primary coil, galvanometer on the secondary (back vs forward emf)
  *   <div data-ik="generator" data-mode="dc"?></div>  a coil spinning between two poles (top view) + its emf over one turn; AC slip rings or DC commutator
  * Same look as the field kit: navy board, sky lines, coral current, yellow answers, mint "checked". */
 (function () {
@@ -233,8 +234,104 @@
     draw();
   }
 
+
+  // ============ mutual induction: a primary coil (battery, switch, rheostat) beside a secondary coil + galvanometer ============
+  function mountMutual(n) {
+    n.classList.add('ek-board', 'ik-mutual');
+    const H = 282, AX = 112, RY = 38, RX = 8, TURNS = 6, PITCH = 11, SX = 312, V = 6, Mmax = 0.06;
+    const st = { on: false, Rh: 6, xp: 150, core: false, I: 0, L: null, emf: 0, max: 1e-3, t: 0, hist: [] };
+    let raf = 0, last = null, drag = null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A primary coil with a battery, switch and rheostat beside a secondary coil connected to a galvanometer' }, n);
+    const bar = h(`<div class="ek-bar"><button class="ek-pill ek-pill--y" data-k="sw">Switch on</button><button class="ek-pill" data-k="core" aria-pressed="false">Iron core</button></div>`);
+    const sl = (k, lab, min, max, stp, v) => h(`<label class="ek-slider"><span>${lab}</span><input type="range" min="${min}" max="${max}" step="${stp}" value="${v}" data-k="${k}"><b></b></label>`);
+    const sR = sl('Rh', 'Rheostat', 2, 12, 1, st.Rh), sX = sl('xp', 'Primary position', 70, 200, 1, st.xp);
+    const read = h('<div class="ek-read"></div>');
+    n.append(svg, bar, sR, sX, read);
+    const M = () => Mmax * (st.core ? 1 : 0.3) / (1 + Math.pow((SX - st.xp) / 95, 3));
+    const target = () => st.on ? V / (st.Rh + 1) : 0;
+
+    function coil(cx, wire, arrows) {
+      const g0 = cx - (TURNS - 1) * PITCH / 2;
+      for (let k = 0; k < TURNS; k++) { const X = g0 + k * PITCH; el('path', { d: `M${X} ${AX - RY}A${RX} ${RY} 0 0 0 ${X} ${AX + RY}`, fill: 'none', stroke: 'rgba(201,230,255,.35)', 'stroke-width': 3 }, svg); }
+      for (let k = 0; k < TURNS; k++) { const X = g0 + k * PITCH; el('path', { d: `M${X} ${AX - RY}A${RX} ${RY} 0 0 1 ${X} ${AX + RY}`, fill: 'none', stroke: wire, 'stroke-width': 3.4, 'stroke-linecap': 'round' }, svg); }
+      if (arrows) [1, 3, 5].forEach(k => arrow(svg, g0 + k * PITCH + RX, AX + (arrows > 0 ? 6 : -6), arrows > 0 ? Math.PI / 2 : -Math.PI / 2, wire, 7));
+      return [g0, g0 + (TURNS - 1) * PITCH];
+    }
+    function draw() {
+      svg.innerHTML = '';
+      const I = st.I, Mv = M(), sc = Math.max(st.max, 1e-3), on2 = Math.abs(st.emf) > sc * 0.05 && Math.abs(st.emf) > 1e-4;
+      // strip chart
+      const gL = 10, gT = 6, gW = 150, gH = 46, mid = gT + gH / 2;
+      el('rect', { x: gL, y: gT, width: gW, height: gH, rx: 8, fill: 'rgba(201,230,255,.05)', stroke: 'rgba(201,230,255,.2)' }, svg);
+      el('line', { x1: gL, y1: mid, x2: gL + gW, y2: mid, stroke: COL.dim }, svg);
+      el('text', { x: gL + 6, y: gT + 13, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, svg, 'emf₂');
+      if (st.hist.length > 1) el('path', { d: 'M' + st.hist.map((e, i) => `${(gL + gW - (st.hist.length - 1 - i) * gW / 120).toFixed(1)} ${(mid - e / sc * (gH / 2 - 5)).toFixed(1)}`).join('L'), fill: 'none', stroke: COL.yel, 'stroke-width': 2.2 }, svg);
+      // iron core through both coils
+      if (st.core) el('rect', { x: st.xp - 46, y: AX - 12, width: SX + 46 - (st.xp - 46), height: 24, rx: 5, fill: '#8FA3B8', opacity: .55 }, svg);
+      // the primary's field along the axis
+      const fA = Math.min(1, I / 3);
+      if (fA > 0.02) for (let k = 0; k < 4; k++) { const x = st.xp + 44 + k * ((SX - st.xp - 70) / 3); el('line', { x1: x - 10, y1: AX, x2: x + 8, y2: AX, stroke: COL.sky, 'stroke-width': 2, opacity: .25 + .75 * fA }, svg); arrow(svg, x + 10, AX, 0, `rgba(201,230,255,${.25 + .75 * fA})`, 6); }
+      // coils
+      const pw = I > 0.02 ? COL.cur : COL.sky, [p0, p1] = coil(st.xp, pw, I > 0.02 ? 1 : 0);
+      const sw2 = on2 ? COL.cur : COL.sky, [s0, s1] = coil(SX, sw2, on2 ? (st.emf > 0 ? 1 : -1) : 0);
+      el('text', { x: st.xp, y: AX - RY - 10, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'primary');
+      el('text', { x: SX, y: AX - RY - 10, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'secondary');
+      el('rect', { x: st.xp - 44, y: AX - RY - 4, width: 88, height: 2 * RY + 8, fill: 'transparent', class: 'ik-grab' }, svg).addEventListener('pointerdown', down);
+      // primary circuit: battery, switch, rheostat along the bottom (fixed places; the coil's leads reach them)
+      const BY = 248, Rx = Math.max(p1, 182);
+      el('path', { d: `M${p0} ${AX + RY}L${p0} ${BY - 50}L20 ${BY - 50}L20 ${BY}L${Rx} ${BY}L${Rx} ${BY - 64}L${p1} ${BY - 64}L${p1} ${AX + RY}`, fill: 'none', stroke: pw, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, svg);
+      const bx = 52; el('rect', { x: bx - 8, y: BY - 13, width: 18, height: 26, fill: '#013869' }, svg);
+      el('line', { x1: bx - 4, y1: BY - 13, x2: bx - 4, y2: BY + 13, stroke: COL.yel, 'stroke-width': 3 }, svg); el('line', { x1: bx + 5, y1: BY - 7, x2: bx + 5, y2: BY + 7, stroke: COL.yel, 'stroke-width': 3 }, svg);
+      el('text', { x: bx, y: BY + 26, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, `${V} V`);
+      const kx = 96; el('rect', { x: kx - 4, y: BY - 6, width: 32, height: 12, fill: '#013869' }, svg); el('circle', { cx: kx, cy: BY, r: 3, fill: COL.sky }, svg); el('circle', { cx: kx + 24, cy: BY, r: 3, fill: COL.sky }, svg);
+      el('line', { x1: kx, y1: BY, x2: kx + 24, y2: st.on ? BY : BY - 13, stroke: COL.yel, 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+      el('text', { x: kx + 12, y: BY + 26, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'K');
+      const hx = 150; el('rect', { x: hx - 16, y: BY - 8, width: 32, height: 16, fill: '#013869' }, svg);
+      let z = `M${hx - 16} ${BY}`; for (let k = 0; k < 6; k++) z += `L${hx - 13 + k * 5.2} ${BY + (k % 2 ? 6 : -6)}`; z += `L${hx + 16} ${BY}`;
+      el('path', { d: z, fill: 'none', stroke: COL.yel, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, svg);
+      el('line', { x1: hx - 12, y1: BY + 12, x2: hx + 12, y2: BY - 12, stroke: COL.sky, 'stroke-width': 1.8 }, svg); arrow(svg, hx + 12, BY - 12, -Math.PI / 4, COL.sky, 5);
+      el('text', { x: hx, y: BY + 26, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, `${st.Rh} Ω`);
+      // secondary to a centre-zero galvanometer
+      const GX = SX, GY = 262, GR = 30;
+      el('path', { d: `M${s0} ${AX + RY}L${s0} ${GY - 4}L${GX - GR} ${GY - 4}M${s1} ${AX + RY}L${s1} ${GY - 4}L${GX + GR} ${GY - 4}`, fill: 'none', stroke: sw2, 'stroke-width': 2.4 }, svg);
+      el('path', { d: `M${GX - GR} ${GY}A${GR} ${GR} 0 0 1 ${GX + GR} ${GY}Z`, fill: '#022C52', stroke: COL.sky, 'stroke-width': 2.2 }, svg);
+      for (let k = -4; k <= 4; k++) { const a = -Math.PI / 2 + k * Math.PI / 10; el('line', { x1: GX + (GR - 5) * Math.cos(a), y1: GY + (GR - 5) * Math.sin(a), x2: GX + (GR - (k % 2 ? 9 : 12)) * Math.cos(a), y2: GY + (GR - (k % 2 ? 9 : 12)) * Math.sin(a), stroke: COL.sky, 'stroke-width': k ? 1.3 : 2 }, svg); }
+      const d = Math.max(-1, Math.min(1, st.emf / sc)), na = -Math.PI / 2 + d * Math.PI * .4;
+      el('line', { x1: GX, y1: GY, x2: GX + (GR - 7) * Math.cos(na), y2: GY + (GR - 7) * Math.sin(na), stroke: on2 ? COL.yel : COL.sky, 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+      el('circle', { cx: GX, cy: GY, r: 3.5, fill: on2 ? COL.yel : COL.sky }, svg); el('text', { x: GX + GR + 8, y: GY - 6, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, svg, 'G');
+      if (on2) { const fw = st.emf > 0; el('rect', { x: SX - 52, y: AX + RY + 8, width: 104, height: 22, rx: 11, fill: fw ? COL.mint : COL.cur }, svg);
+        el('text', { x: SX, y: AX + RY + 23, class: 'fk-lab fk-lab--s', fill: COL.navy, style: 'stroke:none' }, svg, fw ? 'forward emf' : 'back emf'); }
+      // readout
+      const steady = Math.abs(I - target()) < 0.01;
+      read.innerHTML = `I₁ = <b>${I.toFixed(2)} A</b> · M = <b>${(Mv * 1e3).toFixed(1)} mH</b> · emf₂ ≈ <b>${fmtV(Math.abs(st.emf))}</b><br>` + (on2
+        ? (st.emf > 0 ? '<span class="ar">الفيض اللي بيقطع الثانوي <b>بيقل</b> ← <bdi>forward emf</bdi>: التيار المستحث <b>في نفس اتجاه</b> تيار الابتدائي، عشان يعوّض النقص</span>'
+                      : '<span class="ar">الفيض اللي بيقطع الثانوي <b>بيزيد</b> ← <bdi>back emf</bdi>: التيار المستحث <b>عكس</b> تيار الابتدائي، عشان يقاوم الزيادة</span>')
+        : (st.on && steady ? '<span class="ar">التيار في الابتدائي <b>ثابت</b> ← الفيض ثابت ← مفيش تيار في الثانوي، رغم إن الابتدائي شغال</span>' : '<span class="ar">جرّب: افتح المفتاح واقفله، غيّر الريوستات، قرّب الابتدائي أو بعّده، أو شيل القلب الحديد.</span>'));
+      sR.querySelector('b').textContent = st.Rh + ' Ω'; sX.querySelector('b').textContent = (SX - st.xp) < 115 ? 'close' : (SX - st.xp) < 180 ? 'medium' : 'far';
+      bar.querySelector('[data-k=sw]').textContent = st.on ? 'Switch off' : 'Switch on'; bar.querySelector('[data-k=sw]').setAttribute('aria-pressed', st.on);
+      bar.querySelector('[data-k=core]').setAttribute('aria-pressed', st.core);
+    }
+    function step(now) {
+      raf = 0; const dt = last == null ? 1 / 60 : Math.min(0.05, (now - last) / 1000); last = now;
+      st.I += (target() - st.I) * (1 - Math.exp(-dt / 0.12)); if (Math.abs(target() - st.I) < 1e-4) st.I = target();
+      const L = M() * st.I; if (st.L != null) { const e = -(L - st.L) / dt * 40; st.emf = st.emf * 0.6 + e * 0.4; } st.L = L;   // ×40 turns ratio of the secondary
+      if (Math.abs(st.emf) < 1e-6) st.emf = 0;
+      st.max = Math.max(st.max * 0.998, Math.abs(st.emf), 1e-3);
+      st.hist.push(st.emf); if (st.hist.length > 121) st.hist.shift();
+      draw();
+      if (drag || st.I !== target() || Math.abs(st.emf) > 1e-6 || st.hist.some(e => Math.abs(e) > 1e-6)) go();
+    }
+    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+    function down(e) { e.preventDefault(); const r = svg.getBoundingClientRect(); drag = { off: (e.clientX - r.left) / r.width * W - st.xp };
+      const mv = ev => { st.xp = Math.max(70, Math.min(200, (ev.clientX - r.left) / r.width * W - drag.off)); sX.querySelector('input').value = st.xp; go(); };
+      const upf = () => { drag = null; removeEventListener('pointermove', mv); removeEventListener('pointerup', upf); go(); }; addEventListener('pointermove', mv); addEventListener('pointerup', upf); go(); }
+    bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; if (z.dataset.k === 'sw') st.on = !st.on; else st.core = !st.core; last = null; go(); });
+    [sR, sX].forEach(l => l.querySelector('input').addEventListener('input', e => { st[e.target.dataset.k] = +e.target.value; go(); }));
+    st.L = 0; draw();
+  }
+
   // ============ mounting (same events as the other kits) ============
-  const MOUNT = { faraday: mountFaraday, generator: mountGenerator, rail: mountRail };
+  const MOUNT = { faraday: mountFaraday, generator: mountGenerator, rail: mountRail, mutual: mountMutual };
   function mountIn(root) { root.querySelectorAll('[data-ik]').forEach(n => { if (n._ik) return; const f = MOUNT[n.dataset.ik]; if (f) { n._ik = true; f(n); } }); if (window.ElecKit) window.ElecKit.mountIn(root); }
   document.addEventListener('comnt:step', e => { const s = e.detail && e.detail.step && document.getElementById(e.detail.step); if (s) requestAnimationFrame(() => mountIn(s)); });
   window.addEventListener('load', () => document.querySelectorAll('section[data-step]').forEach(s => { if (s.offsetParent) mountIn(s); }));

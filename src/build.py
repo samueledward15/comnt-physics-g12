@@ -29,7 +29,7 @@ CH = {
           lessons=[
     ('l31a', '3-1a', 'Faraday\'s Law &amp; Lenz\'s Rule', 'ch3-l31a.html', '173–188', None),
     ('l31b', '3-1b', 'Induced emf in a Moving Straight Wire', 'ch3-l31b.html', '189–196', None),
-    ('l32a', '3-2a', 'Mutual Induction', 'ch3-l32a.html', '197–204', None),
+    ('l32a', '3-2a', 'Mutual Induction', 'ch3-l32a.html', '197–205', None),
     ('l32b', '3-2b', 'Self Induction', 'ch3-l32b.html', '205–212', None),
     ('l33a', '3-3a', 'The AC Generator (Dynamo)', 'ch3-l33a.html', '213–229', None),
     ('l33b', '3-3b', 'Effective Value &amp; the DC Generator', 'ch3-l33b.html', '230–236', None),

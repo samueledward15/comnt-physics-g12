@@ -98,5 +98,11 @@ near(Math.abs(I.faradayArea(20, 0.2, (0.077 - 0.385) / 1.4)), 0.88, 1e-9, 'p188 
 near(I.motional(0.2, 0.1, 10) / 5, 0.04, 1e-12, 'p195 ex · opposite rods → 0.04 A');
 near(I.motional(0.5, 0.4, 6, 30), 0.6, 1e-12, 'emf = Bℓv sin 30° → 0.6 V');
 
+// ---- Lesson Two (a) · mutual induction ----
+near(Math.abs(I.mutualEmf(0.2, -4 / 0.01)), 80, 1e-12, 'p200 ex · M 0.2 H, 4 A vanishes in 0.01 s → 80 V');
+near(I.mutualFromFlux(1500, 3e-3, 5), 0.9, 1e-12, 'p202 ex · 1500 turns, 3 mWb, 5 A → 0.9 H');
+near(I.mutualFromFlux(800, 0.6e-3, 6), 0.08, 1e-12, 'p203 ex · slope 10⁻⁴ × 800 → 0.08 H');
+near(I.coaxialM(100, 200, Math.PI * 0.0075 ** 2, 0.15, 2e-3), 0.047, 3e-3, 'p204 ex · coaxial solenoids → 0.047 H');
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);
