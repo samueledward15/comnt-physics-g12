@@ -181,7 +181,7 @@
     if (BANK[h]) return start('round', BANK[h].qs, BANK[h].title.replace(/&amp;/g, '&'));
     home();
   }
-  const CHAPTER_TITLE = { ch1: "Ch 1 · Electric Current & Ohm's Law", ch2: 'Ch 2 · Magnetic Effects & Measuring Instruments' };
+  const CHAPTER_TITLE = { ch1: "Ch 1 · Electric Current & Ohm's Law", ch2: 'Ch 2 · Magnetic Effects & Measuring Instruments', ch3: 'Ch 3 · Electromagnetic Induction', ch4: 'Ch 4 · Alternating Current Circuits' };
 
   window.ComntPractice = { add, fmt, parse, close, graph, circuit, rng, sup, BANK };
   addEventListener('hashchange', route);

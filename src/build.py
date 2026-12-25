@@ -35,6 +35,15 @@ CH = {
     ('l33b', '3-3b', 'Effective Value &amp; the DC Generator', 'ch3-l33b.html', '230–236', None),
     ('l34a', '3-4a', 'The Electric Transformer', 'ch3-l34a.html', '237–249', None),
     ('l34b', '3-4b', 'The DC Motor', 'ch3-l34b.html', '250–253', None)]),
+  4: dict(icon='sine', title='Ch 4 · Alternating Current Circuits', sub='{n} lessons · live phasor labs you can play with',
+          lead='التيار المتردد جوّه المقاومة والملف والمكثف: شوف الجهد والتيار بيلفّوا كمتجهات، وإمتى يسبق واحد التاني، وإزاي الدايرة توصل للرنين. الشرح بالعامية، والأسئلة والمصطلحات بالإنجليزي زي الامتحان.',
+          lessons=[
+    ('l41a', '4-1a', 'AC, the Hot-Wire Ammeter &amp; a Resistor', 'ch4-l41a.html', '255–260', None),
+    ('l41b', '4-1b', 'The Inductor in an AC Circuit', 'ch4-l41b.html', '261–269', None),
+    ('l41c', '4-1c', 'The Capacitor in an AC Circuit', 'ch4-l41c.html', '269–282', None),
+    ('l42a', '4-2a', 'RL and RC Circuits', 'ch4-l42a.html', '283–294', None),
+    ('l42b', '4-2b', 'The RLC Circuit', 'ch4-l42b.html', '295–302', None),
+    ('l43', '4-3', 'The Resonant &amp; Oscillating Circuits', 'ch4-l43.html', '303–311', None)]),
 }
 ex = lambda f: os.path.exists(os.path.join(ROOT, 'src', f))
 rd = lambda f: open(os.path.join(ROOT, 'src', f), encoding='utf8').read().rstrip() + '\n'
