@@ -68,4 +68,40 @@
       { q: 'The slope of the graph of X<sub>L</sub> against L for a coil equals:', choices: [{ t: 'ω', ok: true }, { t: '1/ω', why: 'X<sub>L</sub> = ωL → الميل ω.' }, { t: '2πL', why: 'ده ميل X<sub>L</sub> مع f.' }], sol: ['X<sub>L</sub> = ωL', 'slope = <b>ω = 2πf</b>'] },
     ]) },
   ]);
+
+  // ===================== 4-1c · The capacitor in an AC circuit =====================
+  P.add('ch4', 'l41c', 'The Capacitor in an AC Circuit', '4-1c', [
+    { type: 'num', make: R => { const f = R.pick([50, 60, 100]), C = R.pick([10, 20, 50, 100]), X = 1 / (2 * Math.PI * f * C * 1e-6);
+      return { q: `Find the capacitive reactance of a <b>${C} μF</b> capacitor on a <b>${f} Hz</b> source.`, ask: 'X<sub>C</sub> =', unit: 'Ω', ans: X,
+        traps: [{ v: 2 * Math.PI * f * C * 1e-6, ar: 'دي <span class="en">2πfC</span>. المفاعلة السعوية = مقلوبها.' }, { v: 1 / (2 * Math.PI * f * C), ar: 'حوّل الميكروفاراد: <span class="en">× 10⁻⁶</span>.' }],
+        sol: ['X<sub>C</sub> = 1/(2πfC)', `= 1/(2π × ${f} × ${C}×10⁻⁶) = <b>${F(X)} Ω</b>`] }; } },
+    { type: 'num', make: R => { const V = R.pick([100, 200, 220]), f = 50, C = R.pick([20, 40, 80, 140]), X = 1 / (2 * Math.PI * f * C * 1e-6), I = V / X;
+      return { q: `A <b>${C} μF</b> capacitor is connected to a <b>${V} V, ${f} Hz</b> source. Find the current.`, ask: 'I =', unit: 'A', ans: I,
+        traps: [{ v: V * X, ar: 'I = V / X<sub>C</sub> مش V × X<sub>C</sub>.' }],
+        sol: [`X<sub>C</sub> = 1/(2π × ${f} × ${C}×10⁻⁶) = ${F(X)} Ω`, `I = ${V}/${F(X)} = <b>${F(I)} A</b>`] }; } },
+    { type: 'num', make: R => { const C1 = R.pick([20, 30, 50]), V1 = R.pick([30, 60, 90]), C2 = R.pick([10, 20, 40]), V = C1 * V1 / (C1 + C2);
+      return { q: `A <b>${C1} μF</b> capacitor charged to <b>${V1} V</b> is joined to an uncharged <b>${C2} μF</b> capacitor. Find their common voltage.`, ask: 'V =', unit: 'V', ans: V,
+        traps: [{ v: V1, ar: 'الشحنة بتتوزع على الاتنين، فالجهد بيقل.' }, { v: V1 * C2 / (C1 + C2), ar: 'الشحنة الكلية <span class="en">= C<sub>1</sub>V<sub>1</sub></span>، والجهد = Q/(C<sub>1</sub>+C<sub>2</sub>).' }],
+        sol: [`Q = C<sub>1</sub>V<sub>1</sub> = ${C1} × ${V1} = ${C1 * V1} μC`, `V = Q/(C<sub>1</sub> + C<sub>2</sub>) = ${C1 * V1}/${C1 + C2} = <b>${F(V)} V</b>`] }; } },
+    { type: 'num', make: R => { const a = R.pick([4, 6, 12]), b = R.pick([3, 6, 12]), par = R.pick([true, false]), C = par ? a + b : a * b / (a + b);
+      return { q: `Capacitors of <b>${a} μF</b> and <b>${b} μF</b> are connected in <b>${par ? 'parallel' : 'series'}</b>. Find the equivalent capacitance.`, ask: 'C =', unit: 'μF', ans: C,
+        traps: [{ v: par ? a * b / (a + b) : a + b, ar: par ? 'المكثفات على <strong>التوازي</strong> بتتجمع.' : 'المكثفات على <strong>التوالي</strong>: <span class="en">1/C = 1/C<sub>1</sub> + 1/C<sub>2</sub></span> (عكس المقاومات).' }],
+        sol: [par ? 'parallel: C = C<sub>1</sub> + C<sub>2</sub>' : 'series: C = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub> + C<sub>2</sub>)', `= <b>${F(C)} μF</b>`] }; } },
+    { type: 'num', make: R => { const X1 = R.pick([60, 100, 200]), k = R.pick([2, 3, 4]), up = R.pick([true, false]), X2 = up ? X1 / k : X1 * k;
+      return { q: `A capacitor's reactance is <b>${X1} Ω</b>. The frequency is ${up ? 'multiplied' : 'divided'} by <b>${k}</b>. Find the new reactance.`, ask: 'X<sub>C</sub> =', unit: 'Ω', ans: X2,
+        traps: [{ v: up ? X1 * k : X1 / k, ar: '<span class="en">X<sub>C</sub> ∝ 1/f</span>: علاقة <strong>عكسية</strong>.' }],
+        sol: ['X<sub>C</sub> ∝ 1/f', `X<sub>C</sub> = ${X1} ${up ? '÷' : '×'} ${k} = <b>${F(X2)} Ω</b>`] }; } },
+    { type: 'num', make: R => { const Cx = R.pick([6, 12]), Cy = R.pick([4, 6]), Cz = R.pick([8, 6]), V = R.pick([150, 300]), Cyz = Cy + Cz, Ct = Cx * Cyz / (Cx + Cyz), Q = Ct * V, Vyz = Q / Cyz, Qy = Cy * Vyz;
+      return { q: `A <b>${V} V</b> DC source charges x (<b>${Cx} μF</b>) in series with y (<b>${Cy} μF</b>) ∥ z (<b>${Cz} μF</b>). Find the charge on y.`, ask: 'Q<sub>y</sub> =', unit: 'μC', ans: Qy,
+        traps: [{ v: Q, ar: 'ده شحنة x (وشحنة y + z مع بعض). y بتاخد جزء بس: <span class="en">Q<sub>y</sub> = C<sub>y</sub>V<sub>yz</sub></span>.' }],
+        sol: [`C<sub>yz</sub> = ${Cyz} μF · C = ${Cx} × ${Cyz}/${Cx + Cyz} = ${F(Ct)} μF → Q = ${F(Q)} μC`, `V<sub>yz</sub> = ${F(Q)}/${Cyz} = ${F(Vyz)} V → Q<sub>y</sub> = ${Cy} × ${F(Vyz)} = <b>${F(Qy)} μC</b>`] }; } },
+    { type: 'mcq', make: R => R.pick([
+      { q: 'In a capacitor connected to an AC source:', choices: [{ t: 'the current leads the voltage by 90°', ok: true }, { t: 'the voltage leads the current by 90°', why: 'ده في الملف.' }, { t: 'they are in phase', why: 'ده في المقاومة.' }], sol: ['I = C ΔV/Δt: max when V passes zero', '<b>I leads V by 90°</b>'] },
+      { q: 'The capacitance of a parallel-plate capacitor does NOT depend on:', choices: [{ t: 'the voltage between its plates', ok: true }, { t: 'the area of its plates', why: 'C ∝ A.' }, { t: 'the distance between its plates', why: 'C ∝ 1/d.' }], sol: ['C = εA/d', 'independent of <b>Q and V</b>'] },
+      { q: 'At very low frequencies, a capacitor in an AC circuit:', choices: [{ t: 'acts almost as an open circuit', ok: true }, { t: 'acts as a short circuit', why: 'ده عند الترددات العالية.' }, { t: 'has zero reactance', why: 'X<sub>C</sub> ∝ 1/f → كبيرة جدًا.' }], sol: ['X<sub>C</sub> = 1/(2πfC)', 'f small → X<sub>C</sub> huge → <b>as if open</b>'] },
+      { q: 'A capacitor is fed by a dynamo whose speed ω increases. The maximum current is proportional to:', choices: [{ t: 'ω²', ok: true }, { t: 'ω', why: 'الـ emf ∝ ω و1/X<sub>C</sub> ∝ ω كمان.' }, { t: '1/ω', why: 'العكس.' }], sol: ['emf ∝ ω, X<sub>C</sub> ∝ 1/ω', 'I = emf/X<sub>C</sub> ∝ <b>ω²</b>'] },
+      { q: 'Capacitors connected in parallel all have the same:', choices: [{ t: 'voltage', ok: true }, { t: 'charge', why: 'الشحنة الواحدة في التوالي.' }, { t: 'reactance', why: 'المفاعلة بتعتمد على سعة كل واحد.' }], sol: ['parallel → same terminals', '<b>same V</b>, Q ∝ C'] },
+      { q: 'The capacitive reactance of a capacitor:', choices: [{ t: 'stores energy as an electric field and gives it back, so no energy is lost', ok: true }, { t: 'turns electric energy into heat', why: 'دي المقاومة الأومية.' }, { t: 'increases with frequency', why: 'X<sub>C</sub> ∝ 1/f.' }], sol: ['charging: energy stored in the field', 'discharging: given back → <b>no loss</b>'] },
+    ]) },
+  ]);
 })();

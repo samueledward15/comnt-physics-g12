@@ -195,7 +195,95 @@
     draw(); go();
   }
 
-  const MOUNT = { hotwire: mountHotwire, phasor: mountPhasor };
+
+  // ============ the capacitor on DC: plates, gap, insulator, battery; charging and discharging through a lamp ============
+  function mountCapacitor(n) {
+    n.classList.add('ek-board', 'ac-cap');
+    const H = 250, E0 = 8.85e-12, K = 4, TAU = 0.9;
+    const st = { A: 40, d: 2, diel: false, V: 9, mode: 'idle', q: 0, hist: [], t: 0 };   // A in cm², d in mm, q as a fraction of Qmax-of-the-lab
+    const capOf = () => (st.diel ? K : 1) * E0 * st.A * 1e-4 / (st.d * 1e-3);
+    const QMAX = K * E0 * 60e-4 / 1e-3 * 12;   // the largest charge the lab can reach
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A parallel-plate capacitor joined by a switch to a battery or to a lamp; the charge on the plates and the current over time' }, n);
+    const bar = h(`<div class="ek-bar"><button class="ek-pill ek-pill--y" data-k="charge">Charge (to battery)</button><button class="ek-pill" data-k="discharge">Discharge (through lamp)</button><button class="ek-pill" data-k="diel" aria-pressed="false">Insulator between plates</button></div>`);
+    const sA = slider('A', 'Plate area A', 10, 60, 5, st.A), sD = slider('d', 'Gap d', 1, 5, 0.5, st.d), sV = slider('V', 'Battery', 2, 12, 1, st.V);
+    const read = h('<div class="ek-read"></div>');
+    n.append(svg, bar, sA, sD, sV, read);
+    let Q = 0, I = 0;   // coulombs, amps (visual time)
+    function draw() {
+      svg.innerHTML = '';
+      const C = capOf(), Vc = Q / C, frac = Q / QMAX, ph = 40 + st.A * 2.2, gap = 14 + st.d * 14, cx = 130, x1 = cx - gap / 2, x2 = cx + gap / 2, cy = 112;
+      // plates + insulator
+      if (st.diel) el('rect', { x: x1 + 4, y: cy - ph / 2, width: gap - 8, height: ph, fill: COL.org, opacity: .6 }, svg);
+      el('rect', { x: x1 - 5, y: cy - ph / 2, width: 6, height: ph, fill: COL.sky }, svg); el('rect', { x: x2 - 1, y: cy - ph / 2, width: 6, height: ph, fill: COL.sky }, svg);
+      // charges on the plates and the field between them
+      const fv = Math.sqrt(Math.min(1, frac)), nq = Math.round(fv * 18), rows = Math.max(1, nq);
+      for (let k = 0; k < nq; k++) { const y = cy - ph / 2 + 6 + (k + 0.5) * (ph - 12) / rows;
+        el('text', { x: x1 - 14, y: y + 4, class: 'fk-lab fk-lab--s', fill: COL.cur }, svg, '+'); el('text', { x: x2 + 14, y: y + 4, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, '−'); }
+      const nf = Math.round(fv * 8);
+      for (let k = 0; k < nf; k++) { const y = cy - ph / 2 + (k + 0.5) * ph / nf; el('line', { x1: x1 + 3, y1: y, x2: x2 - 6, y2: y, stroke: COL.yel, 'stroke-width': 1.2, opacity: .7 }, svg); arrow(svg, x2 - 5, y, 0, COL.yel, 4); }
+            // circuit: left plate up to a switch; battery on the left branch, lamp on the right branch
+      const top = 20, bot = 214, SWX = cx, SWY = top;
+      el('path', { d: `M${x1 - 2} ${cy - ph / 2}L${x1 - 2} ${top + 10}`, fill: 'none', stroke: COL.line, 'stroke-width': 2 }, svg);
+      el('path', { d: `M${x2 + 2} ${cy + ph / 2}L${x2 + 2} ${bot}L30 ${bot}L30 ${top}L${x1 - 26} ${top}`, fill: 'none', stroke: st.mode === 'charge' && Math.abs(I) > 1e-15 ? COL.cur : COL.line, 'stroke-width': 2 }, svg);
+      el('path', { d: `M${x2 + 2} ${bot}L240 ${bot}L240 ${top}L${x1 + 22} ${top}`, fill: 'none', stroke: st.mode === 'discharge' && Math.abs(I) > 1e-15 ? COL.cur : COL.line, 'stroke-width': 2 }, svg);
+      // switch blade
+      const toL = st.mode === 'charge', toR = st.mode === 'discharge';
+      el('circle', { cx: x1 - 2, cy: top + 10, r: 3.5, fill: COL.sky }, svg); el('circle', { cx: x1 - 26, cy: top, r: 3.5, fill: COL.sky }, svg); el('circle', { cx: x1 + 22, cy: top, r: 3.5, fill: COL.sky }, svg);
+      el('line', { x1: x1 - 2, y1: top + 10, x2: toL ? x1 - 26 : toR ? x1 + 22 : x1 - 2, y2: toL || toR ? top : top - 4, stroke: COL.yel, 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+      el('text', { x: x1 + 12, y: top + 24, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'K');
+      // battery on the left side
+      el('rect', { x: 18, y: 100, width: 24, height: 26, fill: COL.navy }, svg);
+      el('line', { x1: 16, y1: 104, x2: 44, y2: 104, stroke: COL.yel, 'stroke-width': 3 }, svg); el('line', { x1: 22, y1: 114, x2: 38, y2: 114, stroke: COL.yel, 'stroke-width': 3 }, svg);
+      el('text', { x: 56, y: 116, class: 'fk-lab fk-lab--s', fill: COL.yel, 'text-anchor': 'start' }, svg, `${st.V} V`);
+      // lamp on the right side
+      const glow = st.mode === 'discharge' ? Math.min(1, Math.abs(I) / (capOf() * st.V / TAU) * 1.6) : 0, LX = 240, LY = 112;
+      if (glow > 0.03) el('circle', { cx: LX, cy: LY, r: 14 + 12 * glow, fill: COL.yel, opacity: .15 + .3 * glow }, svg);
+      el('circle', { cx: LX, cy: LY, r: 12, fill: glow > 0.03 ? `rgba(239,211,73,${.3 + .7 * glow})` : COL.navy, stroke: COL.sky, 'stroke-width': 2 }, svg);
+      el('path', { d: `M${LX - 6} ${LY - 6}L${LX + 6} ${LY + 6}M${LX + 6} ${LY - 6}L${LX - 6} ${LY + 6}`, stroke: COL.sky, 'stroke-width': 1.6 }, svg);
+      el('text', { x: LX, y: LY + 30, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'lamp');
+      // current–time trace
+      const gL = 266, gT = 12, gW = 146, gH = 92, mid = gT + gH / 2;
+      el('rect', { x: gL, y: gT, width: gW, height: gH, rx: 8, fill: 'rgba(201,230,255,.05)', stroke: 'rgba(201,230,255,.2)' }, svg);
+      el('line', { x1: gL, y1: mid, x2: gL + gW, y2: mid, stroke: COL.dim }, svg);
+      const sc = Math.max(1e-30, ...st.hist.map(Math.abs)); let d = '';
+      st.hist.forEach((v, i) => { d += (i ? 'L' : 'M') + (gL + 4 + i / 119 * (gW - 8)).toFixed(1) + ' ' + (mid - v / sc * (gH / 2 - 8)).toFixed(1); });
+      if (d) el('path', { d, fill: 'none', stroke: COL.cur, 'stroke-width': 2 }, svg);
+      el('text', { x: gL + 6, y: gT + 14, class: 'fk-lab fk-lab--s', fill: COL.cur, 'text-anchor': 'start' }, svg, 'current I');
+      // charge bar
+      el('rect', { x: gL, y: 116, width: gW, height: 98, rx: 8, fill: 'rgba(201,230,255,.05)', stroke: 'rgba(201,230,255,.2)' }, svg);
+      el('text', { x: gL + gW / 2, y: 134, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'charge Q on a plate');
+      el('rect', { x: gL + 12, y: 146, width: gW - 24, height: 14, rx: 7, fill: 'rgba(201,230,255,.12)' }, svg);
+      el('rect', { x: gL + 12, y: 146, width: Math.max(2, (gW - 24) * fv), height: 14, rx: 7, fill: COL.yel }, svg);
+      el('text', { x: gL + gW / 2, y: 182, class: 'fk-lab fk-lab--s', fill: COL.yel }, svg, `V_C = ${Vc.toFixed(2)} V`);
+      el('text', { x: gL + gW / 2, y: 202, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, `C = ${(C * 1e12).toFixed(1)} pF`);
+      // readout
+      let msg;
+      if (st.mode === 'charge' && Vc < st.V * 0.98) msg = 'الإلكترونات بتتسحب من اللوح الموجب وبتتكوم على السالب، والتيار <b>أكبر حاجة لحظة التوصيل</b> وبيقل لحد ما يصفّر لما <bdi>V<sub>C</sub></bdi> = جهد البطارية.';
+      else if (st.mode === 'charge') msg = 'المكثف <b>اتشحن خلاص</b>: التيار وقف، والشحنة <bdi>Q = CV</bdi>. غيّر المساحة أو المسافة أو حط عازل وشوف C والشحنة بيتغيروا.';
+      else if (st.mode === 'discharge' && Q > QMAX * 0.002) msg = 'المكثف بيفرّغ في اللمبة: التيار <b>عكس</b> اتجاه الشحن، والطاقة المخزّنة في المجال الكهربي بتطلع نور.';
+      else msg = 'دوس <bdi>Charge</bdi> عشان توصّل المكثف بالبطارية. المكثف بيخزّن الطاقة في صورة <b>مجال كهربي</b> بين اللوحين.';
+      read.innerHTML = `C = εA/d = <b>${(C * 1e12).toFixed(1)} pF</b> · Q = CV = <b>${(Q * 1e12).toFixed(0)} pC</b> · energy ½CV<sub>C</sub>² = <b>${(0.5 * C * Vc * Vc * 1e12).toFixed(0)} pJ</b><br><span class="ar">${msg}</span>`;
+      sA.querySelector('b').textContent = st.A + ' cm²'; sD.querySelector('b').textContent = st.d + ' mm'; sV.querySelector('b').textContent = st.V + ' V';
+      bar.querySelector('[data-k=diel]').setAttribute('aria-pressed', st.diel);
+      bar.querySelector('[data-k=charge]').setAttribute('aria-pressed', st.mode === 'charge'); bar.querySelector('[data-k=discharge]').setAttribute('aria-pressed', st.mode === 'discharge');
+    }
+    let acc = 0;
+    const go = loop(n, dt => {
+      const C = capOf();
+      if (st.mode === 'charge') { const target = C * st.V; I = (target - Q) / TAU; Q += I * dt; }
+      else if (st.mode === 'discharge') { I = -Q / TAU; Q += I * dt; }
+      else I = 0;
+      acc += dt; while (acc > 1 / 30) { acc -= 1 / 30; st.hist.push(I); if (st.hist.length > 120) st.hist.shift(); }
+      draw();
+      return st.mode !== 'idle' && (Math.abs(I) > 1e-16 || st.hist.some(v => Math.abs(v) > 1e-16));
+    });
+    bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; const k = z.dataset.k;
+      if (k === 'diel') st.diel = !st.diel; else st.mode = k; draw(); go(); });
+    [sA, sD, sV].forEach(l => l.querySelector('input').addEventListener('input', e => { st[e.target.dataset.k] = +e.target.value; draw(); go(); }));
+    draw();
+  }
+
+  const MOUNT = { hotwire: mountHotwire, phasor: mountPhasor, capacitor: mountCapacitor };
   function mountIn(root) { root.querySelectorAll('[data-ac]').forEach(n => { if (n._ac) return; const f = MOUNT[n.dataset.ac]; if (f) { n._ac = true; f(n); } }); }
   document.addEventListener('comnt:step', e => { const s = e.detail && e.detail.step && document.getElementById(e.detail.step); if (s) requestAnimationFrame(() => mountIn(s)); });
   window.addEventListener('load', () => document.querySelectorAll('section[data-step]').forEach(s => { if (s.offsetParent) mountIn(s); }));

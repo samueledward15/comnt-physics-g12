@@ -23,5 +23,13 @@ near(30 / 5 / (120 * Math.PI), 0.016, 0.01, 'p265 TY1 · L ≈ 0.016 H');
 { const L = 0.002 * (22 / 7) * 0.022 ** 2 * 100 ** 2 / 0.15, X = 2 * (22 / 7) * 50 * 0.2; near(L, 0.2, 0.02, 'p267 ex · L ≈ 0.2 H'); near(X, 62.86, 1e-3, 'p267 ex · X each 62.86 Ω'); near(3 * X, 188.58, 1e-3, 'p267 ex · series 188.58 Ω'); near(X / 3, 20.95, 1e-3, 'p267 ex · parallel 20.95 Ω'); }
 near(20 / (25 / 15 - 1) + 20, 50, 1e-12, 'p269 TY3 · f2 = 50 Hz');
 
+// ---- Lesson One (c) · capacitor ----
+near(50e-6 * 60 / 60e-6, 50, 1e-12, 'p272 ex · common voltage 50 V');
+{ const X = 1 / (2 * (22 / 7) * 125 * 5e-6); near(X, 254.55, 1e-4, 'p277 ex · X_C = 254.55 Ω'); near(50 / Math.SQRT2 / X, 0.139, 0.01, 'p277 ex · I ≈ 0.14 A'); }
+{ const X = 1 / (2 * (22 / 7) * 50 * 140e-6); near(X, 22.73, 1e-3, 'p279 ex · X_C = 22.73 Ω'); near(100 / X, 4.4, 1e-3, 'p279 ex · I = 4.4 A'); }
+near(A.CSeries(A.CParallel(9, 9), 9), 6, 1e-12, 'p279 ex · network → 6 μF part');
+{ const C = A.CSeries(6, A.CParallel(4, 8)); near(C, 4, 1e-12, 'p280 ex · C total 4 μF'); near(C * 300, 1200, 1e-9, 'p280 ex · Q_x = 1200 μC'); near(4 * (300 - 1200 / 6), 400, 1e-9, 'p280 ex · Q_y = 400 μC'); }
+near(A.CParallel(6, A.CSeries(6, 6)), 9, 1e-12, 'p282 TY1 · 9 μF from 6 μF capacitors');
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);
