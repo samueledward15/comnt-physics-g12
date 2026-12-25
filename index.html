@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="comnt/comnt-lesson.css?v=6">
+  <link rel="stylesheet" href="comnt/comnt-lesson.css?v=7">
   <link rel="stylesheet" href="comnt/comnt-nav.css?v=5">
   <link rel="stylesheet" href="labs/elec-kit.css?v=7">
   <link rel="stylesheet" href="labs/field-kit.css?v=4">
@@ -96,6 +96,10 @@
         </div>
         <p class="ar">في الموصل، الإلكترونات اللي في آخر مدار (<span class="cl-term" data-say="valence electrons">valence electrons</span>) ماسكة في النواة بالعافية، فبتسيبها بسهولة وتلف في المعدن كله. ولما نوصّل الموصل بفرق جهد، الإلكترونات الحرة دي كلها تمشي في اتجاه واحد. وده هو التيار.</p>
         <div class="cl-check"><b>Electric current:</b> a flow of electric charges through conductors.</div>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch1/copper-wire.webp" width="500" height="450" alt="Two stripped electrical wires: bundles of thin copper strands coming out of white plastic insulation" loading="lazy" style="max-height:150px;object-fit:cover">
+            <figcaption class="ar"><b>سلك كهربا من جوّه:</b> النحاس (موصل) هو اللي التيار بيمشي فيه، والبلاستيك الأبيض (عازل) بيحميك منه.<small class="cl-credit">Scott Ehardt · Public domain · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="concept" data-title="Closing the circuit">
@@ -121,6 +125,19 @@
           <div class="cl-lab__head">Charge Counter Lab</div>
           <div data-ek="charge" data-goal="6,3"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/charge-lab.webp" width="720" height="583" alt="The Charge Counter lab with its parts numbered" loading="lazy">
+            <b style="left:6%;top:9%">1</b><b style="left:47%;top:33%">2</b><b style="left:26%;top:44%">3</b><b style="left:1.5%;top:53%">4</b><b style="left:1.5%;top:60.5%">5</b><b style="left:36%;top:69.5%">6</b><b style="left:4%;top:82%">7</b></div>
+          <ol class="ar">
+            <li>جزء من السلك: الدواير الصغيرة (+) أيونات ثابتة، والنقط السماوي إلكترونات حرة.</li>
+            <li>المقطع الأصفر: بنعدّ الشحنة اللي بتعدّي منه.</li>
+            <li>تبديل العرض: اتجاه التيار الاصطلاحي ولا حركة الإلكترونات.</li>
+            <li>شدة التيار I.</li>
+            <li>الزمن t.</li>
+            <li>تشغيل: الإلكترونات تمشي والعدّاد يعدّ.</li>
+            <li>القراءة: <bdi>Q = I t</bdi> وعدد الإلكترونات <bdi>N = Q/e</bdi>، وتحتها المهمة.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="Current intensity I">
@@ -233,9 +250,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="battery"></i></div>
         <h2>Physics IRL · what "1.5 V" means</h2>
         <p class="ar">مكتوب على حجر الريموت <b>1.5 V</b>، يعني بيدي <b>1.5 J</b> لكل كولوم بيلف في الدائرة. شاحن الموبايل <b>5 V</b>، وبطارية العربية <b>12 V</b> يعني 12 J لكل كولوم. عشان كده بطارية العربية تقدر تدوّر موتور، والحجر الصغير لأ.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo cl-photo--wide"><img src="photos/ch1/batteries.webp" width="720" height="316" alt="Battery sizes D, C, AA, AAA and AAAA, each labelled 1.5 V, next to a rectangular 9 V battery" loading="lazy">
+            <figcaption class="ar"><b>كلهم 1.5 V!</b> الحجم الكبير (D) مش بيدي جهد أعلى، بيعيش أطول بس (شحنة أكتر). الجهد بتحدده كيميا الخلية. وبطارية الـ 9 V (اللي على اليمين) جواها 6 خلايا صغيرة ورا بعض.<small class="cl-credit">Lead holder · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -383,6 +403,21 @@
           <div class="cl-lab__head">Ohm's Law Lab</div>
           <div data-ek="ohmlab" data-r="8"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/ohm-lab.webp" width="720" height="919" alt="The Ohm's law lab with its parts numbered" loading="lazy">
+            <b style="left:20%;top:26%">1</b><b style="left:43%;top:15%">2</b><b style="left:66%;top:5%">3</b><b style="left:66%;top:15%">4</b><b style="left:52%;top:35%">5</b><b style="left:1.5%;top:41.5%">6</b><b style="left:28%;top:47%">7</b><b style="left:4%;top:53%">8</b><b style="left:4%;top:86%">9</b></div>
+          <ol class="ar">
+            <li>البطارية 12 V.</li>
+            <li>الأميتر: متوصل <b>توالي</b>، بيقيس التيار I.</li>
+            <li>الفولتميتر: متوصل <b>توازي</b> على المقاومة، بيقيس V.</li>
+            <li>المقاومة المجهولة R.</li>
+            <li>الريوستات: بيغيّر التيار في الدايرة.</li>
+            <li>قيمة الريوستات.</li>
+            <li>تسجيل القراءة: بتحط نقطة (V, I) على الجراف.</li>
+            <li>جراف I–V: النقط على خط مستقيم بيعدّي بنقطة الأصل.</li>
+            <li>القراءة: الميل <bdi>ΔI/ΔV</bdi> ومنه <bdi>R = 1/slope</bdi>.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="Ohm's law">
@@ -400,6 +435,17 @@
         <h2>Ohmic or not? And what R depends on</h2>
         <div data-ek="graph" data-g="ohmic"></div>
         <p class="ar">R <strong>مش</strong> بتعتمد على V ولا على I، حتى لو حسبناها منهم. هي بتعتمد على <strong>نوع المادة</strong> و<strong>أبعاد</strong> الموصل و<strong>درجة حرارته</strong>. الحرارة بتخلي الذرات تهتز أكتر، فالخبطات تزيد وR تزيد. وحتى المصدر نفسه جواه مقاومة اسمها المقاومة الداخلية r.</p>
+      </section>
+
+      <section data-step="irl" data-title="Real resistors">
+        <h2>Physics IRL · resistance you can hold</h2>
+        <p class="ar">المقاومة مش بس رمز في الدايرة. أول صورة مقاومات إلكترونية، والحلقات الملوّنة كود بيقول قيمتها بالأوم. وتاني صورة فتلة لمبة قديمة: مقاومتها وهي منوّرة أكبر بحوالي 10 مرات من وهي باردة، عشان كده هي <b>مش أومية</b>.</p>
+        <div class="cl-photos">
+          <figure class="cl-photo"><img src="photos/ch1/resistors.webp" width="720" height="300" alt="Six small resistors with coloured bands and wire legs" loading="lazy">
+            <figcaption class="ar"><b>مقاومات:</b> كل لون رقم، والقيمة ثابتة طالما الحرارة ثابتة (أومية).<small class="cl-credit">Evan-Amos · Public domain · Commons</small></figcaption></figure>
+          <figure class="cl-photo"><img src="photos/ch1/filament.webp" width="600" height="480" alt="The glowing coiled tungsten filament of an incandescent light bulb" loading="lazy">
+            <figcaption class="ar"><b>فتلة تنجستن:</b> حوالي 2500 °C وهي منوّرة، فالـ R بتاعتها بتكبر مع التيار.<small class="cl-credit">WClarke · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="example" data-title="Example: R from Q, t and V">
@@ -470,6 +516,18 @@
           <div class="cl-lab__head">Resistivity Lab</div>
           <div data-ek="rholab"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/rho-lab.webp" width="720" height="576" alt="The resistivity lab with its parts numbered" loading="lazy">
+            <b style="left:25%;top:13%">1</b><b style="left:17%;top:45%">2</b><b style="left:1.5%;top:54%">3</b><b style="left:1.5%;top:61%">4</b><b style="left:33%;top:70%">5</b><b style="left:4%;top:84%">6</b></div>
+          <ol class="ar">
+            <li>السلك: لونه بيتغير مع المادة، وطوله وتخنه مع L و A.</li>
+            <li>نوع المادة: كل مادة ليها مقاومة نوعية <bdi>ρ<sub>e</sub></bdi>.</li>
+            <li>الطول L.</li>
+            <li>مساحة المقطع A.</li>
+            <li>درجة الحرارة: سخّن السلك وشوف R بتزيد.</li>
+            <li>القراءة: <bdi>ρ<sub>e</sub></bdi> والتوصيلية σ و <bdi>R = ρ<sub>e</sub>L/A</bdi>.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="R = ρL/A">
@@ -578,9 +636,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="plug"></i></div>
         <h2>Physics IRL · cables, heaters and dimmers</h2>
         <p class="ar">كابلات الكهربا من <strong>النحاس</strong> عشان ρ<sub>e</sub> بتاعته صغيرة، فالطاقة اللي بتضيع حرارة في الكابل قليلة. أما سلك السخان والمكواة فمعمول من سبيكة مقاومتها النوعية <strong>كبيرة</strong>، عشان يسخن بسرعة. وزرار الصوت القديم في الراديو أو مفتاح الإضاءة اللي بتلفه، الاتنين ريوستات: بيغيّروا طول السلك اللي التيار بيعدّي فيه.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch4/toaster-glow.webp" width="720" height="536" alt="The glowing red heating wires inside a toaster" loading="lazy">
+            <figcaption class="ar"><b>سلك التوستر:</b> سبيكة نيكل وكروم مقاومتها النوعية كبيرة، فبيسخن لحد ما يحمرّ. لو كان نحاس كان هيعدّي التيار من غير ما يسخن كفاية.<small class="cl-credit">Nick carson · CC BY 3.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -786,6 +847,18 @@
           <div class="cl-lab__head">Series &amp; Parallel Lab</div>
           <div data-ek="lamps"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/lamps-lab.webp" width="720" height="708" alt="The series and parallel lamps lab with its parts numbered" loading="lazy">
+            <b style="left:10%;top:33%">1</b><b style="left:35%;top:4%">2</b><b style="left:60%;top:62%">3</b><b style="left:31%;top:69%">4</b><b style="left:1.5%;top:77%">5</b><b style="left:4%;top:86%">6</b></div>
+          <ol class="ar">
+            <li>البطارية 12 V.</li>
+            <li>اللمبات: نورها بيقول القدرة اللي كل لمبة بتاخدها.</li>
+            <li>النقط المتحركة: التيار. سرعتها على قد شدته.</li>
+            <li>توالي ولا توازي.</li>
+            <li>عدد اللمبات: زوّدها وقارن النور في الحالتين.</li>
+            <li>القراءة: <bdi>R′</bdi> والتيار الكلي، والتيار والجهد والقدرة لكل لمبة.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="Adding more lamps">
@@ -839,9 +912,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="house"></i></div>
         <h2>Physics IRL · the wiring in your home</h2>
         <p class="ar">كل بريزة في بيتك متوصلة <strong>توازي</strong> على 220 V. علشان كده كل جهاز بياخد الجهد كامل، وتقدر تطفي أي حاجة لوحدها. بس كل ما تشغّل أجهزة أكتر، R′ تقل والتيار الكلي يزيد. ولو زاد عن الحد، المصهر أو القاطع بيفصل علشان السلك الرئيسي ما يسخنش.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch1/breaker-box.webp" width="500" height="432" alt="A home distribution board with a row of circuit breakers, and an electricity meter below it" loading="lazy">
+            <figcaption class="ar"><b>لوحة الكهربا في البيت:</b> كل قاطع (السكاكين اللي في الصف) بيحمي دايرة متوصلة توازي: النور، البرايز، التكييف. وتحتها عداد الكهربا بيعدّ الطاقة بالكيلووات ساعة.<small class="cl-credit">Pfnicholls · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -1059,6 +1135,18 @@
           <div class="cl-lab__head">Bright or dim? (p. 62)</div>
           <div data-ek="circuit" data-c="xy"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/xy-lab.webp" width="720" height="659" alt="The bright or dim lab with its parts numbered" loading="lazy">
+            <b style="left:4%;top:40%">1</b><b style="left:59%;top:5%">2</b><b style="left:45%;top:60%">3</b><b style="left:85%;top:57%">4</b><b style="left:1.5%;top:80%">5</b><b style="left:4%;top:89%">6</b></div>
+          <ol class="ar">
+            <li>البطارية 12 V.</li>
+            <li>اللمبة y: متوصلة على البطارية مباشرة.</li>
+            <li>اللمبة x: متوصلة توالي مع الريوستات.</li>
+            <li>الريوستات S.</li>
+            <li>قيمة S: زوّدها وشوف مين بيتأثر.</li>
+            <li>القراءة: قدرة كل لمبة. <bdi>P<sub>y</sub></bdi> ثابتة لأن جهدها ثابت.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="Connecting three resistors">
@@ -1125,9 +1213,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="lamp"></i></div>
         <h2>Physics IRL · the dimmer switch</h2>
         <p class="ar">مفتاح الإضاءة اللي بتلفه علشان النور يهدى، كان زمان ريوستات متوصل توالي مع اللمبة، زي اللمبة x في المعمل: كل ما المقاومة تزيد، التيار يقل والنور يضلّم. اللمبة y اللي على المصدر مباشرة، زي باقي لمبات البيت، ما بتتأثرش.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch1/rheostat.webp" width="720" height="368" alt="A school-lab sliding rheostat: a long coil of bare resistance wire on a white tube, with a sliding contact on a metal rod" loading="lazy">
+            <figcaption class="ar"><b>ريوستات معمل المدرسة:</b> سلك مقاومة ملفوف على أسطوانة، والزلّاقة اللي فوق بتحدد طول السلك اللي التيار بيعدّي فيه. ده بالظبط S في المعمل.<small class="cl-credit">Stephanie cheks · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -1277,6 +1368,21 @@
           <div class="cl-lab__head">Closed-Circuit Lab</div>
           <div data-ek="vilab"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/vi-lab.webp" width="720" height="900" alt="The closed-circuit lab with its parts numbered" loading="lazy">
+            <b style="left:6%;top:22%">1</b><b style="left:36%;top:20%">2</b><b style="left:46%;top:4%">3</b><b style="left:64%;top:8%">4</b><b style="left:84%;top:21%">5</b><b style="left:1.5%;top:41%">6</b><b style="left:1.5%;top:45.5%">7</b><b style="left:4%;top:50%">8</b><b style="left:4%;top:82%">9</b></div>
+          <ol class="ar">
+            <li>الفولتميتر على أطراف البطارية: بيقرا جهد الأطراف V.</li>
+            <li>البطارية: ق.د.ك <bdi>V<sub>B</sub></bdi> ومقاومتها الداخلية r.</li>
+            <li>المفتاح K.</li>
+            <li>الأميتر: التيار الكلي I.</li>
+            <li>المقاومة الخارجية R (متغيرة).</li>
+            <li>قيمة R.</li>
+            <li>المقاومة الداخلية r.</li>
+            <li>جراف V–I: الخط بيقطع محور V عند <bdi>V<sub>B</sub></bdi> وميله <bdi>−r</bdi>. النقطة الحمرا = حالتك دلوقتي.</li>
+            <li>القراءة: I و V والجهد الضايع جوّه البطارية <bdi>I r</bdi>.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="The V–I graph">
@@ -1390,9 +1496,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="phone"></i></div>
         <h2>Physics IRL · old phone batteries</h2>
         <p class="ar">بطارية الموبايل لما تقدم، مقاومتها الداخلية r بتزيد. ولما الموبايل يسحب تيار كبير فجأة (كاميرا أو لعبة)، <span class="en">I r</span> بتكبر، فجهد الأطراف <span class="en">V = V<sub>B</sub> − I r</span> بينزل تحت الحد اللي الموبايل محتاجه، فيقفل لوحده وهو لسه مكتوب 20%. وفي البرد r بتزيد أكتر.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch1/phone-batteries.webp" width="500" height="430" alt="Five old removable mobile phone batteries; one is labelled 3.7 V" loading="lazy">
+            <figcaption class="ar"><b>بطاريات موبايلات قديمة:</b> مكتوب عليها <bdi>3.7 V</bdi>: دي ق.د.ك. لكن الجهد اللي بيوصل للموبايل فعلًا أقل منها بمقدار <bdi>I r</bdi>، وr بتكبر مع عمر البطارية.<small class="cl-credit">Phrontis · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -1570,6 +1679,19 @@
           <div class="cl-lab__head">Kirchhoff Loop Lab</div>
           <div data-ek="circuit" data-c="kirLab"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/kirchhoff-lab.webp" width="720" height="620" alt="The Kirchhoff loop lab with its parts numbered" loading="lazy">
+            <b style="left:14%;top:46%">1</b><b style="left:45%;top:46%">2</b><b style="left:3%;top:9%">3</b><b style="left:68%;top:34%">4</b><b style="left:1.5%;top:62%">5</b><b style="left:1.5%;top:69%">6</b><b style="left:4%;top:80%">7</b></div>
+          <ol class="ar">
+            <li>المصدر الأول <bdi>V<sub>1</sub></bdi>.</li>
+            <li>المصدر التاني <bdi>V<sub>2</sub></bdi>.</li>
+            <li>تيار كل فرع واتجاهه (الأسهم على السلك).</li>
+            <li>لو التيار دخل بطارية من قطبها الموجب، بتتشحن.</li>
+            <li>ق.د.ك المصدر الأول.</li>
+            <li>ق.د.ك المصدر التاني: صغّره وشوف التيار في فرعه بيعكس اتجاهه.</li>
+            <li>القراءة: قانون العقدة وقانون كل مسار مكتوبين بالأرقام، وعلامة ✓ لما يتحققوا.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="How to solve a circuit">
@@ -1639,9 +1761,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="battery"></i></div>
         <h2>Physics IRL · jump-starting a car</h2>
         <p class="ar">لما توصّل بطارية عربية سليمة ببطارية فاضية (الموجب مع الموجب، والسالب مع السالب)، الاتنين متعاكسين زي مثال الدرس اللي فات. البطارية الأقوى بتفرّغ، والفاضية <strong>بتتشحن</strong>. وكيرشوف بيقولك قد إيه التيار في كل فرع لما المارش كمان يبقى متوصل.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch1/jump-start.webp" width="500" height="377" alt="Red and black jumper-cable clamps attached to the terminals of a car battery" loading="lazy">
+            <figcaption class="ar"><b>كابلات الاشتراك:</b> الأحمر على الموجب والأسود على السالب. البطاريتين بقوا فرعين متوازيين، والمارش فرع تالت: دي دايرة كيرشوف بالظبط.<small class="cl-credit">Mobiletireservicegta · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -7785,7 +7910,7 @@
         <h2>Physics IRL · the knob that picks a station</h2>
         <p class="ar">مؤشر الراديو مكتوب عليه ترددات المحطات: <bdi>FM</bdi> بالميجاهرتز، و<bdi>AM</bdi> بالكيلوهرتز. الزرار اللي بتلفه متوصّل بمكثف متغيّر، فبيغيّر C وبالتالي تردد الرنين. وأبسط راديو في الدنيا (<b>راديو الكريستال</b>) مفيهوش غير ملف ومكثف متغيّر وسماعة، ومن غير بطارية خالص! الطاقة جاية من الموجة نفسها.</p>
         <div class="cl-photos cl-photos--one">
-          <figure class="cl-photo"><img src="photos/ch4/radio-dial.webp" width="720" height="192" style="object-position:left center" alt="The dial of a portable radio with an FM scale from 87 to 108 and an AM scale from 53 to 160 times 10 kilocycles, and a red pointer" loading="lazy">
+          <figure class="cl-photo cl-photo--wide"><img src="photos/ch4/radio-dial.webp" width="720" height="192" alt="The dial of a portable radio with an FM scale from 87 to 108 and an AM scale from 53 to 160 times 10 kilocycles, and a red pointer" loading="lazy">
             <figcaption class="ar"><b>مؤشر راديو:</b> الخط الأحمر بيتحرك لما بتغيّر C، ويقف عند التردد اللي الدايرة في رنين معاه.<small class="cl-credit">Joe Haupt · CC BY-SA 2.0 · Commons</small></figcaption></figure>
         </div>
         <div class="cl-photos cl-photos--one" style="margin-top:10px">

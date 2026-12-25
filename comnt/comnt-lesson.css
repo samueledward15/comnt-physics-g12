@@ -456,3 +456,4 @@ html.cl-focus .cl-top { display: none; }
 .cl-guide li::before { content: counter(g); position: absolute; inset-inline-start: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: #EFD349; color: #013869; font: 800 13px/24px 'DM Sans', sans-serif; text-align: center; }
 .cl-photos--one img { max-height: 210px; }
 @media (max-width: 640px) { .cl-photo figcaption { font-size: 12.5px; } .cl-photos--one img { max-height: 180px; } }
+.cl-photo--wide img { aspect-ratio: auto; max-height: none !important; object-fit: contain; }

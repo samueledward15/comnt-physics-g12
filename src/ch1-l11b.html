@@ -46,6 +46,21 @@
           <div class="cl-lab__head">Ohm's Law Lab</div>
           <div data-ek="ohmlab" data-r="8"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/ohm-lab.webp" width="720" height="919" alt="The Ohm's law lab with its parts numbered" loading="lazy">
+            <b style="left:20%;top:26%">1</b><b style="left:43%;top:15%">2</b><b style="left:66%;top:5%">3</b><b style="left:66%;top:15%">4</b><b style="left:52%;top:35%">5</b><b style="left:1.5%;top:41.5%">6</b><b style="left:28%;top:47%">7</b><b style="left:4%;top:53%">8</b><b style="left:4%;top:86%">9</b></div>
+          <ol class="ar">
+            <li>البطارية 12 V.</li>
+            <li>الأميتر: متوصل <b>توالي</b>، بيقيس التيار I.</li>
+            <li>الفولتميتر: متوصل <b>توازي</b> على المقاومة، بيقيس V.</li>
+            <li>المقاومة المجهولة R.</li>
+            <li>الريوستات: بيغيّر التيار في الدايرة.</li>
+            <li>قيمة الريوستات.</li>
+            <li>تسجيل القراءة: بتحط نقطة (V, I) على الجراف.</li>
+            <li>جراف I–V: النقط على خط مستقيم بيعدّي بنقطة الأصل.</li>
+            <li>القراءة: الميل <bdi>ΔI/ΔV</bdi> ومنه <bdi>R = 1/slope</bdi>.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="Ohm's law">
@@ -63,6 +78,17 @@
         <h2>Ohmic or not? And what R depends on</h2>
         <div data-ek="graph" data-g="ohmic"></div>
         <p class="ar">R <strong>مش</strong> بتعتمد على V ولا على I، حتى لو حسبناها منهم. هي بتعتمد على <strong>نوع المادة</strong> و<strong>أبعاد</strong> الموصل و<strong>درجة حرارته</strong>. الحرارة بتخلي الذرات تهتز أكتر، فالخبطات تزيد وR تزيد. وحتى المصدر نفسه جواه مقاومة اسمها المقاومة الداخلية r.</p>
+      </section>
+
+      <section data-step="irl" data-title="Real resistors">
+        <h2>Physics IRL · resistance you can hold</h2>
+        <p class="ar">المقاومة مش بس رمز في الدايرة. أول صورة مقاومات إلكترونية، والحلقات الملوّنة كود بيقول قيمتها بالأوم. وتاني صورة فتلة لمبة قديمة: مقاومتها وهي منوّرة أكبر بحوالي 10 مرات من وهي باردة، عشان كده هي <b>مش أومية</b>.</p>
+        <div class="cl-photos">
+          <figure class="cl-photo"><img src="photos/ch1/resistors.webp" width="720" height="300" alt="Six small resistors with coloured bands and wire legs" loading="lazy">
+            <figcaption class="ar"><b>مقاومات:</b> كل لون رقم، والقيمة ثابتة طالما الحرارة ثابتة (أومية).<small class="cl-credit">Evan-Amos · Public domain · Commons</small></figcaption></figure>
+          <figure class="cl-photo"><img src="photos/ch1/filament.webp" width="600" height="480" alt="The glowing coiled tungsten filament of an incandescent light bulb" loading="lazy">
+            <figcaption class="ar"><b>فتلة تنجستن:</b> حوالي 2500 °C وهي منوّرة، فالـ R بتاعتها بتكبر مع التيار.<small class="cl-credit">WClarke · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="example" data-title="Example: R from Q, t and V">
@@ -133,6 +159,18 @@
           <div class="cl-lab__head">Resistivity Lab</div>
           <div data-ek="rholab"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/rho-lab.webp" width="720" height="576" alt="The resistivity lab with its parts numbered" loading="lazy">
+            <b style="left:25%;top:13%">1</b><b style="left:17%;top:45%">2</b><b style="left:1.5%;top:54%">3</b><b style="left:1.5%;top:61%">4</b><b style="left:33%;top:70%">5</b><b style="left:4%;top:84%">6</b></div>
+          <ol class="ar">
+            <li>السلك: لونه بيتغير مع المادة، وطوله وتخنه مع L و A.</li>
+            <li>نوع المادة: كل مادة ليها مقاومة نوعية <bdi>ρ<sub>e</sub></bdi>.</li>
+            <li>الطول L.</li>
+            <li>مساحة المقطع A.</li>
+            <li>درجة الحرارة: سخّن السلك وشوف R بتزيد.</li>
+            <li>القراءة: <bdi>ρ<sub>e</sub></bdi> والتوصيلية σ و <bdi>R = ρ<sub>e</sub>L/A</bdi>.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="R = ρL/A">
@@ -241,9 +279,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="plug"></i></div>
         <h2>Physics IRL · cables, heaters and dimmers</h2>
         <p class="ar">كابلات الكهربا من <strong>النحاس</strong> عشان ρ<sub>e</sub> بتاعته صغيرة، فالطاقة اللي بتضيع حرارة في الكابل قليلة. أما سلك السخان والمكواة فمعمول من سبيكة مقاومتها النوعية <strong>كبيرة</strong>، عشان يسخن بسرعة. وزرار الصوت القديم في الراديو أو مفتاح الإضاءة اللي بتلفه، الاتنين ريوستات: بيغيّروا طول السلك اللي التيار بيعدّي فيه.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch4/toaster-glow.webp" width="720" height="536" alt="The glowing red heating wires inside a toaster" loading="lazy">
+            <figcaption class="ar"><b>سلك التوستر:</b> سبيكة نيكل وكروم مقاومتها النوعية كبيرة، فبيسخن لحد ما يحمرّ. لو كان نحاس كان هيعدّي التيار من غير ما يسخن كفاية.<small class="cl-credit">Nick carson · CC BY 3.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
