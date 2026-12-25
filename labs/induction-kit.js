@@ -2,6 +2,7 @@
  *   <div data-ik="faraday"></div>    Faraday's experiment: move a bar magnet into / out of a coil, watch the galvanometer (Lenz's rule shown live)
  *   <div data-ik="rail"></div>     a rod sliding on two rails in a field: emf = Bℓv, Fleming's right hand, the Lenz drag F = BIℓ
  *   <div data-ik="mutual"></div>   mutual induction: switch / rheostat / move / iron core on a primary coil, galvanometer on the secondary (back vs forward emf)
+ *   <div data-ik="self"></div>     self induction: switch an inductor (wire / hollow coil / iron core) on and off, I–t growth & decay, neon lamp + spark
  *   <div data-ik="generator" data-mode="dc"?></div>  a coil spinning between two poles (top view) + its emf over one turn; AC slip rings or DC commutator
  * Same look as the field kit: navy board, sky lines, coral current, yellow answers, mint "checked". */
 (function () {
@@ -147,7 +148,7 @@
       let dAll = ''; for (let d = 0; d <= 360; d += 4) { const v = Math.sin(d * Math.PI / 180); dAll += (d ? 'L' : 'M') + X(d).toFixed(1) + ' ' + Y(st.dc ? Math.abs(v) : v).toFixed(1); }
       el('path', { d: dAll, fill: 'none', stroke: COL.yel, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
       el('line', { x1: L, y1: Y(1 / Math.SQRT2), x2: L + PW, y2: Y(1 / Math.SQRT2), stroke: COL.mint, 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }, svg);
-      el('text', { x: L + PW - 2, y: Y(1 / Math.SQRT2) - 5, class: 'fk-lab fk-lab--s', fill: COL.mint, 'text-anchor': 'end' }, svg, 'eff');
+      el('text', { x: L + PW - 2, y: Y(1 / Math.SQRT2) - 5, class: 'fk-lab fk-lab--s', fill: COL.mint, style: 'text-anchor:end' }, svg, 'eff');
       el('circle', { cx: X(deg), cy: Y(shown), r: 7, fill: COL.yel, stroke: COL.navy, 'stroke-width': 2.5 }, svg);
       // readout (real coil at 50 Hz)
       read.innerHTML = `emf<sub>max</sub> = NBAω = ${st.N} × ${st.B} × ${st.A} × 2π × 50 = <b>${IE.fmt(G.peak)} V</b> · emf<sub>eff</sub> = 0.707 × emf<sub>max</sub> = <b>${IE.fmt(G.eff)} V</b><br>at θ = ${Math.round(deg)}°: emf = emf<sub>max</sub> sin θ = <b>${IE.fmt(G.peak * shown)} V</b>` +
@@ -330,8 +331,93 @@
     st.L = 0; draw();
   }
 
+
+  // ============ self induction: battery + switch + inductor (wire / hollow coil / iron core) + neon lamp, I–t in slow motion ============
+  function mountSelf(n) {
+    n.classList.add('ek-board', 'ik-self');
+    const H = 292, V = 6, R = 12, Imax = V / R, RNEON = 400;
+    const KINDS = { wire: { L: 0, tau: 0.02, lab: 'straight wire' }, coil: { L: 0.02, tau: 0.35, lab: 'hollow coil' }, iron: { L: 0.2, tau: 1.0, lab: 'coil + iron core' } };
+    const st = { kind: 'coil', on: false, I: 0, emf: 0, glow: 0, spark: 0, hist: [], seg: [] };
+    let raf = 0, last = null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A battery, a switch and a coil with a neon lamp across it, and a graph of the current against time' }, n);
+    const bar = h(`<div class="ek-bar"><button class="ek-pill ek-pill--y" data-k="sw">Switch on</button></div>`);
+    const kinds = h(`<div class="ek-bar"><button class="ek-pill" data-c="wire">Straight wire</button><button class="ek-pill" data-c="coil">Hollow coil</button><button class="ek-pill" data-c="iron">Iron core</button></div>`);
+    const read = h('<div class="ek-read"></div>'), cap = h('<p class="ek-cap">الحركة هنا <b>بطيئة</b> عشان تلحق تشوف: في الحقيقة كل ده بيحصل في أجزاء من الثانية.</p>');
+    n.append(cap, svg, bar, kinds, read);
+
+    function draw() {
+      svg.innerHTML = '';
+      const K = KINDS[st.kind], cur = st.I > Imax * 0.01, wire = cur ? COL.cur : COL.sky;
+      const L0 = 34, R0 = 300, T0 = 26, B0 = 132, NX = 372;
+      // loop wires
+      el('path', { d: `M${L0} ${T0 + 30}L${L0} ${T0}L96 ${T0}M140 ${T0}L${NX} ${T0}L${NX} 64M${NX} 96L${NX} ${B0}L${L0} ${B0}L${L0} ${T0 + 60}`, fill: 'none', stroke: wire, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, svg);
+      // battery (vertical, on the left)
+      el('rect', { x: L0 - 14, y: T0 + 30, width: 28, height: 30, fill: '#013869' }, svg);
+      el('line', { x1: L0 - 13, y1: T0 + 38, x2: L0 + 13, y2: T0 + 38, stroke: COL.yel, 'stroke-width': 3 }, svg); el('line', { x1: L0 - 7, y1: T0 + 50, x2: L0 + 7, y2: T0 + 50, stroke: COL.yel, 'stroke-width': 3 }, svg);
+      el('text', { x: L0 + 30, y: T0 + 50, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, `${V} V`);
+      // switch K on the top wire
+      el('circle', { cx: 96, cy: T0, r: 3.5, fill: COL.sky }, svg); el('circle', { cx: 140, cy: T0, r: 3.5, fill: COL.sky }, svg);
+      el('line', { x1: 96, y1: T0, x2: 140, y2: st.on ? T0 : T0 - 18, stroke: COL.yel, 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+      el('text', { x: 118, y: T0 + 20, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'K');
+      if (st.spark > 0.05) { const a = st.spark; for (let k = 0; k < 6; k++) { const ang = k * Math.PI / 3 + st.spark * 4; el('line', { x1: 134, y1: T0 - 4, x2: 134 + Math.cos(ang) * 14 * a, y2: T0 - 4 + Math.sin(ang) * 14 * a, stroke: COL.yel, 'stroke-width': 2.4, 'stroke-linecap': 'round' }, svg); } }
+      // inductor on the right branch (vertical)
+      el('line', { x1: R0, y1: T0, x2: R0, y2: 46, stroke: wire, 'stroke-width': 2.6 }, svg); el('line', { x1: R0, y1: 112, x2: R0, y2: B0, stroke: wire, 'stroke-width': 2.6 }, svg);
+      if (st.kind === 'wire') el('line', { x1: R0, y1: 46, x2: R0, y2: 112, stroke: wire, 'stroke-width': 2.6 }, svg);
+      else {
+        if (st.kind === 'iron') el('rect', { x: R0 - 7, y: 40, width: 14, height: 78, rx: 3, fill: '#8FA3B8', opacity: .75 }, svg);
+        for (let k = 0; k < 8; k++) { const y = 50 + k * 8.4; el('path', { d: `M${R0 - 16} ${y}A16 5 0 0 0 ${R0 + 16} ${y}`, fill: 'none', stroke: wire, 'stroke-width': 3, 'stroke-linecap': 'round' }, svg); el('path', { d: `M${R0 - 16} ${y}A16 5 0 0 1 ${R0 + 16} ${y}`, fill: 'none', stroke: 'rgba(201,230,255,.3)', 'stroke-width': 2 }, svg); }
+      }
+      el('text', { x: 214, y: 102, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, K.lab);
+      el('text', { x: 214, y: 118, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, `R = ${R} Ω`);
+      // neon lamp across the inductor
+      el('line', { x1: R0, y1: T0, x2: NX, y2: T0, stroke: wire, 'stroke-width': 2.6 }, svg);
+      if (st.glow > 0.03) el('circle', { cx: NX, cy: 80, r: 22 + 8 * st.glow, fill: COL.yel, opacity: 0.18 + 0.35 * st.glow }, svg);
+      el('circle', { cx: NX, cy: 80, r: 16, fill: st.glow > 0.03 ? `rgba(255,169,77,${0.5 + 0.5 * st.glow})` : '#022C52', stroke: COL.sky, 'stroke-width': 2.2 }, svg);
+      el('line', { x1: NX - 6, y1: 72, x2: NX - 6, y2: 88, stroke: COL.sky, 'stroke-width': 2 }, svg); el('line', { x1: NX + 6, y1: 72, x2: NX + 6, y2: 88, stroke: COL.sky, 'stroke-width': 2 }, svg);
+      el('text', { x: NX, y: 118, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'neon 180 V');
+      // emf badge
+      if (Math.abs(st.emf) > 0.05 && st.kind !== 'wire') { const back = st.emf < 0; el('rect', { x: 166, y: 58, width: 100, height: 22, rx: 11, fill: back ? COL.cur : COL.mint }, svg);
+        el('text', { x: 216, y: 73, class: 'fk-lab fk-lab--s', fill: COL.navy, style: 'stroke:none' }, svg, back ? 'back emf' : 'forward emf'); }
+      // I–t graph (the last 4 s of slow motion)
+      const gL = 34, gT = 160, gW = 370, gH = 104, y0 = gT + gH, sy = v => y0 - v / Imax * (gH - 14);
+      el('line', { x1: gL, y1: y0, x2: gL + gW, y2: y0, stroke: COL.sky, 'stroke-width': 2 }, svg); el('line', { x1: gL, y1: y0, x2: gL, y2: gT - 4, stroke: COL.sky, 'stroke-width': 2 }, svg);
+      el('line', { x1: gL, y1: sy(Imax), x2: gL + gW, y2: sy(Imax), stroke: COL.mint, 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }, svg);
+      el('text', { x: gL + gW - 2, y: sy(Imax) - 5, class: 'fk-lab fk-lab--s', fill: COL.mint, style: 'text-anchor:end' }, svg, `I max = V/R = ${Imax} A`);
+      el('text', { x: gL + 6, y: gT + 2, class: 'fk-lab fk-lab--s', fill: COL.sky, style: 'text-anchor:start' }, svg, 'I');
+      el('text', { x: gL + gW, y: y0 + 16, class: 'fk-lab fk-lab--s', fill: COL.sky, style: 'text-anchor:end' }, svg, 't (slow motion)');
+      if (st.hist.length > 1) el('path', { d: 'M' + st.hist.map((v, i) => `${(gL + gW - (st.hist.length - 1 - i) * gW / 240).toFixed(1)} ${sy(v).toFixed(1)}`).join('L'), fill: 'none', stroke: COL.yel, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+      // readout
+      const rate = K.L ? Math.abs(st.emf) / K.L : 0;
+      read.innerHTML = `I = <b>${st.I.toFixed(3)} A</b>` + (K.L ? ` · L = <b>${K.L} H</b> · emf<sub>L</sub> = <b>${Math.abs(st.emf).toFixed(1)} V</b> · ΔI/Δt = <b>${rate.toFixed(0)} A/s</b>` : ' · L ≈ 0') + '<br>' +
+        (st.kind === 'wire' ? '<span class="ar">السلك المستقيم مش بيقطع فيضه هو ← مفيش <bdi>emf</bdi> حث ذاتي ← التيار بيوصل لأقصى قيمة على طول.</span>'
+          : Math.abs(st.emf) < 0.05 ? (st.on ? '<span class="ar">التيار وصل لأقصى قيمة وثابت ← مفيش حث ذاتي دلوقتي. اللمبة النيون مطفية لأن البطارية 6 V بس.</span>' : '<span class="ar">دوس <bdi>Switch on</bdi> وراقب التيار، وبعدين افتح المفتاح وبُص على اللمبة النيون.</span>')
+          : st.emf < 0 ? '<span class="ar"><bdi>back emf</bdi>: التيار بيزيد ← الملف بيولّد emf <b>عكس</b> البطارية بتأخّر وصول التيار لأقصى قيمة.</span>'
+          : `<span class="ar"><bdi>forward emf</bdi>: التيار بيختفي بسرعة ← emf <b>طردية</b> كبيرة (${Math.abs(st.emf).toFixed(0)} V)${Math.abs(st.emf) > 180 ? ' أكبر من 180 V ← النيون نوّر وفيه شرارة عند المفتاح' : ''}.</span>`);
+      bar.querySelector('[data-k=sw]').textContent = st.on ? 'Switch off' : 'Switch on';
+      kinds.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === st.kind));
+    }
+    function step(now) {
+      raf = 0; const dt = last == null ? 1 / 60 : Math.min(0.05, (now - last) / 1000); last = now;
+      const K = KINDS[st.kind], prev = st.I;
+      if (st.on) st.I = Imax - (Imax - st.I) * Math.exp(-dt / K.tau);
+      else st.I = st.I * Math.exp(-dt / (K.tau / 3));             // through the neon lamp: a much bigger resistance → it dies faster
+      if (st.I < 1e-4) st.I = 0; if (Math.abs(Imax - st.I) < 1e-4 && st.on) st.I = Imax;
+      // the inductor's emf (real values): rising → back emf = V − IR; falling → forward emf = I (R + R_neon)
+      st.emf = !K.L ? 0 : st.I > prev + 1e-6 ? -(V - st.I * R) : st.I < prev - 1e-6 ? st.I * (R + RNEON) : 0;
+      st.glow = (!st.on && st.emf > 180) ? 1 : Math.max(0, st.glow - dt * 3);
+      st.spark = (!st.on && st.emf > 180) ? 1 : Math.max(0, st.spark - dt * 5);
+      st.hist.push(st.I); if (st.hist.length > 241) st.hist.shift();
+      draw();
+      if (n.isConnected && n.offsetParent && (st.on ? st.I < Imax : st.I > 0) || st.glow > 0 || st.spark > 0 || st.hist.some(v => v !== st.I)) go(); else last = null;
+    }
+    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+    bar.addEventListener('click', e => { if (!e.target.closest('button')) return; st.on = !st.on; go(); });
+    kinds.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; st.kind = z.dataset.c; st.on = false; st.I = 0; st.emf = 0; st.hist = []; draw(); });
+    draw();
+  }
+
   // ============ mounting (same events as the other kits) ============
-  const MOUNT = { faraday: mountFaraday, generator: mountGenerator, rail: mountRail, mutual: mountMutual };
+  const MOUNT = { faraday: mountFaraday, generator: mountGenerator, rail: mountRail, mutual: mountMutual, self: mountSelf };
   function mountIn(root) { root.querySelectorAll('[data-ik]').forEach(n => { if (n._ik) return; const f = MOUNT[n.dataset.ik]; if (f) { n._ik = true; f(n); } }); if (window.ElecKit) window.ElecKit.mountIn(root); }
   document.addEventListener('comnt:step', e => { const s = e.detail && e.detail.step && document.getElementById(e.detail.step); if (s) requestAnimationFrame(() => mountIn(s)); });
   window.addEventListener('load', () => document.querySelectorAll('section[data-step]').forEach(s => { if (s.offsetParent) mountIn(s); }));

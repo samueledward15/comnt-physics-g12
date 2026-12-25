@@ -1,0 +1,250 @@
+    <article class="cl-unit" data-id="l32b" data-num="3-2b" data-title="Self Induction"
+             data-teaser="Why does a switch sometimes spark when you turn a motor or a fluorescent lamp off?">
+
+      <section data-step="hook">
+        <span class="cl-num">3-2b</span>
+        <h1>Self Induction</h1>
+        <div class="cl-mint ar" data-pose="wave">الملف مش بس بيأثر على ملف جنبه. ده بيأثر على <b>نفسه</b> كمان: أي تغيير في تياره بيولّد فيه emf بتقاوم التغيير ده. الملف "كسول"، ما بيحبش التيار يتغيّر فجأة.</div>
+        <div class="cl-question"><b>Lesson question</b>A 6 V battery can never light a 180 V neon lamp. Yet in a coil circuit the neon flashes, and the switch sparks, at the moment you <b>open</b> the switch. Where do those volts come from?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Describe the self induction experiment with the neon lamp, and explain the spark.</li>
+          <li>Use <span class="cl-math">emf = −L ΔI / Δt</span>, <span class="cl-math">L ΔI = N Δφ</span> and <span class="cl-math">L = μ A N² / ℓ</span>.</li>
+          <li>Explain why current grows and dies more slowly in a coil than in a wire, and slower still with an iron core.</li>
+          <li>Solve RL problems: the growth rate of current at the moment of closing and at any current.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>You close the switch of a circuit with a battery and a big coil. The current:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">jumps to its maximum value immediately</button>
+            <button class="cl-opt" data-right>rises gradually to its maximum value</button>
+            <button class="cl-opt">rises, then falls back to zero</button>
+          </div>
+          <div class="cl-why ar">أول ما التيار يبدأ يزيد، الملف بيولّد <b>back emf</b> عكس البطارية، فبتأخّر وصول التيار لأقصى قيمة. وبعد ما يثبت، الـ emf بتختفي.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="Self induction lab">
+        <h2>Explore · the lazy coil <span class="cl-muted" style="font-size:.6em">p. 205–206</span></h2>
+        <div data-ik="self"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/self-lab.webp" width="720" height="800" alt="The self induction lab with its parts numbered" loading="lazy">
+            <b style="left:38%;top:10%">1</b><b style="left:3%;top:21%">2</b><b style="left:64%;top:33%">3</b><b style="left:97%;top:17%">4</b><b style="left:37%;top:21.5%">5</b><b style="left:5%;top:50%">6</b><b style="left:33%;top:71.5%">7</b><b style="left:13%;top:79.5%">8</b><b style="left:4%;top:86%">9</b></div>
+          <ol class="ar">
+            <li>المفتاح <bdi>K</bdi>: لما تفتحه بعد ما التيار يثبت، شوف الشرارة الصفرا عنده.</li>
+            <li>بطارية 6 V بس: أقل بكتير من اللي يشغّل لمبة النيون.</li>
+            <li>الملف: سلك مستقيم، أو ملف مجوّف، أو ملف بقلب حديد.</li>
+            <li>لمبة نيون بتحتاج 180 V، متوصّلة <b>توازي</b> مع الملف.</li>
+            <li>نوع الـ <bdi>emf</bdi> دلوقتي: <bdi>back</bdi> وقت ما التيار بيزيد، و<bdi>forward</bdi> وقت ما بيختفي.</li>
+            <li>منحنى التيار مع الزمن (بالحركة البطيئة)، والخط المتقطع = أقصى تيار <bdi>V/R</bdi>.</li>
+            <li>زرار تشغيل وفصل المفتاح.</li>
+            <li>اختار نوع الملف وقارن سرعة صعود ونزول التيار.</li>
+            <li>القراءة: التيار، و<bdi>L</bdi>، والـ <bdi>emf</bdi> المستحثة، ومعدل تغيّر التيار.</li>
+          </ol>
+        </figure>
+        <p class="ar">جرّب التلات أنواع: قفل المفتاح واستنى، وبعدين افتحه. لاحظ إن التيار <b>بيطلع</b> ببطء و<b>بينزل</b> أسرع، وإن النيون بينوّر بس لحظة الفصل.</p>
+      </section>
+
+      <section data-step="concept" data-title="What the experiment shows">
+        <h2>What happens in the neon experiment</h2>
+        <div class="cl-table"><table>
+          <tr><th>step</th><th>what you see</th><th>why</th></tr>
+          <tr><td>switch closed</td><td>neon stays dark</td><td>the battery's 6 V is far below the 180 V the neon needs</td></tr>
+          <tr><td>switch opened</td><td><b>spark</b> at the switch, neon <b>flashes</b></td><td>the current dies very fast → a huge <b>forward</b> emf (emf ∝ N and ∝ ΔI/Δt)</td></tr>
+        </table></div>
+        <div class="cl-check"><b>Self induction:</b> the electromagnetic effect produced in a coil itself when the current through it changes; it opposes that change.</div>
+        <p class="ar">الـ <span class="en">forward emf</span> وقت الفصل دايمًا <b>أكبر</b> من الـ <span class="en">back emf</span> وقت التوصيل، لأن التيار بيختفي أسرع بكتير ما بيتكوّن.</p>
+      </section>
+
+      <section data-step="concept" data-title="Defining L">
+        <h2>The coefficient of self induction L</h2>
+        <div class="cl-formula">emf = −L ΔI / Δt<small>L = self inductance (henry) · H = V·s/A = Ω·s = Wb/A = T·m²/A · minus sign = Lenz's rule</small></div>
+        <p class="ar"><b>L:</b> الـ <span class="en">emf</span> المستحثة بين طرفي ملف لما تياره يتغيّر بمعدل <span class="en">1 A/s</span>. و<b>الهنري:</b> معامل الحث الذاتي لملف بيتولّد فيه <span class="en">1 V</span> لما تياره يتغيّر بمعدل <span class="en">1 A/s</span>.</p>
+        <div class="cl-formula">L ΔI = N Δφ<small>Faraday's law on the coil itself, when the time is not given · Δφ = change of flux through one turn</small></div>
+      </section>
+
+      <section data-step="concept" data-title="What L depends on">
+        <h2>L of a solenoid</h2>
+        <div class="cl-formula">L = μ A N² / ℓ<small>μ = permeability of the core · A = face area · N = number of turns · ℓ = length of the coil</small></div>
+        <div class="cl-table"><table>
+          <tr><th>factor</th><th>relation</th></tr>
+          <tr><td>face area A</td><td>L ∝ A</td></tr>
+          <tr><td>number of turns N</td><td>L ∝ <b>N²</b> (doubling the turns gives 4 L)</td></tr>
+          <tr><td>core permeability μ</td><td>L ∝ μ (an iron core makes L much bigger)</td></tr>
+          <tr><td>length ℓ</td><td>L ∝ 1 / ℓ</td></tr>
+        </table></div>
+        <p class="ar">ولمقارنة ملفين في نفس الوسط: <span class="en">L₁ / L₂ = (r₁² N₁² ℓ₂) / (r₂² N₂² ℓ₁)</span>.</p>
+      </section>
+
+      <section data-step="concept" data-title="Wire, coil, iron core">
+        <h2>Wire, hollow coil, iron core</h2>
+        <div class="cl-table"><table>
+          <tr><th></th><th>straight wire</th><th>hollow coil</th><th>coil + iron core</th></tr>
+          <tr><td>self induction</td><td>none: the wire does not cut its own flux</td><td>yes</td><td>much bigger (iron concentrates the flux)</td></tr>
+          <tr><td>current grows / dies</td><td>fastest</td><td>slower</td><td><b>slowest</b></td></tr>
+        </table></div>
+        <div class="cl-check"><b>Standard resistors</b> are wound with the wire <b>doubled back</b> on itself (bifilar). The current goes one way in a turn and the opposite way in the next, so their fields cancel and the resistor has almost no self induction.</div>
+      </section>
+
+      <section data-step="example" data-title="Example: L from the rate">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 209</span></h2>
+        <p><b>(i)</b> A current changing at <b>40 A/s</b> in a coil induces <b>10 V</b> in it. L = (a) 0.15 (b) 0.25 (c) 0.52 (d) 0.75 H</p>
+        <p><b>(ii)</b> A solenoid <b>31.4 cm</b> long has <b>1000 turns</b>, each of area <b>20 cm²</b> (air, μ = 4π × 10⁻⁷). L = ?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(i)">L = emf / (ΔI/Δt) = 10 / 40 = <span class="cl-answer">0.25 H</span> → (b)</li>
+          <li data-label="(ii)">L = μ A N² / ℓ = 4π × 10⁻⁷ × 20 × 10⁻⁴ × 1000² / 0.314</li>
+          <li data-label="Answer">L = <span class="cl-answer">8 × 10⁻³ H</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: an RL circuit">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 209–210</span></h2>
+        <p>An inductor of <b>L = 0.02 H</b> and resistance <b>12 Ω</b> is connected to a <b>6 V</b> battery. Find (a) the growth rate of the current at the moment of closing (b) the rate when the current reaches 75% of its maximum (c) the current when the rate is 120 A/s.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Idea"><span class="ar">في أي لحظة:</span> V<sub>B</sub> − emf = I R, and emf = L ΔI/Δt</li>
+          <li data-label="(a)"><span class="ar">لحظة القفل I = 0 ← كل البطارية على الملف:</span> emf = 6 V → ΔI/Δt = 6 / 0.02 = <span class="cl-answer">300 A/s</span></li>
+          <li data-label="(b)">I R = 0.75 V<sub>B</sub> → emf = 0.25 × 6 = 1.5 V → ΔI/Δt = 1.5 / 0.02 = <span class="cl-answer">75 A/s</span></li>
+          <li data-label="(c)">emf = 0.02 × 120 = 2.4 V → I = (6 − 2.4) / 12 = <span class="cl-answer">0.3 A</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: L and M together">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 211</span></h2>
+        <p>Coils A (<b>100 turns</b>) and B (<b>200 turns</b>) are side by side. A current of <b>2 A</b> in A makes a flux of <b>3 × 10⁻⁴ Wb</b> in A itself and <b>1.5 × 10⁻⁴ Wb</b> in B. Find (a) L of coil A (b) M (c) the emf in B when the current in A vanishes in 0.1 s.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">L<sub>A</sub> ΔI = N<sub>A</sub> Δφ<sub>A</sub> → L<sub>A</sub> = 100 × 3 × 10⁻⁴ / 2 = <span class="cl-answer">0.015 H</span></li>
+          <li data-label="(b)">M ΔI = N<sub>B</sub> Δφ<sub>B</sub> → M = 200 × 1.5 × 10⁻⁴ / 2 = <span class="cl-answer">0.015 H</span></li>
+          <li data-label="(c)">emf<sub>B</sub> = M ΔI / Δt = 0.015 × 2 / 0.1 = <span class="cl-answer">0.3 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: comparing two coils">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 211–212</span></h2>
+        <p>Inductor 1: ℓ = <b>125 cm</b>, <b>5 turns</b>, r = <b>4 cm</b>. Inductor 2: ℓ = <b>100 cm</b>, <b>8 turns</b>, r = <b>2 cm</b>. Same core. L₁ / L₂ = ?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Rule">L ∝ r² N² / ℓ → L₁/L₂ = (r₁² N₁² ℓ₂) / (r₂² N₂² ℓ₁)</li>
+          <li data-label="Substitute">= (4² × 5² × 100) / (2² × 8² × 125) = 40000 / 32000</li>
+          <li data-label="Answer">L₁ / L₂ = <span class="cl-answer">5 / 4</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: self induction">
+        <h2>Try this!</h2>
+        <p><b>1)</b> <span class="cl-muted">(Test yourself p. 212)</span> An air-core coil has L = <b>0.2 H</b>. An iron core is pushed inside it. Its self inductance becomes: (a) 0.2 H (b) greater than 0.2 H (c) less than 0.2 H (d) zero</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>L ∝ μ, and iron has a much bigger μ than air → <b>greater than 0.2 H</b> → (b).</p></details>
+        <p style="margin-top:10px"><b>2)</b> <span class="cl-muted">(Test yourself p. 212)</span> Coils A (200 turns) and B (800 turns): a 10 A change in A changes the flux through A by 10⁻³ Wb and through B by 10⁻⁴ Wb. L<sub>A</sub> and M = ?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>L<sub>A</sub> = 200 × 10⁻³ / 10 = <b>0.02 H</b> · M = 800 × 10⁻⁴ / 10 = <b>8 × 10⁻³ H</b>.</p></details>
+        <p style="margin-top:10px"><b>3)</b> The number of turns of a solenoid is doubled and its length is doubled. Its L becomes: (a) the same (b) double (c) four times (d) half</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>L ∝ N² / ℓ → 2² / 2 = <b>double</b> → (b).</p></details>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: the fluorescent lamp">
+        <h2>Physics IRL · the fluorescent tube's choke</h2>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/fluorescent-tubes.webp" width="1040" height="220" alt="A ceiling fixture with two lit fluorescent tubes" loading="lazy" style="aspect-ratio:1040/220">
+            <figcaption class="ar"><b>لمبة الفلورسنت (النيون) القديمة</b> محتاجة شرارة جهدها عالي عشان تولّع، أعلى بكتير من 220 V.<small class="cl-credit">Chetvorno · CC0 · Commons</small></figcaption></figure>
+        </div>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/ballasts.webp" width="640" height="539" alt="Three magnetic ballasts for fluorescent lamps; the small one shows a copper coil on a laminated iron core" loading="lazy" style="object-fit:contain;background:#eee">
+            <figcaption class="ar"><b>الـ "شوك" (الملف الخانق) من جوّه:</b> ملف كبير على قلب حديد مقطّع شرايح، يعني <bdi>L</bdi> كبيرة جدًا. لما الستارتر يفصل التيار فجأة، الملف بيولّد <bdi>forward emf</bdi> عالية تولّع اللمبة، زي النيون في المعمل بالظبط.<small class="cl-credit">Wikimedia Commons user · CC BY 2.5 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">لو فصلت مفتاح موتور كبير أو تلاجة، ممكن تسمع "طقّة" وتشوف شرارة زرقا جوّه المفتاح. ده الحث الذاتي: ملفات الموتور بتولّد <span class="en">forward emf</span> عالية لحظة الفصل، والشرارة بتنط في الهوا بين أطراف المفتاح. عشان كده مفاتيح الأحمال الكبيرة بتتعمل أطرافها من معادن بتستحمل الشرر، وأحيانًا بيتحط جنب الملف "مكثف" أو دايود يمتص الطاقة دي.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="KSylo01n5FY" data-title="The Engineering Mindset · Inductors explained"></div><figcaption class="ar">إنجليزي · الملف بيخزّن طاقة في مجاله وبيقاوم تغيّر التيار (10 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="0H3Ru8O2zG0" data-title="Khan Academy · What are inductors? (self-inductance)"></div><figcaption class="ar">إنجليزي · الحث الذاتي وفتح المفتاح على السبورة (11 دقيقة)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · L and N</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«ضاعفنا عدد اللفات، فالحث الذاتي اتضاعف»</div>
+          <div class="ar"><b>✓ الصح</b><span class="en">L ∝ N²</span>: ضعف اللفات = <strong>4 أضعاف</strong> L (لو الطول ثابت). ولو ضاعفت اللفات بإنك طوّلت الملف للضعف كمان، يبقى <span class="en">L</span> اتضاعف بس.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: when is the rate largest?">
+        <h2>Exam trap! · when is ΔI/Δt largest?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«معدل زيادة التيار أكبر ما يكون لما التيار يقرّب من أقصى قيمة»</div>
+          <div class="ar"><b>✓ الصح</b>بالعكس: المعدل أكبر ما يكون <strong>لحظة القفل</strong> (I = 0)، لأن كل جهد البطارية واقع على الملف: <span class="en">ΔI/Δt = V<sub>B</sub> / L</span>. وكل ما التيار يقرّب من <span class="en">V/R</span>، المعدل بيقل لحد ما يبقى صفر.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>Where do the neon's 180 volts come from?</b><span class="ar" style="display:block">من الملف نفسه. لحظة فتح المفتاح، التيار بيختفي في وقت قصير جدًا، فـ <span class="en">ΔI/Δt</span> ضخم، والملف فيه لفات كتير وقلب حديد (L كبيرة)، فالـ <span class="en">forward emf = L ΔI/Δt</span> بتوصل لمئات الفولتات لحظة، تولّع النيون وتعمل شرارة عند المفتاح.</span></div>
+        <ul class="cl-summary">
+          <li>A changing current in a coil induces an emf in the same coil that opposes the change</li>
+          <li>emf = −L ΔI / Δt · L ΔI = N Δφ · H = V·s/A = Ω·s = Wb/A</li>
+          <li>L = μ A N² / ℓ: ∝ A, ∝ N², ∝ μ, ∝ 1/ℓ</li>
+          <li>Current grows and dies fastest in a wire, slower in a coil, slowest with an iron core · forward emf &gt; back emf</li>
+          <li>RL circuit: V<sub>B</sub> − L ΔI/Δt = IR · at the moment of closing ΔI/Δt = V<sub>B</sub> / L</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A coil of <b>L = 0.5 H</b> and resistance <b>10 Ω</b> is connected to a <b>20 V</b> battery. Find (a) the maximum current (b) the growth rate at the moment of closing (c) the current when the rate is 20 A/s (d) what happens to the answer of (b) if an iron core doubles L?</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) I<sub>max</sub> = V / R = 20 / 10 = <b>2 A</b></p>
+          <p>(b) ΔI/Δt = V / L = 20 / 0.5 = <b>40 A/s</b></p>
+          <p>(c) emf = 0.5 × 20 = 10 V → I = (20 − 10) / 10 = <b>1 A</b> (half the maximum)</p>
+          <p>(d) the rate at closing halves to <b>20 A/s</b>: the current takes longer to grow, but I<sub>max</sub> is still 2 A.</p>
+        </details>
+        <a class="ek-open" href="practice.html#l32b"><span aria-hidden="true"><i data-ci="target"></i></span><b>Practice this lesson</b><small class="ar">أسئلة بأرقام جديدة كل مرة، وحل خطوة بخطوة</small></a>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>In the neon lamp experiment, the neon flashes when:</p>
+            <div class="cl-opts"><button class="cl-opt">the switch is closed</button><button class="cl-opt" data-right>the switch is opened</button><button class="cl-opt">the current is steady</button></div>
+            <div class="cl-why ar">لحظة الفتح التيار بيختفي بسرعة ← forward emf كبيرة جدًا أكبر من 180 V.</div>
+          </div>
+          <div class="cl-q" data-hint="L = emf / (ΔI/Δt)">
+            <p>A current changing at 50 A/s induces 5 V in a coil. L =</p>
+            <div class="cl-opts"><button class="cl-opt">250 H</button><button class="cl-opt" data-right>0.1 H</button><button class="cl-opt">10 H</button></div>
+            <div class="cl-why ar">L = 5 / 50 = 0.1 H.</div>
+          </div>
+          <div class="cl-q">
+            <p>Which is NOT a unit of self inductance?</p>
+            <div class="cl-opts"><button class="cl-opt">V·s/A</button><button class="cl-opt">Ω·s</button><button class="cl-opt">Wb/A</button><button class="cl-opt" data-right>V·A/s</button></div>
+            <div class="cl-why ar">الهنري = V·s/A = Ω·s = Wb/A = T·m²/A. لكن V·A/s مش منهم.</div>
+          </div>
+          <div class="cl-q">
+            <p>The current reaches its maximum value fastest in:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>a straight wire</button><button class="cl-opt">a hollow coil</button><button class="cl-opt">a coil with an iron core</button></div>
+            <div class="cl-why ar">السلك المستقيم مش بيقطع فيضه، فمفيش back emf تأخّر التيار.</div>
+          </div>
+          <div class="cl-q" data-hint="L ∝ N²">
+            <p>The number of turns of a solenoid is tripled, with the same length and area. Its L becomes:</p>
+            <div class="cl-opts"><button class="cl-opt">3 times</button><button class="cl-opt" data-right>9 times</button><button class="cl-opt">1/3</button></div>
+            <div class="cl-why ar">L ∝ N² ← 3² = 9.</div>
+          </div>
+          <div class="cl-q">
+            <p>Standard resistors are wound with the wire doubled back on itself in order to:</p>
+            <div class="cl-opts"><button class="cl-opt">increase their resistance</button><button class="cl-opt" data-right>cancel their self induction</button><button class="cl-opt">make them smaller</button></div>
+            <div class="cl-why ar">التيار في اللفتين المتجاورتين عكس بعض، فمجالاتهم بتلغي بعض.</div>
+          </div>
+        </div>
+      </section>
+    </article>

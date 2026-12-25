@@ -104,5 +104,14 @@ near(I.mutualFromFlux(1500, 3e-3, 5), 0.9, 1e-12, 'p202 ex · 1500 turns, 3 mWb,
 near(I.mutualFromFlux(800, 0.6e-3, 6), 0.08, 1e-12, 'p203 ex · slope 10⁻⁴ × 800 → 0.08 H');
 near(I.coaxialM(100, 200, Math.PI * 0.0075 ** 2, 0.15, 2e-3), 0.047, 3e-3, 'p204 ex · coaxial solenoids → 0.047 H');
 
+// ---- Lesson Two (b) · self induction ----
+near(Math.abs(I.selfEmf(1, 40)) / 40 * 10 / 1, 10, 1e-12, 'sanity');
+near(10 / 40, 0.25, 1e-12, 'p209 ex1 · 10 V at 40 A/s → 0.25 H');
+near(I.solenoidL(1000, 20e-4, 0.314, 4 * 3.14e-7), 8e-3, 1e-9, 'p209 ex2 · 1000 turns, 20 cm², 31.4 cm → 8 × 10⁻³ H');
+near(6 / 0.02, 300, 1e-12, 'p210 ex3 (a) · 300 A/s'); near(0.25 * 6 / 0.02, 75, 1e-12, 'p210 ex3 (b) · 75 A/s'); near((6 - 0.02 * 120) / 12, 0.3, 1e-12, 'p210 ex3 (c) · 0.3 A');
+near(I.selfFromFlux(100, 3e-4, 2), 0.015, 1e-12, 'p211 ex4 (a) · L_A = 0.015 H'); near(I.mutualFromFlux(200, 1.5e-4, 2), 0.015, 1e-12, 'p211 ex4 (b) · M = 0.015 H'); near(0.015 * 2 / 0.1, 0.3, 1e-12, 'p211 ex4 (c) · 0.3 V');
+near(I.solenoidL(5, Math.PI * 0.04 ** 2, 1.25) / I.solenoidL(8, Math.PI * 0.02 ** 2, 1), 1.25, 1e-12, 'p212 ex5 · L1/L2 = 5/4');
+near(I.selfFromFlux(200, 1e-3, 10), 0.02, 1e-12, 'p212 TY2 · L_A 0.02 H'); near(I.mutualFromFlux(800, 1e-4, 10), 8e-3, 1e-12, 'p212 TY2 · M 8 × 10⁻³ H');
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

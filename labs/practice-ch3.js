@@ -136,4 +136,42 @@
       { q: 'A steady current flows in the primary, and the two coils do not move. The galvanometer on the secondary reads:', choices: [{ t: 'zero', ok: true }, { t: 'a steady current', why: 'التيار الثابت ما بيغيّرش الفيض، فمفيش emf.' }, { t: 'a current that changes direction', why: 'ده يحصل لو تيار الابتدائي <strong>متردد</strong>.' }], sol: ['steady I₁ → constant flux in the secondary', 'Δφ = 0 → <b>no induced current</b>'] },
     ]) },
   ]);
+
+  // ===================== 3-2b · Self induction =====================
+  P.add('ch3', 'l32b', 'Self Induction', '3-2b', [
+    { type: 'num', make: R => { const e = R.pick([5, 10, 12, 20]), r = R.pick([20, 40, 50, 100]), L = e / r;
+      return { q: `A current changing at <b>${r} A/s</b> in a coil induces <b>${e} V</b> in it. Find its self inductance.`, ask: 'L =', unit: 'H', ans: L,
+        traps: [{ v: e * r, ar: '<span class="en">L = emf / (ΔI/Δt)</span>: بنقسم مش نضرب.' }],
+        sol: ['L = emf / (ΔI/Δt)', `L = ${e} / ${r} = <b>${F(L)} H</b>`] }; } },
+    { type: 'num', make: R => { const L = R.pick([0.05, 0.1, 0.2, 0.5]), I1 = R.pick([2, 3, 4]), t = R.pick([0.01, 0.02, 0.05]), e = L * I1 / t;
+      return { q: `A current of <b>${I1} A</b> in a coil of self inductance <b>${L} H</b> falls to zero in <b>${t} s</b>. Find the average induced emf.`, ask: 'emf =', unit: 'V', ans: e,
+        traps: [{ v: L * I1 * t, ar: 'بنقسم على الزمن: <span class="en">emf = L ΔI / Δt</span>.' }],
+        sol: [`emf = L |ΔI| / Δt = ${L} × ${I1} / ${t}`, `emf = <b>${F(e)} V</b> (forward emf: the current fell)`] }; } },
+    { type: 'num', make: R => { const N = R.pick([500, 1000, 2000]), A = R.pick([10, 20, 40]), l = R.pick([20, 31.4, 40, 50]), L = 4 * Math.PI * 1e-7 * A * 1e-4 * N * N / (l * 1e-2);
+      return { q: `An air-core solenoid <b>${l} cm</b> long has <b>${N} turns</b>, each of area <b>${A} cm²</b> (μ = 4π × 10⁻⁷ T·m/A). Find L.`, ask: 'L =', unit: 'H', ans: L,
+        traps: [{ v: 4 * Math.PI * 1e-7 * A * 1e-4 * N / (l * 1e-2), ar: 'عدد اللفات متربّع: <span class="en">L = μ A N² / ℓ</span>.' }, { v: 4 * Math.PI * 1e-7 * A * N * N / (l * 1e-2), ar: 'حوّل المساحة لـ <span class="en">m²</span>.' }],
+        sol: [`L = μ A N² / ℓ = 4π × 10⁻⁷ × ${A} × 10⁻⁴ × ${N}² / ${n3(l * 1e-2)}`, `L = <b>${F(L)} H</b>`] }; } },
+    { type: 'num', make: R => { const L = R.pick([0.02, 0.05, 0.1]), V = R.pick([6, 12, 24]), r = V / L;
+      return { q: `An inductor of <b>L = ${L} H</b> is connected to a <b>${V} V</b> battery. Find the growth rate of the current at the moment the switch is closed.`, ask: 'ΔI/Δt =', unit: 'A/s', ans: r,
+        traps: [{ v: V * L, ar: 'لحظة القفل <span class="en">emf = V<sub>B</sub></span>، و <span class="en">ΔI/Δt = emf / L</span>.' }],
+        sol: ['at the moment of closing I = 0, so all the battery voltage is across the coil: emf = V<sub>B</sub>', `ΔI/Δt = V<sub>B</sub> / L = ${V} / ${L} = <b>${F(r)} A/s</b>`] }; } },
+    { type: 'num', make: R => { const L = R.pick([0.02, 0.04, 0.1]), Rr = R.pick([6, 10, 12]), V = R.pick([6, 12]), rate = R.pick([20, 40, 60, 100].filter(x => L * x < 0.8 * V)), e = L * rate, I = (V - e) / Rr;
+      return { q: `A coil (<b>L = ${L} H</b>, <b>R = ${Rr} Ω</b>) is connected to a <b>${V} V</b> battery. Find the current at the moment its growth rate is <b>${rate} A/s</b>.`, ask: 'I =', unit: 'A', ans: I,
+        traps: [{ v: V / Rr, ar: 'ده أقصى تيار. الملف لسه بيولّد back emf بتطرح من البطارية.' }, { v: e / Rr, ar: 'الجهد على المقاومة = <span class="en">V<sub>B</sub> − emf</span>، مش الـ emf نفسها.' }],
+        sol: [`emf = L ΔI/Δt = ${L} × ${rate} = ${F(e)} V`, `I R = V<sub>B</sub> − emf → I = (${V} − ${F(e)}) / ${Rr} = <b>${F(I)} A</b>`] }; } },
+    { type: 'num', make: R => { const N = R.pick([100, 200, 400]), dI = R.pick([2, 4, 5, 10]), phi = R.pick([1, 2, 3, 5]), L = N * phi * 1e-4 / dI;
+      return { q: `A change of <b>${dI} A</b> in a coil of <b>${N} turns</b> changes the flux through it by <b>${phi} × 10⁻⁴ Wb</b>. Find its self inductance.`, ask: 'L =', unit: 'H', ans: L,
+        traps: [{ v: phi * 1e-4 / dI, ar: 'نسيت عدد اللفات: <span class="en">L ΔI = N Δφ</span>.' }],
+        sol: ['L ΔI = N Δφ', `L = ${N} × ${phi} × 10⁻⁴ / ${dI} = <b>${F(L)} H</b>`] }; } },
+    { type: 'mcq', make: R => { const c = R.pick([['the number of turns is doubled (same length)', '4 times'], ['the length is doubled (same turns)', 'half'], ['the turns and the length are both doubled', 'double'], ['the radius of the turns is doubled', '4 times'], ['an iron core 500 times more permeable is inserted', '500 times']]);
+      const all = ['4 times', 'half', 'double', '500 times', 'the same'];
+      const choices = [c[1], ...all.filter(x => x !== c[1]).slice(0, 3)].map(t => t === c[1] ? { t, ok: true } : { t, why: '<span class="en">L = μ A N² / ℓ</span>: ∝ μ، ∝ A (يعني r²)، ∝ N²، ∝ 1/ℓ.' });
+      return { q: `For a solenoid, <b>${c[0]}</b>. Its self inductance becomes:`, choices, sol: ['L = μ A N² / ℓ', `→ <b>${c[1]}</b>`] }; } },
+    { type: 'mcq', make: R => R.pick([
+      { q: 'The current reaches its final value most slowly in:', choices: [{ t: 'a coil with an iron core', ok: true }, { t: 'a straight wire', why: 'السلك المستقيم مفيهوش حث ذاتي تقريبًا، فهو الأسرع.' }, { t: 'a hollow coil', why: 'القلب الحديد بيكبّر L، فبيبطّأ أكتر.' }], sol: ['bigger L → bigger back emf → slower growth', 'iron core = biggest L → <b>slowest</b>'] },
+      { q: 'In a coil circuit, the forward emf at switching off compared with the back emf at switching on is:', choices: [{ t: 'greater', ok: true }, { t: 'smaller', why: 'التيار بيختفي أسرع بكتير ما بيتكوّن، فـ ΔI/Δt أكبر.' }, { t: 'equal', why: 'المعدّلين مختلفين.' }], sol: ['the current dies much faster than it grows', '→ the forward emf is <b>greater</b>'] },
+      { q: 'Standard resistors are wound with the wire doubled back on itself so that:', choices: [{ t: 'their self induction cancels', ok: true }, { t: 'their resistance doubles', why: 'الهدف مش المقاومة؛ الهدف إلغاء المجال.' }, { t: 'they heat up less', why: 'اللف المزدوج بيلغي المجالات المتعاكسة، فيلغي الحث الذاتي.' }], sol: ['adjacent turns carry opposite currents', 'their fields cancel → <b>no self induction</b>'] },
+      { q: 'An air-core coil has L = 0.2 H. An iron core is inserted. Its L becomes:', choices: [{ t: 'greater than 0.2 H', ok: true }, { t: '0.2 H', why: '<span class="en">L ∝ μ</span>، والحديد μ بتاعه أكبر بكتير.' }, { t: 'less than 0.2 H', why: 'الحديد بيجمّع الفيض، فبيزوّد L.' }], sol: ['L ∝ μ and μ(iron) ≫ μ(air)', '→ L becomes <b>greater than 0.2 H</b>'] },
+    ]) },
+  ]);
 })();
