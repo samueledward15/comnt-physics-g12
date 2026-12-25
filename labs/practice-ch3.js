@@ -252,4 +252,47 @@
       { q: 'An AC current has an average of zero over a cycle, yet it heats a resistor because:', choices: [{ t: 'the heat depends on I², which is always positive', ok: true }, { t: 'the average is not really zero', why: 'المتوسط فعلًا صفر؛ لكن الحرارة ∝ I².' }, { t: 'only the positive half heats it', why: 'النصين بيسخّنوا بالظبط زي بعض.' }], sol: ['heat ∝ I² R', 'I² > 0 in both halves → <b>heat in both</b>'] },
     ]) },
   ]);
+
+  // ===================== 3-4a · The electric transformer =====================
+  P.add('ch3', 'l34a', 'The Electric Transformer', '3-4a', [
+    { type: 'num', make: R => { const Vp = R.pick([220, 240, 110]), Np = R.pick([400, 500, 800, 1000, 1200]), Ns = R.pick([20, 40, 50, 100, 2000, 4000]), Vs = Vp * Ns / Np;
+      return { q: `An ideal transformer has <b>${Np}</b> primary turns and <b>${Ns}</b> secondary turns, on a <b>${Vp} V</b> AC source. Find the secondary emf.`, ask: 'V<sub>s</sub> =', unit: 'V', ans: Vs,
+        traps: [{ v: Vp * Np / Ns, ar: 'النسبة مقلوبة: <span class="en">V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub></span>.' }],
+        sol: ['V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub>', `V<sub>s</sub> = ${Vp} × ${Ns}/${Np} = <b>${F(Vs)} V</b>`] }; } },
+    { type: 'num', make: R => { const Vs = R.pick([6, 12, 24]), Pw = R.pick([12, 24, 36, 48]), Vp = R.pick([220, 240]), Ns = R.pick([60, 120, 240, 480]), Np = Ns * Vp / Vs;
+      return { q: `An ideal transformer runs a <b>${Pw} W, ${Vs} V</b> lamp from a <b>${Vp} V</b> AC source. The secondary has <b>${Ns}</b> turns. Find the number of primary turns.`, ask: 'N<sub>p</sub> =', unit: 'turns', ans: Np,
+        traps: [{ v: Ns * Vs / Vp, ar: 'ده خافض، يعني الابتدائي لفاته <strong>أكتر</strong>: <span class="en">N<sub>p</sub> = N<sub>s</sub> V<sub>p</sub>/V<sub>s</sub></span>.' }],
+        sol: ['V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub>', `N<sub>p</sub> = ${Ns} × ${Vp}/${Vs} = <b>${F(Np)} turns</b>`] }; } },
+    { type: 'num', make: R => { const Vp = R.pick([220, 240]), Vs = R.pick([11, 12, 22, 2200, 4400]), Ip = R.pick([0.5, 1, 2, 5]), Is = Vp * Ip / Vs;
+      return { q: `An ideal transformer changes <b>${Vp} V</b> to <b>${Vs} V</b>. The primary current is <b>${Ip} A</b>. Find the secondary current.`, ask: 'I<sub>s</sub> =', unit: 'A', ans: Is,
+        traps: [{ v: Vs * Ip / Vp, ar: 'التيار <strong>عكس</strong> الجهد: <span class="en">I<sub>s</sub>/I<sub>p</sub> = V<sub>p</sub>/V<sub>s</sub></span>.' }],
+        sol: ['ideal: V<sub>p</sub> I<sub>p</sub> = V<sub>s</sub> I<sub>s</sub>', `I<sub>s</sub> = ${Vp} × ${Ip}/${Vs} = <b>${F(Is)} A</b>`] }; } },
+    { type: 'num', make: R => { const Vp = R.pick([200, 220, 240]), Vs = R.pick([400, 430, 480, 1000]), Ip = R.pick([0.5, 1, 2]), eta = R.pick([0.75, 0.8, 0.85, 0.9]), Is = eta * Vp * Ip / Vs;
+      return { q: `A transformer of efficiency <b>${eta * 100}%</b> steps <b>${Vp} V</b> up to <b>${Vs} V</b>. The primary current is <b>${Ip} A</b>. Find the secondary current.`, ask: 'I<sub>s</sub> =', unit: 'A', ans: Is,
+        traps: [{ v: Vp * Ip / Vs, ar: 'ده لو مثالي. اضرب في الكفاءة: <span class="en">V<sub>s</sub>I<sub>s</sub> = η V<sub>p</sub>I<sub>p</sub></span>.' }, { v: Vp * Ip / Vs / eta, ar: 'الكفاءة بتقلّل الخرج، مش بتزوّده: اضرب في η.' }],
+        sol: ['η = V<sub>s</sub> I<sub>s</sub> / (V<sub>p</sub> I<sub>p</sub>)', `I<sub>s</sub> = ${eta} × ${Vp} × ${Ip}/${Vs} = <b>${F(Is)} A</b>`] }; } },
+    { type: 'num', make: R => { const Vp = R.pick([150, 220, 2400]), Vs = R.pick([8, 12, 120]), Ns = R.pick([70, 100, 200]), eta = R.pick([0.8, 0.9]), Np = eta * Vp * Ns / Vs;
+      return { q: `A step-down transformer of efficiency <b>${eta * 100}%</b> has V<sub>p</sub> = <b>${Vp} V</b>, V<sub>s</sub> = <b>${Vs} V</b> and <b>${Ns}</b> secondary turns. Find the number of primary turns.`, ask: 'N<sub>p</sub> =', unit: 'turns', ans: Np,
+        traps: [{ v: Vp * Ns / Vs, ar: 'ده لو مثالي. مع الكفاءة: <span class="en">η = V<sub>s</sub>N<sub>p</sub>/(V<sub>p</sub>N<sub>s</sub>)</span>.' }, { v: Vp * Ns / Vs / eta, ar: 'رتّب العلاقة: <span class="en">N<sub>p</sub> = η V<sub>p</sub> N<sub>s</sub> / V<sub>s</sub></span>.' }],
+        sol: ['η = V<sub>s</sub> N<sub>p</sub> / (V<sub>p</sub> N<sub>s</sub>)', `N<sub>p</sub> = ${eta} × ${Vp} × ${Ns}/${Vs} = <b>${F(Np)} turns</b>`] }; } },
+    { type: 'num', make: R => { const Pp = R.pick([100, 200, 500, 1000]), eta = R.pick([0.8, 0.85, 0.9, 0.95]), Ps = eta * Pp, Vs = R.pick([12, 24, 110]), Is = Ps / Vs;
+      return { q: `A transformer of efficiency <b>${eta * 100}%</b> takes <b>${Pp} W</b> from the mains. Its secondary gives <b>${Vs} V</b>. Find the secondary current.`, ask: 'I<sub>s</sub> =', unit: 'A', ans: Is,
+        traps: [{ v: Pp / Vs, ar: 'القدرة الخارجة <span class="en">= η × P<sub>p</sub></span>، مش كل القدرة الداخلة.' }],
+        sol: [`P<sub>s</sub> = η P<sub>p</sub> = ${eta} × ${Pp} = ${F(Ps)} W`, `I<sub>s</sub> = P<sub>s</sub>/V<sub>s</sub> = <b>${F(Is)} A</b>`] }; } },
+    { type: 'num', make: R => { const Vp = R.pick([200, 220]), Np = R.pick([200, 440, 1000]), a = R.pick([[12, 0.5], [6, 1], [24, 2]]), b = R.pick([[80, 1.2], [100, 0.5], [48, 1.5]]), Ip = (a[0] * a[1] + b[0] * b[1]) / Vp;
+      return { q: `An ideal transformer on <b>${Vp} V</b> has two secondaries running a device (<b>${a[0]} V, ${a[1]} A</b>) and another (<b>${b[0]} V, ${b[1]} A</b>) at the same time. Find the primary current.`, ask: 'I<sub>p</sub> =', unit: 'A', ans: Ip,
+        traps: [{ v: (a[0] * a[1]) / Vp, ar: 'الجهازين شغالين مع بعض: اجمع القدرتين.' }, { v: a[1] + b[1], ar: 'التيارات متجمعش مباشرة: استخدم القدرات <span class="en">V<sub>p</sub>I<sub>p</sub> = ΣV<sub>s</sub>I<sub>s</sub></span>.' }],
+        sol: ['V<sub>p</sub> I<sub>p</sub> = V<sub>s1</sub> I<sub>s1</sub> + V<sub>s2</sub> I<sub>s2</sub>', `${Vp} I<sub>p</sub> = ${F(a[0] * a[1])} + ${F(b[0] * b[1])} → I<sub>p</sub> = <b>${F(Ip)} A</b>`] }; } },
+    { type: 'num', make: R => { const Pw = R.pick([1e6, 2e6, 5e6]), V = R.pick([10e3, 11e3, 20e3, 100e3]), Rr = R.pick([2, 4, 5, 10]), I = Pw / V, loss = I * I * Rr;
+      return { q: `A station sends <b>${Pw / 1e6} MW</b> at <b>${V / 1e3} kV</b> along wires of total resistance <b>${Rr} Ω</b>. Find the power lost in the wires.`, ask: 'loss =', unit: 'W', ans: loss,
+        traps: [{ v: V * V / Rr, ar: 'الـ ' + (V / 1e3) + ' kV مش واقعة على السلك. احسب التيار الأول <span class="en">I = P/V</span>، وبعدين <span class="en">I²R</span>.' }, { v: I * Rr, ar: 'ده هبوط الجهد <span class="en">IR</span>. الفقد في القدرة <span class="en">= I²R</span>.' }],
+        sol: [`I = P/V = ${F(Pw)}/${F(V)} = ${F(I)} A`, `loss = I² R = ${F(I)}² × ${Rr} = <b>${F(loss)} W</b>`] }; } },
+    { type: 'mcq', make: R => R.pick([
+      { q: 'A transformer cannot step a DC voltage up or down because:', choices: [{ t: 'the flux of a DC current is constant, so no emf is induced', ok: true }, { t: 'DC currents are too small', why: 'الحجم مش القصة؛ المهم إن الفيض مبيتغيرش.' }, { t: 'copper does not conduct DC', why: 'النحاس بيوصّل DC عادي.' }], sol: ['mutual induction needs a changing flux', 'DC → constant flux → <b>no induced emf</b> (except at switching)'] },
+      { q: 'With the secondary circuit open, the primary of an ideal transformer takes almost no power because:', choices: [{ t: 'a back emf by self induction balances the source', ok: true }, { t: 'no current can exist in the primary', why: 'فيه تيار صغير جدًا، لكن الـ back emf بتوازن المصدر.' }, { t: 'the core stops conducting', why: 'القلب مش جزء من الدايرة الكهربية.' }], sol: ['open secondary → back emf in the primary ≈ source emf', 'so the primary takes <b>almost no power</b>'] },
+      { q: 'The core of a transformer is made of insulated thin sheets of silicon iron mainly to:', choices: [{ t: 'reduce the eddy currents', ok: true }, { t: 'increase the eddy currents', why: 'العكس: الشرايح المعزولة بتقلّلها.' }, { t: 'increase the flux leakage', why: 'التسريب بنقلّله بلف الثانوي فوق الابتدائي.' }], sol: ['insulated thin sheets → high resistance to eddy currents', '<b>less heat</b> lost in the core'] },
+      { q: 'Electric power is transmitted over long distances at very high voltage so that:', choices: [{ t: 'the current is small and the I²R loss is small', ok: true }, { t: 'the power sent is bigger', why: 'القدرة نفسها؛ اللي بيتغير هو التيار.' }, { t: 'the wires can be thicker', why: 'بالعكس: التيار الصغير يسمح بأسلاك أرفع.' }], sol: ['same P = VI → high V, small I', 'loss = I²R → <b>much smaller</b>'] },
+      { q: 'In an ideal step-up transformer, compared with the primary, the secondary has:', choices: [{ t: 'more turns and a smaller current', ok: true }, { t: 'more turns and a bigger current', why: 'التيار عكس عدد اللفات.' }, { t: 'fewer turns and a smaller current', why: 'الرافع لفات ثانويه أكتر.' }], sol: ['step-up: N<sub>s</sub> > N<sub>p</sub>, V<sub>s</sub> > V<sub>p</sub>', 'I<sub>s</sub>/I<sub>p</sub> = N<sub>p</sub>/N<sub>s</sub> → <b>I<sub>s</sub> &lt; I<sub>p</sub></b>'] },
+    ]) },
+  ]);
 })();

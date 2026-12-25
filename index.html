@@ -5627,7 +5627,341 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l34a" data-num="3-4a" data-title="The Transformer" data-soon></article>
+    <!-- ===================== LESSON 3-4a · book p.237–248 ===================== -->
+    <article class="cl-unit" data-id="l34a" data-num="3-4a" data-title="The Electric Transformer"
+             data-teaser="Power leaves the station at 220,000 V and reaches your socket at 220 V. The device that does it has no moving parts at all.">
+
+      <section data-step="hook">
+        <span class="cl-num">3-4a</span>
+        <h1>The Electric Transformer</h1>
+        <div class="cl-mint ar" data-pose="wave">الكهربا بتخرج من المحطة بجهد مئات الآلاف من الفولتات، وبتوصل البريزة 220 V بس. مين اللي بيرفع وبيخفّض؟ جهاز مفيهوش ولا حتة بتتحرك: <b>المحوّل</b>. وهو تطبيق مباشر للحث المتبادل اللي خدناه.</div>
+        <div class="cl-question"><b>Lesson question</b>Why does Egypt send electricity across hundreds of kilometres at very high voltage, when every device at home works on only 220 V?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Describe the structure of a transformer and explain why its core is laminated soft iron.</li>
+          <li>Use <span class="cl-math">V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub> = I<sub>p</sub>/I<sub>s</sub></span> for an ideal transformer.</li>
+          <li>Calculate efficiency and list the causes of energy loss and how to reduce them.</li>
+          <li>Explain why power is transmitted at high voltage, and why a transformer cannot work on DC.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A transformer steps 220 V <b>up</b> to 2200 V. Compared with the primary, the current in the secondary coil is:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">10 times bigger</button>
+            <button class="cl-opt" data-right>10 times smaller</button>
+            <button class="cl-opt">the same</button>
+          </div>
+          <div class="cl-why ar">المحوّل مش بيصنع طاقة. لو الجهد اتضرب في 10، التيار <b>لازم</b> يتقسم على 10 عشان القدرة <span class="en">VI</span> تفضل زي ما هي (في المحوّل المثالي).</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="Transformer lab">
+        <h2>Explore · build your own transformer <span class="cl-muted" style="font-size:.6em">p. 237–243</span></h2>
+        <div data-ik="transformer"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/transformer-lab.webp" width="720" height="879" alt="The transformer lab with its parts numbered" loading="lazy">
+            <b style="left:11.4%;top:16.5%">1</b><b style="left:23.9%;top:12.7%">2</b><b style="left:50.0%;top:19.1%">3</b><b style="left:76.1%;top:12.7%">4</b><b style="left:95.0%;top:17.6%">5</b><b style="left:74.5%;top:4.7%">6</b><b style="left:93.1%;top:44.4%">7</b><b style="left:20%;top:56.6%">8</b><b style="left:1.5%;top:65%">9</b><b style="left:1.5%;top:77.2%">10</b><b style="left:4%;top:89.4%">11</b></div>
+          <ol class="ar">
+            <li>المصدر: متردد <bdi>AC</bdi> أو مستمر <bdi>DC</bdi>، الاتنين 220 V.</li>
+            <li>الملف الابتدائي <bdi>N<sub>p</sub></bdi> متوصّل بالمصدر.</li>
+            <li>القلب الحديد المقسّم شرايح: الأسهم الصفرا هي الفيض اللي بيتجمّع فيه ويعدّي على الملفين.</li>
+            <li>الملف الثانوي <bdi>N<sub>s</sub></bdi>: هنا بتتولّد الـ emf المستحثة.</li>
+            <li>اللمبة (الحِمل): نورها بيقول القدرة الخارجة.</li>
+            <li>نوع المحوّل: رافع <bdi>step-up</bdi> أو خافض <bdi>step-down</bdi>.</li>
+            <li>المنحنيات: <bdi>V<sub>p</sub></bdi> (سماوي) و<bdi>V<sub>s</sub></bdi> (أصفر). نفس التردد، سعة مختلفة.</li>
+            <li>بدّل بين <bdi>AC</bdi> و<bdi>DC</bdi>.</li>
+            <li>غيّر عدد لفات الابتدائي والثانوي (ومقاومة اللمبة).</li>
+            <li>الكفاءة: أقل من 100% يعني فيه طاقة بتضيع.</li>
+            <li>القراءات: <bdi>V<sub>s</sub></bdi>، <bdi>I<sub>s</sub></bdi>، <bdi>P<sub>s</sub></bdi>، <bdi>P<sub>p</sub></bdi>، <bdi>I<sub>p</sub></bdi>.</li>
+          </ol>
+        </figure>
+        <p class="ar">جرّب: خلي <bdi>N<sub>s</sub></bdi> أكبر من <bdi>N<sub>p</sub></bdi> وشوف المنحنى الأصفر بيكبر. وبعدين دوس <bdi>DC</bdi>: الفيض ثابت، واللمبة تطفي.</p>
+      </section>
+
+      <section data-step="concept" data-title="Uses, idea and structure">
+        <h2>The transformer: uses, idea and structure</h2>
+        <div class="cl-check"><b>Idea of working:</b> mutual induction between two coils.</div>
+        <div class="cl-table"><table>
+          <tr><th>use</th><th>example</th></tr>
+          <tr><td>step an AC voltage up or down</td><td>step-up at power stations · step-down in the distribution zones</td></tr>
+          <tr><td>reduce energy losses during transmission</td><td>long lines between cities</td></tr>
+          <tr><td>inside some home appliances</td><td>door bells, fridges, chargers</td></tr>
+        </table></div>
+        <div class="cl-table"><table>
+          <tr><th>part</th><th>made of</th><th>why</th></tr>
+          <tr><td>core</td><td>thin sheets (laminas) of silicon soft iron, insulated from each other</td><td>iron: high permeability, so it concentrates the flux between the coils · thin insulated sheets: higher resistance → smaller eddy currents → less heat</td></tr>
+          <tr><td>primary &amp; secondary coils</td><td>insulated copper wire</td><td>copper has a small resistivity → less heat lost in the wires</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="concept" data-title="How it works">
+        <h2>How it works</h2>
+        <ol class="cl-steps">
+          <li data-label="1">The primary coil is connected to the AC source whose voltage we want to change.</li>
+          <li data-label="2">The AC in the primary makes a magnetic field that keeps changing in size and direction.</li>
+          <li data-label="3">The iron core concentrates this changing flux and carries it through the turns of the secondary coil.</li>
+          <li data-label="4">So an induced emf of the <b>same frequency</b> appears in the secondary (mutual induction).</li>
+          <li data-label="5">It is bigger or smaller than the source emf, depending on the ratio N<sub>s</sub> / N<sub>p</sub>.</li>
+        </ol>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/small-transformer.webp" width="720" height="540" alt="A small transformer: two copper coils wound on one closed core" loading="lazy">
+            <figcaption class="ar"><b>محوّل صغير من جوّه:</b> ملفين نحاس على قلب واحد مقفول. القلب المقفول بيخلي كل الفيض اللي بيعمله ملف يعدّي على التاني.<small class="cl-credit">Commons contributor · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="The ideal transformer">
+        <h2>The ideal transformer (no losses)</h2>
+        <p class="ar">نفس الفيض بيعدّي على الملفين، يعني نفس معدل التغير <span class="en">ΔΦ/Δt</span>. فـ <span class="en">V<sub>p</sub> = −N<sub>p</sub> ΔΦ/Δt</span> و<span class="en">V<sub>s</sub> = −N<sub>s</sub> ΔΦ/Δt</span>. وبالقسمة:</p>
+        <div class="cl-formula">V<sub>s</sub> / V<sub>p</sub> = N<sub>s</sub> / N<sub>p</sub></div>
+        <p class="ar">ومن بقاء الطاقة (مفيش فقد): <span class="en">V<sub>p</sub> I<sub>p</sub> = V<sub>s</sub> I<sub>s</sub></span>، يعني:</p>
+        <div class="cl-formula">I<sub>s</sub> / I<sub>p</sub> = V<sub>p</sub> / V<sub>s</sub> = N<sub>p</sub> / N<sub>s</sub><small>the current in each coil is inversely proportional to its number of turns and to its emf</small></div>
+        <div class="cl-table"><table>
+          <tr><th></th><th>step-up</th><th>step-down</th></tr>
+          <tr><td>use</td><td>raises the voltage at power stations</td><td>lowers the voltage in the distribution zones</td></tr>
+          <tr><td>turns</td><td>N<sub>s</sub> &gt; N<sub>p</sub></td><td>N<sub>s</sub> &lt; N<sub>p</sub></td></tr>
+          <tr><td>emf</td><td>V<sub>s</sub> &gt; V<sub>p</sub></td><td>V<sub>s</sub> &lt; V<sub>p</sub></td></tr>
+          <tr><td>current</td><td>I<sub>s</sub> &lt; I<sub>p</sub></td><td>I<sub>s</sub> &gt; I<sub>p</sub></td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="concept" data-title="Two important notes">
+        <h2>Two important notes</h2>
+        <div class="cl-table"><table>
+          <tr><th>situation</th><th>what happens and why</th></tr>
+          <tr><td>secondary circuit <b>open</b></td><td>a back emf by self induction in the primary almost balances the source → the primary takes almost no power</td></tr>
+          <tr><td>secondary circuit <b>closed</b></td><td>the induced current in the secondary makes a flux that opposes the primary's flux → the back emf in the primary falls → current flows and the primary takes power</td></tr>
+          <tr><td>a <b>DC</b> source</td><td>the flux is constant → no induced emf in the secondary, except at the moment of closing or opening the circuit → a transformer cannot step DC up or down</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="example" data-title="Example: lamp on a step-down">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 240</span></h2>
+        <p>An ideal transformer runs a <b>24 W, 12 V</b> lamp from a <b>240 V</b> AC source. The secondary has <b>480 turns</b>. Find (a) the type of transformer (b) I<sub>s</sub> (c) N<sub>p</sub>.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">12 V &lt; 240 V → <span class="cl-answer">step-down</span></li>
+          <li data-label="(b)">P = V<sub>s</sub> I<sub>s</sub> → I<sub>s</sub> = 24 / 12 = <span class="cl-answer">2 A</span></li>
+          <li data-label="(c)">V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub> → N<sub>p</sub> = 480 × 240 / 12 = <span class="cl-answer">9600 turns</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: same coils, both ways">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 241</span></h2>
+        <p>An ideal transformer has coils of N<sub>1</sub> and N<sub>2</sub> turns (N<sub>1</sub> &lt; N<sub>2</sub>). On the same source, used as a step-down it gives <b>5 V</b>, and used as a step-up it gives <b>125 V</b>. Find N<sub>1</sub> / N<sub>2</sub>.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Down">primary N<sub>2</sub>, secondary N<sub>1</sub>: 5 = V × N<sub>1</sub>/N<sub>2</sub></li>
+          <li data-label="Up">primary N<sub>1</sub>, secondary N<sub>2</sub>: 125 = V × N<sub>2</sub>/N<sub>1</sub></li>
+          <li data-label="Divide">5 / 125 = (N<sub>1</sub>/N<sub>2</sub>)² = 1/25 → N<sub>1</sub>/N<sub>2</sub> = <span class="cl-answer">1/5</span> (and the source is 25 V)</li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Chains and two secondaries">
+        <h2>Two transformers in a row · two secondary coils</h2>
+        <div class="cl-table"><table>
+          <tr><th>setup</th><th>rule</th></tr>
+          <tr><td>transformer 1 feeds transformer 2</td><td>the output of the first is the input of the second: V<sub>out</sub> = V<sub>in</sub> × (N<sub>s</sub>/N<sub>p</sub>)<sub>1</sub> × (N<sub>s</sub>/N<sub>p</sub>)<sub>2</sub></td></tr>
+          <tr><td>one primary, two secondaries, each device alone</td><td>V<sub>p</sub>/(V<sub>s</sub>)<sub>1</sub> = N<sub>p</sub>/(N<sub>s</sub>)<sub>1</sub> · V<sub>p</sub>/(V<sub>s</sub>)<sub>2</sub> = N<sub>p</sub>/(N<sub>s</sub>)<sub>2</sub></td></tr>
+          <tr><td>both devices working together (ideal)</td><td>P<sub>p</sub> = P<sub>s1</sub> + P<sub>s2</sub> → V<sub>p</sub> I<sub>p</sub> = V<sub>s1</sub> I<sub>s1</sub> + V<sub>s2</sub> I<sub>s2</sub></td></tr>
+        </table></div>
+        <p class="ar">مثال سريع: <span class="en">220 V</span> داخل محوّل نسبته <span class="en">1 : 5</span>، وخرجه داخل محوّل تاني نسبته <span class="en">10 : 1</span> ← <span class="en">220 × 5 × (1/10) = 110 V</span>.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: two secondaries">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 245–246</span></h2>
+        <p>An ideal transformer has <b>200</b> primary turns on <b>200 V</b> (effective). Its two secondaries run a radio (<b>12 V, 0.5 A</b>) and a spot light (<b>80 V, 1.2 A</b>). Find (a) the turns of each secondary (b) I<sub>p</sub> with both working.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">(N<sub>s</sub>)<sub>1</sub> = 200 × 12 / 200 = <span class="cl-answer">12 turns</span> · (N<sub>s</sub>)<sub>2</sub> = 200 × 80 / 200 = <span class="cl-answer">80 turns</span></li>
+          <li data-label="(b)">200 I<sub>p</sub> = 12 × 0.5 + 80 × 1.2 = 6 + 96 = 102 → I<sub>p</sub> = <span class="cl-answer">0.51 A</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Efficiency and losses">
+        <h2>Efficiency · where does the energy go?</h2>
+        <div class="cl-check"><b>Efficiency of a transformer:</b> the ratio between the output power (secondary) and the input power (primary), or between the energy taken from the secondary and the energy given to the primary in the same time.</div>
+        <div class="cl-formula">η = P<sub>s</sub> / P<sub>p</sub> × 100% = V<sub>s</sub> I<sub>s</sub> / (V<sub>p</sub> I<sub>p</sub>) × 100%<small>with turns: η = V<sub>s</sub> N<sub>p</sub> / (V<sub>p</sub> N<sub>s</sub>) × 100% · two secondaries: η P<sub>p</sub> = (P<sub>s1</sub> + P<sub>s2</sub>) × 100</small></div>
+        <div class="cl-table"><table>
+          <tr><th>where energy is lost</th><th>how we reduce it</th></tr>
+          <tr><td>heat in the wires of the coils</td><td>coils of copper, of the least resistance</td></tr>
+          <tr><td>heat from eddy currents in the core</td><td>a core of thin insulated sheets of silicon soft iron (high resistivity)</td></tr>
+          <tr><td>mechanical energy: the vibration of the core's magnetic molecules</td><td>silicon soft iron, whose molecules move easily</td></tr>
+          <tr><td>flux leaking without cutting the secondary</td><td>wind the secondary over the primary, on the iron core, insulated from it</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="example" data-title="Example: a 90% transformer">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 244</span></h2>
+        <p>A step-down transformer of efficiency <b>90%</b> drops <b>2400 V</b> to <b>120 V</b>. N<sub>p</sub> = <b>4000</b> and it delivers <b>13500 W</b>. Find (a) N<sub>s</sub> (b) I<sub>s</sub> and I<sub>p</sub>.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">η = V<sub>s</sub> N<sub>p</sub> / (V<sub>p</sub> N<sub>s</sub>) → 0.9 = 120 × 4000 / (2400 N<sub>s</sub>) → N<sub>s</sub> = <span class="cl-answer">222.22 turns</span></li>
+          <li data-label="I s">I<sub>s</sub> = P<sub>s</sub> / V<sub>s</sub> = 13500 / 120 = <span class="cl-answer">112.5 A</span></li>
+          <li data-label="I p">P<sub>p</sub> = 13500 / 0.9 = 15000 W → I<sub>p</sub> = 15000 / 2400 = <span class="cl-answer">6.25 A</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: an 80% transformer">
+        <h2>Worked example · 5 <span class="cl-muted" style="font-size:.6em">p. 244</span></h2>
+        <p>A step-down transformer of efficiency <b>80%</b>: V<sub>p</sub> = <b>150 V</b>, V<sub>s</sub> = <b>8 V</b>, I<sub>p</sub> = <b>0.25 A</b>, N<sub>s</sub> = <b>70</b>. I<sub>s</sub> and N<sub>p</sub> are: (a) 1.52 A, 150 (b) 1.52 A, 1050 (c) 3.75 A, 150 (d) 3.75 A, 1050</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="I s">I<sub>s</sub> = η V<sub>p</sub> I<sub>p</sub> / V<sub>s</sub> = 0.8 × 150 × 0.25 / 8 = <b>3.75 A</b></li>
+          <li data-label="N p">N<sub>p</sub> = η V<sub>p</sub> N<sub>s</sub> / V<sub>s</sub> = 0.8 × 150 × 70 / 8 = <b>1050</b></li>
+          <li data-label="Answer"><span class="cl-answer">(d) 3.75 A, 1050 turns</span></li>
+        </ol>
+      </section>
+
+      <section data-step="explore" data-title="Power-line lab">
+        <h2>Explore · send 5 MW to a far town <span class="cl-muted" style="font-size:.6em">p. 248</span></h2>
+        <div data-ik="grid"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/grid-lab.webp" width="720" height="678" alt="The power-line lab with its parts numbered" loading="lazy">
+            <b style="left:5%;top:17%">1</b><b style="left:22.3%;top:18.9%">2</b><b style="left:38.6%;top:11.7%">3</b><b style="left:77.3%;top:18.9%">4</b><b style="left:84.1%;top:26.7%">5</b><b style="left:4.1%;top:43.6%">6</b><b style="left:15%;top:59%">7</b><b style="left:1.5%;top:66.8%">8</b><b style="left:4%;top:84.4%">9</b></div>
+          <ol class="ar">
+            <li>المحطة: بتطلّع 5 ميجاوات بجهد 11 kV.</li>
+            <li>محوّل رافع (أو مفيش لو اخترت 11 kV).</li>
+            <li>جهد الخط والتيار اللي ماشي فيه. السلك بيحمرّ لما يسخن.</li>
+            <li>محوّل خافض قبل المدينة.</li>
+            <li>البيوت: عدد الشبابيك المنوّرة على قد القدرة اللي وصلت.</li>
+            <li>شريط القدرة: أخضر وصل، أحمر ضاع حرارة في السلك.</li>
+            <li>اختار جهد النقل.</li>
+            <li>طول الخط: كل ما يطول، مقاومته تزيد.</li>
+            <li>الحسابات: <bdi>I = P/V</bdi>، الفقد <bdi>I²R</bdi>، والهبوط <bdi>IR</bdi>.</li>
+          </ol>
+        </figure>
+        <p class="ar">ابدأ بـ <bdi>11 kV</bdi> وشوف الفقد، وبعدين اطلع لـ <bdi>220 kV</bdi>: الجهد اتضرب في 20، فالفقد اتقسم على 400.</p>
+      </section>
+
+      <section data-step="concept" data-title="Why high voltage?">
+        <h2>Why do we transmit at high voltage?</h2>
+        <div class="cl-formula">power lost in the wires = I² R · voltage drop = I R</div>
+        <p class="ar">نفس القدرة <span class="en">P = VI</span>: لو رفعنا الجهد، التيار يقل بنفس النسبة. ولأن الفقد بيتناسب مع <b>مربع</b> التيار: لو التيار بقى <span class="en">1/100</span> من قيمته، الفقد بيبقى <span class="en">1/10000</span>. وكمان التيار الصغير يسمح بأسلاك أرفع، فالتكلفة تقل.</p>
+        <div class="cl-table"><table>
+          <tr><th>stage</th><th>transformer</th><th>voltage</th></tr>
+          <tr><td>power station</td><td>step-up</td><td>very high, small current</td></tr>
+          <tr><td>long transmission lines</td><td>—</td><td>very high</td></tr>
+          <tr><td>distribution zones, near buildings</td><td>step-down (several stages)</td><td>down to 220 V at your socket</td></tr>
+        </table></div>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/egypt-power-line.webp" width="720" height="540" alt="High-voltage power lines on steel towers crossing a new district near the Giza pyramids" loading="lazy">
+            <figcaption class="ar"><b>خطوط جهد عالي في حدائق الأهرام (الجيزة):</b> الأبراج الحديد العالية دي شايلة جهد بعشرات أو مئات الآلاف من الفولتات، عشان التيار يبقى صغير والفقد قليل.<small class="cl-credit">KaiAbuSir · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="try" data-title="Try this: efficiency">
+        <h2>Try this!</h2>
+        <p><b>1)</b> <span class="cl-muted">(Test yourself p. 247)</span> A transformer steps <b>200 V</b> up to <b>430 V</b> and the current down from <b>0.5 A</b> to <b>0.2 A</b>. Its efficiency is: (a) 5% (b) 80% (c) 86% (d) 100%</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>η = (430 × 0.2) / (200 × 0.5) = 86 / 100 = <b>86%</b> → (c).</p></details>
+        <p style="margin-top:10px"><b>2)</b> <span class="cl-muted">(Test yourself p. 247)</span> A non-ideal transformer has two secondaries working together. If P<sub>s1</sub> = <b>50 W</b> and P<sub>p</sub> = <b>100 W</b>, then P<sub>s2</sub>: (a) = 50 W (b) between 50 and 100 W (c) &lt; 50 W (d) &gt; 100 W</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>Non-ideal → P<sub>s1</sub> + P<sub>s2</sub> &lt; P<sub>p</sub> → P<sub>s2</sub> &lt; 100 − 50 → <b>(c) less than 50 W</b>.</p></details>
+        <p style="margin-top:10px"><b>3)</b> <span class="cl-muted">(Test yourself p. 248)</span> For a step-down transformer with a turns ratio of <b>4</b>, a graph of P<sub>s</sub> against P<sub>p</sub> passes through (57, 45.6) and (95, 76). Find (a) η (b) I<sub>p</sub> when I<sub>s</sub> = <b>2 A</b>.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>(a) η = slope = 45.6 / 57 = <b>80%</b>. (b) V<sub>s</sub> = V<sub>p</sub>/4 → η = V<sub>s</sub> I<sub>s</sub> / (V<sub>p</sub> I<sub>p</sub>) → 0.8 = (1/4)(2)/I<sub>p</sub> → I<sub>p</sub> = <b>0.625 A</b>.</p></details>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: from the station to your socket">
+        <h2>Physics IRL · the transformers on your street</h2>
+        <p class="ar">الكهربا من محطة توليد في مصر بتتنقل على خطوط 500 و220 kV، وبعدين محطات المحوّلات بتنزّلها 66 kV ثم 11 kV جوّه المدن. وفي آخر الشارع فيه <b>محوّل توزيع</b> (كشك أو على عمود) بينزّل الـ 11 kV لـ 220 V اللي في بيتك. الزعانف اللي على جنب المحوّل دي مبردات زيت: الطاقة اللي بتضيع (الـ 2–3%) بتطلع حرارة.</p>
+        <div class="cl-photos">
+          <figure class="cl-photo"><img src="photos/ch3/substation-transformer.webp" width="720" height="540" alt="A large substation power transformer with tall insulators on top and cooling radiators on the side" loading="lazy">
+            <figcaption class="ar"><b>محوّل محطة كبير:</b> العوازل الطويلة فوق للجهد العالي، والريدياتير على اليمين بيبرّد الزيت اللي جوّاه.<small class="cl-credit">Yoshieslunchbox · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+          <figure class="cl-photo"><img src="photos/ch3/pole-transformer.webp" width="693" height="992" alt="A distribution transformer mounted on a steel pylon, with cooling fins and insulators" loading="lazy" style="object-position:50% 40%">
+            <figcaption class="ar"><b>محوّل توزيع على برج (سوريا):</b> شبه اللي في القرى عندنا، بينزّل الجهد للبيوت اللي حواليه.<small class="cl-credit">High Contrast · CC BY 3.0 DE · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">لو وقفت جنب محوّل كبير هتسمع <b>طنين</b> ثابت "همممم". ده سبب الفقد رقم 3 في الجدول: جزيئات الحديد المغناطيسية بتتهز مع كل تغيير في الفيض، فالقلب نفسه بيتمدد وينكمش شوية. والتيار في مصر 50 Hz، والقلب بيتمغنط مرتين في الدورة (شمال وجنوب)، فالصوت اللي بتسمعه ترده <b>100 Hz</b>!</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="UchitHGF4n8" data-title="Engineering Mindset · How does a transformer work"></div><figcaption class="ar">إنجليزي · الفكرة والقلب المقسّم والرافع والخافض (6 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="jcY4QN7awEc" data-title="Engineering Mindset · Transformers explained"></div><figcaption class="ar">إنجليزي · أطول وأعمق: النقل والفقد والحسابات (16 دقيقة)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · a step-up is not free energy</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«المحوّل الرافع بيرفع الجهد، يبقى بيزوّد القدرة»</div>
+          <div class="ar"><b>✓ الصح</b>القدرة الخارجة <strong>≤</strong> القدرة الداخلة دايمًا. الرافع بيرفع الجهد و<strong>بيخفّض</strong> التيار بنفس النسبة (في المثالي)، والحقيقي بيضيّع جزء كمان.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: the current ratio">
+        <h2>Exam trap! · which way does the current ratio go?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«<span class="en">I<sub>s</sub>/I<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub></span> زي الجهد»</div>
+          <div class="ar"><b>✓ الصح</b>الجهد بيمشي <strong>مع</strong> عدد اللفات، والتيار <strong>عكسه</strong>: <span class="en">I<sub>s</sub>/I<sub>p</sub> = N<sub>p</sub>/N<sub>s</sub></span>. الملف اللي لفاته أكتر تياره أقل، وعشان كده سلكه بيبقى أرفع.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>Why transmit at high voltage?</b><span class="ar" style="display:block">لنفس القدرة، الجهد العالي يعني تيار صغير، والفقد في السلك <span class="en">= I²R</span>. لو الجهد اتضرب في 20، الفقد بيتقسم على 400. وبعدين المحوّلات الخافضة بتنزّل الجهد لـ 220 V قبل البيوت.</span></div>
+        <ul class="cl-summary">
+          <li>Idea: mutual induction · works on AC only (DC flux is constant)</li>
+          <li>Core of thin insulated silicon-iron sheets · coils of copper</li>
+          <li>Ideal: V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub> = I<sub>p</sub>/I<sub>s</sub></li>
+          <li>η = P<sub>s</sub>/P<sub>p</sub> × 100% = V<sub>s</sub>N<sub>p</sub>/(V<sub>p</sub>N<sub>s</sub>) × 100%</li>
+          <li>4 losses: heat in wires, eddy currents, core vibration, flux leakage</li>
+          <li>Transmission: high V → small I → loss I²R tiny, thinner wires</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A station sends <b>2 MW</b> along a line of total resistance <b>5 Ω</b>. Compare the power lost when it sends at <b>10 kV</b> and at <b>100 kV</b>. What fraction of the power is lost in each case?</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>At 10 kV: I = 2×10⁶ / 10⁴ = 200 A → loss = 200² × 5 = <b>200 kW</b> = <b>10%</b> of the power.</p>
+          <p>At 100 kV: I = 20 A → loss = 20² × 5 = <b>2 kW</b> = <b>0.1%</b>.</p>
+          <p>The voltage ×10 → the current ÷10 → the loss ÷<b>100</b>.</p>
+        </details>
+        <a class="ek-open" href="practice.html#l34a"><span aria-hidden="true"><i data-ci="target"></i></span><b>Practice this lesson</b><small class="ar">أسئلة بأرقام جديدة كل مرة، وحل خطوة بخطوة</small></a>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>The transformer works on the idea of:</p>
+            <div class="cl-opts"><button class="cl-opt">self induction only</button><button class="cl-opt" data-right>mutual induction</button><button class="cl-opt">the force on a current in a field</button></div>
+            <div class="cl-why ar">التيار المتغير في الابتدائي بيولّد emf في الثانوي: ده حث متبادل.</div>
+          </div>
+          <div class="cl-q" data-hint="V_s = V_p × N_s / N_p">
+            <p>An ideal transformer has 500 primary turns and 50 secondary turns on 220 V. V<sub>s</sub> =</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>22 V</button><button class="cl-opt">2200 V</button><button class="cl-opt">110 V</button></div>
+            <div class="cl-why ar">220 × 50/500 = 22 V (خافض).</div>
+          </div>
+          <div class="cl-q">
+            <p>The core is made of thin insulated sheets to:</p>
+            <div class="cl-opts"><button class="cl-opt">increase the flux leakage</button><button class="cl-opt" data-right>reduce the eddy currents</button><button class="cl-opt">make the core lighter only</button></div>
+            <div class="cl-why ar">الشرايح المعزولة بتزوّد المقاومة قدام التيارات الدوامية فبتقل الحرارة الضايعة.</div>
+          </div>
+          <div class="cl-q">
+            <p>A transformer is connected to a car battery (DC). The secondary gives:</p>
+            <div class="cl-opts"><button class="cl-opt">a steady emf</button><button class="cl-opt" data-right>an emf only at the moments of switching on and off</button><button class="cl-opt">an AC emf</button></div>
+            <div class="cl-why ar">فيض الـ DC ثابت، فمفيش emf مستحثة إلا لحظة ما الفيض يتغير (التوصيل والفصل).</div>
+          </div>
+          <div class="cl-q" data-hint="η = P_s / P_p">
+            <p>A transformer takes 500 W and gives 450 W. Its efficiency is:</p>
+            <div class="cl-opts"><button class="cl-opt">111%</button><button class="cl-opt" data-right>90%</button><button class="cl-opt">50%</button></div>
+            <div class="cl-why ar">450/500 = 90%. الـ 50 W اللي ضاعت راحت حرارة واهتزاز وتسريب فيض.</div>
+          </div>
+          <div class="cl-q">
+            <p>Raising the transmission voltage 10 times (same power) makes the heat lost in the wires:</p>
+            <div class="cl-opts"><button class="cl-opt">10 times smaller</button><button class="cl-opt" data-right>100 times smaller</button><button class="cl-opt">10 times bigger</button></div>
+            <div class="cl-why ar">التيار يتقسم على 10، والفقد ∝ I² فيتقسم على 100.</div>
+          </div>
+        </div>
+      </section>
+    </article>
     <article class="cl-unit" data-id="l34b" data-num="3-4b" data-title="The Electric Motor" data-soon></article>
   </section>
   <!-- CH3:END -->
@@ -5648,7 +5982,7 @@
 <script src="labs/ch2-data.js?v=4"></script>
 <script src="labs/field-kit.js?v=7"></script>
 <script src="labs/induction-engine.js?v=1"></script>
-<script src="labs/induction-kit.js?v=6"></script>
+<script src="labs/induction-kit.js?v=7"></script>
 <script src="comnt/comnt-bidi.js?v=2"></script>
 </body>
 </html>

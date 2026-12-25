@@ -131,5 +131,15 @@ near(I.effective(250) ** 2 / 10 / 60, 52.08, 1e-3, 'p233 ex · energy per cycle 
 near(I.effective(100 * 0.04 * 0.35 * 2 * Math.PI * 25), 110 * Math.SQRT2, 0.005, 'p234 TY1 · 110√2 V');
 near(60 / I.effective(300) / 0.7071, 0.4, 0.01, 'p234 TY3 · I max 0.4 A');
 
+// ---- Lesson Four (a) · transformer ----
+near(24 / 12, 2, 1e-12, 'p240 ex · I s 2 A'); near(480 * 240 / 12, 9600, 1e-9, 'p240 ex · N p 9600');
+near(Math.sqrt(5 / 125), 1 / 5, 1e-12, 'p241 ex · N1/N2 = 1/5');
+near(0.9 * 0 + 120 * 4000 / (2400 * 0.9), 222.22, 1e-3, 'p244 ex · N s 222.22'); near(13500 / 120, 112.5, 1e-12, 'p244 ex · I s 112.5 A'); near(13500 / 0.9 / 2400, 6.25, 1e-12, 'p244 ex · I p 6.25 A');
+near(0.8 * 150 * 0.25 / 8, 3.75, 1e-12, 'p244 choose · I s 3.75 A'); near(0.8 * 150 * 70 / 8, 1050, 1e-9, 'p244 choose · N p 1050');
+near((0.9 * 1 / 50) / (0.75 * 2 / 200), 2.4, 1e-12, 'p245 ex · volts-per-turn ratio 2.4');
+near(200 * 12 / 200, 12, 1e-12, 'p246 ex · (N s)1 12'); near((12 * 0.5 + 80 * 1.2) / 200, 0.51, 1e-12, 'p246 ex · I p 0.51 A');
+near((100 + 100) * 100 / 80, 250, 1e-12, 'p247 ex · P p 250 W'); near(430 * 0.2 / (200 * 0.5), 0.86, 1e-12, 'p247 TY · η 86%');
+near(0.25 * 2 / 0.8, 0.625, 1e-12, 'p248 TY · I p 0.625 A');
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

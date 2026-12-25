@@ -420,7 +420,139 @@
   }
 
   // ============ mounting (same events as the other kits) ============
-  const MOUNT = { faraday: mountFaraday, generator: mountGenerator, rail: mountRail, mutual: mountMutual, self: mountSelf };
+
+  // ============ the transformer: laminated core, primary & secondary turns, AC or DC source, lamp load, efficiency ============
+  function mountTransformer(n) {
+    n.classList.add('ek-board', 'ik-trans');
+    const H = 274, CL = 123, CR = 297, CT = 40, CB = 176, TH = 26;
+    const st = { dc: false, Np: 1000, Ns: 100, eta: 100, Rl: 20, ph: 0, run: true };
+    let raf = 0, last = null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A transformer: a laminated iron core with a primary coil on the left limb and a secondary coil on the right limb feeding a lamp' }, n);
+    const bar = h(`<div class="ek-bar"><button class="ek-pill" data-k="ac" aria-pressed="true">AC 220 V</button><button class="ek-pill" data-k="dc" aria-pressed="false">DC 220 V</button></div>`);
+    const sl = (k, lab, min, max, stp, v) => h(`<label class="ek-slider"><span>${lab}</span><input type="range" min="${min}" max="${max}" step="${stp}" value="${v}" data-k="${k}"><b></b></label>`);
+    const sP = sl('Np', 'Primary turns N<sub>p</sub>', 100, 2000, 50, st.Np), sS = sl('Ns', 'Secondary turns N<sub>s</sub>', 50, 2000, 50, st.Ns),
+      sR = sl('Rl', 'Lamp resistance', 5, 500, 5, st.Rl), sE = sl('eta', 'Efficiency η', 60, 100, 5, st.eta);
+    const read = h('<div class="ek-read"></div>');
+    n.append(svg, bar, sP, sS, sR, sE, read);
+    const VP = 220;
+    const calc = () => { const Vs = st.dc ? 0 : VP * st.Ns / st.Np, Is = Vs / st.Rl, Ps = Vs * Is, Pp = st.dc ? 0 : Ps / (st.eta / 100), Ip = Pp / VP; return { Vs, Is, Ps, Pp, Ip }; };
+    function coil(x, N, col, lab) {
+      const k = Math.max(2, Math.min(14, Math.round(N / 140))), y0 = 66, y1 = 150, gap = (y1 - y0) / (k - 1 || 1);
+      for (let i = 0; i < k; i++) el('path', { d: `M${x - 21} ${y0 + i * gap}A21 6 0 0 1 ${x + 21} ${y0 + i * gap}`, fill: 'none', stroke: 'rgba(201,230,255,.3)', 'stroke-width': 2.6 }, svg);
+      for (let i = 0; i < k; i++) el('path', { d: `M${x - 21} ${y0 + i * gap}A21 6 0 0 0 ${x + 21} ${y0 + i * gap}`, fill: 'none', stroke: col, 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+      el('text', { x, y: y1 + 54, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, lab);
+      return [y0, y1];
+    }
+    function draw() {
+      svg.innerHTML = '';
+      const c = calc(), wave = st.dc ? 1 : Math.sin(st.ph), flux = st.dc ? 1 : -Math.cos(st.ph);
+      // laminated iron core
+      el('rect', { x: CL - TH / 2, y: CT - TH / 2, width: CR - CL + TH, height: CB - CT + TH, rx: 4, fill: '#8FA3B8', opacity: .5 }, svg);
+      el('rect', { x: CL + TH / 2, y: CT + TH / 2, width: CR - CL - TH, height: CB - CT - TH, fill: COL.navy }, svg);
+      for (let k = 1; k < 5; k++) { const o = -TH / 2 + k * TH / 5; el('rect', { x: CL + o, y: CT + o, width: CR - CL - 2 * o, height: CB - CT - 2 * o, rx: 2, fill: 'none', stroke: 'rgba(1,56,105,.45)', 'stroke-width': 1 }, svg); }
+      el('text', { x: (CL + CR) / 2, y: CT - TH / 2 - 7, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'laminated soft-iron core');
+      // flux loop (clockwise when flux > 0)
+      const fa = Math.abs(flux), dir = flux >= 0 ? 1 : -1;
+      if (fa > 0.08) {
+        el('rect', { x: CL, y: CT, width: CR - CL, height: CB - CT, rx: 3, fill: 'none', stroke: COL.yel, 'stroke-width': 2, 'stroke-dasharray': '7 9', 'stroke-dashoffset': st.dc ? 0 : -dir * st.ph * 14, opacity: .25 + .75 * fa }, svg);
+        const pts = [[(CL + CR) / 2, CT, 0], [CR, (CT + CB) / 2, Math.PI / 2], [(CL + CR) / 2, CB, Math.PI], [CL, (CT + CB) / 2, -Math.PI / 2]];
+        pts.forEach(([x, y, a]) => arrow(svg, x, y, dir > 0 ? a : a + Math.PI, `rgba(239,211,73,${.3 + .7 * fa})`, 7));
+        el('text', { x: (CL + CR) / 2, y: (CT + CB) / 2 + 4, class: 'fk-lab fk-lab--s', fill: COL.yel }, svg, st.dc ? 'Φ constant' : 'Φ changing');
+      }
+      // coils
+      const pOn = !st.dc || true, sOn = c.Vs > 0.01;
+      const pc = Math.abs(wave) > 0.15 ? COL.cur : COL.sky, sc = sOn && Math.abs(wave) > 0.15 ? COL.cur : COL.sky;
+      const [y0, y1] = coil(CL, st.Np, pOn ? pc : COL.sky, `Np = ${st.Np}`);
+      coil(CR, st.Ns, sc, `Ns = ${st.Ns}`);
+      // source
+      const SX = 40, SY = (y0 + y1) / 2;
+      el('path', { d: `M${CL - 21} ${y0}L${SX} ${y0}L${SX} ${SY - 20}M${SX} ${SY + 20}L${SX} ${y1}L${CL - 21} ${y1}`, fill: 'none', stroke: pc, 'stroke-width': 2.4 }, svg);
+      if (st.dc) { el('rect', { x: SX - 14, y: SY - 10, width: 28, height: 20, fill: COL.navy }, svg); el('line', { x1: SX - 13, y1: SY - 4, x2: SX + 13, y2: SY - 4, stroke: COL.yel, 'stroke-width': 3 }, svg); el('line', { x1: SX - 7, y1: SY + 4, x2: SX + 7, y2: SY + 4, stroke: COL.yel, 'stroke-width': 3 }, svg); }
+      else { el('circle', { cx: SX, cy: SY, r: 19, fill: '#022C52', stroke: COL.yel, 'stroke-width': 2.2 }, svg); el('path', { d: `M${SX - 11} ${SY}C${SX - 6} ${SY - 11} ${SX - 1} ${SY - 11} ${SX} ${SY}S${SX + 6} ${SY + 11} ${SX + 11} ${SY}`, fill: 'none', stroke: COL.yel, 'stroke-width': 2.4 }, svg); }
+      el('text', { x: SX, y: y1 + 54, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, st.dc ? 'DC 220 V' : 'AC 220 V');
+      // lamp load
+      const LX = 384, LY = (y0 + y1) / 2, glow = Math.min(1, c.Ps / 60);
+      el('path', { d: `M${CR + 21} ${y0}L${LX} ${y0}L${LX} ${LY - 22}M${LX} ${LY + 16}L${LX} ${y1}L${CR + 21} ${y1}`, fill: 'none', stroke: sc, 'stroke-width': 2.4 }, svg);
+      if (glow > 0.02) el('circle', { cx: LX, cy: LY - 4, r: 16 + 14 * glow, fill: COL.yel, opacity: .12 + .3 * glow }, svg);
+      el('circle', { cx: LX, cy: LY - 4, r: 15, fill: glow > 0.02 ? `rgba(239,211,73,${.25 + .75 * glow})` : '#022C52', stroke: COL.sky, 'stroke-width': 2 }, svg);
+      el('path', { d: `M${LX - 6} ${LY + 4}L${LX - 3} ${LY - 8}L${LX + 3} ${LY - 8}L${LX + 6} ${LY + 4}`, fill: 'none', stroke: COL.navy, 'stroke-width': 1.6 }, svg);
+      el('rect', { x: LX - 7, y: LY + 10, width: 14, height: 7, fill: COL.sky }, svg);
+      el('text', { x: LX, y: y1 + 54, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, `${st.Rl} Ω`);
+      // waveforms
+      const gL = 14, gW = 392, gT = 216, gH = 52, mid = gT + gH / 2, A = Math.max(VP, c.Vs, 1);
+      el('rect', { x: gL, y: gT, width: gW, height: gH, rx: 8, fill: 'rgba(201,230,255,.05)', stroke: 'rgba(201,230,255,.2)' }, svg);
+      el('line', { x1: gL, y1: mid, x2: gL + gW, y2: mid, stroke: COL.dim }, svg);
+      const curve = (amp, col) => { let d = ''; for (let i = 0; i <= 120; i++) { const u = i / 120, v = st.dc ? amp : amp * Math.sin(st.ph - 4 * Math.PI * (1 - u)); d += (i ? 'L' : 'M') + (gL + u * gW).toFixed(1) + ' ' + (mid - v / A * (gH / 2 - 5)).toFixed(1); } el('path', { d, fill: 'none', stroke: col, 'stroke-width': 2.2 }, svg); };
+      curve(VP, COL.sky); curve(c.Vs, COL.yel);
+      el('text', { x: gL + 8, y: gT + 14, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, svg, 'Vp');
+      el('text', { x: gL + 36, y: gT + 14, class: 'fk-lab fk-lab--s', fill: COL.yel, 'text-anchor': 'start' }, svg, 'Vs');
+      const kind = st.dc ? '' : st.Ns > st.Np ? 'step-up' : st.Ns < st.Np ? 'step-down' : '1 : 1';
+      if (kind) { el('rect', { x: 330, y: 4, width: 84, height: 22, rx: 11, fill: st.Ns > st.Np ? COL.mint : st.Ns < st.Np ? COL.sky : COL.yel }, svg); el('text', { x: 372, y: 19, class: 'fk-lab fk-lab--s', fill: COL.navy, style: 'stroke:none' }, svg, kind); }
+      // readout
+      read.innerHTML = st.dc
+        ? `V<sub>s</sub> = <b>0</b> · I<sub>s</sub> = <b>0</b><br><span class="ar">التيار المستمر فيضه <b>ثابت</b> ← مفيش emf مستحثة في الثانوي، إلا لحظة التوصيل أو الفصل بس. عشان كده المحوّل مبيشتغلش على DC.</span>`
+        : `V<sub>s</sub> = <b>${c.Vs.toFixed(1)} V</b> · I<sub>s</sub> = <b>${fmtI(c.Is)}</b> · P<sub>s</sub> = <b>${c.Ps.toFixed(1)} W</b><br>P<sub>p</sub> = P<sub>s</sub>/η = <b>${c.Pp.toFixed(1)} W</b> · I<sub>p</sub> = <b>${fmtI(c.Ip)}</b>` +
+          (st.eta === 100 ? ` · <span class="ar">مثالي: <bdi>I<sub>s</sub>/I<sub>p</sub> = N<sub>p</sub>/N<sub>s</sub> = ${(st.Np / st.Ns).toFixed(2)}</bdi></span>` : ` · <span class="ar">ضايع <b>${(c.Pp - c.Ps).toFixed(1)} W</b> حرارة واهتزاز</span>`);
+      sP.querySelector('b').textContent = st.Np; sS.querySelector('b').textContent = st.Ns; sR.querySelector('b').textContent = st.Rl + ' Ω'; sE.querySelector('b').textContent = st.eta + '%';
+      bar.querySelector('[data-k=ac]').setAttribute('aria-pressed', !st.dc); bar.querySelector('[data-k=dc]').setAttribute('aria-pressed', st.dc);
+    }
+    function step(now) { raf = 0; const dt = last == null ? 0 : Math.min(0.05, (now - last) / 1000); last = now; if (!st.dc) st.ph += 2 * Math.PI * 0.6 * dt; draw(); if (!st.dc && n.isConnected && n.offsetParent) raf = requestAnimationFrame(step); else last = null; }
+    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+    bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; st.dc = z.dataset.k === 'dc'; draw(); go(); });
+    [sP, sS, sR, sE].forEach(l => l.querySelector('input').addEventListener('input', e => { st[e.target.dataset.k] = +e.target.value; draw(); }));
+    document.addEventListener('comnt:step', () => { last = null; go(); });
+    st.ph = 1.2; draw(); go();
+  }
+
+
+  // ============ sending power far away: station → step-up → line (R) → step-down → town ============
+  function mountGrid(n) {
+    n.classList.add('ek-board', 'ik-grid');
+    const H = 214, P = 5e6, RKM = 0.04, VS = [11e3, 66e3, 220e3, 500e3];
+    const st = { v: 0, km: 100 };
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A power station sends 5 MW along a long line to a town; the line voltage can be raised by a step-up transformer' }, n);
+    const bar = h(`<div class="ek-bar">${VS.map((v, i) => `<button class="ek-pill" data-v="${i}" aria-pressed="${i === st.v}">${v / 1e3} kV</button>`).join('')}</div>`);
+    const sK = h(`<label class="ek-slider"><span>Line length</span><input type="range" min="20" max="200" step="10" value="${st.km}"><b></b></label>`);
+    const read = h('<div class="ek-read"></div>');
+    n.append(svg, bar, sK, read);
+    function tx(x, y, lab) { el('circle', { cx: x - 6, cy: y, r: 10, fill: 'none', stroke: COL.sky, 'stroke-width': 2 }, svg); el('circle', { cx: x + 6, cy: y, r: 10, fill: 'none', stroke: COL.sky, 'stroke-width': 2 }, svg); el('text', { x, y: y + 26, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, lab); }
+    function draw() {
+      svg.innerHTML = '';
+      const V = VS[st.v], R = RKM * st.km, I = P / V, loss = Math.min(P, I * I * R), drop = I * R, frac = 1 - loss / P, hot = Math.min(1, loss / P / 0.15);
+      // station
+      el('rect', { x: 10, y: 66, width: 52, height: 48, rx: 3, fill: '#022C52', stroke: COL.sky, 'stroke-width': 2 }, svg);
+      el('rect', { x: 20, y: 40, width: 10, height: 26, fill: COL.sky, opacity: .6 }, svg); el('rect', { x: 38, y: 48, width: 10, height: 18, fill: COL.sky, opacity: .6 }, svg);
+      el('text', { x: 36, y: 94, class: 'fk-lab fk-lab--s', fill: COL.yel }, svg, '5 MW'); el('text', { x: 36, y: 132, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, '11 kV');
+      tx(88, 90, st.v ? 'step-up' : 'none');
+      // line on pylons
+      const wire = hot > 0.05 ? `rgb(${Math.round(201 + 54 * hot)},${Math.round(230 - 120 * hot)},${Math.round(255 - 160 * hot)})` : COL.sky;
+      el('path', { d: 'M104 90 Q150 112 196 82 Q242 112 288 82 Q310 100 316 90', fill: 'none', stroke: wire, 'stroke-width': 2 + 3 * hot }, svg);
+      [196, 288].forEach(x => { el('path', { d: `M${x - 12} 160L${x} 72L${x + 12} 160M${x - 14} 82L${x + 14} 82M${x - 8} 118L${x + 8} 118`, fill: 'none', stroke: 'rgba(201,230,255,.6)', 'stroke-width': 2 }, svg); });
+      el('text', { x: 242, y: 38, class: 'fk-lab fk-lab--s', fill: hot > 0.3 ? COL.cur : COL.sky }, svg, `${V / 1e3} kV · I = ${I < 100 ? I.toFixed(1) : Math.round(I)} A`);
+      if (hot > 0.25) for (let k = 0; k < 3; k++) el('path', { d: `M${150 + k * 46} 96q-5 -8 0 -16q5 -8 0 -16`, fill: 'none', stroke: COL.cur, 'stroke-width': 2, opacity: hot }, svg);
+      tx(330, 90, st.v ? 'step-down' : '');
+      // town: 12 windows lit by the delivered share
+      const lit = Math.round(12 * frac * frac * frac);
+      for (let k = 0; k < 4; k++) { const hx = 368 + (k % 2) * 26, hy = k < 2 ? 118 : 156; el('path', { d: `M${hx} ${hy}L${hx + 11} ${hy - 12}L${hx + 22} ${hy}V${hy + 22}H${hx}Z`, fill: '#022C52', stroke: COL.sky, 'stroke-width': 1.6 }, svg);
+        for (let j = 0; j < 3; j++) { const on = k * 3 + j < lit; el('rect', { x: hx + 3 + j * 6, y: hy + 5, width: 4, height: 6, fill: on ? COL.yel : 'rgba(201,230,255,.15)' }, svg); } }
+      el('text', { x: 391, y: 196, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'town');
+      // power bar
+      el('rect', { x: 14, y: 176, width: 330, height: 14, rx: 7, fill: 'rgba(201,230,255,.12)' }, svg);
+      el('rect', { x: 14, y: 176, width: Math.max(4, 330 * frac), height: 14, rx: 7, fill: COL.mint }, svg);
+      if (loss / P > 0.004) el('rect', { x: 14 + 330 * frac, y: 176, width: 330 * (1 - frac), height: 14, fill: COL.cur }, svg);
+      el('text', { x: 18, y: 206, class: 'fk-lab fk-lab--s', fill: COL.mint, 'text-anchor': 'start' }, svg, `delivered ${(frac * 100).toFixed(frac > 0.999 ? 3 : 1)}%`);
+      el('text', { x: 340, y: 206, class: 'fk-lab fk-lab--s', fill: COL.cur, style: 'text-anchor:end' }, svg, `lost as heat ${(loss / P * 100).toFixed(loss / P < 0.001 ? 3 : 1)}%`);
+      read.innerHTML = `R<sub>line</sub> = <b>${R.toFixed(1)} Ω</b> · I = P/V = <b>${I < 100 ? I.toFixed(1) : Math.round(I)} A</b> · loss = I²R = <b>${loss >= 1e5 ? (loss / 1e3).toFixed(0) + ' kW' : loss >= 1e3 ? (loss / 1e3).toFixed(1) + ' kW' : loss.toFixed(0) + ' W'}</b> · drop = IR = <b>${drop >= 1e3 ? (drop / 1e3).toFixed(2) + ' kV' : drop.toFixed(0) + ' V'}</b><br>` +
+        (st.v ? `<span class="ar">الجهد اتضرب في <b>${V / 11e3}</b> ← التيار اتقسم على <b>${V / 11e3}</b> ← الفقد اتقسم على <b>${Math.round((V / 11e3) ** 2)}</b> (لأنه ∝ <bdi>I²</bdi>).</span>`
+               : '<span class="ar">من غير محوّل رافع: تيار ضخم في السلك، والفقد كبير والبيوت البعيدة ضلمة. جرّب ترفع الجهد.</span>');
+      bar.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === st.v)); sK.querySelector('b').textContent = st.km + ' km';
+    }
+    bar.addEventListener('click', e => { const z = e.target.closest('[data-v]'); if (!z) return; st.v = +z.dataset.v; draw(); });
+    sK.querySelector('input').addEventListener('input', e => { st.km = +e.target.value; draw(); });
+    draw();
+  }
+
+  const MOUNT = { faraday: mountFaraday, generator: mountGenerator, rail: mountRail, mutual: mountMutual, self: mountSelf, transformer: mountTransformer, grid: mountGrid };
   function mountIn(root) { root.querySelectorAll('[data-ik]').forEach(n => { if (n._ik) return; const f = MOUNT[n.dataset.ik]; if (f) { n._ik = true; f(n); } }); if (window.ElecKit) window.ElecKit.mountIn(root); }
   document.addEventListener('comnt:step', e => { const s = e.detail && e.detail.step && document.getElementById(e.detail.step); if (s) requestAnimationFrame(() => mountIn(s)); });
   window.addEventListener('load', () => document.querySelectorAll('section[data-step]').forEach(s => { if (s.offsetParent) mountIn(s); }));
