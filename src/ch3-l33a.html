@@ -1,0 +1,306 @@
+    <article class="cl-unit" data-id="l33a" data-num="3-3a" data-title="The AC Generator (Dynamo)"
+             data-teaser="The current in your home reverses 100 times a second. Who is turning it around?">
+
+      <section data-step="hook">
+        <span class="cl-num">3-3a</span>
+        <h1>The AC Generator (Dynamo)</h1>
+        <div class="cl-mint ar" data-pose="wave">جمعنا كل اللي فات في جهاز واحد: ملف <b>بيلف</b> جوّه مغناطيس. كل لفة بتغيّر الفيض، فبيتولّد emf من غير ما يقف. ده المولّد اللي في كل محطة كهربا في العالم.</div>
+        <div class="cl-question"><b>Lesson question</b>The current in the socket in your home changes direction 100 times every second. What is spinning far away to make that happen, and why does it reverse?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Name the parts of the AC generator and the energy change it makes.</li>
+          <li>Use <span class="cl-math">emf = NBAω sin θ = emf<sub>max</sub> sin 2πft</span> and the meanings of θ.</li>
+          <li>Draw the emf over one cycle from the coil's positions, and define frequency and periodic time.</li>
+          <li>Find the <b>average</b> emf over part of a cycle.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A spinning coil passes the position where its plane is <b>perpendicular</b> to the field (the most flux goes through it). At that moment the emf is:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">maximum, because the flux is maximum</button>
+            <button class="cl-opt" data-right>zero</button>
+            <button class="cl-opt">half its maximum</button>
+          </div>
+          <div class="cl-why ar">الـ emf مش بتعتمد على الفيض نفسه، بتعتمد على <b>سرعة تغيّره</b>. في الوضع ده جانبي الملف ماشيين <b>موازي</b> للخطوط فمش بيقطعوها ← <span class="en">emf = 0</span>.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="Generator lab">
+        <h2>Explore · spin the coil <span class="cl-muted" style="font-size:.6em">p. 214–222</span></h2>
+        <div data-ik="generator" data-lesson="ac"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/generator-lab.webp" width="720" height="702" alt="The generator lab with its parts numbered" loading="lazy">
+            <b style="left:7%;top:6%">1</b><b style="left:21%;top:33%">2</b><b style="left:36%;top:38%">3</b><b style="left:19%;top:44.5%">4</b><b style="left:74%;top:6%">5</b><b style="left:31%;top:59%">6</b><b style="left:4%;top:78%">7</b></div>
+          <ol class="ar">
+            <li>قطبين المغناطيس، والخطوط المنقّطة = المجال من N لـ S.</li>
+            <li>الملف من فوق (الخط الأصفر): <bdi>⊗</bdi> و<bdi>⊙</bdi> على جنبيه = اتجاه التيار فيهم، والأسهم الخضرا = سرعتهم. وتقدر تلفّه بصباعك.</li>
+            <li><bdi>n</bdi> = العمودي على مستوى الملف. الزاوية θ بينه وبين المجال.</li>
+            <li>قيمة θ دلوقتي، وتحتها وصف الوضع لما يبقى عمودي أو موازي.</li>
+            <li>منحنى الـ emf خلال لفة كاملة، والنقطة الصفرا = مكانك دلوقتي.</li>
+            <li><bdi>Spin</bdi> / <bdi>Pause</bdi> و<bdi>Next 90°</bdi> بيوقّفك على الأوضاع الأربعة المهمة، وتحتهم <bdi>N</bdi> و<bdi>B</bdi>.</li>
+            <li>القراءة: <bdi>emf<sub>max</sub></bdi> لمولّد حقيقي بيلف 50 مرة في الثانية، والـ emf عند الزاوية دي.</li>
+          </ol>
+        </figure>
+        <p class="ar">دوس <bdi>Next 90°</bdi> أربع مرات واكتب الـ emf عند كل وضع: صفر، أقصى قيمة، صفر، أقصى قيمة في الاتجاه العكسي. وبعدين غيّر <bdi>N</bdi> و<bdi>B</bdi> وشوف <bdi>emf<sub>max</sub></bdi>.</p>
+      </section>
+
+      <section data-step="concept" data-title="Structure of the dynamo">
+        <h2>Structure &amp; idea</h2>
+        <div class="cl-table"><table>
+          <tr><th>part</th><th>job</th></tr>
+          <tr><td>a magnet (permanent or electromagnet)</td><td>gives a uniform field</td></tr>
+          <tr><td>the armature: a coil that spins about an axis ⟂ B</td><td>cuts the field lines → induced emf</td></tr>
+          <tr><td>two slip rings, one on each end of the coil</td><td>spin with the coil</td></tr>
+          <tr><td>two graphite brushes touching the rings</td><td>carry the current to the outside circuit</td></tr>
+        </table></div>
+        <div class="cl-check"><b>Use:</b> converts mechanical (kinetic) energy into electrical energy. <b>Idea:</b> electromagnetic induction.</div>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/generator-stators.webp" width="444" height="560" alt="Large generator stators being wound in a factory hall, workers inside one of them" loading="lazy" style="aspect-ratio:444/560">
+            <figcaption class="ar"><b>مولّدات محطة كهربا وهي بتتصنع.</b> شوف حجم الملفات جنب العمال! في المولّدات الكبيرة بيبقى المغناطيس هو اللي بيلف والملفات ثابتة حواليه، والنتيجة واحدة لأن المهم <b>الحركة النسبية</b>.<small class="cl-credit">Atelier Rude · CC BY 3.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="emf = NBAω sin θ">
+        <h2>The instantaneous emf</h2>
+        <p class="ar">كل جنب طويل في الملف (طوله ℓ) بيتحرك بسرعة <span class="en">v</span>، فيه <span class="en">emf = Bℓv sin θ</span>، والجنبين بيتجمعوا. ومع <span class="en">v = ωr</span> و<span class="en">A = ℓ × 2r</span>:</p>
+        <div class="cl-formula">emf = NBAω sin θ = emf<sub>max</sub> sin 2πft<small>emf<sub>max</sub> = NBAω = NBA × 2πf · also emf<sub>max</sub> = 2NBℓv (ℓ = length of a long side)</small></div>
+        <div class="cl-table"><table>
+          <tr><th>θ means any of these (they are the same angle)</th></tr>
+          <tr><td>the angle between the field and the <b>normal</b> to the coil's plane</td></tr>
+          <tr><td>the angle between the <b>velocity</b> of the long sides and the field</td></tr>
+          <tr><td>the angle the coil has turned from the <b>perpendicular</b> (zero) position</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="concept" data-title="One full cycle">
+        <h2>One full turn = one cycle</h2>
+        <div class="cl-table"><table>
+          <tr><th>θ</th><th>coil's plane</th><th>emf</th></tr>
+          <tr><td>0°</td><td>⟂ B (flux max)</td><td><b>0</b></td></tr>
+          <tr><td>90° (t = T/4)</td><td>∥ B (flux 0)</td><td><b>+ max</b> = NBAω</td></tr>
+          <tr><td>180° (t = T/2)</td><td>⟂ B</td><td><b>0</b></td></tr>
+          <tr><td>270° (t = 3T/4)</td><td>∥ B</td><td><b>− max</b> (reversed)</td></tr>
+          <tr><td>360° (t = T)</td><td>⟂ B</td><td><b>0</b></td></tr>
+        </table></div>
+        <p class="ar">لو الملف بدأ من الوضع <b>الموازي</b> بدل العمودي: <span class="en">emf = NBAω sin(90° + θ) = emf<sub>max</sub> cos θ</span>، يعني بيبدأ من أقصى قيمة.</p>
+      </section>
+
+      <section data-step="concept" data-title="What emf depends on">
+        <h2>What decides the emf?</h2>
+        <div class="cl-table"><table>
+          <tr><th>emf<sub>max</sub> = NBA × 2πf ∝ …</th><th>slope of the straight-line graph</th></tr>
+          <tr><td>N (turns)</td><td>BA × 2πf</td></tr>
+          <tr><td>B (field)</td><td>NA × 2πf</td></tr>
+          <tr><td>A (face area)</td><td>NB × 2πf</td></tr>
+          <tr><td>f or ω (speed of rotation)</td><td>NBA × 2π (or NBA against ω)</td></tr>
+        </table></div>
+        <p class="ar">والـ emf اللحظية <span class="en">∝ sin θ</span>: منحنى <span class="en">emf</span> مع <span class="en">sin θ</span> خط مستقيم ميله <span class="en">emf<sub>max</sub></span>.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: maximum and at 30°">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 218</span></h2>
+        <p>A coil of <b>100 turns</b>, each <b>0.21 m²</b>, spins at <b>50 Hz</b> in a field of <b>10⁻³ T</b>. Find emf<sub>max</sub>, and the emf when the velocity of the long sides makes <b>30°</b> with the field (π = 22/7).</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Max">emf<sub>max</sub> = NBA × 2πf = 100 × 10⁻³ × 0.21 × 2 × (22/7) × 50 = <span class="cl-answer">6.6 V</span></li>
+          <li data-label="At 30°">emf = emf<sub>max</sub> sin θ = 6.6 × sin 30°</li>
+          <li data-label="Answer">emf = <span class="cl-answer">3.3 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: B from a graph">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 219</span></h2>
+        <p>A coil of <b>100 turns</b>, each <b>20 cm²</b>. Its emf<sub>max</sub>–ω graph is a straight line through the origin; ω = <b>150 rad/s</b> gives emf<sub>max</sub> = <b>3 V</b>. B = (a) 0.1 T (b) 0.3 T (c) 0.4 T (d) 0.6 T</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Slope">slope = 3 / 150 = <b>0.02</b> = NBA</li>
+          <li data-label="B">B = slope / (NA) = 0.02 / (100 × 20 × 10⁻⁴)</li>
+          <li data-label="Answer">B = <span class="cl-answer">0.1 T</span> → (a)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: half the maximum">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 220</span></h2>
+        <p>Starting from zero, a dynamo's emf reaches <b>half</b> its maximum for the first time after time <b>t</b>. It first reaches its maximum after: (a) t (b) 2t (c) 3t (d) 4t</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Angle">sin θ = ½ → θ = <b>30°</b> after time t</li>
+          <li data-label="Max">the maximum is at θ = <b>90°</b>, and the speed is constant</li>
+          <li data-label="Answer">90° / 30° = 3 → <span class="cl-answer">3t</span> → (c)</li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Alternating current">
+        <h2>Alternating current, frequency, period</h2>
+        <div class="cl-check"><b>Alternating current (AC):</b> a current whose intensity and direction change periodically: from zero to a maximum and back to zero in half a cycle, then the same in the opposite direction in the next half.</div>
+        <div class="cl-formula">I = I<sub>max</sub> sin 2πft · f = 1 / T<small>f = number of complete cycles per second (Hz) · T = time of one cycle · f of the current = f of the coil's rotation</small></div>
+        <p class="ar">في مصر تردد الشبكة <b>50 Hz</b>: يعني 50 دورة في الثانية، والتيار بيعكس اتجاهه <b>مرتين</b> في كل دورة = <b>100 مرة</b> في الثانية. ولو التردد اتضاعف: <span class="en">emf<sub>max</sub></span> بيتضاعف و<span class="en">T</span> بيقل للنص.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: from an emf–t graph">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 223</span></h2>
+        <p>A coil (<b>400 turns</b>, each <b>0.02 m²</b>, resistance <b>10 Ω</b>) gives an emf–t graph with emf<sub>max</sub> = <b>40 V</b> and one cycle every <b>40 ms</b>. Find (i) B (ii) the current <b>8 ms</b> after the zero position.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="f">f = 1 / T = 1 / (40 × 10⁻³) = <b>25 Hz</b></li>
+          <li data-label="(i)">40 = 400 × B × 0.02 × 2 × (22/7) × 25 → B = <span class="cl-answer">0.03 T</span></li>
+          <li data-label="I max">I<sub>max</sub> = 40 / 10 = <b>4 A</b> · θ = 360° × 25 × 0.008 = <b>72°</b></li>
+          <li data-label="(ii)">I = 4 sin 72° = <span class="cl-answer">3.8 A</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: using 2NBℓv">
+        <h2>Worked example · 5 <span class="cl-muted" style="font-size:.6em">p. 223–224</span></h2>
+        <p>A rectangular coil, long sides <b>50 cm</b>, <b>400 turns</b>, spins in <b>0.25 T</b>; its long sides move at <b>4 m/s</b>. Find (a) emf<sub>max</sub> (b) the emf when the velocity makes <b>45°</b> with the field.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">emf<sub>max</sub> = 2NBℓv = 2 × 400 × 0.25 × 0.5 × 4 = <span class="cl-answer">400 V</span></li>
+          <li data-label="(b)">emf = 400 sin 45° = <span class="cl-answer">282.8 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Average emf">
+        <h2>The average emf over part of a turn</h2>
+        <p class="ar">المتوسط بييجي من قانون فاراداي: <span class="en">emf<sub>av</sub> = −N Δφ / Δt</span>، مع <span class="en">φ = BA cos θ</span> (θ من العمودي):</p>
+        <div class="cl-formula">emf<sub>av</sub> = NBA (cos θ₁ − cos θ₂) / Δt</div>
+        <div class="cl-table"><table>
+          <tr><th>turn</th><th>from ⟂ position</th><th>from ∥ position</th></tr>
+          <tr><td>¼ cycle (90°)</td><td>NBA × 4f = (2/π) emf<sub>max</sub></td><td>NBA × 4f = (2/π) emf<sub>max</sub></td></tr>
+          <tr><td>½ cycle (180°)</td><td>NBA × 4f (Δφ = 2BA in T/2)</td><td><b>0</b> (Δφ = 0)</td></tr>
+          <tr><td>1 cycle (360°)</td><td colspan="2"><b>0</b></td></tr>
+        </table></div>
+        <p class="ar">يعني متوسط التيار المتردد في دورة كاملة = صفر، لكن الطاقة اللي بتتحول حرارة مش صفر. ودي فكرة الدرس الجاي (القيمة الفعّالة).</p>
+      </section>
+
+      <section data-step="example" data-title="Example: instantaneous and average">
+        <h2>Worked example · 6 <span class="cl-muted" style="font-size:.6em">p. 227–228</span></h2>
+        <p>A coil <b>30 cm × 20 cm</b>, <b>100 turns</b>, turns at <b>1500 rev/min</b> in <b>0.07 T</b>. Find the emf when its plane is (1) ⟂ B (2) ∥ B (3) at 60° to B, and (4) the average emf over ¼ cycle from the ⟂ position (π = 22/7).</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Data">A = 0.06 m² · f = 1500 / 60 = <b>25 Hz</b></li>
+          <li data-label="(1), (2)">plane ⟂ B → <span class="cl-answer">0</span> · plane ∥ B → emf<sub>max</sub> = 100 × 0.07 × 0.06 × 2 × (22/7) × 25 = <span class="cl-answer">66 V</span></li>
+          <li data-label="(3)">plane at 60° to B → normal at 30° → emf = 66 sin 30° = <span class="cl-answer">33 V</span></li>
+          <li data-label="(4)">emf<sub>av</sub> = NBA × 4f = 100 × 0.07 × 0.06 × 100 = <span class="cl-answer">42 V</span> (= 2/π × 66)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: average over 1/6 cycle">
+        <h2>Worked example · 7 <span class="cl-muted" style="font-size:.6em">p. 228–229</span></h2>
+        <p>An emf–θ graph has emf<sub>max</sub> = <b>20 V</b> and starts from zero. The average emf over the first <b>⅙ cycle</b> = (a) 3.18 (b) 4.77 (c) 9.55 (d) 12.73 V</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="NBAf">20 = NBA × 2πf → NBAf = <b>3.18</b></li>
+          <li data-label="Angles">⅙ cycle → θ from 0° to <b>60°</b>, in Δt = T/6 = 1/(6f)</li>
+          <li data-label="Average">emf<sub>av</sub> = NBA (cos 0° − cos 60°) × 6f = 6 × 3.18 × 0.5</li>
+          <li data-label="Answer">emf<sub>av</sub> = <span class="cl-answer">9.55 V</span> → (c)</li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: the dynamo">
+        <h2>Try this!</h2>
+        <p><b>1)</b> <span class="cl-muted">(Test yourself p. 229)</span> A coil of <b>200 turns</b>, each <b>0.02 m²</b>, spins at <b>50 Hz</b> in <b>0.2 T</b>. The average emf over ¼ cycle from the position parallel to the field = (a) 40 (b) 80 (c) 160 (d) 240 V</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>emf<sub>av</sub> = NBA × 4f = 200 × 0.2 × 0.02 × 200 = <b>160 V</b> → (c).</p></details>
+        <p style="margin-top:10px"><b>2)</b> <span class="cl-muted">(Test yourself p. 229)</span> emf<sub>max</sub> = 100 V. The emf ⅓ of a cycle after a moment when the emf was zero = (a) 50 V (b) 100 V (c) 50√3 V (d) 100√3 V</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>⅓ cycle = 120° → emf = 100 sin 120° = <b>50√3 V</b> → (c).</p></details>
+        <p style="margin-top:10px"><b>3)</b> <span class="cl-muted">(Test yourself p. 230)</span> A coil turns ¼ cycle from the perpendicular position in time t. emf<sub>av</sub> over that time ÷ the instantaneous emf at its end = ?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>emf<sub>av</sub> = (2/π) emf<sub>max</sub>, and at 90° the emf = emf<sub>max</sub> → ratio = <b>2/π</b>.</p></details>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: the power station">
+        <h2>Physics IRL · where your electricity is made</h2>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/generator-hall.webp" width="590" height="465" alt="The generator hall of a hydroelectric dam, with large round generators in a row" loading="lazy">
+            <figcaption class="ar"><b>صالة المولّدات في سد مائي (1942).</b> الدواير الكبيرة دي هي المولّدات من فوق. المية النازلة من السد بتلف توربينة تحت كل مولّد، والتوربينة بتلف المغناطيس جوّه الملفات. نفس فكرة السد العالي في أسوان: طاقة حركة المية ← طاقة كهربية.<small class="cl-credit">Alfred T. Palmer, 1942 · Public domain · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">مولّد فيه قطبين بس، عشان يطلّع 50 Hz لازم يلف 50 لفة في الثانية = <b>3000 لفة في الدقيقة</b>، أسرع من موتور عربية ماشية في الطريق! عشان كده مولّدات السدود اللي بتلف ببطء بيتعمل فيها أقطاب مغناطيس كتير: كل زوج أقطاب زيادة بيقلل السرعة المطلوبة، والتردد يفضل 50 Hz.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="gQyamjPrw-U" data-title="Creative Learning · AC generator 3D animation"></div><figcaption class="ar">إنجليزي · الأجزاء، واتجاه التيار، ورسم المنحنى (6 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="sAO9gYaMZkg" data-title="ScienceWorld · How electricity is generated"></div><figcaption class="ar">إنجليزي · مولّد AC ومولّد DC بالأنيميشن (5 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · flux max ≠ emf max</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الملف عمودي على المجال والفيض أقصى قيمة، يبقى الـ emf أقصى قيمة»</div>
+          <div class="ar"><b>✓ الصح</b>العكس بالظبط: الفيض <strong>أقصى</strong> ← الـ emf <strong>صفر</strong>، والفيض <strong>صفر</strong> (الملف موازي) ← الـ emf <strong>أقصى</strong>. منحنى الفيض <span class="en">cos</span> ومنحنى الـ emf <span class="en">sin</span>، بينهم ربع دورة.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: which angle?">
+        <h2>Exam trap! · the angle of the plane</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«مستوى الملف عامل 60° مع المجال، يبقى <span class="en">emf = emf<sub>max</sub> sin 60°</span>»</div>
+          <div class="ar"><b>✓ الصح</b>θ في القانون بين المجال و<strong>العمودي</strong> على المستوى. لو المستوى عامل 60° مع المجال، يبقى العمودي عامل <strong>30°</strong>: <span class="en">emf = emf<sub>max</sub> sin 30°</span>.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>What spins, and why does the current reverse?</b><span class="ar" style="display:block">في محطة الكهربا، توربينة (بالبخار أو المية) بتلف مولّد. كل نص لفة، جانبي الملف بيبدّلوا اتجاه حركتهم عبر المجال، فالـ emf والتيار بيعكسوا اتجاههم. 50 لفة في الثانية = 50 Hz = 100 مرة عكس في الثانية.</span></div>
+        <ul class="cl-summary">
+          <li>Dynamo: magnet + spinning coil + slip rings + brushes · mechanical → electrical energy</li>
+          <li>emf = NBAω sin θ = emf<sub>max</sub> sin 2πft · emf<sub>max</sub> = NBA × 2πf = 2NBℓv</li>
+          <li>plane ⟂ B → emf 0 · plane ∥ B → emf max · reverses every half cycle</li>
+          <li>f = 1/T, Egypt 50 Hz · I = I<sub>max</sub> sin 2πft</li>
+          <li>emf<sub>av</sub> = NBA (cos θ₁ − cos θ₂) / Δt · ¼ cycle → (2/π) emf<sub>max</sub> · full cycle → 0</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A dynamo coil of <b>200 turns</b>, each <b>0.05 m²</b>, spins at <b>50 Hz</b> in <b>0.2 T</b>. Find (a) emf<sub>max</sub> (b) the emf <b>1/600 s</b> after the zero position (c) the average emf over ¼ cycle from that position (d) how many times the current reverses in one minute.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) emf<sub>max</sub> = NBA × 2πf = 200 × 0.2 × 0.05 × 2π × 50 = <b>628 V</b></p>
+          <p>(b) θ = 360° × 50 × (1/600) = 30° → emf = 628 × 0.5 = <b>314 V</b></p>
+          <p>(c) emf<sub>av</sub> = NBA × 4f = 200 × 0.2 × 0.05 × 200 = <b>400 V</b> (= 2/π × 628)</p>
+          <p>(d) 2 reversals per cycle × 50 cycles/s × 60 s = <b>6000 times</b></p>
+        </details>
+        <a class="ek-open" href="practice.html#l33a"><span aria-hidden="true"><i data-ci="target"></i></span><b>Practice this lesson</b><small class="ar">أسئلة بأرقام جديدة كل مرة، وحل خطوة بخطوة</small></a>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>The AC generator converts:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>mechanical energy into electrical energy</button><button class="cl-opt">electrical energy into mechanical energy</button><button class="cl-opt">heat into electrical energy</button></div>
+            <div class="cl-why ar">حد بيلف الملف (طاقة حركة) ← بيطلع كهربا. العكس ده الموتور.</div>
+          </div>
+          <div class="cl-q">
+            <p>The emf of a dynamo is maximum when the plane of the coil is:</p>
+            <div class="cl-opts"><button class="cl-opt">perpendicular to the field</button><button class="cl-opt" data-right>parallel to the field</button><button class="cl-opt">at 45° to the field</button></div>
+            <div class="cl-why ar">الموازي: الجانبين بيقطعوا الخطوط عموديًا، و<span class="en">θ = 90°</span>.</div>
+          </div>
+          <div class="cl-q" data-hint="emf_max = NBA × 2πf">
+            <p>N = 100, B = 0.5 T, A = 0.02 m², f = 50 Hz. emf<sub>max</sub> ≈</p>
+            <div class="cl-opts"><button class="cl-opt">50 V</button><button class="cl-opt" data-right>314 V</button><button class="cl-opt">157 V</button><button class="cl-opt">628 V</button></div>
+            <div class="cl-why ar">100 × 0.5 × 0.02 × 2π × 50 ≈ 314 V.</div>
+          </div>
+          <div class="cl-q">
+            <p>In Egypt (50 Hz), the current changes direction:</p>
+            <div class="cl-opts"><button class="cl-opt">50 times a second</button><button class="cl-opt" data-right>100 times a second</button><button class="cl-opt">25 times a second</button></div>
+            <div class="cl-why ar">مرتين في كل دورة × 50 دورة = 100 مرة.</div>
+          </div>
+          <div class="cl-q">
+            <p>The speed of rotation of a dynamo is doubled. Its emf<sub>max</sub> and periodic time become:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>double and half</button><button class="cl-opt">double and double</button><button class="cl-opt">the same and half</button></div>
+            <div class="cl-why ar">emf<sub>max</sub> ∝ f، و <span class="en">T = 1/f</span>.</div>
+          </div>
+          <div class="cl-q">
+            <p>The average emf of a dynamo over one complete cycle is:</p>
+            <div class="cl-opts"><button class="cl-opt">(2/π) emf<sub>max</sub></button><button class="cl-opt">0.707 emf<sub>max</sub></button><button class="cl-opt" data-right>zero</button></div>
+            <div class="cl-why ar">بعد دورة كاملة الملف رجع لمكانه ← <span class="en">Δφ = 0</span>.</div>
+          </div>
+        </div>
+      </section>
+    </article>

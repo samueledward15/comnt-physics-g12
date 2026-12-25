@@ -113,5 +113,15 @@ near(I.selfFromFlux(100, 3e-4, 2), 0.015, 1e-12, 'p211 ex4 (a) · L_A = 0.015 H'
 near(I.solenoidL(5, Math.PI * 0.04 ** 2, 1.25) / I.solenoidL(8, Math.PI * 0.02 ** 2, 1), 1.25, 1e-12, 'p212 ex5 · L1/L2 = 5/4');
 near(I.selfFromFlux(200, 1e-3, 10), 0.02, 1e-12, 'p212 TY2 · L_A 0.02 H'); near(I.mutualFromFlux(800, 1e-4, 10), 8e-3, 1e-12, 'p212 TY2 · M 8 × 10⁻³ H');
 
+// ---- Lesson Three (a) · AC generator (π = 22/7 where the book uses it) ----
+{ const P7 = 22 / 7; near(100 * 1e-3 * 0.21 * 2 * P7 * 50, 6.6, 1e-9, 'p218 ex · emf max 6.6 V'); near(6.6 * Math.sin(Math.PI / 6), 3.3, 1e-9, 'p218 ex · 3.3 V at 30°');
+  near(3 / 150 / (100 * 20e-4), 0.1, 1e-12, 'p219 ex · B 0.1 T from the slope');
+  near(40 / (400 * 0.02 * 2 * P7 * 25), 0.03, 0.07, 'p223 ex · B ≈ 0.03 T (book rounds 0.0318)'); near(4 * Math.sin(2 * Math.PI * 25 * 0.008), 3.8, 0.01, 'p223 ex · I ≈ 3.8 A');
+  near(2 * 400 * 0.25 * 0.5 * 4, 400, 1e-12, 'p224 ex · 2NBℓv = 400 V'); near(400 * Math.sin(Math.PI / 4), 282.84, 1e-4, 'p224 ex · 282.84 V at 45°');
+  near(100 * 0.07 * 0.06 * 2 * P7 * 25, 66, 1e-9, 'p228 ex · 66 V'); near(100 * 0.07 * 0.06 * 4 * 25, 42, 1e-9, 'p228 ex · average ¼ cycle 42 V');
+  near(6 * (20 / (2 * Math.PI)) * (1 - 0.5), 9.55, 1e-3, 'p229 ex · average ⅙ cycle 9.55 V');
+  near(200 * 0.2 * 0.02 * 4 * 50, 160, 1e-12, 'p229 TY1 · 160 V'); }
+{ const g = I.generator(100, 1e-3, 0.21, 50); near(g.peak, 2 * Math.PI * 50 * 0.021, 1e-12, 'engine peak = NBAω'); near(g.avgHalf / g.peak, 2 / Math.PI, 1e-12, 'engine avg = 2/π peak'); }
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

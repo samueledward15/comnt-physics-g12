@@ -31,7 +31,7 @@ CH = {
     ('l31b', '3-1b', 'Induced emf in a Moving Straight Wire', 'ch3-l31b.html', '189–196', None),
     ('l32a', '3-2a', 'Mutual Induction', 'ch3-l32a.html', '197–205', None),
     ('l32b', '3-2b', 'Self Induction', 'ch3-l32b.html', '205–212', None),
-    ('l33a', '3-3a', 'The AC Generator (Dynamo)', 'ch3-l33a.html', '213–229', None),
+    ('l33a', '3-3a', 'The AC Generator (Dynamo)', 'ch3-l33a.html', '214–230', None),
     ('l33b', '3-3b', 'Effective Value &amp; the DC Generator', 'ch3-l33b.html', '230–236', None),
     ('l34a', '3-4a', 'The Transformer', 'ch3-l34a.html', '237–248', None),
     ('l34b', '3-4b', 'The Electric Motor', 'ch3-l34b.html', '249–254', None)]),

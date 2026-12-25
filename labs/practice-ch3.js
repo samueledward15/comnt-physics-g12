@@ -174,4 +174,47 @@
       { q: 'An air-core coil has L = 0.2 H. An iron core is inserted. Its L becomes:', choices: [{ t: 'greater than 0.2 H', ok: true }, { t: '0.2 H', why: '<span class="en">L ∝ μ</span>، والحديد μ بتاعه أكبر بكتير.' }, { t: 'less than 0.2 H', why: 'الحديد بيجمّع الفيض، فبيزوّد L.' }], sol: ['L ∝ μ and μ(iron) ≫ μ(air)', '→ L becomes <b>greater than 0.2 H</b>'] },
     ]) },
   ]);
+
+  // ===================== 3-3a · The AC generator =====================
+  const TAU = 2 * Math.PI;
+  P.add('ch3', 'l33a', 'The AC Generator (Dynamo)', '3-3a', [
+    { type: 'num', make: R => { const N = R.pick([50, 100, 200, 400]), B = R.pick([0.05, 0.1, 0.2, 0.5]), A = R.pick([0.01, 0.02, 0.05, 0.1]), f = R.pick([25, 50, 60]), e = N * B * A * TAU * f;
+      return { q: `A dynamo coil of <b>${N} turns</b>, each of area <b>${A} m²</b>, spins at <b>${f} Hz</b> in a field of <b>${B} T</b>. Find the maximum emf.`, ask: 'emf<sub>max</sub> =', unit: 'V', ans: e,
+        traps: [{ v: N * B * A * f, ar: 'نسيت 2π: <span class="en">ω = 2πf</span>.' }, { v: B * A * TAU * f, ar: 'نسيت عدد اللفات N.' }],
+        sol: ['emf<sub>max</sub> = NBAω = NBA × 2πf', `= ${N} × ${B} × ${A} × 2π × ${f} = <b>${F(e)} V</b>`] }; } },
+    { type: 'num', make: R => { const em = R.pick([100, 200, 220, 300, 400]), th = R.pick([30, 45, 60, 120, 150]), e = em * Math.sin(th * Math.PI / 180);
+      return { q: `The maximum emf of a dynamo is <b>${em} V</b>. Find the instantaneous emf when the coil has turned <b>${th}°</b> from the zero (perpendicular) position.`, ask: 'emf =', unit: 'V', ans: e,
+        traps: [{ v: em * Math.cos(th * Math.PI / 180), ar: 'من الوضع العمودي القانون <span class="en">emf = emf<sub>max</sub> sin θ</span>، مش cos.' }],
+        sol: [`emf = emf<sub>max</sub> sin θ = ${em} × sin ${th}°`, `emf = <b>${F(e)} V</b>`] }; } },
+    { type: 'num', make: R => { const em = R.pick([100, 200, 300]), pl = R.pick([30, 60]), th = 90 - pl, e = em * Math.sin(th * Math.PI / 180);
+      return { q: `emf<sub>max</sub> = <b>${em} V</b>. Find the emf when the <b>plane</b> of the coil makes <b>${pl}°</b> with the field.`, ask: 'emf =', unit: 'V', ans: e,
+        traps: [{ v: em * Math.sin(pl * Math.PI / 180), ar: 'θ بين المجال و<strong>العمودي</strong> على المستوى: <span class="en">θ = 90° − ' + pl + '° = ' + th + '°</span>.' }],
+        sol: [`the normal makes θ = 90° − ${pl}° = ${th}° with the field`, `emf = ${em} × sin ${th}° = <b>${F(e)} V</b>`] }; } },
+    { type: 'num', make: R => { const N = R.pick([100, 200, 400]), A = R.pick([0.01, 0.02, 0.04]), f = R.pick([25, 50]), em = R.pick([20, 40, 60, 80]), B = em / (N * A * TAU * f);
+      return { q: `A dynamo coil of <b>${N} turns</b>, each <b>${A} m²</b>, spins at <b>${f} Hz</b> and gives a maximum emf of <b>${em} V</b>. Find B.`, ask: 'B =', unit: 'T', ans: B,
+        traps: [{ v: em / (N * A * f), ar: 'نسيت 2π في <span class="en">ω = 2πf</span>.' }],
+        sol: ['B = emf<sub>max</sub> / (NA × 2πf)', `= ${em} / (${N} × ${A} × 2π × ${f}) = <b>${F(B)} T</b>`] }; } },
+    { type: 'num', make: R => { const N = R.pick([100, 200, 400]), B = R.pick([0.1, 0.25, 0.5]), l = R.pick([0.2, 0.4, 0.5]), v = R.pick([2, 4, 5]), e = 2 * N * B * l * v;
+      return { q: `The long sides (<b>${l} m</b> each) of a <b>${N}-turn</b> dynamo coil move at <b>${v} m/s</b> in a field of <b>${B} T</b>. Find the maximum emf.`, ask: 'emf<sub>max</sub> =', unit: 'V', ans: e,
+        traps: [{ v: e / 2, ar: 'الجنبين الطوال الاتنين بيولّدوا emf وبيتجمعوا: <span class="en">2NBℓv</span>.' }],
+        sol: ['emf<sub>max</sub> = 2NBℓv', `= 2 × ${N} × ${B} × ${l} × ${v} = <b>${F(e)} V</b>`] }; } },
+    { type: 'num', make: R => { const N = R.pick([100, 200]), B = R.pick([0.1, 0.2]), A = R.pick([0.02, 0.05]), f = R.pick([25, 50]), e = N * B * A * 4 * f;
+      return { q: `A coil of <b>${N} turns</b>, each <b>${A} m²</b>, spins at <b>${f} Hz</b> in <b>${B} T</b>. Find the <b>average</b> emf over a quarter cycle starting from the perpendicular position.`, ask: 'emf<sub>av</sub> =', unit: 'V', ans: e,
+        traps: [{ v: N * B * A * TAU * f, ar: 'ده <span class="en">emf<sub>max</sub></span>. المتوسط = <span class="en">(2/π) emf<sub>max</sub> = NBA × 4f</span>.' }, { v: 0.707 * N * B * A * TAU * f, ar: 'ده القيمة الفعّالة، مش المتوسط.' }],
+        sol: ['¼ cycle: Δφ = BA in Δt = T/4 = 1/(4f)', `emf<sub>av</sub> = NBA × 4f = ${N} × ${B} × ${A} × ${4 * f} = <b>${F(e)} V</b>`] }; } },
+    { type: 'num', make: R => { const T = R.pick([20, 40, 50]), em = R.pick([40, 100, 200]), t = R.pick([2, 4, 5, 8]), f = 1000 / T, e = em * Math.sin(TAU * f * t / 1000);
+      return { q: `A dynamo's emf–t graph shows emf<sub>max</sub> = <b>${em} V</b> and one complete cycle every <b>${T} ms</b>. Find the emf <b>${t} ms</b> after the zero position.`, ask: 'emf =', unit: 'V', ans: e,
+        traps: [{ v: em * Math.sin(f * t / 1000), ar: 'الزاوية = <span class="en">2πft</span> (أو <span class="en">360° × f × t</span>).' }],
+        sol: [`f = 1 / T = ${F(f)} Hz → θ = 360° × ${F(f)} × ${t / 1000} = ${F(360 * f * t / 1000)}°`, `emf = ${em} sin ${F(360 * f * t / 1000)}° = <b>${F(e)} V</b>`] }; } },
+    { type: 'mcq', make: R => { const k = R.pick([[30, 3], [45, 2], [60, 1.5]]);
+      return { q: `Starting from zero, a dynamo's emf first reaches <b>${F(Math.sin(k[0] * Math.PI / 180))}</b> of its maximum after time t. It first reaches its maximum after:`,
+        choices: [{ t: `${k[1]}t`, ok: true }, { t: '2t', why: 'احسب الزاوية: <span class="en">sin θ</span> = النسبة، والأقصى عند 90°.' }, { t: '4t', why: 'السرعة ثابتة، فالزمن ∝ الزاوية: 90° ÷ θ.' }, { t: 't', why: 'لسه ما وصلش لـ 90°.' }].filter((c, i, a) => a.findIndex(x => x.t === c.t) === i),
+        sol: [`sin θ = ${F(Math.sin(k[0] * Math.PI / 180))} → θ = ${k[0]}° after t`, `max at 90° → time = (90 / ${k[0]}) t = <b>${k[1]}t</b>`] }; } },
+    { type: 'mcq', make: R => R.pick([
+      { q: 'At the moment the plane of a dynamo coil is perpendicular to the field:', choices: [{ t: 'the flux is maximum and the emf is zero', ok: true }, { t: 'the flux and the emf are both maximum', why: 'الفيض أقصى، بس مش بيتغيّر في اللحظة دي ← emf = 0.' }, { t: 'the flux is zero and the emf is maximum', why: 'ده الوضع <strong>الموازي</strong>.' }], sol: ['plane ⟂ B → φ = BA (max)', 'the sides move along the field lines → <b>emf = 0</b>'] },
+      { q: 'The average emf of a dynamo over half a cycle starting from the position parallel to the field is:', choices: [{ t: 'zero', ok: true }, { t: '(2/π) emf<sub>max</sub>', why: 'من الموازي للموازي: الفيض صفر في الأول والآخر ← <span class="en">Δφ = 0</span>.' }, { t: 'emf<sub>max</sub>', why: 'المتوسط بيعتمد على Δφ، وهنا Δφ = 0.' }], sol: ['parallel → parallel: φ₁ = φ₂ = 0', 'Δφ = 0 → <b>emf<sub>av</sub> = 0</b>'] },
+      { q: 'In Egypt (50 Hz), how many times does the current reverse its direction each second?', choices: [{ t: '100', ok: true }, { t: '50', why: 'بيعكس <strong>مرتين</strong> في كل دورة.' }, { t: '25', why: '50 دورة × 2 = 100.' }], sol: ['two reversals per cycle', '2 × 50 = <b>100</b>'] },
+      { q: 'The parts of an AC dynamo that carry the current from the spinning coil to the outside circuit are:', choices: [{ t: 'two slip rings and two graphite brushes', ok: true }, { t: 'a split-ring commutator', why: 'ده في مولّد DC (الدرس الجاي).' }, { t: 'the magnet poles', why: 'المغناطيس بيعمل المجال بس.' }], sol: ['AC dynamo: slip rings spin with the coil', 'graphite brushes touch them → <b>slip rings + brushes</b>'] },
+    ]) },
+  ]);
 })();
