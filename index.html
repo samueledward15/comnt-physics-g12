@@ -4190,6 +4190,10 @@
         <div class="cl-khamseena">
           <p class="ar">فاراداي ماكانش دارس رياضيات تقريبًا، بدأ حياته صبي في محل تجليد كتب، وكان بيقرا الكتب اللي بيجلّدها. سنة 1831 لاحظ إن الجلفانومتر بيتحرك لحظة توصيل الدايرة وفصلها بس، مش طول ما التيار ماشي. الملاحظة الصغيرة دي هي أساس كل محطة كهربا في العالم النهارده.</p>
         </div>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/faraday-ring.webp" width="553" height="536" alt="Faraday's iron ring with two coils of wire, kept at the Royal Institution" loading="lazy" style="aspect-ratio:553/536;object-fit:contain;background:#fff">
+            <figcaption class="ar"><b>الحلقة الأصلية بتاعة فاراداي (1831).</b> حلقة حديد عليها ملفين: لما وصّل الأول ببطارية أو فصله، الجلفانومتر اللي على التاني اتحرك لحظة. ده أول محوّل كهربي في التاريخ، ولسه محفوظ في المعهد الملكي في لندن.<small class="cl-credit">Unknown author, 1922 · Public domain · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="video" data-title="Watch">
@@ -4281,7 +4285,265 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l31b" data-num="3-1b" data-title="Induced emf in a Moving Straight Wire" data-soon></article>
+    <!-- ===================== LESSON 3-1b · book p.189–196 ===================== -->
+    <article class="cl-unit" data-id="l31b" data-num="3-1b" data-title="Induced emf in a Moving Straight Wire"
+             data-teaser="How did a 20 km wire in space make thousands of volts just by flying?">
+
+      <section data-step="hook">
+        <span class="cl-num">3-1b</span>
+        <h1>Induced emf in a Moving Straight Wire</h1>
+        <div class="cl-mint ar" data-pose="wave">مش لازم ملف ولا مغناطيس بيتحرك. <b>سلك مستقيم واحد</b> بيجري جوّه مجال مغناطيسي بيبقى بطارية صغيرة. ده أبسط مولّد كهربا ممكن تعمله.</div>
+        <div class="cl-question"><b>Lesson question</b>In 1996 astronauts let out a satellite on the end of a 20 km metal cable. With no battery and no generator, the cable made thousands of volts. How?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Explain why a wire that cuts field lines gets an emf between its ends.</li>
+          <li>Use Fleming's right hand rule to find the direction of the induced current.</li>
+          <li>Calculate <span class="cl-math">emf = Bℓv sin θ</span>, the current, and the force needed to keep the wire moving.</li>
+          <li>Solve rod-on-rails problems, with a battery, two rods, or resistors in the circuit.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A straight wire moves quickly <b>along</b> the field lines (parallel to B). The emf between its ends is:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">large, because it moves fast</button>
+            <button class="cl-opt" data-right>zero</button>
+            <button class="cl-opt">half its largest value</button>
+          </div>
+          <div class="cl-why ar">السلك ماشي <b>جنب</b> الخطوط مش بيقطعها، فمفيش فيض بيتقطع ← <span class="en">emf = 0</span>. الـ emf بييجي من <b>قطع</b> الخطوط، مش من السرعة لوحدها.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="Rod on rails lab">
+        <h2>Explore · a rod on rails</h2>
+        <div data-ik="rail"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/rail-lab.webp" width="720" height="785" alt="The rod on rails lab with its parts numbered" loading="lazy">
+            <b style="left:77%;top:9.7%">1</b><b style="left:4%;top:31%">2</b><b style="left:95%;top:36%">3</b><b style="left:82%;top:27%">4</b><b style="left:6%;top:56%">5</b><b style="left:3%;top:59.8%">6</b><b style="left:4%;top:73%">7</b></div>
+          <ol class="ar">
+            <li>اتجاه التيار في السلك: بيتحسب بقاعدة فليمنج لليد اليمنى.</li>
+            <li>المقاومة <bdi>R</bdi> اللي بتقفل الدايرة. المساحة المظللة هي الدايرة المقفولة، وبتكبر أو تصغر مع حركة السلك.</li>
+            <li>علامات المجال: <bdi>×</bdi> داخل الورقة، و<bdi>⊙</bdi> خارج منها.</li>
+            <li>السهم الأخضر <bdi>v</bdi> = اتجاه الحركة، والأحمر <bdi>F</bdi> = القوة المغناطيسية اللي بتقاومها (لنز).</li>
+            <li>زراير الحركة، و<bdi>Flip B</bdi> بيعكس المجال. وتقدر كمان تسحب السلك الأصفر بصباعك.</li>
+            <li>السرعة <bdi>v</bdi> والمجال <bdi>B</bdi>: غيّرهم وشوف الـ <bdi>emf</bdi> بتتغير إزاي.</li>
+            <li>القراءة: <bdi>emf</bdi> والتيار والقوة، محسوبين بأرقامك.</li>
+          </ol>
+        </figure>
+        <p class="ar">جرّب 4 حاجات: حرّك السلك يمين وبعدين شمال، اعكس المجال، ضاعف السرعة، ووقّف السلك. لاحظ إن القوة الحمرا <b>دايمًا</b> عكس الحركة.</p>
+      </section>
+
+      <section data-step="concept" data-title="Why the wire gets an emf">
+        <h2>Why does a moving wire get an emf?</h2>
+        <p class="ar">السلك فيه إلكترونات حرّة. لما السلك يتحرك عمودي على المجال ويقطع خطوطه، القوة المغناطيسية بتزق الإلكترونات ناحية طرف واحد. فيبقى طرف <span class="en">−</span> وطرف <span class="en">+</span> ← فرق جهد بين طرفيه ← <span class="en">emf</span> مستحثة.</p>
+        <div class="cl-check"><b>The moving wire is a source:</b> in a closed circuit it acts exactly like a battery, with the induced emf as its emf. Current flows <b>inside</b> it from − to +, and outside it from + to −.</div>
+        <p class="ar">لو الدايرة مفتوحة: فيه <span class="en">emf</span> بس مفيش تيار. ولو مقفولة: بيمشي تيار مستحث.</p>
+      </section>
+
+      <section data-step="concept" data-title="Fleming's right hand rule">
+        <h2>Fleming's right hand rule</h2>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/fleming-right-hand.webp" width="559" height="560" alt="Fleming's own drawing of the right hand rule: thumb motion, forefinger flux, middle finger current" loading="lazy" style="aspect-ratio:1;object-fit:contain;background:#F4F1EA;max-height:280px">
+            <figcaption class="ar"><b>رسمة فليمنج نفسه سنة 1902.</b> الإبهام = الحركة (<bdi>thuMb · Motion</bdi>)، السبابة = الفيض (<bdi>Forefinger · Flux</bdi>)، والوسطى = التيار المستحث.<small class="cl-credit">J. A. Fleming, 1902 · Public domain · Commons</small></figcaption></figure>
+        </div>
+        <div class="cl-table"><table>
+          <tr><th>finger (right hand)</th><th>points along</th></tr>
+          <tr><td>thumb</td><td>the motion of the wire (v)</td></tr>
+          <tr><td>forefinger (pointer)</td><td>the magnetic flux (B)</td></tr>
+          <tr><td>middle finger</td><td>the induced current (I)</td></tr>
+        </table></div>
+        <p class="ar">الصوابع التلاتة متعامدين على بعض. وما تلخبطش: <b>اليمين</b> للمولّد (حركة ← تيار)، و<b>الشمال</b> اللي خدناها في الفصل اللي فات للموتور (تيار ← حركة).</p>
+      </section>
+
+      <section data-step="concept" data-title="emf = Bℓv sin θ">
+        <h2>How big is the emf?</h2>
+        <div class="cl-formula">emf = B ℓ v sin θ<small>B = flux density (T) · ℓ = length of the wire in the field (m) · v = speed (m/s) · θ = angle between the <b>velocity</b> and the <b>field</b></small></div>
+        <div class="cl-table"><table>
+          <tr><th>factor</th><th>relation</th><th>graph</th></tr>
+          <tr><td>flux density B</td><td>emf ∝ B</td><td>emf–B: line, slope ℓv sin θ</td></tr>
+          <tr><td>length ℓ</td><td>emf ∝ ℓ</td><td>emf–ℓ: line, slope Bv sin θ</td></tr>
+          <tr><td>speed v</td><td>emf ∝ v</td><td>emf–v: line, slope Bℓ sin θ</td></tr>
+          <tr><td>angle θ</td><td>emf ∝ sin θ</td><td>a sine curve: max at 90°, zero at 0° and 180°</td></tr>
+        </table></div>
+        <p class="ar">لما الحركة <b>عمودية</b> على المجال (<span class="en">θ = 90°</span>): <span class="en">emf = Bℓv</span> وهي أكبر قيمة. ولما الحركة موازية للمجال: صفر.</p>
+      </section>
+
+      <section data-step="concept" data-title="Keeping it moving">
+        <h2>Why do you have to keep pushing?</h2>
+        <p class="ar">أول ما التيار يمشي في السلك، السلك بقى سلك فيه تيار جوّه مجال ← عليه قوة <span class="en">F = BIℓ</span>. وبقاعدة لنز القوة دي <b>عكس</b> الحركة. فعشان السلك يفضل ماشي بسرعة <b>ثابتة</b>، لازم تزقّه بقوة تساويها:</p>
+        <div class="cl-formula">F<sub>push</sub> = F<sub>m</sub> = BIℓ = B²ℓ²v / R<small>since I = emf / R = Bℓv / R (R = total resistance of the circuit)</small></div>
+        <div class="cl-check"><b>Energy check:</b> the power you put in (F v) equals the electrical power out (emf × I = I²R). The magnet gives nothing for free: your push is what turns into electricity.</div>
+      </section>
+
+      <section data-step="example" data-title="Example: force on the rod">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 192</span></h2>
+        <p>Two thick rails of negligible resistance are <b>75 cm</b> apart and joined by a <b>2 Ω</b> resistor. A metal rod lies across them, perpendicular to a field of <b>0.18 T</b>. The force needed to move the rod at a constant <b>1 m/s</b> = (a) 1.35 × 10⁻² (b) 3.15 × 10⁻² (c) 6.75 × 10⁻³ (d) 9.11 × 10⁻³ N</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="emf">emf = Bℓv = 0.18 × 0.75 × 1 = <b>0.135 V</b></li>
+          <li data-label="I">I = emf / R = 0.135 / 2 = <b>0.0675 A</b></li>
+          <li data-label="Answer">F = BIℓ = 0.18 × 0.0675 × 0.75 = <span class="cl-answer">9.11 × 10⁻³ N</span> → (d)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: the rod as a battery">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 192–193</span></h2>
+        <p>A rod ab, <b>25 cm</b> long with resistance <b>4 Ω</b>, moves at <b>2 m/s</b> perpendicular to a field of <b>1 T</b>. Its rails are closed at one end by R₁ = <b>2 Ω</b> and at the other end by R₂ = <b>2 Ω</b>. Find (a) the current in the rod and in each resistor (b) the voltage across R₁.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Model"><span class="ar">السلك = بطارية <span class="en">emf</span> ومقاومتها الداخلية 4 Ω، والمقاومتين على الطرفين <b>توازي</b></span></li>
+          <li data-label="emf">emf = Bℓv = 1 × 0.25 × 2 = <b>0.5 V</b> · R₁ ∥ R₂ = <b>1 Ω</b></li>
+          <li data-label="I rod">I = emf / (R + r) = 0.5 / (1 + 4) = <span class="cl-answer">0.1 A</span></li>
+          <li data-label="I each">I₁ = I₂ = 0.1 / 2 = <span class="cl-answer">0.05 A</span></li>
+          <li data-label="(b)">V₁ = I₁R₁ = 0.05 × 2 = <span class="cl-answer">0.1 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Rod + battery + lamp">
+        <h2>A moving rod in a circuit with a battery</h2>
+        <p class="ar">لو الدايرة فيها بطارية ولمبة، والسلك بيتحرك (والـ emf المستحثة أصغر من البطارية):</p>
+        <div class="ek-vs">
+          <div class="is-ele"><b>induced emf with the battery</b><span class="ar">بيتجمعوا ← التيار يزيد ← اللمبة <b>تنوّر أكتر</b></span></div>
+          <div class="is-cur"><b>induced emf against the battery</b><span class="ar">بيتطرحوا ← التيار يقل ← اللمبة <b>تنوّر أقل</b></span></div>
+        </div>
+        <div class="cl-check"><b>p. 193:</b> a rod slides along two long wires with a lamp at each end. As the rod moves towards lamp P₂, the wire path to P₁ gets <b>longer</b> (more resistance, less current, dimmer) and the path to P₂ gets <b>shorter</b> (less resistance, more current, brighter).</div>
+      </section>
+
+      <section data-step="concept" data-title="Two rods on the same rails">
+        <h2>Two rods on the same rails</h2>
+        <div class="cl-table"><table>
+          <tr><th>situation</th><th>result</th></tr>
+          <tr><td>only rod 1 is pulled</td><td>the current it drives makes a force on rod 2 <b>in the same direction</b>: rod 2 follows rod 1</td></tr>
+          <tr><td>both move the <b>same</b> way (v₁ &gt; v₂)</td><td>their emfs oppose: emf = Bℓ (v₁ − v₂)</td></tr>
+          <tr><td>they move in <b>opposite</b> ways</td><td>their emfs add: emf = Bℓ (v₁ + v₂)</td></tr>
+        </table></div>
+        <p class="ar">فكّر فيها بالمساحة: لو الاتنين ماشيين بنفس السرعة في نفس الاتجاه، المساحة اللي بينهم ثابتة ← الفيض ثابت ← مفيش تيار.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: two rods apart">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 195</span></h2>
+        <p>Two rods, each <b>10 cm</b> long and of negligible resistance, slide on a metal track in <b>opposite</b> directions at <b>5 m/s</b> each, perpendicular to a field of <b>0.2 T</b>. The current in the <b>5 Ω</b> resistor = (a) zero (b) 0.08 A (c) 0.06 A (d) 0.04 A</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Idea"><span class="ar">ماشيين عكس بعض ← المساحة بتكبر من الناحيتين ← الـ emf بتتجمع</span></li>
+          <li data-label="emf">emf = Bℓ (v₁ + v₂) = 0.2 × 0.1 × (5 + 5) = <b>0.2 V</b></li>
+          <li data-label="Answer">I = 0.2 / 5 = <span class="cl-answer">0.04 A</span> → (d)</li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="Try this: moving wires">
+        <h2>Try this!</h2>
+        <p><b>1)</b> <span class="cl-muted">(Test yourself p. 196)</span> Two identical rods a and b rest on smooth rails in a field perpendicular to the page. Rod b is pulled to the <b>right</b>. The magnetic force on rod a is: (a) to the right (b) to the left (c) into the page (d) out of the page</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>Rod b's current also flows through rod a and pushes it the <b>same way</b> rod b moves → <b>to the right</b> → (a). (Lenz: the loop between them tries to keep its area, so a follows b.)</p></details>
+        <p style="margin-top:10px"><b>2)</b> A wire <b>40 cm</b> long moves at <b>6 m/s</b> in a field of <b>0.5 T</b>. Its velocity makes <b>30°</b> with the field. The emf = (a) 1.2 V (b) 0.6 V (c) 1.04 V (d) 0</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>emf = Bℓv sin θ = 0.5 × 0.4 × 6 × sin 30° = <b>0.6 V</b> → (b).</p></details>
+        <p style="margin-top:10px"><b>3)</b> A wire <b>1 m</b> long is moved at different speeds perpendicular to a field. On its emf–v graph, 10 m/s gives 2 V. The field B = (a) 0.1 T (b) 0.2 T (c) 1 T (d) 2 T</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>slope = emf / v = 2 / 10 = 0.2 = Bℓ → B = 0.2 / 1 = <b>0.2 T</b> → (b).</p></details>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: meters and tethers">
+        <h2>Physics IRL · a pipe that measures itself</h2>
+        <div class="cl-photos">
+          <figure class="cl-photo"><img src="photos/ch3/em-flowmeter.webp" width="581" height="600" alt="An electromagnetic flowmeter fitted between two pipe flanges" loading="lazy" style="object-fit:contain;background:#fff">
+            <figcaption class="ar"><b>عدّاد مياه كهرومغناطيسي.</b> بيتركب في مواسير محطات المياه والصرف. فيه ملفين بيعملوا مجال عبر الماسورة، والمية (موصّل) بتجري زي السلك المتحرك، وطولها = قطر الماسورة. القطبين على الجنب بيقيسوا <bdi>emf = B d v</bdi>، فيعرف سرعة المية من غير ولا جزء متحرك.<small class="cl-credit">Teplokom · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+          <figure class="cl-photo"><img src="photos/ch3/tether-satellite.webp" width="500" height="512" alt="The Tethered Satellite System on its boom above the Space Shuttle payload bay" loading="lazy">
+            <figcaption class="ar"><b>القمر المربوط بسلك (1996).</b> سلك طوله حوالي 20 km بيجري مع المكوك بسرعة 7.8 km/s عبر مجال الأرض. <bdi>emf = Bℓv ≈ 5×10⁻⁵ × 2×10⁴ × 7.8×10³ ≈ 7800 V</bdi>.<small class="cl-credit">NASA · Public domain · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">جناح طيارة ركاب طوله حوالي 60 متر، وبيطير بسرعة 250 m/s، والمركّبة الرأسية لمجال الأرض حوالي <span class="en">4 × 10⁻⁵ T</span>. يعني بين طرفي الجناح فيه <span class="en">emf ≈ 0.6 V</span> طول الرحلة! طب ليه محدش بيستخدمها؟ لأن أي سلك توصّله عشان تقيسها <b>بيطير مع الجناح</b> ويتولّد فيه نفس الـ emf، فيلغوا بعض.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="GMjx4raYA5E" data-title="Quizlet · Fleming's right hand rule explained"></div><figcaption class="ar">إنجليزي · قاعدة فليمنج لليد اليمنى بالرسوم (4 دقايق ونص)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="HhFZfWLl-P0" data-title="The Organic Chemistry Tutor · Lenz's law and the right hand rule"></div><figcaption class="ar">إنجليزي · أمثلة على اتجاه التيار في سلك بيتحرك (12 دقيقة)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · which angle?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الزاوية في <span class="en">emf = Bℓv sin θ</span> هي الزاوية بين <strong>السلك</strong> والمجال»</div>
+          <div class="ar"><b>✓ الصح</b>θ هي الزاوية بين <strong>اتجاه السرعة</strong> واتجاه المجال. ولو السلك نفسه موازي للمجال أو بيتحرك موازي له: <span class="en">emf = 0</span>، لأنه مش بيقطع خطوط.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: the rod's resistance">
+        <h2>Exam trap! · forgetting the rod</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«<span class="en">I = emf / R</span> وخلاص»</div>
+          <div class="ar"><b>✓ الصح</b>السلك المتحرك هو البطارية، ولو ليه مقاومة فهي <strong>المقاومة الداخلية</strong>: <span class="en">I = emf / (R + r)</span>. وشوف المقاومات برّه: لو فيه مقاومة على كل طرف من القضبان، يبقوا <strong>توازي</strong>.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>How did the 20 km cable make thousands of volts?</b><span class="ar" style="display:block">السلك كان بيجري بسرعة 7.8 km/s ويقطع خطوط مجال الأرض. يعني سلك مستقيم بيتحرك في مجال، و<span class="en">emf = Bℓv</span>: المجال ضعيف جدًا، بس الطول والسرعة كبار جدًا، فالـ emf وصلت لآلاف الفولتات.</span></div>
+        <ul class="cl-summary">
+          <li>A wire cutting field lines gets an emf; in a closed circuit it acts like a battery</li>
+          <li>Fleming's right hand: thumb = motion, forefinger = field, middle = induced current</li>
+          <li>emf = Bℓv sin θ, θ between v and B · moving along B → emf = 0</li>
+          <li>Lenz drag F = BIℓ opposes the motion · constant v needs F<sub>push</sub> = B²ℓ²v / R</li>
+          <li>Two rods: same way → Bℓ(v₁ − v₂) · opposite ways → Bℓ(v₁ + v₂)</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A rod <b>40 cm</b> long is pulled at a constant <b>5 m/s</b> along rails closed by <b>0.8 Ω</b>, in a field of <b>0.5 T</b> perpendicular to the rails. Find (a) the emf (b) the current (c) the pulling force (d) the power you supply, and show it equals the heat produced per second in the resistor.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) emf = Bℓv = 0.5 × 0.4 × 5 = <b>1 V</b></p>
+          <p>(b) I = 1 / 0.8 = <b>1.25 A</b></p>
+          <p>(c) F = BIℓ = 0.5 × 1.25 × 0.4 = <b>0.25 N</b></p>
+          <p>(d) P = F v = 0.25 × 5 = <b>1.25 W</b> · I²R = 1.25² × 0.8 = <b>1.25 W</b>: the same, so all your work becomes electrical energy.</p>
+        </details>
+        <a class="ek-open" href="practice.html#l31b"><span aria-hidden="true"><i data-ci="target"></i></span><b>Practice this lesson</b><small class="ar">أسئلة بأرقام جديدة كل مرة، وحل خطوة بخطوة</small></a>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>Fleming's right hand rule gives the direction of:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>the induced current in a moving wire</button><button class="cl-opt">the force on a current-carrying wire</button><button class="cl-opt">the field around a straight wire</button></div>
+            <div class="cl-why ar">اليمين للمولّد: حركة ← تيار مستحث. القوة على سلك فيه تيار دي فليمنج لليد <b>الشمال</b>.</div>
+          </div>
+          <div class="cl-q" data-hint="emf = Bℓv">
+            <p>A 50 cm rod moves at 4 m/s perpendicular to a 0.3 T field. The emf is:</p>
+            <div class="cl-opts"><button class="cl-opt">6 V</button><button class="cl-opt" data-right>0.6 V</button><button class="cl-opt">0.06 V</button><button class="cl-opt">60 V</button></div>
+            <div class="cl-why ar">emf = 0.3 × 0.5 × 4 = 0.6 V.</div>
+          </div>
+          <div class="cl-q">
+            <p>The emf in a moving wire is largest when the angle between its velocity and the field is:</p>
+            <div class="cl-opts"><button class="cl-opt">0°</button><button class="cl-opt">45°</button><button class="cl-opt" data-right>90°</button><button class="cl-opt">180°</button></div>
+            <div class="cl-why ar">emf ∝ sin θ، وأكبر قيمة لـ sin عند 90°.</div>
+          </div>
+          <div class="cl-q">
+            <p>A rod slides on rails in a field and its current flows through a resistor. The magnetic force on the rod is:</p>
+            <div class="cl-opts"><button class="cl-opt">in the direction of motion</button><button class="cl-opt" data-right>opposite to the motion</button><button class="cl-opt">zero</button></div>
+            <div class="cl-why ar">قاعدة لنز: القوة بتقاوم السبب اللي عمل التيار، يعني الحركة.</div>
+          </div>
+          <div class="cl-q" data-hint="F = B²ℓ²v / R">
+            <p>The speed of a rod on rails is doubled (same B, ℓ, R). The force needed to keep it at that constant speed becomes:</p>
+            <div class="cl-opts"><button class="cl-opt">the same</button><button class="cl-opt" data-right>double</button><button class="cl-opt">four times</button></div>
+            <div class="cl-why ar">F = B²ℓ²v / R ∝ v ← الضعف.</div>
+          </div>
+          <div class="cl-q">
+            <p>Two rods on the same rails move in the same direction at the same speed. The induced current is:</p>
+            <div class="cl-opts"><button class="cl-opt">double</button><button class="cl-opt" data-right>zero</button><button class="cl-opt">the same as one rod</button></div>
+            <div class="cl-why ar">emf = Bℓ(v₁ − v₂) = 0. والمساحة بينهم ثابتة، فالفيض مش بيتغيّر.</div>
+          </div>
+        </div>
+      </section>
+    </article>
     <article class="cl-unit" data-id="l32a" data-num="3-2a" data-title="Mutual Induction" data-soon></article>
     <article class="cl-unit" data-id="l32b" data-num="3-2b" data-title="Self Induction" data-soon></article>
     <article class="cl-unit" data-id="l33a" data-num="3-3a" data-title="The AC Generator (Dynamo)" data-soon></article>
@@ -4307,7 +4569,7 @@
 <script src="labs/ch2-data.js?v=4"></script>
 <script src="labs/field-kit.js?v=7"></script>
 <script src="labs/induction-engine.js?v=1"></script>
-<script src="labs/induction-kit.js?v=1"></script>
+<script src="labs/induction-kit.js?v=2"></script>
 <script src="comnt/comnt-bidi.js?v=2"></script>
 </body>
 </html>

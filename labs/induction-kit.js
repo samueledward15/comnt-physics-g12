@@ -1,5 +1,6 @@
 /* Comnt Induction Kit — the Chapter 3 widgets, all driven by labs/induction-engine.js.
  *   <div data-ik="faraday"></div>    Faraday's experiment: move a bar magnet into / out of a coil, watch the galvanometer (Lenz's rule shown live)
+ *   <div data-ik="rail"></div>     a rod sliding on two rails in a field: emf = Bℓv, Fleming's right hand, the Lenz drag F = BIℓ
  *   <div data-ik="generator" data-mode="dc"?></div>  a coil spinning between two poles (top view) + its emf over one turn; AC slip rings or DC commutator
  * Same look as the field kit: navy board, sky lines, coral current, yellow answers, mint "checked". */
 (function () {
@@ -165,8 +166,75 @@
     draw(); go();
   }
 
+
+  // ============ a rod sliding on two rails in a uniform field (top view) ============
+  function mountRail(n) {
+    n.classList.add('ek-board', 'ik-rail');
+    const H = 236, TOP = 58, BOT = 178, X0 = 46, X1 = 404, RX = 30, st = { B: 0.5, L: 0.5, v: 2, R: 2, into: true, dir: 0, x: 160 };
+    let raf = 0, last = null, drag = null, t = 0;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A metal rod sliding on two rails inside a magnetic field, closed through a resistor' }, n);
+    const bar = h(`<div class="ek-bar"><button class="ek-pill" data-k="-1">← Move left</button><button class="ek-pill ek-pill--y" data-k="0">Stop</button><button class="ek-pill" data-k="1">Move right →</button><button class="ek-pill" data-k="flip">Flip B</button></div>`);
+    const sl = (k, lab, min, max, stp, v) => h(`<label class="ek-slider"><span>${lab}</span><input type="range" min="${min}" max="${max}" step="${stp}" value="${v}" data-k="${k}"><b></b></label>`);
+    const sV = sl('v', 'Speed v', 1, 5, 0.5, st.v), sB = sl('B', 'Field B', 0.1, 1, 0.1, st.B);
+    const read = h('<div class="ek-read"></div>');
+    n.append(svg, bar, sV, sB, read);
+
+    function draw() {
+      svg.innerHTML = '';
+      const moving = st.dir !== 0, sgn = st.dir * (st.into ? 1 : -1), up = sgn > 0;   // F on + charges = q v × B; v → and B ⊗ gives current up the rod
+      const R = IE.rail({ B: st.B, L: st.L, v: moving ? st.v : 0, R: st.R }), x = st.x;
+      // the field
+      for (let gx = X0 + 18; gx < X1; gx += 36) for (let gy = TOP + 24; gy < BOT - 8; gy += 32) {
+        if (st.into) el('path', { d: `M${gx - 4} ${gy - 4}L${gx + 4} ${gy + 4}M${gx + 4} ${gy - 4}L${gx - 4} ${gy + 4}`, stroke: COL.dim, 'stroke-width': 2, 'stroke-linecap': 'round' }, svg);
+        else { el('circle', { cx: gx, cy: gy, r: 5, fill: 'none', stroke: COL.dim, 'stroke-width': 1.6 }, svg); el('circle', { cx: gx, cy: gy, r: 1.6, fill: COL.dim }, svg); }
+      }
+      el('text', { x: 318, y: BOT + 30, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, st.into ? 'B into the page ⊗' : 'B out of the page ⊙');
+      // the circuit: rails + resistor; the closed loop is shaded
+      el('rect', { x: RX, y: TOP, width: x - RX, height: BOT - TOP, fill: moving ? 'rgba(239,211,73,.10)' : 'rgba(201,230,255,.04)' }, svg);
+      const wire = moving ? COL.cur : COL.sky;
+      el('line', { x1: RX, y1: TOP, x2: X1, y2: TOP, stroke: COL.sky, 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+      el('line', { x1: RX, y1: BOT, x2: X1, y2: BOT, stroke: COL.sky, 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+      el('line', { x1: RX, y1: TOP, x2: RX, y2: TOP + 34, stroke: COL.sky, 'stroke-width': 3 }, svg); el('line', { x1: RX, y1: BOT - 34, x2: RX, y2: BOT, stroke: COL.sky, 'stroke-width': 3 }, svg);
+      let z = `M${RX} ${TOP + 34}`; for (let k = 0; k < 6; k++) z += `L${RX + (k % 2 ? -9 : 9)} ${TOP + 34 + (k + .5) * (BOT - TOP - 68) / 6}`; z += `L${RX} ${BOT - 34}`;
+      el('path', { d: z, fill: 'none', stroke: COL.yel, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+      el('text', { x: RX + 16, y: (TOP + BOT) / 2 + 4, class: 'fk-lab fk-lab--s', fill: COL.yel, 'text-anchor': 'start' }, svg, `R = ${st.R} Ω`);
+      // current arrows around the loop (anticlockwise when up the rod)
+      if (moving) {
+        const ph = (t * 60) % 40, pts = [];
+        const path = up ? [[x, BOT], [x, TOP], [RX, TOP], [RX, BOT], [x, BOT]] : [[x, TOP], [x, BOT], [RX, BOT], [RX, TOP], [x, TOP]];
+        for (let i = 0; i < 4; i++) { const [ax, ay] = path[i], [bx, by] = path[i + 1], len = Math.hypot(bx - ax, by - ay); for (let d = ph + 14; d < len - 10; d += 40) pts.push([ax + (bx - ax) * d / len, ay + (by - ay) * d / len, Math.atan2(by - ay, bx - ax)]); }
+        pts.forEach(([px, py, a]) => arrow(svg, px, py, a, COL.cur, 6));
+      }
+      // the rod
+      el('rect', { x: x - 6, y: TOP - 12, width: 12, height: BOT - TOP + 24, rx: 5, fill: COL.yel, stroke: COL.navy, 'stroke-width': 2, style: 'cursor:grab' }, svg);
+      el('text', { x: 118, y: BOT + 30, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, `rod ℓ = ${st.L} m`);
+      if (moving) {
+        const vx = st.dir; el('line', { x1: x + vx * 12, y1: (TOP + BOT) / 2 - 16, x2: x + vx * 48, y2: (TOP + BOT) / 2 - 16, stroke: COL.mint, 'stroke-width': 3 }, svg); arrow(svg, x + vx * 52, (TOP + BOT) / 2 - 16, vx > 0 ? 0 : Math.PI, COL.mint, 8);
+        el('text', { x: x + vx * 34, y: (TOP + BOT) / 2 - 26, class: 'fk-lab fk-lab--s', fill: COL.mint }, svg, 'v');
+        el('line', { x1: x - vx * 12, y1: (TOP + BOT) / 2 + 18, x2: x - vx * 48, y2: (TOP + BOT) / 2 + 18, stroke: COL.red, 'stroke-width': 3 }, svg); arrow(svg, x - vx * 52, (TOP + BOT) / 2 + 18, vx > 0 ? Math.PI : 0, COL.red, 8);
+        el('text', { x: x - vx * 34, y: (TOP + BOT) / 2 + 38, class: 'fk-lab fk-lab--s', fill: '#FF9BA2' }, svg, 'F (Lenz)');
+        el('text', { x: x + (up ? 0 : 0), y: up ? TOP - 18 : BOT + 46, class: 'fk-lab fk-lab--s', fill: COL.cur }, svg, up ? 'I ↑ in the rod' : 'I ↓ in the rod');
+      }
+      read.innerHTML = moving
+        ? `emf = Bℓv = ${st.B} × ${st.L} × ${st.v} = <b>${IE.fmt(R.emf)} V</b> · I = emf / R = <b>${IE.fmt(R.I)} A</b> · F = BIℓ = <b>${IE.fmt(R.F)} N</b><br><span class="ar">الإبهام مع الحركة، السبابة مع المجال ← الوسطى = اتجاه التيار (فليمنج لليد اليمنى). والقوة على السلك <b>عكس</b> حركته، فعشان يفضل ماشي بسرعة ثابتة لازم تزقّه بقوة = ${IE.fmt(R.F)} N</span>`
+        : '<span class="ar">السلك واقف ← مفيش قطع لخطوط الفيض ← <span class="en">emf = 0</span>. دوس <bdi>Move right</bdi> أو اسحب السلك بإيدك.</span>';
+      sV.querySelector('b').textContent = st.v + ' m/s'; sB.querySelector('b').textContent = st.B.toFixed(1) + ' T';
+      bar.querySelectorAll('[data-k]').forEach(b => { if (b.dataset.k !== 'flip') b.setAttribute('aria-pressed', +b.dataset.k === st.dir); });
+    }
+    function step(now) { raf = 0; const dt = last == null ? 0 : Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+      if (st.dir && !drag) { st.x += st.dir * st.v * 34 * dt; if (st.x > X1 - 14 || st.x < 70) { st.x = Math.max(70, Math.min(X1 - 14, st.x)); st.dir = 0; } }
+      draw(); if (st.dir && n.isConnected && n.offsetParent) raf = requestAnimationFrame(step); else last = null; }
+    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+    bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; if (z.dataset.k === 'flip') st.into = !st.into; else { st.dir = +z.dataset.k; if (st.dir > 0 && st.x > X1 - 30) st.x = 90; if (st.dir < 0 && st.x < 90) st.x = X1 - 30; } draw(); go(); });
+    [sV, sB].forEach(l => l.querySelector('input').addEventListener('input', e => { st[e.target.dataset.k] = +e.target.value; draw(); }));
+    svg.addEventListener('pointerdown', e => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W; if (Math.abs(px - st.x) > 26) return; e.preventDefault();
+      drag = { x: px, t: performance.now() }; const mv = ev => { const nx = Math.max(70, Math.min(X1 - 14, (ev.clientX - r.left) / r.width * W)), now = performance.now(), dx = nx - st.x; if (Math.abs(dx) > 0.5) { st.dir = dx > 0 ? 1 : -1; st.v = Math.max(1, Math.min(5, Math.round(Math.abs(dx) / Math.max(1, now - drag.t) * 1000 / 34 * 2) / 2)); sV.querySelector('input').value = st.v; } st.x = nx; drag.t = now; draw(); };
+      const upf = () => { drag = null; st.dir = 0; draw(); removeEventListener('pointermove', mv); removeEventListener('pointerup', upf); }; addEventListener('pointermove', mv); addEventListener('pointerup', upf); });
+    draw();
+  }
+
   // ============ mounting (same events as the other kits) ============
-  const MOUNT = { faraday: mountFaraday, generator: mountGenerator };
+  const MOUNT = { faraday: mountFaraday, generator: mountGenerator, rail: mountRail };
   function mountIn(root) { root.querySelectorAll('[data-ik]').forEach(n => { if (n._ik) return; const f = MOUNT[n.dataset.ik]; if (f) { n._ik = true; f(n); } }); if (window.ElecKit) window.ElecKit.mountIn(root); }
   document.addEventListener('comnt:step', e => { const s = e.detail && e.detail.step && document.getElementById(e.detail.step); if (s) requestAnimationFrame(() => mountIn(s)); });
   window.addEventListener('load', () => document.querySelectorAll('section[data-step]').forEach(s => { if (s.offsetParent) mountIn(s); }));

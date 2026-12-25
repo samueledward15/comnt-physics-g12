@@ -60,4 +60,43 @@
       { q: 'A coil rotates about an axis parallel to a uniform field, so the angle between the field and its plane never changes. The induced emf is:', choices: [{ t: 'zero', ok: true }, { t: 'maximum', why: 'الزاوية ثابتة ← الفيض ثابت ← مفيش emf.' }, { t: 'alternating', why: 'المتردد بييجي لما الزاوية <strong>تتغيّر</strong> (زي الدينامو).' }], sol: ['the angle stays the same → φ stays the same', '<b>emf = 0</b>'] },
     ]) },
   ]);
+
+  // ===================== 3-1b · Induced emf in a moving straight wire =====================
+  const sinD = d => Math.sin(d * Math.PI / 180);
+  P.add('ch3', 'l31b', 'Induced emf in a Moving Straight Wire', '3-1b', [
+    { type: 'num', make: R => { const B = R.pick([0.2, 0.3, 0.4, 0.5, 0.8]), l = R.pick([20, 25, 40, 50, 75]), v = R.pick([2, 3, 4, 5, 10]), e = B * l * 1e-2 * v;
+      return { q: `A straight wire <b>${l} cm</b> long moves at <b>${v} m/s</b> perpendicular to a uniform field of <b>${B} T</b>. Find the induced emf between its ends.`, ask: 'emf =', unit: 'V', ans: e,
+        traps: [{ v: B * l * v, ar: 'نسيت تحوّل الطول لمتر.' }, { v: B * v, ar: 'نسيت طول السلك ℓ: <span class="en">emf = Bℓv</span>.' }],
+        sol: [`ℓ = ${l} × 10⁻² m`, `emf = Bℓv = ${B} × ${n3(l * 1e-2)} × ${v}`, `emf = <b>${F(e)} V</b>`] }; } },
+    { type: 'num', make: R => { const B = R.pick([0.2, 0.4, 0.5]), l = R.pick([0.2, 0.4, 0.5]), v = R.pick([4, 6, 8, 10]), th = R.pick([30, 60]), e = B * l * v * sinD(th);
+      return { q: `A wire <b>${l} m</b> long moves at <b>${v} m/s</b> in a field of <b>${B} T</b>. Its velocity makes <b>${th}°</b> with the field. Find the emf.`, ask: 'emf =', unit: 'V', ans: e,
+        traps: [{ v: B * l * v * Math.cos(th * Math.PI / 180), ar: 'هنا <span class="en">sin θ</span> مش cos: θ بين السرعة والمجال.' }, { v: B * l * v, ar: 'السرعة مش عمودية على المجال، فلازم تضرب في <span class="en">sin θ</span>.' }],
+        sol: [`emf = Bℓv sin θ = ${B} × ${l} × ${v} × sin ${th}°`, `emf = <b>${F(e)} V</b>`] }; } },
+    { type: 'num', make: R => { const B = R.pick([0.2, 0.4, 0.5, 1]), l = R.pick([0.25, 0.5, 0.75]), v = R.pick([1, 2, 4]), Rr = R.pick([1, 2, 4, 5]), e = B * l * v, I = e / Rr, Fm = B * I * l;
+      return { q: `A rod <b>${l} m</b> long, of negligible resistance, slides on rails closed by <b>${Rr} Ω</b>, perpendicular to a field of <b>${B} T</b>. Find the force needed to keep it moving at a constant <b>${v} m/s</b>.`, ask: 'F =', unit: 'N', ans: Fm,
+        traps: [{ v: I, ar: 'ده التيار. القوة <span class="en">F = BIℓ</span>.' }, { v: B * e * l, ar: 'استخدمت الـ emf بدل التيار في <span class="en">F = BIℓ</span>. احسب <span class="en">I = emf / R</span> الأول.' }],
+        sol: [`emf = Bℓv = ${B} × ${l} × ${v} = ${F(e)} V`, `I = emf / R = ${F(e)} / ${Rr} = ${F(I)} A`, `F = BIℓ = ${B} × ${F(I)} × ${l} = <b>${F(Fm)} N</b>`] }; } },
+    { type: 'num', make: R => { const B = R.pick([0.5, 1]), l = R.pick([0.2, 0.25, 0.5]), v = R.pick([2, 4]), r = R.pick([2, 3, 4]), R1 = R.pick([2, 4, 6]), Rp = R1 / 2, e = B * l * v, I = e / (Rp + r);
+      return { q: `A rod (<b>${l} m</b>, resistance <b>${r} Ω</b>) moves at <b>${v} m/s</b> perpendicular to a field of <b>${B} T</b>. Its rails are closed at <b>each</b> end by a <b>${R1} Ω</b> resistor. Find the current in the rod.`, ask: 'I =', unit: 'A', ans: I,
+        traps: [{ v: e / Rp, ar: 'نسيت مقاومة السلك نفسه: هي المقاومة الداخلية للـ "بطارية".' }, { v: e / (2 * R1 + r), ar: 'المقاومتين على الطرفين <strong>توازي</strong> مش توالي.' }],
+        sol: [`emf = Bℓv = ${F(e)} V`, `the two ${R1} Ω resistors are in parallel → ${n3(Rp)} Ω`, `I = emf / (R + r) = ${F(e)} / (${n3(Rp)} + ${r}) = <b>${F(I)} A</b>`] }; } },
+    { type: 'num', make: R => { const B = R.pick([0.2, 0.4]), l = R.pick([10, 20]), v1 = R.pick([4, 5, 6]), v2 = R.pick([2, 3]), same = R.pick([true, false]), Rr = R.pick([2, 5, 10]), e = B * l * 1e-2 * (same ? v1 - v2 : v1 + v2), I = e / Rr;
+      return { q: `Two rods, each <b>${l} cm</b> long and of negligible resistance, slide on the same rails ${same ? 'in the <b>same</b> direction' : 'in <b>opposite</b> directions'} at <b>${v1} m/s</b> and <b>${v2} m/s</b>, perpendicular to a field of <b>${B} T</b>. The rails are joined through <b>${Rr} Ω</b>. Find the current in it.`, ask: 'I =', unit: 'A', ans: I,
+        traps: [{ v: B * l * 1e-2 * (same ? v1 + v2 : v1 - v2) / Rr, ar: same ? 'نفس الاتجاه ← الـ emf بتتطرح: <span class="en">Bℓ(v₁ − v₂)</span>.' : 'عكس بعض ← الـ emf بتتجمع: <span class="en">Bℓ(v₁ + v₂)</span>.' }],
+        sol: [same ? `same direction → emf = Bℓ(v₁ − v₂) = ${B} × ${n3(l * 1e-2)} × ${v1 - v2}` : `opposite directions → emf = Bℓ(v₁ + v₂) = ${B} × ${n3(l * 1e-2)} × ${v1 + v2}`, `emf = ${F(e)} V → I = ${F(e)} / ${Rr} = <b>${F(I)} A</b>`] }; } },
+    { type: 'num', make: R => { const l = R.pick([0.5, 1, 2]), B = R.pick([0.1, 0.2, 0.4, 0.5]), v = R.pick([5, 10, 20]), e = B * l * v;
+      return { q: `A wire <b>${l} m</b> long is moved at different speeds perpendicular to a field. On its emf–v graph, <b>${v} m/s</b> gives <b>${F(e)} V</b>. Find B.`, ask: 'B =', unit: 'T', ans: B,
+        traps: [{ v: e / v, ar: 'ده الميل = Bℓ. اقسمه على الطول ℓ عشان تطلع B.' }],
+        sol: [`slope of emf–v = emf / v = ${F(e)} / ${v} = Bℓ`, `B = ${F(e / v)} / ${l} = <b>${F(B)} T</b>`] }; } },
+    { type: 'mcq', make: R => { const k = R.pick([2, 3]), w = R.pick(['speed', 'length', 'field']);
+      return { q: `For a rod on rails moving at constant speed, the <b>${w}</b> is multiplied by <b>${k}</b> (R the same). The force needed to keep it moving becomes:`,
+        choices: [{ t: `${w === 'speed' ? k : k * k} times`, ok: true }, { t: `${w === 'speed' ? k * k : k} times`, why: '<span class="en">F = B²ℓ²v / R</span>: B و ℓ متربّعين، و v من غير تربيع.' }, { t: 'the same', why: 'القوة بتعتمد على B و ℓ و v: <span class="en">F = B²ℓ²v / R</span>.' }],
+        sol: ['F = BIℓ and I = Bℓv / R → F = B²ℓ²v / R', w === 'speed' ? `v × ${k} → <b>F × ${k}</b>` : `${w === 'field' ? 'B' : 'ℓ'} × ${k} → <b>F × ${k * k}</b>`] }; } },
+    { type: 'mcq', make: R => R.pick([
+      { q: 'Fleming\'s right hand rule: the thumb points along the motion and the forefinger along the field. The middle finger gives:', choices: [{ t: 'the induced current', ok: true }, { t: 'the magnetic force on the wire', why: 'ده في قاعدة اليد <strong>الشمال</strong> (الموتور).' }, { t: 'the field around the wire', why: 'السبابة هي اللي مع المجال؛ الوسطى = التيار المستحث.' }], sol: ['right hand (generator): thumb = v, forefinger = B', 'middle finger = <b>induced current</b>'] },
+      { q: 'A straight wire moves parallel to the field lines. The induced emf is:', choices: [{ t: 'zero', ok: true }, { t: 'maximum', why: 'الأكبر لما الحركة <strong>عمودية</strong> على المجال.' }, { t: 'half the maximum', why: '<span class="en">sin 0° = 0</span>.' }], sol: ['θ = 0° → sin θ = 0', '<b>emf = 0</b> (no field lines are cut)'] },
+      { q: 'Rod b on a pair of rails is pulled to the right; rod a lies on the same rails. The magnetic force on rod a is:', choices: [{ t: 'to the right, the same way as rod b', ok: true }, { t: 'to the left', why: 'المساحة بين السلكين بتحاول تفضل ثابتة (لنز) ← السلك التاني بيمشي ورا الأول.' }, { t: 'zero', why: 'التيار المستحث بيعدّي في السلك a كمان، فعليه قوة.' }], sol: ['the loop between the rods grows → Lenz opposes the growth', 'rod a is pushed <b>the same way</b> as rod b'] },
+      { q: 'A rod moving on rails is part of a circuit with a battery. Its induced emf opposes the battery. The lamp in the circuit:', choices: [{ t: 'gets dimmer', ok: true }, { t: 'gets brighter', why: 'الـ emf عكس البطارية ← بيتطرحوا ← التيار يقل.' }, { t: 'does not change', why: 'الـ emf المستحثة بتغيّر التيار الكلي.' }], sol: ['net emf = V<sub>B</sub> − emf<sub>induced</sub> → smaller current', 'the lamp <b>gets dimmer</b>'] },
+    ]) },
+  ]);
 })();

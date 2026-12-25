@@ -92,5 +92,11 @@ near(Math.abs(I.faradayArea(20, 0.2, (0.077 - 0.385) / 1.4)), 0.88, 1e-9, 'p188 
 // p185: frames of side L and 2L from the same wire, same dB/dt: emf ∝ L², R ∝ 4L → I ∝ L
 { const I_ = L => (L * L) / (4 * L); near(I_(1) / I_(2), 0.5, 1e-12, 'p185 ex · I_a / I_b = 1/2'); }
 
+// ---- Lesson One (b) · moving straight wire ----
+{ const r = I.rail({ B: 0.18, L: 0.75, v: 1, R: 2 }); near(r.emf, 0.135, 1e-12, 'p192 ex1 · emf 0.135 V'); near(r.I, 0.0675, 1e-12, 'p192 ex1 · I 0.0675 A'); near(r.F, 9.11e-3, 1e-3, 'p192 ex1 · F 9.11 × 10⁻³ N'); }
+{ const e = I.motional(1, 0.25, 2), Ir = e / (1 + 4); near(e, 0.5, 1e-12, 'p192 ex2 · emf 0.5 V'); near(Ir, 0.1, 1e-12, 'p193 ex2 · rod current 0.1 A'); near(Ir / 2 * 2, 0.1, 1e-12, 'p193 ex2 · V across R1 = 0.1 V'); }
+near(I.motional(0.2, 0.1, 10) / 5, 0.04, 1e-12, 'p195 ex · opposite rods → 0.04 A');
+near(I.motional(0.5, 0.4, 6, 30), 0.6, 1e-12, 'emf = Bℓv sin 30° → 0.6 V');
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);
