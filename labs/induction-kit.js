@@ -105,10 +105,10 @@
   // ============ the generator (dynamo): a coil spinning between two poles, seen from above ============
   function mountGenerator(n) {
     n.classList.add('ek-board', 'ik-gen');
-    const H = 222, cx = 118, cy = 96, R = 62, AC = n.dataset.lesson === 'ac', st = { N: 100, B: 0.5, A: 0.02, f: 0.25, dc: n.dataset.mode === 'dc', run: true, th: 0 };
+    const H = 222, cx = 118, cy = 96, R = 62, AC = n.dataset.lesson === 'ac', st = { N: 100, B: 0.5, A: 0.02, f: 0.25, dc: n.dataset.mode === 'dc', run: true, th: 0, coils: 1 };
     let raf = 0, last = null;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A coil spinning between the poles of a magnet, and its emf against time' }, n);
-    const bar = h(`<div class="ek-bar"><button class="ek-pill ek-pill--y" data-k="run" aria-pressed="true">Pause</button>${AC ? '<button class="ek-pill" data-k="step">Next 90°</button>' : `<button class="ek-pill" data-k="ac" aria-pressed="${!st.dc}">AC · slip rings</button><button class="ek-pill" data-k="dc" aria-pressed="${st.dc}">DC · commutator</button>`}</div>`);
+    const bar = h(`<div class="ek-bar"><button class="ek-pill ek-pill--y" data-k="run" aria-pressed="true">Pause</button>${AC ? '<button class="ek-pill" data-k="step">Next 90°</button>' : `<button class="ek-pill" data-k="ac" aria-pressed="${!st.dc}">AC · slip rings</button><button class="ek-pill" data-k="dc" aria-pressed="${st.dc}">DC · commutator</button><button class="ek-pill" data-k="coils" aria-pressed="false">Many coils</button>`}</div>`);
     const sl = (k, lab, min, max, stp, v) => h(`<label class="ek-slider"><span>${lab}</span><input type="range" min="${min}" max="${max}" step="${stp}" value="${v}" data-k="${k}"><b></b></label>`);
     const sN = sl('N', 'Turns N', 50, 300, 50, st.N), sB = sl('B', 'Field B', 0.1, 1, 0.1, st.B);
     const read = h('<div class="ek-read"></div>');
@@ -117,7 +117,8 @@
 
     function draw() {
       svg.innerHTML = '';
-      const th = st.th, e = Math.sin(th), shown = st.dc ? Math.abs(e) : e, G = g();
+      const wave = d => { if (!st.dc) return Math.sin(d); let m = 0; for (let k = 0; k < st.coils; k++) m = Math.max(m, Math.abs(Math.sin(d + k * Math.PI / st.coils))); return m; };
+      const th = st.th, e = Math.sin(th), shown = wave(th), G = g();
       // poles and the field
       el('rect', { x: 6, y: cy - 66, width: 30, height: 132, rx: 6, fill: COL.red }, svg); el('text', { x: 21, y: cy + 6, class: 'fk-lab fk-pole', fill: '#fff', style: 'stroke:none' }, svg, 'N');
       el('rect', { x: 200, y: cy - 66, width: 30, height: 132, rx: 6, fill: COL.sky }, svg); el('text', { x: 215, y: cy + 6, class: 'fk-lab fk-pole', fill: COL.navy, style: 'stroke:none' }, svg, 'S');
@@ -147,21 +148,21 @@
       el('line', { x1: L, y1: mid, x2: L + PW + 8, y2: mid, stroke: COL.sky, 'stroke-width': 2 }, svg); el('line', { x1: L, y1: T + PH, x2: L, y2: T - 8, stroke: COL.sky, 'stroke-width': 2 }, svg);
       el('text', { x: L + 4, y: T - 12, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, svg, 'emf');
       [0, 90, 180, 270, 360].forEach(d => el('text', { x: Math.min(X(d), W - 14), y: T + PH + 16, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, d + '°'));
-      let dAll = ''; for (let d = 0; d <= 360; d += 4) { const v = Math.sin(d * Math.PI / 180); dAll += (d ? 'L' : 'M') + X(d).toFixed(1) + ' ' + Y(st.dc ? Math.abs(v) : v).toFixed(1); }
+      let dAll = ''; for (let d = 0; d <= 360; d += 2) dAll += (d ? 'L' : 'M') + X(d).toFixed(1) + ' ' + Y(wave(d * Math.PI / 180)).toFixed(1);
       el('path', { d: dAll, fill: 'none', stroke: COL.yel, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
-      if (!AC) { el('line', { x1: L, y1: Y(1 / Math.SQRT2), x2: L + PW, y2: Y(1 / Math.SQRT2), stroke: COL.mint, 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }, svg);
+      if (!AC && st.coils < 2) { el('line', { x1: L, y1: Y(1 / Math.SQRT2), x2: L + PW, y2: Y(1 / Math.SQRT2), stroke: COL.mint, 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }, svg);
       el('text', { x: L + PW - 2, y: Y(1 / Math.SQRT2) - 5, class: 'fk-lab fk-lab--s', fill: COL.mint, style: 'text-anchor:end' }, svg, 'eff'); }
       el('circle', { cx: X(deg), cy: Y(shown), r: 7, fill: COL.yel, stroke: COL.navy, 'stroke-width': 2.5 }, svg);
       // readout (real coil at 50 Hz)
-      read.innerHTML = `emf<sub>max</sub> = NBAω = ${st.N} × ${st.B} × ${st.A} × 2π × 50 = <b>${IE.fmt(G.peak)} V</b>` + (AC ? '' : ` · emf<sub>eff</sub> = 0.707 × emf<sub>max</sub> = <b>${IE.fmt(G.eff)} V</b>`) + `<br>at θ = ${Math.round(deg)}°: emf = emf<sub>max</sub> sin θ = <b>${IE.fmt(G.peak * shown)} V</b>` +
-        (st.dc ? '<br><span class="ar">الـ commutator بيقلب أطراف الملف كل نص لفة ← التيار برّه في اتجاه واحد، بس بيتغير في الشدة</span>' : '<br><span class="ar">الـ slip rings ← التيار بيعكس اتجاهه مرتين في كل لفة (تيار متردد)</span>');
+      read.innerHTML = `emf<sub>max</sub> = NBAω = ${st.N} × ${st.B} × ${st.A} × 2π × 50 = <b>${IE.fmt(G.peak)} V</b>` + (AC ? '' : ` · emf<sub>eff</sub> = 0.707 × emf<sub>max</sub> = <b>${IE.fmt(G.eff)} V</b>`) + (st.coils > 1 ? `<br>output ≈ <b>${IE.fmt(G.peak * shown)} V</b> (almost constant)` : `<br>at θ = ${Math.round(deg)}°: emf = emf<sub>max</sub> ${st.dc ? '|sin θ|' : 'sin θ'} = <b>${IE.fmt(G.peak * shown)} V</b>`) +
+        (st.dc && st.coils > 1 ? '<br><span class="ar">ملفات كتير بزوايا متساوية، والأسطوانة متقسمة لضعف عددهم ← الفرش دايمًا على الملف اللي قرب أقصى قيمة ← تيار شبه ثابت</span>' : st.dc ? '<br><span class="ar">الـ commutator بيقلب أطراف الملف كل نص لفة ← التيار برّه في اتجاه واحد، بس بيتغير في الشدة</span>' : '<br><span class="ar">الـ slip rings ← التيار بيعكس اتجاهه مرتين في كل لفة (تيار متردد)</span>');
       sN.querySelector('b').textContent = st.N; sB.querySelector('b').textContent = st.B.toFixed(1) + ' T';
       bar.querySelector('[data-k=run]').textContent = st.run ? 'Pause' : 'Spin'; bar.querySelector('[data-k=run]').setAttribute('aria-pressed', st.run);
-      if (!AC) { bar.querySelector('[data-k=ac]').setAttribute('aria-pressed', !st.dc); bar.querySelector('[data-k=dc]').setAttribute('aria-pressed', st.dc); }
+      if (!AC) { bar.querySelector('[data-k=ac]').setAttribute('aria-pressed', !st.dc); bar.querySelector('[data-k=dc]').setAttribute('aria-pressed', st.dc); bar.querySelector('[data-k=coils]').setAttribute('aria-pressed', st.coils > 1); }
     }
     function step(now) { raf = 0; const dt = last == null ? 0 : Math.min(0.05, (now - last) / 1000); last = now; if (st.run) st.th += 2 * Math.PI * st.f * dt; draw(); if (st.run && n.isConnected && n.offsetParent) raf = requestAnimationFrame(step); else last = null; }
     const go = () => { if (!raf) raf = requestAnimationFrame(step); };
-    bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; const k = z.dataset.k; if (k === 'run') st.run = !st.run; if (k === 'step') { st.run = false; st.th = (Math.floor(st.th / (Math.PI / 2) + 1e-6) + 1) * Math.PI / 2; } if (k === 'ac') st.dc = false; if (k === 'dc') st.dc = true; draw(); go(); });
+    bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; const k = z.dataset.k; if (k === 'run') st.run = !st.run; if (k === 'step') { st.run = false; st.th = (Math.floor(st.th / (Math.PI / 2) + 1e-6) + 1) * Math.PI / 2; } if (k === 'ac') { st.dc = false; st.coils = 1; } if (k === 'dc') st.dc = true; if (k === 'coils') { st.coils = st.coils > 1 ? 1 : 4; if (st.coils > 1) st.dc = true; } draw(); go(); });
     [sN, sB].forEach(l => l.querySelector('input').addEventListener('input', e => { st[e.target.dataset.k] = +e.target.value; draw(); }));
     // drag the coil to turn it by hand (pauses the spin)
     svg.addEventListener('pointerdown', e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H; if (Math.hypot(x - cx, y - cy) > R + 20) return; st.run = false; const mv = ev => { const X = (ev.clientX - r.left) / r.width * W - cx, Y = (ev.clientY - r.top) / r.height * H - cy; st.th = Math.atan2(X, -Y); draw(); }; mv(e);

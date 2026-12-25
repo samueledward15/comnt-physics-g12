@@ -217,4 +217,39 @@
       { q: 'The parts of an AC dynamo that carry the current from the spinning coil to the outside circuit are:', choices: [{ t: 'two slip rings and two graphite brushes', ok: true }, { t: 'a split-ring commutator', why: 'ده في مولّد DC (الدرس الجاي).' }, { t: 'the magnet poles', why: 'المغناطيس بيعمل المجال بس.' }], sol: ['AC dynamo: slip rings spin with the coil', 'graphite brushes touch them → <b>slip rings + brushes</b>'] },
     ]) },
   ]);
+
+  // ===================== 3-3b · Effective value & the DC generator =====================
+  P.add('ch3', 'l33b', 'Effective Value &amp; the DC Generator', '3-3b', [
+    { type: 'num', make: R => { const m = R.pick([100, 141.4, 200, 311, 340]), e = 0.707 * m;
+      return { q: `The maximum emf of an AC source is <b>${m} V</b>. Find its effective emf.`, ask: 'emf<sub>eff</sub> =', unit: 'V', ans: e,
+        traps: [{ v: m / 0.707, ar: 'الفعّالة <strong>أصغر</strong> من الأقصى: بنضرب في 0.707.' }, { v: 0.637 * m, ar: 'ده المتوسط في ربع دورة (2/π)، مش الفعّالة.' }],
+        sol: ['emf<sub>eff</sub> = 0.707 emf<sub>max</sub>', `= 0.707 × ${m} = <b>${F(e)} V</b>`] }; } },
+    { type: 'num', make: R => { const ie = R.pick([2, 5, 10, 15]), im = ie / 0.707;
+      return { q: `An AC ammeter reads <b>${ie} A</b>. Find the maximum value of the current.`, ask: 'I<sub>max</sub> =', unit: 'A', ans: im,
+        traps: [{ v: ie * 0.707, ar: 'الأميتر بيقيس الفعّالة، والأقصى أكبر منها: <span class="en">I<sub>max</sub> = I<sub>eff</sub> / 0.707</span>.' }],
+        sol: ['AC meters read effective values', `I<sub>max</sub> = ${ie} / 0.707 = <b>${F(im)} A</b>`] }; } },
+    { type: 'num', make: R => { const V = R.pick([110, 220, 240]), Rr = R.pick([20, 50, 100, 200]), P = V * V / Rr;
+      return { q: `A <b>${Rr} Ω</b> heater is connected to a <b>${V} V</b> (effective) AC supply. Find the power it uses.`, ask: 'P =', unit: 'W', ans: P,
+        traps: [{ v: (V / 0.707) ** 2 / Rr, ar: 'القدرة بتتحسب بالقيمة <strong>الفعّالة</strong>، مش الأقصى.' }, { v: V / Rr, ar: 'ده التيار. <span class="en">P = V<sub>eff</sub>² / R</span>.' }],
+        sol: ['P = emf<sub>eff</sub>² / R', `= ${V}² / ${Rr} = <b>${F(P)} W</b>`] }; } },
+    { type: 'num', make: R => { const m = R.pick([100, 200, 250, 300]), f = R.pick([50, 60]), Rr = R.pick([10, 20, 50]), e = 0.707 * m, W = e * e / Rr / f;
+      return { q: `emf = <b>${m} sin (${360 * f} t)</b> (angle in degrees) feeds a <b>${Rr} Ω</b> resistor. Find the energy it uses in one cycle.`, ask: 'W =', unit: 'J', ans: W,
+        traps: [{ v: m * m / Rr / f, ar: 'استخدم الفعّالة: <span class="en">' + m + ' × 0.707</span>.' }, { v: e * e / Rr, ar: 'ده القدرة. اضربها في زمن الدورة <span class="en">T = 1/f</span>.' }],
+        sol: [`emf<sub>max</sub> = ${m} V → emf<sub>eff</sub> = ${F(e)} V · 360° f = ${360 * f} → f = ${f} Hz`, `W = (emf<sub>eff</sub>² / R) × T = (${F(e)}² / ${Rr}) × (1/${f}) = <b>${F(W)} J</b>`] }; } },
+    { type: 'num', make: R => { const ee = R.pick([50, 100, 150, 200]), av = ee * 2 * Math.SQRT2 / Math.PI;
+      return { q: `A dynamo's effective emf is <b>${ee} V</b>. Find its average emf over a quarter cycle starting from the zero position.`, ask: 'emf<sub>av</sub> =', unit: 'V', ans: av,
+        traps: [{ v: ee, ar: 'المتوسط مش زي الفعّالة: النسبة بينهم <span class="en">2√2/π ≈ 0.9</span>.' }, { v: ee / 0.707 * 0.707, ar: 'احسب الأقصى الأول (<span class="en">÷ 0.707</span>)، وبعدين المتوسط = <span class="en">(2/π) × max</span>.' }].slice(0, 1),
+        sol: [`emf<sub>max</sub> = ${ee} / 0.707 = ${F(ee / 0.707)} V`, `emf<sub>av</sub> = (2/π) emf<sub>max</sub> = <b>${F(av)} V</b>`] }; } },
+    { type: 'num', make: R => { const m = R.pick([200, 300, 400]), Pw = R.pick([40, 60, 100]), im = Pw / (0.707 * m) / 0.707;
+      return { q: `An AC source with emf<sub>max</sub> = <b>${m} V</b> lights a <b>${Pw} W</b> lamp. Find the maximum current in the lamp.`, ask: 'I<sub>max</sub> =', unit: 'A', ans: im,
+        traps: [{ v: Pw / m, ar: 'القدرة = <span class="en">emf<sub>eff</sub> × I<sub>eff</sub></span>: استخدم الفعّالة الأول.' }, { v: Pw / (0.707 * m), ar: 'ده <span class="en">I<sub>eff</sub></span>. الأقصى = <span class="en">I<sub>eff</sub> / 0.707</span>.' }],
+        sol: [`emf<sub>eff</sub> = 0.707 × ${m} = ${F(0.707 * m)} V → I<sub>eff</sub> = ${Pw} / ${F(0.707 * m)} = ${F(Pw / (0.707 * m))} A`, `I<sub>max</sub> = I<sub>eff</sub> / 0.707 = <b>${F(im)} A</b>`] }; } },
+    { type: 'mcq', make: R => R.pick([
+      { q: 'In a DC dynamo, the current in the coil and in the outside circuit are:', choices: [{ t: 'AC in the coil, unidirectional outside', ok: true }, { t: 'unidirectional in both', why: 'جوّه الملف التيار بيعكس اتجاهه برضه؛ الـ commutator بيبدّل الأطراف بس.' }, { t: 'AC in both', why: 'ده مولّد AC بالحلقتين.' }], sol: ['the commutator swaps the coil ends every half turn', '<b>AC inside, unidirectional outside</b>'] },
+      { q: 'The brushes of a DC dynamo touch the insulator between the commutator halves when:', choices: [{ t: 'the coil is perpendicular to the field (emf = 0)', ok: true }, { t: 'the coil is parallel to the field', why: 'ده وقت أقصى emf؛ التبديل لازم يحصل لحظة الصفر.' }, { t: 'the emf is maximum', why: 'الفرش لازم تبدّل وقت ما التيار صفر وبيعكس.' }], sol: ['the current reverses at emf = 0, when the coil ⟂ B', 'the brushes switch halves at <b>that moment</b>'] },
+      { q: 'To get an almost constant DC, a dynamo uses many coils, and the commutator is split into:', choices: [{ t: 'twice as many segments as coils', ok: true }, { t: 'as many segments as coils', why: 'كل ملف له طرفين ← قطعتين لكل ملف.' }, { t: 'two halves only', why: 'النصين ده لملف واحد بس.' }], sol: ['each coil has two ends', 'segments = <b>2 × number of coils</b>'] },
+      { q: 'The outside resistance of a dynamo is decreased while it turns at the same rate. emf<sub>max</sub> and I<sub>eff</sub>:', choices: [{ t: 'emf<sub>max</sub> unchanged, I<sub>eff</sub> increases', ok: true }, { t: 'both increase', why: '<span class="en">emf<sub>max</sub> = NBAω</span> مفيهاش R.' }, { t: 'both unchanged', why: 'التيار ∝ 1/R، فبيزيد.' }], sol: ['emf<sub>max</sub> = NBAω (no R)', 'I<sub>eff</sub> = 0.707 emf<sub>max</sub> / R → <b>increases</b>'] },
+      { q: 'An AC current has an average of zero over a cycle, yet it heats a resistor because:', choices: [{ t: 'the heat depends on I², which is always positive', ok: true }, { t: 'the average is not really zero', why: 'المتوسط فعلًا صفر؛ لكن الحرارة ∝ I².' }, { t: 'only the positive half heats it', why: 'النصين بيسخّنوا بالظبط زي بعض.' }], sol: ['heat ∝ I² R', 'I² > 0 in both halves → <b>heat in both</b>'] },
+    ]) },
+  ]);
 })();

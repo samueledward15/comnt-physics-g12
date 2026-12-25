@@ -1,0 +1,263 @@
+    <article class="cl-unit" data-id="l33b" data-num="3-3b" data-title="Effective Value &amp; the DC Generator"
+             data-teaser="Your socket says 220 V, but the voltage swings up to about 311 V. Which number is the real one?">
+
+      <section data-step="hook">
+        <span class="cl-num">3-3b</span>
+        <h1>Effective Value &amp; the DC Generator</h1>
+        <div class="cl-mint ar" data-pose="wave">التيار المتردد متوسطه في الدورة = صفر، ومع ذلك بيسخّن السخان وبينوّر اللمبة. طب نقيسه بإيه؟ بالقيمة <b>الفعّالة</b>. وبعدين هنعرف إزاي نخلي المولّد يطلّع تيار في اتجاه واحد.</div>
+        <div class="cl-question"><b>Lesson question</b>The socket in your wall is called "220 V", yet the voltage in it swings between about +311 V and −311 V. What does the 220 actually mean?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Define the effective value of AC and use <span class="cl-math">I<sub>eff</sub> = 0.707 I<sub>max</sub></span>.</li>
+          <li>Calculate the power and the energy an AC source gives a resistor.</li>
+          <li>Explain rectification with a split-ring commutator, and with many coils.</li>
+          <li>Compare the current in the coil and in the outside circuit of a DC dynamo.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>An AC current has an average value of <b>zero</b> over each cycle. The heat it makes in a heater over one cycle is:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">zero, because the average current is zero</button>
+            <button class="cl-opt" data-right>not zero</button>
+            <button class="cl-opt">negative in the second half cycle</button>
+          </div>
+          <div class="cl-why ar">الحرارة <span class="en">∝ I²</span>، والمربع دايمًا موجب. الإلكترونات بتسخّن السلك وهي رايحة وهي راجعة، الاتجاه مش فارق.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="AC vs DC generator lab">
+        <h2>Explore · from AC to DC <span class="cl-muted" style="font-size:.6em">p. 230–236</span></h2>
+        <div data-ik="generator" data-mode="dc"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/dc-generator-lab.webp" width="720" height="776" alt="The DC generator lab with its parts numbered" loading="lazy">
+            <b style="left:6%;top:5%">1</b><b style="left:21%;top:34%">2</b><b style="left:47%;top:6%">3</b><b style="left:86%;top:6%">4</b><b style="left:2.5%;top:40%">5</b><b style="left:97%;top:40%">6</b><b style="left:4%;top:60%">7</b></div>
+          <ol class="ar">
+            <li>المغناطيس والمجال، زي مولّد AC بالظبط.</li>
+            <li>الملف: التيار <b>جوّاه</b> لسه بيعكس اتجاهه كل نص لفة (شوف <bdi>⊗</bdi> و<bdi>⊙</bdi>).</li>
+            <li>منحنى التيار في الدايرة <b>الخارجية</b>: مع الـ <bdi>commutator</bdi> كله فوق الصفر (نبضات في اتجاه واحد).</li>
+            <li>الخط المتقطع <bdi>eff</bdi> = القيمة الفعّالة = 0.707 من الأقصى.</li>
+            <li><bdi>AC</bdi> (حلقتين) أو <bdi>DC</bdi> (أسطوانة مشقوقة): قارن المنحنيين.</li>
+            <li><bdi>Many coils</bdi>: ملفات كتير بزوايا متساوية ← التيار يبقى شبه ثابت.</li>
+            <li>القراءة: <bdi>emf<sub>max</sub></bdi> و<bdi>emf<sub>eff</sub></bdi>، والقيمة دلوقتي.</li>
+          </ol>
+        </figure>
+        <p class="ar">ابدأ بـ <bdi>AC · slip rings</bdi>، وبعدين <bdi>DC · commutator</bdi>: النص السالب من الموجة اتقلب فوق. وبعدين دوس <bdi>Many coils</bdi> وشوف النبضات بتتسطح.</p>
+      </section>
+
+      <section data-step="concept" data-title="The effective value">
+        <h2>The effective value of AC</h2>
+        <div class="cl-check"><b>Effective value of AC:</b> the value of the direct current that produces the same heat (thermal power) in a resistor as the AC does, in the same time.</div>
+        <div class="cl-formula">I<sub>eff</sub> = I<sub>max</sub> / √2 = 0.707 I<sub>max</sub> · emf<sub>eff</sub> = 0.707 emf<sub>max</sub></div>
+        <p class="ar">الـ 220 V اللي بنقولها على الشبكة دي <b>القيمة الفعّالة</b>. يعني الأقصى = <span class="en">220 / 0.707 ≈ 311 V</span>. والأجهزة (الأميتر والفولتميتر بتوع AC) بتقيس القيمة الفعّالة.</p>
+        <div class="cl-table"><table>
+          <tr><th>quantity</th><th>value over a full cycle</th></tr>
+          <tr><td>average current</td><td>0</td></tr>
+          <tr><td>effective current</td><td>0.707 I<sub>max</sub></td></tr>
+          <tr><td>average emf over ¼ cycle from zero</td><td>(2/π) emf<sub>max</sub> ≈ 0.637 emf<sub>max</sub></td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="concept" data-title="Power and energy">
+        <h2>Power and energy with AC</h2>
+        <div class="cl-formula">P<sub>w</sub> = emf<sub>eff</sub> I<sub>eff</sub> = I<sub>eff</sub>² R = emf<sub>eff</sub>² / R<small>always use the <b>effective</b> values for power · energy in one cycle: W = P<sub>w</sub> × T = P<sub>w</sub> / f</small></div>
+        <p class="ar">تغيير المقاومة الخارجية بيغيّر <b>التيار</b> بس، لكن <span class="en">emf<sub>max</sub> = NBAω</span> مش بتعتمد على الدايرة الخارجية خالص.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: from effective to maximum">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 231–232</span></h2>
+        <p>The effective current is <b>10 A</b> and the effective emf is <b>240 V</b>. I<sub>max</sub> and emf<sub>max</sub> are: (a) 14.14 A, 212.26 V (b) 14.14 A, 339.46 V (c) 28.28 A, 212.26 V (d) 28.28 A, 339.46 V</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="I max">I<sub>max</sub> = I<sub>eff</sub> / 0.707 = 10 / 0.707 = <b>14.14 A</b></li>
+          <li data-label="emf max">emf<sub>max</sub> = 240 / 0.707 = <b>339.46 V</b></li>
+          <li data-label="Answer"><span class="cl-answer">(b) 14.14 A, 339.46 V</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: closing a switch">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 232</span></h2>
+        <p>A dynamo turns at a steady rate. Closing switch K puts another resistor in parallel, so the outside resistance falls. What happens to (i) emf<sub>max</sub> (ii) I<sub>eff</sub>?</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(i)">emf<sub>max</sub> = NBAω: no R in it → <span class="cl-answer">unchanged</span></li>
+          <li data-label="(ii)">I<sub>eff</sub> = 0.707 emf<sub>max</sub> / R and R decreased → <span class="cl-answer">increases</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: effective to average">
+        <h2>Worked example · 3 <span class="cl-muted" style="font-size:.6em">p. 232–233</span></h2>
+        <p>A dynamo's effective emf is <b>100 V</b>. Its average emf over ¼ cycle from the zero position ≈ (a) 141.42 V (b) 70.7 V (c) 90 V (d) 50 V</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="Ratio">emf<sub>av</sub> / emf<sub>eff</sub> = (NBA × 4f) / (NBA × 2πf / √2) = <b>2√2 / π</b></li>
+          <li data-label="Answer">emf<sub>av</sub> = 100 × 2√2 / π ≈ <span class="cl-answer">90 V</span> → (c)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: reading the equation">
+        <h2>Worked example · 4 <span class="cl-muted" style="font-size:.6em">p. 233</span></h2>
+        <p>A dynamo's emf is <b>emf = 250 sin (21600 t)</b>, the angle in degrees. Find (a) emf<sub>max</sub> (b) emf<sub>eff</sub> (c) f (d) ω (e) the energy in a <b>10 Ω</b> resistor in one cycle (π = 22/7).</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a), (b)">emf<sub>max</sub> = <span class="cl-answer">250 V</span> · emf<sub>eff</sub> = 250 / √2 = <span class="cl-answer">176.78 V</span></li>
+          <li data-label="(c)">360° × f = 21600 → f = <span class="cl-answer">60 Hz</span></li>
+          <li data-label="(d)">ω = 2πf = 2 × (22/7) × 60 = <span class="cl-answer">377.14 rad/s</span></li>
+          <li data-label="(e)">W = (emf<sub>eff</sub>² / R) × T = (176.78² / 10) × (1/60) = <span class="cl-answer">52.08 J</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Why we need DC">
+        <h2>Rectification: why turn AC into DC?</h2>
+        <p class="ar">حاجات كتير لازم تيار في <b>اتجاه واحد</b>:</p>
+        <div class="cl-table"><table>
+          <tr><th>needs DC</th></tr>
+          <tr><td>extracting some metals from their compounds by electrolysis</td></tr>
+          <tr><td>electroplating</td></tr>
+          <tr><td>the DC motor</td></tr>
+          <tr><td>charging batteries and mobile phones</td></tr>
+        </table></div>
+        <div class="cl-check"><b>Rectification:</b> converting the AC produced by the dynamo into a unidirectional current, then into an almost constant DC in the outside circuit.</div>
+      </section>
+
+      <section data-step="concept" data-title="The split-ring commutator">
+        <h2>Stage 1 · the split-ring commutator</h2>
+        <div class="cl-table"><table>
+          <tr><th>change in the dynamo</th><th>result</th></tr>
+          <tr><td>the two slip rings are replaced by one hollow cylinder split into <b>two halves</b>, insulated from each other</td><td>each half is joined to one end of the coil</td></tr>
+          <tr><td>the brushes touch the <b>insulator</b> between the halves when the coil's plane is ⟂ B (emf = 0)</td><td>the coil swaps brushes exactly when its current reverses</td></tr>
+        </table></div>
+        <p class="ar">في النص الأول من اللفة الفرشة F₁ على النص (1) وبتبقى موجبة. في النص التاني التيار جوّه الملف بيعكس، بس F₁ بتبقى على النص (2) اللي بقى هو الموجب. يعني <b>جوّه الملف متردد</b>، و<b>برّه في اتجاه واحد</b>، بس شدته بتطلع وتنزل من صفر لأقصى قيمة.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/commutator-dynamo.webp" width="500" height="400" alt="An old engraving of a dynamo with a many-segment copper commutator and brushes" loading="lazy" style="object-fit:contain;background:#fff">
+            <figcaption class="ar"><b>دينامو DC قديم:</b> الأسطوانة المتقسمة لقطع نحاس كتير (الـ commutator) فوق، والفرش النحاس ضاغطة عليها، والمغناطيس الكهربي تحت.<small class="cl-credit">Public domain · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Many coils">
+        <h2>Stage 2 · an almost constant current</h2>
+        <div class="cl-table"><table>
+          <tr><th>change</th><th>why it helps</th></tr>
+          <tr><td>many coils, spaced at small equal angles, instead of one</td><td>at any moment one coil is near its maximum</td></tr>
+          <tr><td>the cylinder is split into segments = <b>twice</b> the number of coils</td><td>the brushes always touch the coil that is ∥ B (max emf)</td></tr>
+        </table></div>
+        <div class="cl-table"><table>
+          <tr><th></th><th>AC dynamo</th><th>DC dynamo</th></tr>
+          <tr><td>current in the coil</td><td>AC</td><td><b>AC</b></td></tr>
+          <tr><td>current in the outside circuit</td><td>AC</td><td>unidirectional</td></tr>
+          <tr><td>joined to the outside by</td><td>two slip rings</td><td>a split-ring commutator</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="try" data-title="Try this: effective value">
+        <h2>Try this!</h2>
+        <p><b>1)</b> <span class="cl-muted">(Test yourself p. 234)</span> A coil <b>50 cm × 70 cm</b>, <b>100 turns</b>, turns at <b>25 Hz</b> in <b>0.04 T</b>. Its effective emf = (a) 110√2 V (b) 55√2 V (c) 103.71 V (d) 220 V</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>emf<sub>max</sub> = 100 × 0.04 × 0.35 × 2π × 25 ≈ 220 V → emf<sub>eff</sub> = 220 / √2 = <b>110√2 V</b> → (a).</p></details>
+        <p style="margin-top:10px"><b>2)</b> <span class="cl-muted">(Test yourself p. 234)</span> The current takes time t₁ to fall from its maximum to half its maximum for the first time. The time from zero to its effective value for the first time = (a) ½ t₁ (b) ¼ t₁ (c) ⅔ t₁ (d) ¾ t₁</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>max → half max = 90° → 150° = 60° in t₁. zero → effective = 0° → 45° → time = (45/60) t₁ = <b>¾ t₁</b> → (d).</p></details>
+        <p style="margin-top:10px"><b>3)</b> <span class="cl-muted">(Test yourself p. 234)</span> An AC source of emf<sub>max</sub> = <b>300 V</b> lights a <b>60 W</b> lamp. Find I<sub>max</sub>.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>emf<sub>eff</sub> = 0.707 × 300 = 212.1 V → I<sub>eff</sub> = 60 / 212.1 = 0.283 A → I<sub>max</sub> = 0.283 / 0.707 = <b>0.4 A</b>.</p></details>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: your phone charger">
+        <h2>Physics IRL · the charger on your desk</h2>
+        <p class="ar">الشبكة في بيتك AC بـ 220 V فعّال (يعني أقصى ≈ 311 V)، والموبايل محتاج DC بحوالي 5 V. الشاحن بيعمل نفس خطوات الدرس ده بس إلكترونيًا: <b>بيحوّل</b> الجهد لقيمة صغيرة، و<b>بيقوّم</b> التيار (زي الـ commutator) فيبقى في اتجاه واحد، و<b>بينعّمه</b> (زي "ملفات كتير") فيبقى شبه ثابت. وبالعكس، دينامو العربية (الأولترنيتور) بيطلّع AC وجوّاه مقوّم بيحوّله DC يشحن البطارية.</p>
+        <div class="cl-table"><table>
+          <tr><th>socket</th><th>value</th></tr>
+          <tr><td>printed rating (effective)</td><td>220 V</td></tr>
+          <tr><td>peak (maximum)</td><td>220 / 0.707 ≈ 311 V</td></tr>
+          <tr><td>frequency (Egypt)</td><td>50 Hz</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">في أواخر القرن التسعتاشر حصل صراع اسمه <b>"حرب التيارات"</b>: إديسون كان عايز كل المدن تتغذّى بـ DC، وتسلا وويستنجهاوس كانوا مع AC. AC كسبت لسبب واحد كبير: بتتحوّل لجهد عالي وتتنقل مسافات طويلة بخسارة قليلة، وده موضوع الدرس الجاي (المحوّل). ومع ذلك DC رجعت النهارده في الموبايلات والعربيات الكهربا والطاقة الشمسية.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="sAO9gYaMZkg" data-title="ScienceWorld · How electricity is generated (AC &amp; DC)"></div><figcaption class="ar">إنجليزي · الفرق بين الحلقتين والأسطوانة المشقوقة بالأنيميشن (5 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · effective ≠ average</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«القيمة الفعّالة = متوسط التيار»</div>
+          <div class="ar"><b>✓ الصح</b>متوسط التيار في دورة كاملة = <strong>صفر</strong>، ومتوسط ربع دورة = <span class="en">0.637</span> من الأقصى. أما الفعّالة = <span class="en">0.707</span> من الأقصى، ودي اللي بتتحسب بيها القدرة والحرارة.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: current in the coil">
+        <h2>Exam trap! · inside the DC dynamo</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«في دينامو DC التيار في الملف نفسه في اتجاه واحد»</div>
+          <div class="ar"><b>✓ الصح</b>جوّه الملف التيار <strong>متردد</strong> برضه. الـ commutator بس بيبدّل الأطراف كل نص لفة، فالتيار <strong>في الدايرة الخارجية</strong> هو اللي بيبقى في اتجاه واحد.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>What does "220 V" mean?</b><span class="ar" style="display:block">دي القيمة <b>الفعّالة</b>: الجهد المستمر اللي يدّي نفس الحرارة في نفس المقاومة. الجهد الحقيقي بيتأرجح بين <span class="en">+311</span> و<span class="en">−311 V</span>، و<span class="en">311 × 0.707 ≈ 220 V</span>.</span></div>
+        <ul class="cl-summary">
+          <li>I<sub>eff</sub> = 0.707 I<sub>max</sub> · emf<sub>eff</sub> = 0.707 emf<sub>max</sub> · meters read effective values</li>
+          <li>P<sub>w</sub> = emf<sub>eff</sub> I<sub>eff</sub> = I<sub>eff</sub>² R · W in one cycle = P<sub>w</sub> T</li>
+          <li>emf<sub>max</sub> = NBAω does not depend on the outside resistance</li>
+          <li>Split-ring commutator → unidirectional, varying current outside (AC still inside the coil)</li>
+          <li>Many coils + segments = 2 × coils → almost constant DC</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A <b>100 Ω</b> heater is connected to the 220 V, 50 Hz mains. Find (a) I<sub>eff</sub> and I<sub>max</sub> (b) the power (c) the energy in one cycle (d) the DC voltage that would heat it just as fast.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) I<sub>eff</sub> = 220 / 100 = <b>2.2 A</b> · I<sub>max</sub> = 2.2 / 0.707 ≈ <b>3.11 A</b></p>
+          <p>(b) P<sub>w</sub> = I<sub>eff</sub>² R = 2.2² × 100 = <b>484 W</b></p>
+          <p>(c) W = P<sub>w</sub> × T = 484 × (1/50) = <b>9.68 J</b></p>
+          <p>(d) <b>220 V DC</b>: that is exactly what "effective value" means.</p>
+        </details>
+        <a class="ek-open" href="practice.html#l33b"><span aria-hidden="true"><i data-ci="target"></i></span><b>Practice this lesson</b><small class="ar">أسئلة بأرقام جديدة كل مرة، وحل خطوة بخطوة</small></a>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>The effective value of an alternating current equals:</p>
+            <div class="cl-opts"><button class="cl-opt">0.637 I<sub>max</sub></button><button class="cl-opt" data-right>0.707 I<sub>max</sub></button><button class="cl-opt">zero</button><button class="cl-opt">1.414 I<sub>max</sub></button></div>
+            <div class="cl-why ar">I<sub>eff</sub> = I<sub>max</sub> / √2 = 0.707 I<sub>max</sub>.</div>
+          </div>
+          <div class="cl-q" data-hint="emf_max = emf_eff / 0.707">
+            <p>A source has an effective emf of 110 V. Its maximum emf ≈</p>
+            <div class="cl-opts"><button class="cl-opt">78 V</button><button class="cl-opt" data-right>156 V</button><button class="cl-opt">220 V</button></div>
+            <div class="cl-why ar">110 / 0.707 ≈ 156 V.</div>
+          </div>
+          <div class="cl-q">
+            <p>In a DC dynamo, the current in the rotating coil is:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>alternating</button><button class="cl-opt">unidirectional</button><button class="cl-opt">zero</button></div>
+            <div class="cl-why ar">الـ commutator بيقوّم التيار في الدايرة الخارجية بس.</div>
+          </div>
+          <div class="cl-q">
+            <p>To get an almost constant current from a DC dynamo, the number of commutator segments must be:</p>
+            <div class="cl-opts"><button class="cl-opt">equal to the number of coils</button><button class="cl-opt" data-right>twice the number of coils</button><button class="cl-opt">half the number of coils</button></div>
+            <div class="cl-why ar">كل ملف له طرفين ← قطعتين لكل ملف.</div>
+          </div>
+          <div class="cl-q">
+            <p>The outside resistance of a dynamo is halved (same speed). Its emf<sub>max</sub>:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>stays the same</button><button class="cl-opt">doubles</button><button class="cl-opt">halves</button></div>
+            <div class="cl-why ar">emf<sub>max</sub> = NBAω، مفيهاش R. التيار هو اللي بيتضاعف.</div>
+          </div>
+          <div class="cl-q">
+            <p>Which of these needs DC, not AC?</p>
+            <div class="cl-opts"><button class="cl-opt">an electric heater</button><button class="cl-opt" data-right>electroplating</button><button class="cl-opt">a filament lamp</button></div>
+            <div class="cl-why ar">الطلاء الكهربي محتاج اتجاه ثابت عشان المعدن يترسّب على قطب واحد. السخان واللمبة بيشتغلوا بالاتنين.</div>
+          </div>
+        </div>
+      </section>
+    </article>

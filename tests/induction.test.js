@@ -123,5 +123,13 @@ near(I.selfFromFlux(200, 1e-3, 10), 0.02, 1e-12, 'p212 TY2 · L_A 0.02 H'); near
   near(200 * 0.2 * 0.02 * 4 * 50, 160, 1e-12, 'p229 TY1 · 160 V'); }
 { const g = I.generator(100, 1e-3, 0.21, 50); near(g.peak, 2 * Math.PI * 50 * 0.021, 1e-12, 'engine peak = NBAω'); near(g.avgHalf / g.peak, 2 / Math.PI, 1e-12, 'engine avg = 2/π peak'); }
 
+// ---- Lesson Three (b) · effective value ----
+near(10 / 0.707, 14.14, 1e-3, 'p231 ex · I max 14.14 A'); near(240 / 0.707, 339.46, 1e-4, 'p232 ex · emf max 339.46 V');
+near(100 * 2 * Math.SQRT2 / Math.PI, 90, 0.01, 'p233 ex · average ¼ cycle ≈ 90 V');
+near(I.effective(250), 176.78, 1e-4, 'p233 ex · emf eff 176.78 V'); near(21600 / 360, 60, 1e-12, 'p233 ex · f 60 Hz'); near(2 * 22 / 7 * 60, 377.14, 1e-4, 'p233 ex · ω 377.14 rad/s');
+near(I.effective(250) ** 2 / 10 / 60, 52.08, 1e-3, 'p233 ex · energy per cycle 52.08 J');
+near(I.effective(100 * 0.04 * 0.35 * 2 * Math.PI * 25), 110 * Math.SQRT2, 0.005, 'p234 TY1 · 110√2 V');
+near(60 / I.effective(300) / 0.7071, 0.4, 0.01, 'p234 TY3 · I max 0.4 A');
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);
