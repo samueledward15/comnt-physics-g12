@@ -41,5 +41,14 @@ near(Math.sqrt(20 ** 2 - 12 ** 2), 16, 1e-12, 'p289 TY1 · V_R = 16 V'); near(A.
 near(Math.sqrt(500 ** 2 - 100 ** 2), 490, 0.001, 'p292 ex · R ≈ 490 Ω'); near(Math.tan(Math.PI / 4) / Math.tan(Math.PI / 6), Math.sqrt(3), 1e-12, 'p293 ex · C2 = √3 C1');
 { const c = A.circuit({ V: 1, f: 60, R: 500, C: 12e-6 }); near(c.Z, 546.7, 0.002, 'p294 TY1 · Z ≈ 547 Ω'); near(-c.phi, 23.8, 0.01, 'p294 TY1 · θ ≈ 23.8°'); }
 
+// ---- Lesson Two (b) · RLC ----
+near(Math.hypot(40, 80 - 50), 50, 1e-12, 'p296 ex · V = 50 V'); near(Math.atan(30 / 40) * 180 / Math.PI, 36.87, 1e-3, 'p296 ex · θ = 36.87°');
+{ const c = A.circuit({ V: 30, f: 400, R: 90, L: 0.06, C: 5e-6 }); near(c.XL, 150.86, 0.001, 'p297 ex · X_L'); near(c.XC, 79.55, 0.001, 'p297 ex · X_C'); near(c.Z, 114.83, 0.001, 'p297 ex · Z'); near(c.I, 0.26, 0.02, 'p297 ex · I'); near(c.phi, 38.39, 0.002, 'p297 ex · θ'); }
+near(Math.atan(Math.sqrt(50 ** 2 - 40 ** 2) / 40) * 180 / Math.PI, 36.87, 1e-3, 'p298 ex · θ = 36.87°');
+{ const XL = 200, XC = 200 * Math.tan(Math.PI / 6), Z = Math.hypot(200, XL - XC); near(Z, 217.13, 0.001, 'p299 ex · Z'); near(200 / Z, 0.92, 0.01, 'p299 ex · I = 0.92 A'); }
+{ const Z = Math.hypot(20, 30 - 15); near(Z, 25, 1e-12, 'p300 ex · Z = 25'); near(200 / Z, 8, 1e-12, 'p300 ex · I = 8 A'); }
+{ const XL = 2 * Math.PI * 50 * 0.1, XC = 107.01; near(Math.hypot(50, XL) / Math.hypot(50, XC), 0.5, 0.01, 'p300 ex · ratio 1/2'); near(1 / (2 * Math.PI * 50 * XC) * 1e6, 29.7, 0.01, 'p301 ex · C ≈ 30 μF'); }
+near(Math.atan((3 - 2) / 1) * 180 / Math.PI, 45, 1e-12, 'p302 TY · θ = 45°');
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

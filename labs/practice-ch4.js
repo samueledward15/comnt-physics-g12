@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   const P = window.ComntPractice, F = P.fmt;
+  // series RLC numbers (L or C may be 0 = absent)
+  const C_AC = ({ V, f, R, L = 0, C = 0 }) => { const XL = 2 * Math.PI * f * L, XC = C > 0 ? 1 / (2 * Math.PI * f * C) : 0, Z = Math.hypot(R, XL - XC); return { XL, XC, Z, I: V / Z }; };
 
   // ===================== 4-1a · AC, the hot-wire ammeter & a resistor =====================
   P.add('ch4', 'l41a', 'AC, the Hot-Wire Ammeter &amp; a Resistor', '4-1a', [
@@ -146,6 +148,42 @@
       { q: 'The graph of Z² against ω² for an RL circuit is a straight line whose slope equals:', choices: [{ t: 'L²', ok: true }, { t: 'R²', why: 'R² هو الجزء المقطوع.' }, { t: '1/C²', why: 'ده لدايرة RC مع 1/ω².' }], sol: ['Z² = R² + ω²L²', 'slope = <b>L²</b>, intercept = R²'] },
       { q: 'In an RL circuit, increasing the frequency makes the phase angle:', choices: [{ t: 'larger', ok: true }, { t: 'smaller', why: 'X<sub>L</sub> ∝ f فبتكبر.' }, { t: 'zero', why: 'العكس.' }], sol: ['tan θ = X<sub>L</sub>/R, X<sub>L</sub> ∝ f', 'θ <b>increases</b>'] },
       { q: 'Every real coil can be represented as:', choices: [{ t: 'a pure inductor in series with a resistor', ok: true }, { t: 'a pure inductor in parallel with a resistor', why: 'المقاومة بتاعة السلك نفسه، فهي على التوالي.' }, { t: 'a pure inductor only', why: 'السلك ليه مقاومة أومية.' }], sol: ['the wire of the coil has resistance', '<b>L and R in series</b>'] },
+    ]) },
+  ]);
+
+  // ===================== 4-2b · The RLC circuit =====================
+  P.add('ch4', 'l42b', 'The RLC Circuit', '4-2b', [
+    { type: 'num', make: R => { const [a, b, c] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [40, 30, 50]]), k = R.pick([1, 2, 5]), Xc = R.pick([5, 10, 15, 20]) * k / (k > 1 ? 1 : 1), ind = R.pick([true, false]);
+      const Rr = a * k, d = b * k, XL = ind ? Xc + d : Math.max(0, Xc - d), XC = ind ? Xc : XL + d;
+      return { q: `R = <b>${Rr} Ω</b>, X<sub>L</sub> = <b>${XL} Ω</b> and X<sub>C</sub> = <b>${XC} Ω</b> in series. Find the impedance.`, ask: 'Z =', unit: 'Ω', ans: c * k,
+        traps: [{ v: Math.sqrt(Rr * Rr + (XL + XC) ** 2), ar: 'الملف والمكثف عكس بعض: بنطرح <span class="en">X<sub>L</sub> − X<sub>C</sub></span> مش بنجمع.' }, { v: Rr + XL + XC, ar: 'جمع جبري؟ <span class="en">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</span>.' }],
+        sol: ['Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)', `= √(${Rr}² + ${XL - XC}²) = <b>${c * k} Ω</b>`] }; } },
+    { type: 'num', make: R => { const [a, b, c] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [40, 30, 50]]), k = R.pick([1, 2, 10]), VC = R.pick([20, 30, 50]), VR = a * k, VL = VC + b * k;
+      return { q: `In a series RLC circuit V<sub>R</sub> = <b>${VR} V</b>, V<sub>L</sub> = <b>${VL} V</b> and V<sub>C</sub> = <b>${VC} V</b>. Find the source voltage.`, ask: 'V =', unit: 'V', ans: c * k,
+        traps: [{ v: VR + VL + VC, ar: 'الجهود مابتتجمعش جبريًا في الـ AC.' }, { v: Math.sqrt(VR * VR + (VL + VC) ** 2), ar: '<span class="en">V<sub>L</sub></span> و<span class="en">V<sub>C</sub></span> بينهم 180° ← اطرح.' }],
+        sol: ['V = √(V<sub>R</sub>² + (V<sub>L</sub> − V<sub>C</sub>)²)', `= √(${VR}² + ${VL - VC}²) = <b>${c * k} V</b>`] }; } },
+    { type: 'num', make: R => { const Rr = R.pick([10, 20, 30, 40]), XL = R.pick([20, 40, 60, 80, 100]), XC = R.pick([10, 30, 50, 70, 90]), th = Math.atan((XL - XC) / Rr) * 180 / Math.PI;
+      return { q: `R = <b>${Rr} Ω</b>, X<sub>L</sub> = <b>${XL} Ω</b>, X<sub>C</sub> = <b>${XC} Ω</b>. Find the phase angle of the total voltage relative to the current (negative if it lags).`, ask: 'θ =', unit: '°', ans: th,
+        traps: [{ v: Math.atan((XL + XC) / Rr) * 180 / Math.PI, ar: 'في البسط <span class="en">X<sub>L</sub> − X<sub>C</sub></span>.' }, { v: -th, ar: 'الإشارة: <span class="en">X<sub>L</sub> &gt; X<sub>C</sub></span> ← θ موجبة.' }],
+        sol: [`tan θ = (X<sub>L</sub> − X<sub>C</sub>)/R = ${XL - XC}/${Rr}`, `θ = <b>${F(th)}°</b> → ${XL > XC ? 'inductive (V leads)' : 'capacitive (V lags)'}`] }; } },
+    { type: 'num', make: R => { const V = R.pick([100, 200, 220]), Rr = R.pick([20, 30, 40]), XL = R.pick([40, 50, 60]), XC = R.pick([10, 20, 30]), Z = Math.hypot(Rr, XL - XC), I = V / Z, VLC = I * Math.abs(XL - XC);
+      return { q: `A <b>${V} V</b> source feeds R = <b>${Rr} Ω</b>, X<sub>L</sub> = <b>${XL} Ω</b> and X<sub>C</sub> = <b>${XC} Ω</b>. Find the reading of a voltmeter across the coil and the capacitor together.`, ask: 'V<sub>LC</sub> =', unit: 'V', ans: VLC,
+        traps: [{ v: I * (XL + XC), ar: 'بينهم 180° ← الفولتميتر بيقرا الفرق.' }],
+        sol: [`Z = √(${Rr}² + ${XL - XC}²) = ${F(Z)} Ω → I = ${F(I)} A`, `V<sub>LC</sub> = I|X<sub>L</sub> − X<sub>C</sub>| = <b>${F(VLC)} V</b>`] }; } },
+    { type: 'num', make: R => { const V = R.pick([30, 50, 100]), f = R.pick([50, 100, 400]), L = R.pick([0.05, 0.1, 0.2]), C = R.pick([5, 10, 20, 50]) * 1e-6, Rr = R.pick([50, 90, 100]);
+      const c = C_AC({ V, f, R: Rr, L, C });
+      return { q: `C = <b>${F(C * 1e6)} μF</b>, L = <b>${L} H</b> and R = <b>${Rr} Ω</b> on a <b>${V} V, ${f} Hz</b> source. Find the current.`, ask: 'I =', unit: 'A', ans: c.I,
+        traps: [{ v: V / Math.sqrt(Rr * Rr + (c.XL + c.XC) ** 2), ar: 'اطرح المفاعلتين، ماتجمعهمش.' }, { v: V / Rr, ar: 'ده لو الدايرة في رنين بس.' }],
+        sol: [`X<sub>L</sub> = 2πfL = ${F(c.XL)} Ω · X<sub>C</sub> = 1/(2πfC) = ${F(c.XC)} Ω`, `Z = ${F(c.Z)} Ω → I = ${V}/${F(c.Z)} = <b>${F(c.I)} A</b>`] }; } },
+    { type: 'num', make: R => { const Rr = R.pick([100, 200]), a1 = R.pick([45, 60]), a2 = R.pick([30, 45]), XL = Rr * Math.tan(a1 * Math.PI / 180), XC = Rr * Math.tan(a2 * Math.PI / 180), V = R.pick([100, 200]), Z = Math.hypot(Rr, XL - XC), I = V / Z;
+      return { q: `R = <b>${Rr} Ω</b> on a <b>${V} V</b> source. Removing only the capacitor gives θ = <b>${a1}°</b>; removing only the coil gives θ = <b>${a2}°</b> (V lags). Find the current with all three parts.`, ask: 'I =', unit: 'A', ans: I,
+        traps: [{ v: V / Math.sqrt(Rr * Rr + (XL + XC) ** 2), ar: 'في RLC: <span class="en">X<sub>L</sub> − X<sub>C</sub></span>.' }],
+        sol: [`X<sub>L</sub> = R tan ${a1}° = ${F(XL)} Ω · X<sub>C</sub> = R tan ${a2}° = ${F(XC)} Ω`, `Z = ${F(Z)} Ω → I = <b>${F(I)} A</b>`] }; } },
+    { type: 'mcq', make: R => R.pick([
+      { q: 'Two unknown parts x and y in series read V<sub>x</sub> = 70 V and V<sub>y</sub> = 30 V on a 40 V source. They are:', choices: [{ t: 'a coil and a capacitor', ok: true }, { t: 'two resistors', why: 'كانوا هيدّوا 100 V.' }, { t: 'a resistor and a coil', why: 'كان المصدر هيبقى بين 40 و 100.' }], sol: ['V = V<sub>x</sub> − V<sub>y</sub> = 40 V', '180° apart → <b>L and C</b>'] },
+      { q: 'In a series RLC circuit X<sub>L</sub> &gt; X<sub>C</sub>. The circuit is:', choices: [{ t: 'inductive: V leads I', ok: true }, { t: 'capacitive: V lags I', why: 'ده لما <span class="en">X<sub>C</sub></span> أكبر.' }, { t: 'ohmic', why: 'ده لما يتساووا.' }], sol: ['tan θ = (X<sub>L</sub> − X<sub>C</sub>)/R &gt; 0', '<b>inductive</b>'] },
+      { q: 'X<sub>C</sub> starts above X<sub>L</sub>. C is increased until X<sub>C</sub> is as far below X<sub>L</sub>. The current:', choices: [{ t: 'increases then decreases back to its first value', ok: true }, { t: 'increases all the time', why: 'بعد الرنين Z بيكبر تاني.' }, { t: 'decreases until it vanishes', why: 'Z مش بيبقى ∞.' }], sol: ['|X<sub>L</sub> − X<sub>C</sub>| falls to zero then rises to the same value', 'I <b>rises then falls back</b>'] },
+      { q: 'With X<sub>C</sub> = 2X<sub>L</sub> = 2R, shorting the resistor leaves an impedance of:', choices: [{ t: 'R', ok: true }, { t: '3R', why: 'اطرح.' }, { t: '√5 R', why: 'ده لو شلت الملف.' }], sol: ['LC circuit: Z = |X<sub>L</sub> − X<sub>C</sub>|', '= |R − 2R| = <b>R</b>'] },
     ]) },
   ]);
 })();

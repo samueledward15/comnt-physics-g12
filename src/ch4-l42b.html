@@ -1,0 +1,254 @@
+    <article class="cl-unit" data-id="l42b" data-num="4-2b" data-title="The RLC Circuit"
+             data-teaser="A coil and a capacitor in one circuit push the voltage in opposite directions. Who wins decides how the whole circuit behaves.">
+
+      <section data-step="hook">
+        <span class="cl-num">4-2b</span>
+        <h1>The RLC Circuit</h1>
+        <div class="cl-mint ar" data-pose="wave">الملف بيسبّق الجهد عن التيار، والمكثف بيأخّره. طب لو حطيناهم الاتنين مع مقاومة في دايرة واحدة؟ هيحصل <b>شد حبل</b>: جهد الملف لفوق وجهد المكثف لتحت، والأقوى هو اللي بيحدد شخصية الدايرة: حثية، سعوية، ولا أومية.</div>
+        <div class="cl-question"><b>Lesson question</b>A coil reads 80 V, a resistor 40 V and a capacitor 50 V, all in series. What does the source give? And how can a circuit full of coils and capacitors behave like a plain resistor?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Draw the phasors of an RLC series circuit and explain why V<sub>L</sub> and V<sub>C</sub> are 180° apart.</li>
+          <li>Use <span class="cl-math">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</span> and <span class="cl-math">tan θ = (X<sub>L</sub> − X<sub>C</sub>)/R</span>.</li>
+          <li>Decide whether a circuit is inductive, capacitive or ohmic.</li>
+          <li>Turn RLC into RL, RC or LC by removing a part, and identify unknown parts from voltmeter readings.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>In a series circuit, V<sub>R</sub> = 40 V, V<sub>L</sub> = 80 V and V<sub>C</sub> = 50 V. The source voltage is:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">170 V</button>
+            <button class="cl-opt" data-right>50 V</button>
+            <button class="cl-opt">70 V</button>
+          </div>
+          <div class="cl-why ar">V<sub>L</sub> و V<sub>C</sub> عكس بعض، فالباقي منهم <span class="en">80 − 50 = 30 V</span>، وده عمودي على V<sub>R</sub>: <span class="en">√(40² + 30²) = 50 V</span>.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="RLC lab">
+        <h2>Explore · R, L and C together <span class="cl-muted" style="font-size:.6em">p. 295–296</span></h2>
+        <div data-ac="phasor" data-mode="RLC"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/phasor-rlc-lab.webp" width="720" height="912" alt="The RLC phasor lab with its parts numbered" loading="lazy">
+            <b style="left:6.4%;top:4%">1</b><b style="left:45%;top:4%">2</b><b style="left:92.7%;top:6%">3</b><b style="left:45%;top:27%">4</b><b style="left:30%;top:44%">5</b><b style="left:40%;top:54.5%">6</b><b style="left:1.5%;top:60.3%">7</b><b style="left:1.5%;top:74.3%">8</b><b style="left:4%;top:87.9%">9</b></div>
+          <ol class="ar">
+            <li>المتجهات: <bdi>V<sub>L</sub></bdi> لفوق و<bdi>V<sub>C</sub></bdi> لتحت (بينهم 180°)، و<bdi>V<sub>R</sub></bdi> مع التيار.</li>
+            <li>الموجتين.</li>
+            <li>θ ومين اللي متقدم.</li>
+            <li><bdi>X<sub>L</sub></bdi> (سماوي) و<bdi>X<sub>C</sub></bdi> (برتقالي) مع التردد. نقطة تقاطعهم = الرنين (الدرس الجاي).</li>
+            <li>الجهود على R و L و C. اجمعهم: أكبر بكتير من 220!</li>
+            <li>إيقاف لتثبيت المتجهات.</li>
+            <li>التردد، و R، و L.</li>
+            <li>السعة C.</li>
+            <li>القراءات ونوع الدايرة.</li>
+          </ol>
+        </figure>
+        <p class="ar">جرّب: حرّك C أو f لحد ما <bdi>V<sub>L</sub> = V<sub>C</sub></bdi>. شوف θ بقت صفر، والتيار وصل لأكبر قيمة.</p>
+      </section>
+
+      <section data-step="concept" data-title="The RLC phasors">
+        <h2>Voltages in the RLC circuit</h2>
+        <p class="ar">التيار واحد في الكل (توالي). <bdi>V<sub>L</sub></bdi> سابق التيار بـ 90°، و<bdi>V<sub>C</sub></bdi> متأخر بـ 90°، يعني الاتنين <b>عكس بعض تمامًا (180°)</b>، فبنطرحهم الأول وبعدين نجمع اتجاهيًا مع <bdi>V<sub>R</sub></bdi>.</p>
+        <div class="cl-formula">V = √(V<sub>R</sub>² + (V<sub>L</sub> − V<sub>C</sub>)²)</div>
+        <div class="cl-formula">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) · I = V/Z</div>
+        <div class="cl-formula">tan θ = (V<sub>L</sub> − V<sub>C</sub>)/V<sub>R</sub> = (X<sub>L</sub> − X<sub>C</sub>)/R</div>
+      </section>
+
+      <section data-step="concept" data-title="Who wins?">
+        <h2>Inductive, ohmic or capacitive?</h2>
+        <div class="cl-table"><table>
+          <tr><th></th><th>X<sub>L</sub> &gt; X<sub>C</sub></th><th>X<sub>L</sub> = X<sub>C</sub></th><th>X<sub>L</sub> &lt; X<sub>C</sub></th></tr>
+          <tr><td>θ</td><td>positive</td><td>zero</td><td>negative</td></tr>
+          <tr><td>V and I</td><td>V leads I</td><td>in phase</td><td>V lags I</td></tr>
+          <tr><td>circuit</td><td>inductive</td><td>ohmic (Z = R)</td><td>capacitive</td></tr>
+        </table></div>
+        <p class="ar" style="margin-top:8px">الجهود في الـ AC <b>مابتتجمعش جبريًا</b>: لأن كل جهد له طور مختلف، فبنعاملهم كمتجهات.</p>
+      </section>
+
+      <section data-step="example" data-title="Example: 80, 40 and 50 V">
+        <h2>Worked example · 1 <span class="cl-muted" style="font-size:.6em">p. 296</span></h2>
+        <p>V<sub>L</sub> = <b>80 V</b>, V<sub>R</sub> = <b>40 V</b>, V<sub>C</sub> = <b>50 V</b> and I = <b>2 A</b>. Find (a) V (b) θ and the type of the circuit (c) the power used (d) Z.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(a)">V = √(40² + (80 − 50)²) = <span class="cl-answer">50 V</span></li>
+          <li data-label="(b)">tan θ = 30/40 → θ = <span class="cl-answer">36.87°</span> · V<sub>L</sub> &gt; V<sub>C</sub> → <b>inductive</b></li>
+          <li data-label="(c)">R = 40/2 = 20 Ω → P = I²R = 4 × 20 = <span class="cl-answer">80 W</span></li>
+          <li data-label="(d)">Z = V/I = 50/2 = <span class="cl-answer">25 Ω</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: 5 μF, 0.06 H, 400 Hz">
+        <h2>Worked example · 2 <span class="cl-muted" style="font-size:.6em">p. 297</span></h2>
+        <p>C = <b>5 μF</b>, L = <b>0.06 H</b>, R = <b>90 Ω</b> on a <b>30 V, 400 Hz</b> source. Find X<sub>L</sub>, X<sub>C</sub>, Z, I and θ.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="X">X<sub>L</sub> = 2π × 400 × 0.06 = <b>150.86 Ω</b> · X<sub>C</sub> = 1/(2π × 400 × 5×10⁻⁶) = <b>79.55 Ω</b></li>
+          <li data-label="Z">Z = √(90² + 71.31²) = <span class="cl-answer">114.83 Ω</span></li>
+          <li data-label="I">I = 30/114.83 = <span class="cl-answer">0.26 A</span></li>
+          <li data-label="θ">tan θ = 71.31/90 → θ = <span class="cl-answer">38.39°</span> · V leads I</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: four voltmeters">
+        <h2>Worked example · 3 · four voltmeters <span class="cl-muted" style="font-size:.6em">p. 300</span></h2>
+        <p>A <b>200 V</b> source feeds R = <b>20 Ω</b>, X<sub>L</sub> = <b>30 Ω</b> and X<sub>C</sub> = <b>15 Ω</b>. V<sub>1</sub> is across R, V<sub>2</sub> across L, V<sub>3</sub> across C and V<sub>4</sub> across L and C together. Find I and the readings.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="I">Z = √(20² + 15²) = 25 Ω → I = 200/25 = <span class="cl-answer">8 A</span></li>
+          <li data-label="V₁ V₂ V₃">V<sub>1</sub> = 160 V · V<sub>2</sub> = 240 V · V<sub>3</sub> = 120 V</li>
+          <li data-label="V₄">L and C are 180° apart → V<sub>4</sub> = 240 − 120 = <span class="cl-answer">120 V</span> (not 360!)</li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: remove a part">
+        <h2>Worked example · 4 · take one part out <span class="cl-muted" style="font-size:.6em">p. 298–299</span></h2>
+        <p class="ar">لو شلت المكثف ← دايرة <bdi>RL</bdi>. لو شلت الملف ← <bdi>RC</bdi>. لو قصّرت المقاومة ← LC، وساعتها <bdi>Z = |X<sub>L</sub> − X<sub>C</sub>|</bdi>.</p>
+        <p>(1) R = <b>200 Ω</b> on a <b>200 V</b> source. Removing only C gives θ = <b>45°</b> (V leads); removing only L gives θ = <b>30°</b> (V lags). The current with all three is: (a) 0.54 A (b) 0.92 A (c) 1.09 A (d) 2.01 A</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="RL">tan 45° = X<sub>L</sub>/200 → X<sub>L</sub> = <b>200 Ω</b></li>
+          <li data-label="RC">tan 30° = X<sub>C</sub>/200 → X<sub>C</sub> = <b>115.47 Ω</b></li>
+          <li data-label="RLC">Z = √(200² + 84.53²) = 217.13 Ω → I = 200/217.13 = <span class="cl-answer">0.92 A</span> → (b)</li>
+        </ol>
+        <p style="margin-top:10px">(2) X<sub>C</sub> = 2X<sub>L</sub> = 2R. Closing K<sub>1</sub> shorts R, K<sub>2</sub> shorts L, K<sub>3</sub> shorts C. Order the impedances.</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="K₁ (LC)">Z<sub>1</sub> = |R − 2R| = <b>R</b></li>
+          <li data-label="K₂ (RC)">Z<sub>2</sub> = √(R² + 4R²) = <b>√5 R</b> · K₃ (RL): Z<sub>3</sub> = √(R² + R²) = <b>√2 R</b></li>
+          <li data-label="Order"><span class="cl-answer">Z<sub>1</sub> &lt; Z<sub>3</sub> &lt; Z<sub>2</sub></span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="Example: changing C">
+        <h2>Worked example · 5 · changing C <span class="cl-muted" style="font-size:.6em">p. 297–298</span></h2>
+        <p>At the start X<sub>C</sub> is bigger than X<sub>L</sub>. C is increased slowly until X<sub>C</sub> is <b>as far below</b> X<sub>L</sub> as it was above it at the start. The current:</p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="C ↑">X<sub>C</sub> ↓ → |X<sub>L</sub> − X<sub>C</sub>| falls → Z falls → I rises</li>
+          <li data-label="Peak">at X<sub>C</sub> = X<sub>L</sub>: Z = R (smallest) → I is largest</li>
+          <li data-label="After">X<sub>C</sub> keeps falling → |X<sub>L</sub> − X<sub>C</sub>| grows again → <span class="cl-answer">I increases, then decreases back to its first value</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="Two unknown parts">
+        <h2>Guideline · two unknown parts x and y <span class="cl-muted" style="font-size:.6em">p. 301</span></h2>
+        <div class="cl-table"><table>
+          <tr><th>if</th><th>then x and y are</th></tr>
+          <tr><td>V = V<sub>x</sub> + V<sub>y</sub></td><td>the same type (two resistors, two coils or two capacitors)</td></tr>
+          <tr><td>V = |V<sub>x</sub> − V<sub>y</sub>|</td><td>a coil and a capacitor (180° apart)</td></tr>
+          <tr><td>|V<sub>x</sub> − V<sub>y</sub>| &lt; V &lt; V<sub>x</sub> + V<sub>y</sub></td><td>a resistor + a coil or a capacitor (90° apart)</td></tr>
+        </table></div>
+        <p class="ar" style="margin-top:8px">مثال الكتاب: <bdi>V<sub>x</sub> = 20 V</bdi> و<bdi>V<sub>y</sub> = 40 V</bdi> و<bdi>V = 60 V</bdi> ← نفس النوع ← مثلًا مقاومة أومية وأميتر حراري (الاتنين أوميين).</p>
+      </section>
+
+      <section data-step="try" data-title="Try this">
+        <h2>Try this!</h2>
+        <p><b>1)</b> <span class="cl-muted">(Test yourself p. 302)</span> R, X<sub>L</sub> = <b>3R</b> and X<sub>C</sub> = <b>2R</b> in series. Find θ.</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>tan θ = (3R − 2R)/R = 1 → θ = <b>45°</b>, inductive (V leads I).</p></details>
+        <p style="margin-top:10px"><b>2)</b> <span class="cl-muted">(p. 298)</span> A coil of resistance <b>40 Ω</b> and a capacitor in series on <b>300 V</b>. The total impedance is <b>50 Ω</b> and the circuit is inductive. θ = (a) 18.88° (b) 36.87° (c) 45.52° (d) 63.42°</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>X<sub>L</sub> − X<sub>C</sub> = √(50² − 40²) = 30 Ω → tan θ = 30/40 → θ = <b>36.87°</b> → (b).</p></details>
+        <p style="margin-top:10px"><b>3)</b> Two unknown parts on a <b>50 V</b> source read <b>80 V</b> and <b>30 V</b>. What are they?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>80 − 30 = 50 V = V → they are <b>a coil and a capacitor</b>.</p></details>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: a meter for θ">
+        <h2>Physics IRL · a meter that reads the phase angle</h2>
+        <p class="ar">في محطات الكهربا والمصانع فيه جهاز اسمه <b>عداد معامل القدرة</b> (<span class="en">cos φ meter</span>). مؤشره بيقف في النص (صفر) لما الدايرة أومية، ويميل ناحية <b>IND</b> لما الدايرة حثية (الجهد سابق)، وناحية <b>CAP</b> لما تبقى سعوية (الجهد متأخر). يعني ده جدول الدرس بالظبط، معمول مؤشر! المهندس بيبص عليه ويقرر يدخّل مكثفات ولا يطلّعها.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch4/phase-meter.webp" width="720" height="503" alt="An analogue cos phi meter with a scale marked CAP on the left, IND on the right and 0 in the middle" loading="lazy">
+            <figcaption class="ar"><b>عداد cos φ:</b> التدريج اللي تحت بالدرجات (الزاوية θ)، الشمال <b>CAP</b> سعوي واليمين <b>IND</b> حثي. المؤشر هنا عند حوالي 20° سعوي.<small class="cl-credit">L.Payakoff · CC BY 2.5 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">ممكن يكون الجهد على الملف لوحده أكبر من جهد المصدر كله؟ أيوه! في مثال الأربع فولتميترات: المصدر 200 V والملف عليه 240 V. ده مش خطأ في العداد: المكثف بيلغي جزء من جهد الملف. والكلام ده بيكبر جدًا عند الرنين، لدرجة إن مكثفات أجهزة الراديو والشبكات بتتصمم تستحمل جهود أعلى بكتير من جهد المصدر.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="2GvqQvohP2k" data-title="Organic Chemistry Tutor · Series RLC circuits"></div><figcaption class="ar">إنجليزي · مسألة RLC كاملة: X<sub>L</sub> و X<sub>C</sub> و Z والجهود (11 دقيقة)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="jjdRiDGIpfI" data-title="Electrical Engineering · RLC series circuit, phasor diagram"></div><figcaption class="ar">إنجليزي · رسم المتجهات ومثلث الجهود خطوة بخطوة (13 دقيقة)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · the L–C voltmeter</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«فولتميتر على الملف والمكثف مع بعض بيقرا <span class="en">V<sub>L</sub> + V<sub>C</sub></span>»</div>
+          <div class="ar"><b>✓ الصح</b>بينهم 180°، فبيقرا <strong>الفرق</strong>: <span class="en">|V<sub>L</sub> − V<sub>C</sub>|</span>. وعند الرنين بيقرا صفر!</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: the sign of θ">
+        <h2>Exam trap! · which one leads?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«θ موجبة يبقى التيار سابق»</div>
+          <div class="ar"><b>✓ الصح</b>θ هي زاوية <strong>الجهد</strong> بالنسبة للتيار: موجبة (<span class="en">X<sub>L</sub> &gt; X<sub>C</sub></span>) ← الجهد سابق والدايرة حثية. سالبة ← الجهد متأخر والدايرة سعوية.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>80, 40 and 50 V → the source?</b><span class="ar" style="display:block">الملف والمكثف عكس بعض: <span class="en">80 − 50 = 30 V</span>، والباقي عمودي على المقاومة: <span class="en">√(40² + 30²) = 50 V</span>. والدايرة بتبقى أومية لما <span class="en">X<sub>L</sub> = X<sub>C</sub></span>: تأثيرهم بيلغي بعضه و<span class="en">Z = R</span>.</span></div>
+        <ul class="cl-summary">
+          <li>V<sub>L</sub> and V<sub>C</sub> are 180° apart; V<sub>R</sub> is 90° from both</li>
+          <li>Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) · tan θ = (X<sub>L</sub> − X<sub>C</sub>)/R</li>
+          <li>X<sub>L</sub> &gt; X<sub>C</sub> inductive · = ohmic · &lt; capacitive</li>
+          <li>Remove a part → RL, RC or LC</li>
+          <li>V = V<sub>x</sub> + V<sub>y</sub> same type · V = |V<sub>x</sub> − V<sub>y</sub>| L and C · between → R with L or C</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>R = <b>30 Ω</b>, L = <b>0.2 H</b> and C = <b>50 μF</b> in series on a <b>100 V, 50 Hz</b> source. Find (a) Z (b) I (c) the reading of a voltmeter across L and C together (d) θ and the type of the circuit.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>X<sub>L</sub> = 2π × 50 × 0.2 ≈ 62.83 Ω · X<sub>C</sub> = 1/(2π × 50 × 50×10⁻⁶) ≈ 63.66 Ω</p>
+          <p>(a) Z = √(30² + 0.83²) ≈ <b>30.01 Ω</b> (almost equal to R!)</p>
+          <p>(b) I ≈ 100/30.01 ≈ <b>3.33 A</b></p>
+          <p>(c) V<sub>LC</sub> = I|X<sub>L</sub> − X<sub>C</sub>| ≈ 3.33 × 0.83 ≈ <b>2.8 V</b>, though V<sub>L</sub> alone ≈ 209 V!</p>
+          <p>(d) tan θ = −0.83/30 → θ ≈ <b>−1.6°</b>: very slightly capacitive, almost ohmic (close to resonance).</p>
+        </details>
+        <a class="ek-open" href="practice.html#l42b"><span aria-hidden="true"><i data-ci="target"></i></span><b>Practice this lesson</b><small class="ar">أسئلة بأرقام جديدة كل مرة، وحل خطوة بخطوة</small></a>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q" data-hint="Z = √(R² + (X_L − X_C)²)">
+            <p>R = 8 Ω, X<sub>L</sub> = 10 Ω, X<sub>C</sub> = 4 Ω. Z =</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>10 Ω</button><button class="cl-opt">22 Ω</button><button class="cl-opt">14 Ω</button></div>
+            <div class="cl-why ar">√(64 + 36) = 10 Ω.</div>
+          </div>
+          <div class="cl-q">
+            <p>The phase difference between V<sub>L</sub> and V<sub>C</sub> in a series RLC circuit is:</p>
+            <div class="cl-opts"><button class="cl-opt">90°</button><button class="cl-opt" data-right>180°</button><button class="cl-opt">zero</button></div>
+            <div class="cl-why ar">واحد سابق التيار 90° والتاني متأخر 90°.</div>
+          </div>
+          <div class="cl-q">
+            <p>When X<sub>C</sub> &gt; X<sub>L</sub>, the circuit is:</p>
+            <div class="cl-opts"><button class="cl-opt">inductive</button><button class="cl-opt">ohmic</button><button class="cl-opt" data-right>capacitive</button></div>
+            <div class="cl-why ar">θ سالبة والجهد متأخر عن التيار.</div>
+          </div>
+          <div class="cl-q">
+            <p>V<sub>L</sub> = 70 V and V<sub>C</sub> = 40 V. A voltmeter across both reads:</p>
+            <div class="cl-opts"><button class="cl-opt">110 V</button><button class="cl-opt" data-right>30 V</button><button class="cl-opt">80.6 V</button></div>
+            <div class="cl-why ar">180° → الفرق.</div>
+          </div>
+          <div class="cl-q">
+            <p>In an RLC circuit with X<sub>L</sub> = X<sub>C</sub>, the impedance equals:</p>
+            <div class="cl-opts"><button class="cl-opt" data-right>R</button><button class="cl-opt">zero</button><button class="cl-opt">R + 2X<sub>L</sub></button></div>
+            <div class="cl-why ar">تأثير الملف والمكثف بيلغي بعضه.</div>
+          </div>
+          <div class="cl-q">
+            <p>Two parts read 20 V and 40 V on a 60 V source. They could be:</p>
+            <div class="cl-opts"><button class="cl-opt">a capacitor and an inductor</button><button class="cl-opt" data-right>a resistor and a hot-wire ammeter</button><button class="cl-opt">a resistor and an inductor</button></div>
+            <div class="cl-why ar">V = V<sub>x</sub> + V<sub>y</sub> → نفس النوع (الاتنين أوميين).</div>
+          </div>
+        </div>
+      </section>
+    </article>
