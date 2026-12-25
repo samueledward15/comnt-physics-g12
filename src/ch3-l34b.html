@@ -1,0 +1,228 @@
+    <article class="cl-unit" data-id="l34b" data-num="3-4b" data-title="The DC Motor"
+             data-teaser="A generator turned inside out: feed it current and it spins. And why a jammed motor burns.">
+
+      <section data-step="hook">
+        <span class="cl-num">3-4b</span>
+        <h1>The DC Motor</h1>
+        <div class="cl-mint ar" data-pose="wave">المروحة، الخلاط، شبابيك العربية، ألعاب الأطفال اللي بالبطارية… كلهم جوّاهم <b>موتور</b>. وهو نفس فكرة الجلفانومتر اللي خدناها في الفصل التاني، بس مع حتة صغيرة ذكية بتخليه يلف على طول بدل ما يقف.</div>
+        <div class="cl-question"><b>Lesson question</b>A galvanometer's coil turns a little and stops. A motor's coil, built almost the same way, keeps turning. What makes the difference? And why does a motor burn if you jam it?</div>
+      </section>
+
+      <section data-step="goals">
+        <h2>By the end of this lesson you can:</h2>
+        <ul class="cl-goals">
+          <li>Name the parts of a DC motor and the job of each one.</li>
+          <li>Explain how the split-ring commutator keeps the torque in one direction.</li>
+          <li>Describe how the torque changes through one turn, and how many coils make it nearly constant.</li>
+          <li>Explain the back emf in a motor and why a jammed motor burns.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>Predict first!</h2>
+        <div class="cl-predict">
+          <p>A coil carrying a steady current sits between two magnet poles and is free to turn. With no commutator, it will:</p>
+          <div class="cl-opts">
+            <button class="cl-opt">keep turning in one direction</button>
+            <button class="cl-opt" data-right>turn until its plane is perpendicular to the field, then stop there</button>
+            <button class="cl-opt">not move at all</button>
+          </div>
+          <div class="cl-why ar">بعد ما يعدّي الوضع العمودي، القوتين بيبدأوا يرجّعوه. فبيتأرجح شوية ويقف عمودي على المجال. ده بالظبط اللي بيعمله الجلفانومتر (بس الياي بيوقفه قبلها).</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="DC motor lab">
+        <h2>Explore · a motor you can stop with your hand <span class="cl-muted" style="font-size:.6em">p. 250–253</span></h2>
+        <div data-ik="motor"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/motor-lab.webp" width="720" height="765" alt="The DC motor lab with its parts numbered" loading="lazy">
+            <b style="left:7.1%;top:6.9%">1</b><b style="left:29.1%;top:17.2%">2</b><b style="left:38.6%;top:42%">3</b><b style="left:11.4%;top:44.6%">4</b><b style="left:36.4%;top:52.7%">5</b><b style="left:93.1%;top:7.3%">6</b><b style="left:1.5%;top:59.9%">7</b><b style="left:1.5%;top:66.8%">8</b><b style="left:4%;top:84.3%">9</b></div>
+          <ol class="ar">
+            <li>المغناطيس: قطب شمال وقطب جنوب، والمجال من الشمال للجنوب.</li>
+            <li>الملف من فوق: الدواير هي جانبيه، <bdi>⊗</bdi> داخل و<bdi>⊙</bdi> خارج، والأسهم الخضرا القوى على الجانبين.</li>
+            <li>الأسطوانة المشقوقة <bdi>commutator</bdi>: نصّين معزولين، كل نص متوصّل بطرف من الملف.</li>
+            <li>الفرش الجرافيت: ثابتة، وبتلمس نص بعد التاني.</li>
+            <li>البطارية (المصدر المستمر).</li>
+            <li>منحنى العزم خلال لفة كاملة، والنقطة الحمرا هي مكان الملف دلوقتي.</li>
+            <li>شغّل وطفّي · <bdi>Slip rings</bdi> بدل الأسطوانة · <bdi>Many coils</bdi> · <bdi>Hold the coil</bdi> (امسك الملف بإيدك).</li>
+            <li>جهد البطارية.</li>
+            <li>القراءات: التيار، والـ emf العكسية، والعزم، والسرعة.</li>
+          </ol>
+        </figure>
+        <p class="ar">شغّل وشوف التيار وهو بيقل مع ما السرعة تزيد. وبعدين دوس <bdi>Hold the coil</bdi>: التيار يقفز. جرّب <bdi>Slip rings</bdi>: الملف يتأرجح ويقف.</p>
+      </section>
+
+      <section data-step="concept" data-title="Use, idea and structure">
+        <h2>The DC motor: use, idea and structure</h2>
+        <div class="cl-check"><b>Use:</b> converting electric energy into mechanical energy. · <b>Idea of working:</b> the torque on a current-carrying coil that can rotate in a magnetic field.</div>
+        <div class="cl-table"><table>
+          <tr><th>part</th><th>description</th></tr>
+          <tr><td>core</td><td>soft iron, made of thin insulated discs to reduce the eddy currents</td></tr>
+          <tr><td>coil</td><td>rectangular, many turns of insulated copper wire wound on the core; it turns with the core</td></tr>
+          <tr><td>magnet</td><td>a strong horseshoe magnet with two <b>concave</b> poles</td></tr>
+          <tr><td>split cylinder (commutator)</td><td>two halves, insulated from each other, joined to the ends of the coil; the plane between the halves is perpendicular to the plane of the coil</td></tr>
+          <tr><td>brushes</td><td>two graphite brushes, each touching one half</td></tr>
+          <tr><td>battery</td><td>joined to the brushes while the motor works</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="concept" data-title="One full turn">
+        <h2>Following the coil through one full turn</h2>
+        <ol class="cl-steps">
+          <li data-label="∥ B">Plane of the coil <b>parallel</b> to the field: the brushes touch the two halves, the two sides carry opposite currents → two equal and opposite forces (a couple) → <b>maximum torque</b>, the coil starts turning.</li>
+          <li data-label="→ ⟂">As it turns, the torque decreases gradually.</li>
+          <li data-label="⟂ B">Plane <b>perpendicular</b> to the field: the brushes touch the insulator → current stops, torque = 0. The coil goes on because of its <b>inertia</b>.</li>
+          <li data-label="swap">Just after, the halves swap brushes → the current <b>in the coil</b> reverses → the torque stays in the same direction.</li>
+          <li data-label="∥ B">The torque grows again to its maximum when the plane is parallel to the field once more, and so on every turn.</li>
+        </ol>
+        <div class="cl-formula">torque: max when the plane ∥ B · zero when the plane ⟂ B · always the same direction</div>
+      </section>
+
+      <section data-step="concept" data-title="Motor vs galvanometer">
+        <h2>The motor and the moving-coil galvanometer</h2>
+        <div class="cl-table"><table>
+          <tr><th></th><th>moving-coil galvanometer</th><th>DC motor</th></tr>
+          <tr><td>scientific base</td><td colspan="2">the torque on a current loop in a magnetic field (the same)</td></tr>
+          <tr><td>the coil</td><td>turns a limited angle, held by springs</td><td>turns continuously in one direction</td></tr>
+          <tr><td>direction of torque</td><td>reverses when the current is reversed</td><td>kept the same by the commutator, which reverses the current in the coil every half turn</td></tr>
+        </table></div>
+        <p class="ar">ولو حطينا <b>حلقتين</b> بدل الأسطوانة المشقوقة: التيار في الملف مبيعكسش، فالقوى مبتعكسش، والملف يتحرك نص لفة ويرجع لوضعه من غير ما يكمل لفة.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/toy-motor-parts.webp" width="720" height="521" alt="A small toy DC motor taken apart: the can, the rotor with copper coils and a commutator, and the end cap with two brushes" loading="lazy">
+            <figcaption class="ar"><b>موتور لعبة مفكوك:</b> الغلاف (فيه المغناطيس)، والعضو الدوّار بملفات النحاس والـ commutator الصغير، والغطا اللي فيه الفرشتين.<small class="cl-credit">Ilia Krivoruk · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Back emf">
+        <h2>The back emf in a motor</h2>
+        <p class="ar">الملف وهو بيلف بيقطع خطوط الفيض، يعني هو نفسه بيشتغل <b>مولّد</b> صغير! الـ emf المستحثة دي (بقاعدة لنز) <b>عكس</b> جهد البطارية، فبتقلّل التيار وبتثبّت سرعة الدوران.</p>
+        <div class="cl-formula">I = (V<sub>battery</sub> − emf<sub>back</sub>) / R<small>faster turning → bigger back emf → smaller current</small></div>
+        <div class="cl-wrongright">
+          <div class="ar"><b>⚠ الموتور اتزنق</b>لو منعت الملف إنه يلف وهو متوصّل بالبطارية، الـ emf العكسية تختفي.</div>
+          <div class="ar"><b>← النتيجة</b>التيار يبقى <strong>كبير جدًا</strong> (<span class="en">V/R</span>)، والملف يسخن ويتحرق. عشان كده الموتور اللي بيتزنق في الخلاط أو المروحة بيطلع ريحة شياط.</div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="More power">
+        <h2>Making a stronger, smoother motor</h2>
+        <div class="cl-table"><table>
+          <tr><th>improvement</th><th>why</th></tr>
+          <tr><td>many coils at small equal angles + a cylinder split into segments = <b>twice</b> the number of coils</td><td>there is always a coil parallel to the field, under maximum torque → nearly constant torque at its max, higher speed</td></tr>
+          <tr><td>a horseshoe magnet with concave poles</td><td>the field stays radial-like and strong around the turning coil</td></tr>
+        </table></div>
+        <div class="cl-table"><table>
+          <tr><th>the power of a motor depends on</th></tr>
+          <tr><td>the number of coils · the number of turns of each coil · the face area of the coil · the magnetic flux density · the current in the coil</td></tr>
+        </table></div>
+      </section>
+
+      <section data-step="try" data-title="Try this">
+        <h2>Try this!</h2>
+        <p><b>1)</b> <span class="cl-muted">(Test yourself p. 253)</span> In a motor, the brushes are touching the insulator between the two halves of the commutator. The torque at this moment is: (a) maximum (b) ¼ max (c) ½ max (d) zero</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>The brushes are on the insulator → no current → <b>(d) zero</b>. This happens when the plane of the coil is perpendicular to the field.</p></details>
+        <p style="margin-top:10px"><b>2)</b> <span class="cl-muted">(Test yourself p. 253, adapted)</span> A motor's coil starts with its plane making <b>60°</b> with the field lines and turns towards the perpendicular position. After what angle does the current in the coil vanish for the first time?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>The current vanishes when the plane is ⟂ B, i.e. at 90° from the field. It is now at 60° → it must turn <b>30°</b> more. <span class="ar">(في الكتاب الزاوية بتتحدد من الرسمة: دايمًا احسب المسافة لحد ما المستوى يبقى عمودي على المجال.)</span></p></details>
+        <p style="margin-top:10px"><b>3)</b> Why does a motor run more slowly and draw more current when it is heavily loaded (e.g. a full blender)?</p>
+        <details class="cl-reveal"><summary>Show the answer</summary><p>The load slows the coil → it cuts the flux more slowly → the back emf falls → I = (V − emf<sub>back</sub>)/R rises. The motor draws more current to give more torque.</p></details>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: motors everywhere">
+        <h2>Physics IRL · count the motors around you</h2>
+        <p class="ar">بص حواليك: مروحة السقف، الغسالة، المكنسة، الشنيور، مساحات العربية، موتور ضبط المرايات، الهارد ديسك، وحتى الموبايل جواه موتور صغير جدًا للهزاز. الموتورات الصغيرة اللي بالبطارية (العربيات اللعب، فرشة الأسنان الكهربا، الدرونز الرخيصة) غالبًا <b>DC بفرش وcommutator</b> زي اللي في المعمل بالظبط. ولما تسمع الشنيور صوته بيتقل وهو بيخرّم في الحيطة، ده لأن السرعة قلت، فالـ emf العكسية قلت، والتيار زاد.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/dc-machine-cutaway.webp" width="720" height="352" alt="A large industrial DC motor cut open in a museum, showing the long armature with many slots and the commutator with its brushes" loading="lazy" style="aspect-ratio:auto;object-fit:contain">
+            <figcaption class="ar"><b>موتور DC صناعي مقطوع في متحف:</b> العضو الدوّار الطويل فيه ملفات كتير جدًا، وعلى اليمين الـ commutator بقطعه الكتير والفرش حواليه.<small class="cl-credit">Christian Kral · CC BY 4.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>Tea break</h2>
+        <div class="cl-khamseena">
+          <p class="ar">الفرش الجرافيت بتحتك بالـ commutator طول الوقت، فبتدوب مع الوقت، وعشان كده الشرارة الزرقا الصغيرة اللي بتشوفها جوّه الشنيور أو الخلاط وهو شغال. الموتورات الحديثة في العربيات الكهربا والمراوح الغالية والدرونز بقت <b>"brushless"</b>: مفيهاش فرش خالص، وإلكترونيات بتعمل شغل الـ commutator. أهدى، وأطول عمر، ومفيهاش شرار.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="Watch">
+        <h2>Watch &amp; get it</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="CWulQ1ZSE3c" data-title="Jared Owen · How does an electric motor work? (DC motor)"></div><figcaption class="ar">إنجليزي · 3D: من مغناطيس لملف لـ commutator لملفات كتير (9 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="LAtPHANEfQo" data-title="Lesics · DC motor, how it works"></div><figcaption class="ar">إنجليزي · فيها الـ back emf ومشكلة بدء التشغيل (5 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>Exam trap! · the current in the coil</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الـ commutator في الموتور بيخلي التيار في الملف في اتجاه واحد»</div>
+          <div class="ar"><b>✓ الصح</b>البطارية بتدّي تيار في اتجاه واحد، والـ commutator بيخلي التيار <strong>في الملف</strong> يعكس كل نص لفة، عشان <strong>العزم</strong> يفضل في اتجاه واحد. (في الدينامو العكس: جوّه الملف متردد، وبرّه اتجاه واحد.)</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: where is the torque max?">
+        <h2>Exam trap! · max torque, max emf</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«العزم أقصى ما يكون لما مستوى الملف عمودي على المجال»</div>
+          <div class="ar"><b>✓ الصح</b>العزم أقصى لما المستوى <strong>موازي</strong> للمجال (زي الجلفانومتر)، وصفر لما يبقى عمودي. ونفس الوضع الموازي هو وضع أقصى emf في الدينامو.</div>
+        </div>
+      </section>
+
+      <section data-step="summary">
+        <h2>Summary &amp; the lesson question</h2>
+        <div class="cl-question"><b>Galvanometer vs motor?</b><span class="ar" style="display:block">نفس الأساس العلمي. الفرق هو الـ <b>commutator</b>: بيعكس التيار في الملف كل نص لفة، فالعزم يفضل في اتجاه واحد واللف يستمر. ولو الموتور اتزنق، الـ emf العكسية تختفي، والتيار يكبر جدًا ويحرق الملف.</span></div>
+        <ul class="cl-summary">
+          <li>Use: electric → mechanical energy · idea: torque on a current coil in a field</li>
+          <li>Parts: laminated soft-iron core, copper coil, concave-pole magnet, split cylinder, graphite brushes, battery</li>
+          <li>Torque max at plane ∥ B, zero at plane ⟂ B (brushes on the insulator; inertia carries it on)</li>
+          <li>Slip rings instead → the coil turns half a turn and returns</li>
+          <li>Back emf limits the current and steadies the speed · jammed motor → huge current</li>
+          <li>Many coils + segments = 2 × coils → nearly constant max torque</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>Challenge</h2>
+        <p>A motor's coil has a resistance of <b>2 Ω</b> and runs on a <b>12 V</b> battery. While turning at full speed it draws <b>1.5 A</b>. Find (a) the back emf (b) the current if the motor is jammed (c) how many times bigger the jammed current is.</p>
+        <details class="cl-reveal"><summary>Show the solution</summary>
+          <p>(a) I = (V − e)/R → 1.5 = (12 − e)/2 → e = <b>9 V</b></p>
+          <p>(b) Jammed → e = 0 → I = 12 / 2 = <b>6 A</b></p>
+          <p>(c) 6 / 1.5 = <b>4 times</b>: and the heat I²R is <b>16 times</b> bigger.</p>
+        </details>
+        <a class="ek-open" href="practice.html#l34b"><span aria-hidden="true"><i data-ci="target"></i></span><b>Practice this lesson</b><small class="ar">أسئلة بأرقام جديدة كل مرة، وحل خطوة بخطوة</small></a>
+      </section>
+
+      <section data-step="quiz">
+        <h2>Quiz</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p>The DC motor converts:</p>
+            <div class="cl-opts"><button class="cl-opt">mechanical energy into electric energy</button><button class="cl-opt" data-right>electric energy into mechanical energy</button><button class="cl-opt">AC into DC</button></div>
+            <div class="cl-why ar">الموتور عكس الدينامو: بياخد كهربا ويدّي حركة.</div>
+          </div>
+          <div class="cl-q">
+            <p>The torque on a motor's coil is zero when:</p>
+            <div class="cl-opts"><button class="cl-opt">its plane is parallel to the field</button><button class="cl-opt" data-right>its plane is perpendicular to the field</button><button class="cl-opt">it turns fastest</button></div>
+            <div class="cl-why ar">الفرش على العازل، ومفيش تيار، والقوتين على خط واحد.</div>
+          </div>
+          <div class="cl-q">
+            <p>What carries the coil past the zero-torque position?</p>
+            <div class="cl-opts"><button class="cl-opt">the back emf</button><button class="cl-opt" data-right>its inertia</button><button class="cl-opt">the springs</button></div>
+            <div class="cl-why ar">القصور الذاتي بيعدّيه، وبعدها الـ commutator يعكس التيار والعزم يرجع.</div>
+          </div>
+          <div class="cl-q">
+            <p>If the split cylinder of a motor is replaced by two slip rings, the coil:</p>
+            <div class="cl-opts"><button class="cl-opt">turns faster</button><button class="cl-opt" data-right>moves about half a turn and returns</button><button class="cl-opt">turns the other way continuously</button></div>
+            <div class="cl-why ar">التيار في الملف مبيعكسش، فالعزم بيعكس بعد الوضع العمودي.</div>
+          </div>
+          <div class="cl-q">
+            <p>A running motor is suddenly jammed. The current in its coil:</p>
+            <div class="cl-opts"><button class="cl-opt">falls to zero</button><button class="cl-opt">stays the same</button><button class="cl-opt" data-right>rises a lot</button></div>
+            <div class="cl-why ar">الملف وقف ← مفيش emf عكسية ← <span class="en">I = V/R</span> كبير.</div>
+          </div>
+          <div class="cl-q">
+            <p>A motor has 6 coils. To keep the torque nearly constant, the commutator has:</p>
+            <div class="cl-opts"><button class="cl-opt">6 segments</button><button class="cl-opt" data-right>12 segments</button><button class="cl-opt">3 segments</button></div>
+            <div class="cl-why ar">عدد القطع = ضعف عدد الملفات.</div>
+          </div>
+        </div>
+      </section>
+    </article>

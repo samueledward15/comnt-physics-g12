@@ -287,12 +287,42 @@
       return { q: `A station sends <b>${Pw / 1e6} MW</b> at <b>${V / 1e3} kV</b> along wires of total resistance <b>${Rr} Ω</b>. Find the power lost in the wires.`, ask: 'loss =', unit: 'W', ans: loss,
         traps: [{ v: V * V / Rr, ar: 'الـ ' + (V / 1e3) + ' kV مش واقعة على السلك. احسب التيار الأول <span class="en">I = P/V</span>، وبعدين <span class="en">I²R</span>.' }, { v: I * Rr, ar: 'ده هبوط الجهد <span class="en">IR</span>. الفقد في القدرة <span class="en">= I²R</span>.' }],
         sol: [`I = P/V = ${F(Pw)}/${F(V)} = ${F(I)} A`, `loss = I² R = ${F(I)}² × ${Rr} = <b>${F(loss)} W</b>`] }; } },
+    { type: 'num', make: R => { const Pk = R.pick([200, 300, 400, 500]), V = R.pick([1000, 1200, 2000, 2500]), Rr = R.pick([0.2, 0.4, 0.5, 0.8]), I = Pk * 1e3 / V, loss = I * I * Rr, eff = (Pk * 1e3 - loss) / (Pk * 1e3) * 100;
+      return { q: `A station sends <b>${Pk} kW</b> at <b>${V} V</b> through a line of resistance <b>${Rr} Ω</b>. Find the efficiency of transmission.`, ask: 'efficiency =', unit: '%', ans: eff,
+        traps: [{ v: loss / (Pk * 1e3) * 100, ar: 'ده نسبة الفقد. الكفاءة = اللي <strong>وصل</strong> ÷ اللي اتبعت.' }],
+        sol: [`I = P/V = ${F(Pk * 1e3)}/${V} = ${F(I)} A → loss = I²R = ${F(loss)} W`, `efficiency = (P − loss)/P × 100 = <b>${F(eff)}%</b>`] }; } },
     { type: 'mcq', make: R => R.pick([
       { q: 'A transformer cannot step a DC voltage up or down because:', choices: [{ t: 'the flux of a DC current is constant, so no emf is induced', ok: true }, { t: 'DC currents are too small', why: 'الحجم مش القصة؛ المهم إن الفيض مبيتغيرش.' }, { t: 'copper does not conduct DC', why: 'النحاس بيوصّل DC عادي.' }], sol: ['mutual induction needs a changing flux', 'DC → constant flux → <b>no induced emf</b> (except at switching)'] },
       { q: 'With the secondary circuit open, the primary of an ideal transformer takes almost no power because:', choices: [{ t: 'a back emf by self induction balances the source', ok: true }, { t: 'no current can exist in the primary', why: 'فيه تيار صغير جدًا، لكن الـ back emf بتوازن المصدر.' }, { t: 'the core stops conducting', why: 'القلب مش جزء من الدايرة الكهربية.' }], sol: ['open secondary → back emf in the primary ≈ source emf', 'so the primary takes <b>almost no power</b>'] },
       { q: 'The core of a transformer is made of insulated thin sheets of silicon iron mainly to:', choices: [{ t: 'reduce the eddy currents', ok: true }, { t: 'increase the eddy currents', why: 'العكس: الشرايح المعزولة بتقلّلها.' }, { t: 'increase the flux leakage', why: 'التسريب بنقلّله بلف الثانوي فوق الابتدائي.' }], sol: ['insulated thin sheets → high resistance to eddy currents', '<b>less heat</b> lost in the core'] },
       { q: 'Electric power is transmitted over long distances at very high voltage so that:', choices: [{ t: 'the current is small and the I²R loss is small', ok: true }, { t: 'the power sent is bigger', why: 'القدرة نفسها؛ اللي بيتغير هو التيار.' }, { t: 'the wires can be thicker', why: 'بالعكس: التيار الصغير يسمح بأسلاك أرفع.' }], sol: ['same P = VI → high V, small I', 'loss = I²R → <b>much smaller</b>'] },
       { q: 'In an ideal step-up transformer, compared with the primary, the secondary has:', choices: [{ t: 'more turns and a smaller current', ok: true }, { t: 'more turns and a bigger current', why: 'التيار عكس عدد اللفات.' }, { t: 'fewer turns and a smaller current', why: 'الرافع لفات ثانويه أكتر.' }], sol: ['step-up: N<sub>s</sub> > N<sub>p</sub>, V<sub>s</sub> > V<sub>p</sub>', 'I<sub>s</sub>/I<sub>p</sub> = N<sub>p</sub>/N<sub>s</sub> → <b>I<sub>s</sub> &lt; I<sub>p</sub></b>'] },
+    ]) },
+  ]);
+
+  // ===================== 3-4b · The DC motor =====================
+  P.add('ch3', 'l34b', 'The DC Motor', '3-4b', [
+    { type: 'num', make: R => { const V = R.pick([6, 9, 12, 24]), Rr = R.pick([1, 2, 3, 4]), I = R.pick([0.5, 1, 1.5]) * V / Rr / 3, e = V - I * Rr;
+      return { q: `A DC motor's coil has a resistance of <b>${Rr} Ω</b> and runs on <b>${V} V</b>. At full speed it draws <b>${F(I)} A</b>. Find the back emf.`, ask: 'emf<sub>back</sub> =', unit: 'V', ans: e,
+        traps: [{ v: I * Rr, ar: 'ده الجهد على المقاومة. الـ back emf = <span class="en">V − IR</span>.' }, { v: V, ar: 'لو الـ back emf = V كان التيار يبقى صفر.' }],
+        sol: ['I = (V − emf<sub>back</sub>)/R', `emf<sub>back</sub> = V − IR = ${V} − ${F(I)} × ${Rr} = <b>${F(e)} V</b>`] }; } },
+    { type: 'num', make: R => { const V = R.pick([6, 12, 24, 220]), Rr = R.pick([2, 4, 5, 10]), Ij = V / Rr;
+      return { q: `A DC motor with coil resistance <b>${Rr} Ω</b> on a <b>${V} V</b> supply is jammed so it cannot turn. Find the current in its coil.`, ask: 'I =', unit: 'A', ans: Ij,
+        traps: [{ v: 0, ar: 'الموتور واقف بس متوصّل: التيار مش صفر، بالعكس كبير جدًا لأن مفيش emf عكسية.' }],
+        sol: ['jammed → no back emf', `I = V/R = ${V}/${Rr} = <b>${F(Ij)} A</b>`] }; } },
+    { type: 'num', make: R => { const V = R.pick([12, 24]), Rr = R.pick([2, 3, 4]), e = R.pick([0.5, 0.6, 0.75]) * V, run = (V - e) / Rr, jam = V / Rr, ratio = jam / run;
+      return { q: `A motor (coil <b>${Rr} Ω</b>, supply <b>${V} V</b>) has a back emf of <b>${F(e)} V</b> at full speed. How many times bigger is the current if it is jammed?`, ask: 'I<sub>jammed</sub> / I<sub>running</sub> =', unit: '', ans: ratio,
+        traps: [{ v: ratio * ratio, ar: 'ده نسبة الحرارة <span class="en">(I²)</span>، المطلوب نسبة التيار.' }],
+        sol: [`I<sub>running</sub> = (${V} − ${F(e)})/${Rr} = ${F(run)} A · I<sub>jammed</sub> = ${V}/${Rr} = ${F(jam)} A`, `ratio = <b>${F(ratio)}</b>`] }; } },
+    { type: 'num', make: R => { const c = R.pick([2, 3, 4, 6, 8, 12]);
+      return { q: `A DC motor has <b>${c}</b> coils at small equal angles. How many segments must its commutator cylinder have?`, ask: 'segments =', unit: '', ans: 2 * c,
+        traps: [{ v: c, ar: 'كل ملف له طرفين، يعني قطعتين لكل ملف.' }], sol: ['segments = 2 × number of coils', `= 2 × ${c} = <b>${2 * c}</b>`] }; } },
+    { type: 'mcq', make: R => R.pick([
+      { q: 'The torque on the coil of a DC motor is maximum when:', choices: [{ t: 'the plane of the coil is parallel to the field', ok: true }, { t: 'the plane of the coil is perpendicular to the field', why: 'ده وضع العزم صفر: الفرش على العازل.' }, { t: 'the brushes touch the insulator', why: 'ساعتها التيار صفر والعزم صفر.' }], sol: ['the couple has its biggest arm when the plane ∥ B', '<b>plane ∥ B → max torque</b>'] },
+      { q: 'The split-ring commutator in a DC motor:', choices: [{ t: 'reverses the current in the coil every half turn, so the torque keeps one direction', ok: true }, { t: 'turns the battery current into AC outside', why: 'البطارية بتدّي DC، والـ commutator بيعكس التيار جوّه الملف بس.' }, { t: 'makes the current in the coil unidirectional', why: 'العكس: بيخليه يعكس جوّه الملف.' }], sol: ['the halves swap brushes when the plane ⟂ B', 'current in the coil reverses → <b>torque in one direction</b>'] },
+      { q: 'If the split cylinder of a motor is replaced by two slip rings, the coil:', choices: [{ t: 'moves about half a turn and comes back', ok: true }, { t: 'turns faster', why: 'من غير عكس التيار، العزم بيعكس بعد الوضع العمودي.' }, { t: 'stops being affected by the field', why: 'القوى لسه موجودة، بس اتجاه العزم بيتغير.' }], sol: ['the current in the coil keeps one direction', 'torque reverses after ⟂ → <b>it returns</b>'] },
+      { q: 'The back emf in a running DC motor:', choices: [{ t: 'opposes the battery and steadies the speed', ok: true }, { t: 'adds to the battery voltage', why: 'بقاعدة لنز، هي عكس السبب.' }, { t: 'appears only when the motor is jammed', why: 'بالعكس: لما يتزنق بتختفي.' }], sol: ['the turning coil cuts the flux → induced emf', 'Lenz → <b>opposes</b> the battery, limits the current'] },
+      { q: 'The scientific base of both the DC motor and the moving-coil galvanometer is:', choices: [{ t: 'the torque on a current-carrying coil in a magnetic field', ok: true }, { t: 'electromagnetic induction', why: 'ده أساس الدينامو والمحوّل.' }, { t: 'the heating effect of current', why: 'ده أساس الأميتر الحراري.' }], sol: ['both: a current loop in a field feels a couple', '<b>torque on a current coil</b>'] },
     ]) },
   ]);
 })();

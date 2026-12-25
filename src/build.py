@@ -33,8 +33,8 @@ CH = {
     ('l32b', '3-2b', 'Self Induction', 'ch3-l32b.html', '205–212', None),
     ('l33a', '3-3a', 'The AC Generator (Dynamo)', 'ch3-l33a.html', '214–230', None),
     ('l33b', '3-3b', 'Effective Value &amp; the DC Generator', 'ch3-l33b.html', '230–236', None),
-    ('l34a', '3-4a', 'The Transformer', 'ch3-l34a.html', '237–248', None),
-    ('l34b', '3-4b', 'The Electric Motor', 'ch3-l34b.html', '249–254', None)]),
+    ('l34a', '3-4a', 'The Electric Transformer', 'ch3-l34a.html', '237–249', None),
+    ('l34b', '3-4b', 'The DC Motor', 'ch3-l34b.html', '250–253', None)]),
 }
 ex = lambda f: os.path.exists(os.path.join(ROOT, 'src', f))
 rd = lambda f: open(os.path.join(ROOT, 'src', f), encoding='utf8').read().rstrip() + '\n'

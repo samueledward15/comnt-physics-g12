@@ -552,7 +552,101 @@
     draw();
   }
 
-  const MOUNT = { faraday: mountFaraday, generator: mountGenerator, rail: mountRail, mutual: mountMutual, self: mountSelf, transformer: mountTransformer, grid: mountGrid };
+
+  // ============ the DC motor: coil between the poles, split-ring commutator (or slip rings), back emf, stall, many coils ============
+  function mountMotor(n) {
+    n.classList.add('ek-board', 'ik-motor');
+    const H = 250, cx = 118, cy = 96, R = 62, RES = 2, K = 0.8, A = 3, FR = 0.6;
+    const st = { on: false, rings: false, coils: 1, hold: false, V: 6, ph: Math.PI / 3, w: 0, I: 0, emf: 0, tq: 0 };
+    let raf = 0, last = null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A DC motor seen from above: a coil between two magnet poles, joined to a battery through a split-ring commutator and brushes' }, n);
+    const bar = h(`<div class="ek-bar"><button class="ek-pill ek-pill--y" data-k="on">Switch on</button><button class="ek-pill" data-k="ring" aria-pressed="false">Slip rings</button><button class="ek-pill" data-k="coils" aria-pressed="false">Many coils</button><button class="ek-pill" data-k="hold" aria-pressed="false">Hold the coil</button></div>`);
+    const sV = h(`<label class="ek-slider"><span>Battery</span><input type="range" min="2" max="12" step="1" value="${st.V}"><b></b></label>`);
+    const read = h('<div class="ek-read"></div>');
+    n.append(svg, bar, sV, read);
+    const shape = p => { if (st.rings) return Math.sin(p); let m = 0; for (let k = 0; k < st.coils; k++) m = Math.max(m, Math.abs(Math.sin(p + k * Math.PI / st.coils))); return m; };
+    const gap = p => !st.rings && st.coils === 1 && Math.abs(Math.sin(p)) < 0.07;   // the brushes touch the insulator
+    function physics(dt) {
+      const c = shape(st.ph);
+      if (!st.on || gap(st.ph)) { st.I = 0; st.emf = st.on ? 0 : 0; }
+      else { st.emf = st.hold ? 0 : K * st.w * c; st.I = (st.V - st.emf) / RES; }
+      st.tq = st.I * c;
+      if (st.hold) st.w = 0; else { st.w += (A * st.tq - FR * st.w) * dt; st.ph += st.w * dt; }
+    }
+    function draw() {
+      svg.innerHTML = '';
+      const ph = st.ph, c = shape(ph), on = st.on && Math.abs(st.I) > 0.02;
+      el('rect', { x: 6, y: cy - 66, width: 30, height: 132, rx: 6, fill: COL.red }, svg); el('text', { x: 21, y: cy + 6, class: 'fk-lab fk-pole', fill: '#fff', style: 'stroke:none' }, svg, 'N');
+      el('rect', { x: 200, y: cy - 66, width: 30, height: 132, rx: 6, fill: COL.sky }, svg); el('text', { x: 215, y: cy + 6, class: 'fk-lab fk-pole', fill: COL.navy, style: 'stroke:none' }, svg, 'S');
+      for (let k = -2; k <= 2; k++) { const y = cy + k * 26; el('line', { x1: 40, y1: y, x2: 196, y2: y, stroke: COL.line, 'stroke-width': 1.5, 'stroke-dasharray': '2 6' }, svg); arrow(svg, 186, y, 0, COL.sky, 5); }
+      el('text', { x: 118, y: cy - 76, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'B →');
+      // the coil seen from above (θ = 0: plane ⟂ B)
+      const ux = Math.sin(ph), uy = -Math.cos(ph), ax = cx + R * ux, ay = cy + R * uy, bx = cx - R * ux, by = cy - R * uy;
+      for (let k = 1; k < st.coils; k++) { const q = ph + k * Math.PI / st.coils, qx = Math.sin(q) * R, qy = -Math.cos(q) * R; el('line', { x1: cx + qx, y1: cy + qy, x2: cx - qx, y2: cy - qy, stroke: COL.yel, 'stroke-width': 3, opacity: .35, 'stroke-linecap': 'round' }, svg); }
+      el('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: st.hold && on ? COL.cur : COL.yel, 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+      el('circle', { cx, cy, r: 5, fill: COL.navy, stroke: COL.sky, 'stroke-width': 2 }, svg);
+      // current in each side and the force on it (F ⟂ B: up or down on screen)
+      const into = st.I * (st.rings ? 1 : (Math.sin(ph) >= 0 ? 1 : -1)) > 0;   // side A current goes into the page
+      [[ax, ay, 1], [bx, by, -1]].forEach(([x, y, s]) => {
+        el('circle', { cx: x, cy: y, r: 11, fill: COL.navy, stroke: on ? COL.cur : COL.sky, 'stroke-width': 2.6 }, svg);
+        if (!on) return;
+        const inS = s > 0 ? into : !into;
+        if (!inS) el('circle', { cx: x, cy: y, r: 3.5, fill: COL.cur }, svg); else el('path', { d: `M${x - 5} ${y - 5}L${x + 5} ${y + 5}M${x + 5} ${y - 5}L${x - 5} ${y + 5}`, stroke: COL.cur, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, svg);
+        const dn = inS ? 1 : -1, L = 14 + 16 * Math.min(1, Math.abs(st.I) / 3);
+        el('line', { x1: x, y1: y + dn * 13, x2: x, y2: y + dn * (13 + L), stroke: COL.mint, 'stroke-width': 2.6 }, svg); arrow(svg, x, y + dn * (17 + L), dn > 0 ? Math.PI / 2 : -Math.PI / 2, COL.mint, 7);
+        el('text', { x: x + 12, y: y + dn * (12 + L), class: 'fk-lab fk-lab--s', fill: COL.mint, 'text-anchor': 'start' }, svg, 'F');
+      });
+      // commutator (or slip rings) + brushes + battery
+      const KX = cx, KY = 198, kr = 14;
+      if (st.rings) { el('circle', { cx: KX, cy: KY, r: kr, fill: 'none', stroke: COL.yel, 'stroke-width': 4 }, svg); el('circle', { cx: KX, cy: KY, r: kr - 7, fill: 'none', stroke: COL.sky, 'stroke-width': 4 }, svg); }
+      else {
+        const half = (a0, col) => { let d = ''; for (let i = 0; i <= 12; i++) { const a = a0 - Math.PI / 2 + 0.18 + i * (Math.PI - 0.36) / 12; d += (i ? 'L' : 'M') + (KX + kr * Math.cos(a)).toFixed(1) + ' ' + (KY + kr * Math.sin(a)).toFixed(1); } el('path', { d, fill: 'none', stroke: col, 'stroke-width': 5, 'stroke-linecap': 'butt' }, svg); };
+        const au = Math.atan2(uy, ux); half(au, COL.yel); half(au + Math.PI, COL.sky);
+      }
+      el('rect', { x: KX - kr - 12, y: KY - 5, width: 10, height: 10, rx: 2, fill: '#5B6B7C' }, svg); el('rect', { x: KX + kr + 2, y: KY - 5, width: 10, height: 10, rx: 2, fill: '#5B6B7C' }, svg);
+      const wc = st.on ? COL.cur : COL.sky;
+      el('path', { d: `M${KX - kr - 12} ${KY}L${KX - 50} ${KY}L${KX - 50} ${KY + 34}L${KX - 8} ${KY + 34}M${KX + 8} ${KY + 34}L${KX + 50} ${KY + 34}L${KX + 50} ${KY}L${KX + kr + 12} ${KY}`, fill: 'none', stroke: wc, 'stroke-width': 2.2 }, svg);
+      el('line', { x1: KX - 6, y1: KY + 24, x2: KX - 6, y2: KY + 44, stroke: COL.yel, 'stroke-width': 3 }, svg); el('line', { x1: KX + 4, y1: KY + 28, x2: KX + 4, y2: KY + 40, stroke: COL.yel, 'stroke-width': 3 }, svg);
+      el('text', { x: KX + 72, y: KY + 38, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, `${st.V} V`);
+      el('text', { x: KX - 50, y: KY - 10, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, 'brush');
+      el('text', { x: KX + 56, y: KY + 4, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, svg, st.rings ? 'slip rings' : 'commutator');
+      if (gap(ph) && st.on) el('text', { x: KX, y: KY - 22, class: 'fk-lab fk-lab--s', fill: COL.yel }, svg, 'insulator');
+      // torque against angle
+      const gL = 262, gT = 14, gW = 148, gH = 96, mid = gT + gH / 2;
+      el('rect', { x: gL, y: gT, width: gW, height: gH, rx: 8, fill: 'rgba(201,230,255,.05)', stroke: 'rgba(201,230,255,.2)' }, svg);
+      el('line', { x1: gL, y1: mid, x2: gL + gW, y2: mid, stroke: COL.dim }, svg);
+      let d = ''; for (let i = 0; i <= 90; i++) { const a = i / 90 * 2 * Math.PI; d += (i ? 'L' : 'M') + (gL + i / 90 * gW).toFixed(1) + ' ' + (mid - shape(a) * (gH / 2 - 8)).toFixed(1); }
+      el('path', { d, fill: 'none', stroke: COL.yel, 'stroke-width': 2.2 }, svg);
+      const fa = ((ph % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      el('circle', { cx: gL + fa / (2 * Math.PI) * gW, cy: mid - c * (gH / 2 - 8), r: 4.5, fill: COL.cur }, svg);
+      el('text', { x: gL + 6, y: gT + 14, class: 'fk-lab fk-lab--s', fill: COL.sky, 'text-anchor': 'start' }, svg, 'torque');
+      el('text', { x: gL + gW / 2, y: gT + gH + 14, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, '0° → 360° (one turn)');
+      // readout
+      const rps = st.w / (2 * Math.PI);
+      let msg;
+      if (!st.on) msg = 'دوس <bdi>Switch on</bdi>: التيار في الجانبين عكس بعض ← قوتين عكس بعض ← ازدواج يلفّ الملف.';
+      else if (st.hold) msg = 'الملف واقف ← مفيش emf عكسية ← التيار <b>أكبر بكتير</b> من وهو بيلف. لو فضل كده الملف يسخن ويتحرق.';
+      else if (st.rings) msg = 'بالحلقتين: التيار في الملف مبيعكسش ← العزم بيعكس بعد نص لفة ← الملف يتأرجح ويقف عموديًا على المجال.';
+      else if (st.coils > 1) msg = 'ملفات كتير بزوايا صغيرة متساوية ← دايمًا فيه ملف موازي للمجال ← العزم شبه ثابت عند أقصى قيمة، والسرعة أعلى.';
+      else if (gap(ph)) msg = 'الملف عمودي على المجال: الفرش على العازل ← التيار صفر والعزم صفر، بس <b>القصور الذاتي</b> بيعدّيه.';
+      else msg = 'الـ commutator بيعكس التيار <b>في الملف</b> كل نص لفة ← العزم دايمًا في نفس الاتجاه ← لف مستمر. لاحظ الـ <bdi>emf</bdi> العكسية بتقلّل التيار مع زيادة السرعة.';
+      read.innerHTML = `I = <b>${Math.abs(st.I).toFixed(2)} A</b> · back emf = <b>${st.emf.toFixed(2)} V</b> · torque = <b>${Math.round(Math.abs(st.tq) / (st.V / RES) * 100)}%</b> of max · speed = <b>${Math.abs(rps).toFixed(2)}</b> turn/s (slowed)<br><span class="ar">${msg}</span>`;
+      sV.querySelector('b').textContent = st.V + ' V';
+      bar.querySelector('[data-k=on]').textContent = st.on ? 'Switch off' : 'Switch on';
+      bar.querySelector('[data-k=ring]').setAttribute('aria-pressed', st.rings); bar.querySelector('[data-k=coils]').setAttribute('aria-pressed', st.coils > 1); bar.querySelector('[data-k=hold]').setAttribute('aria-pressed', st.hold);
+    }
+    function step(now) { raf = 0; const dt = last == null ? 0 : Math.min(0.04, (now - last) / 1000); last = now; for (let k = 0; k < 4; k++) physics(dt / 4); draw();
+      const moving = st.on || Math.abs(st.w) > 0.01; if (moving && n.isConnected && n.offsetParent) raf = requestAnimationFrame(step); else { last = null; if (!moving) st.w = 0; } }
+    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+    bar.addEventListener('click', e => { const z = e.target.closest('button'); if (!z) return; const k = z.dataset.k;
+      if (k === 'on') st.on = !st.on; if (k === 'ring') { st.rings = !st.rings; if (st.rings) st.coils = 1; } if (k === 'coils') { st.coils = st.coils > 1 ? 1 : 4; if (st.coils > 1) st.rings = false; } if (k === 'hold') st.hold = !st.hold;
+      physics(0); draw(); go(); });
+    sV.querySelector('input').addEventListener('input', e => { st.V = +e.target.value; physics(0); draw(); go(); });
+    document.addEventListener('comnt:step', () => { last = null; go(); });
+    draw();
+  }
+
+  const MOUNT = { faraday: mountFaraday, generator: mountGenerator, rail: mountRail, mutual: mountMutual, self: mountSelf, transformer: mountTransformer, grid: mountGrid, motor: mountMotor };
   function mountIn(root) { root.querySelectorAll('[data-ik]').forEach(n => { if (n._ik) return; const f = MOUNT[n.dataset.ik]; if (f) { n._ik = true; f(n); } }); if (window.ElecKit) window.ElecKit.mountIn(root); }
   document.addEventListener('comnt:step', e => { const s = e.detail && e.detail.step && document.getElementById(e.detail.step); if (s) requestAnimationFrame(() => mountIn(s)); });
   window.addEventListener('load', () => document.querySelectorAll('section[data-step]').forEach(s => { if (s.offsetParent) mountIn(s); }));

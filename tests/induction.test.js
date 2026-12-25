@@ -141,5 +141,9 @@ near(200 * 12 / 200, 12, 1e-12, 'p246 ex · (N s)1 12'); near((12 * 0.5 + 80 * 1
 near((100 + 100) * 100 / 80, 250, 1e-12, 'p247 ex · P p 250 W'); near(430 * 0.2 / (200 * 0.5), 0.86, 1e-12, 'p247 TY · η 86%');
 near(0.25 * 2 / 0.8, 0.625, 1e-12, 'p248 TY · I p 0.625 A');
 
+// ---- Lesson Four (b) · transmission & motor ----
+near(4e6 / 2e4, 200, 1e-12, 'p249 ex · I 200 A'); near(200 * 0.5, 100, 1e-12, 'p249 ex · drop 100 V'); near(200 ** 2 * 0.5, 2e4, 1e-9, 'p249 ex · loss 2e4 W');
+near(300e3 / 1200 * 0.8, 200, 1e-12, 'p249 TY · drop 200 V'); near((300e3 - (300e3 / 1200) ** 2 * 0.8) / 300e3 * 100, 83.33, 1e-3, 'p249 TY · efficiency 83.33%');
+
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);
