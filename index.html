@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="comnt/comnt-lesson.css?v=5">
+  <link rel="stylesheet" href="comnt/comnt-lesson.css?v=6">
   <link rel="stylesheet" href="comnt/comnt-nav.css?v=5">
   <link rel="stylesheet" href="labs/elec-kit.css?v=7">
   <link rel="stylesheet" href="labs/field-kit.css?v=4">
@@ -3998,6 +3998,18 @@
       <section data-step="explore" data-title="Faraday's experiment">
         <h2>Explore · Faraday's experiment <span class="cl-muted" style="font-size:.6em">p. 173–174</span></h2>
         <div data-ik="faraday"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/faraday-lab.webp" width="720" height="815" alt="The Faraday lab with its parts numbered" loading="lazy">
+            <b style="left:25%;top:30%">1</b><b style="left:62%;top:21%">2</b><b style="left:52%;top:57%">3</b><b style="left:44%;top:15%">4</b><b style="left:7%;top:71%">5</b><b style="left:5%;top:84%">6</b></div>
+          <ol class="ar">
+            <li>المغناطيس: اسحبه بصباعك يمين وشمال، أو سيبه للزراير.</li>
+            <li>القطب اللي اتكوّن على وش الملف (لنز): بيتغيّر حسب إنت بتقرّب ولا بتبعّد.</li>
+            <li>الجلفانومتر: الصفر في النص، فالمؤشر بيروح يمين أو شمال حسب اتجاه التيار.</li>
+            <li>رسمة الـ <bdi>emf</bdi> مع الزمن: بتسجّل كل حركة عملتها.</li>
+            <li><bdi>Push in</bdi> / <bdi>Pull out</bdi> / <bdi>Flip</bdi> وتحتهم السرعة: جرّب نفس الحركة بسرعتين وقارن.</li>
+            <li>القراءة: قيمة الـ <bdi>emf</bdi> والتيار، وجملة بتشرح اللي حصل.</li>
+          </ol>
+        </figure>
         <p class="ar">لاحظ 3 حاجات: المؤشر بيتحرك <b>بس</b> والمغناطيس بيتحرك. الدخول والخروج بيحرّكوه في اتجاهين <b>عكس</b> بعض. والسرعة الأكبر بتدّي انحراف أكبر.</p>
       </section>
 
@@ -4133,11 +4145,23 @@
           <tr><td>metal moves relative to a uniform field</td><td>the electric motor</td></tr>
           <tr><td>metal sits in a changing field</td><td>the transformer, induction furnaces</td></tr>
         </table></div>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/induction-furnace.webp" width="720" height="576" alt="A small induction furnace melting metal in a lab" loading="lazy">
+            <figcaption class="ar"><b>فرن حث بيصهر معدن.</b> الملف النحاس اللي حوالين البوتقة فيه تيار متردد سريع، والمعدن اللي جوّه بتتولّد فيه <bdi>eddy currents</bdi> لحد ما يحمرّ ويسيح، من غير أي نار.<small class="cl-credit">PowderBN · CC BY 4.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="Taming eddy currents">
+        <h2>Eddy currents · friend or enemy?</h2>
         <div class="ek-vs">
           <div class="is-ele"><b>Useful</b><span class="ar">أفران الحث لصهر المعادن، وبوتاجاز الحث</span></div>
           <div class="is-cur"><b>Harmful</b><span class="ar">بتضيّع جزء من الطاقة الكهربية حرارة في قلب الأجهزة</span></div>
         </div>
         <div class="cl-check"><b>The fix:</b> build the iron core from thin <b>insulated sheets</b> of silicon soft iron (transformer) or thin discs (motor). This raises the core's resistance, so the eddy currents and the heat loss go down.</div>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/laminations.webp" width="720" height="336" alt="A transformer core built from many thin E and I shaped iron sheets" loading="lazy" style="aspect-ratio:15/7">
+            <figcaption class="ar"><b>قلب محوّل من جوّه.</b> مش حتة حديد واحدة: عشرات الشرايح الرفيعة على شكل <bdi>E</bdi> و<bdi>I</bdi>، وكل شريحة معزولة عن اللي جنبها، فالتيارات الدوامية مش بتلاقي مسار كبير تلف فيه.<small class="cl-credit">Roy McCammon · CC0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="try" data-title="Try this: Faraday's law">
@@ -4151,8 +4175,13 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="heat"></i></div>
         <h2>Physics IRL · the induction cooker</h2>
+        <div class="cl-photos">
+          <figure class="cl-photo"><img src="photos/ch3/cooktop-newspaper.webp" width="500" height="375" alt="Water boiling in a pot on an induction cooktop with newspaper under the pot" loading="lazy">
+            <figcaption class="ar"><b>المية بتغلي والجرنال تحت الحلّة ما اتحرقش!</b> السخونية بتتولّد في قاع الحلّة نفسه، مش في السطح.<small class="cl-credit">Wtshymanski · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+          <figure class="cl-photo"><img src="photos/ch3/cooktop-coil.webp" width="500" height="454" alt="The copper coil and electronics inside an induction cooker" loading="lazy">
+            <figcaption class="ar"><b>البوتاجاز من جوّه:</b> ملف نحاس مسطّح تحت الإزاز، وجنبه دايرة إلكترونية بتغذّيه بتيار متردد سريع جدًا.<small class="cl-credit">Wdwd · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
         <p class="ar">تحت الإزاز فيه ملف بيعدّي فيه تيار متردد بيغيّر اتجاهه آلاف المرات في الثانية. مجاله بيتغيّر بسرعة جدًا، فبيولّد <span class="en">eddy currents</span> جوّه <b>قاع الحلّة نفسه</b>، والتيارات دي هي اللي بتسخّن. عشان كده الإزاز يفضل شبه بارد، والحلّة لازم تكون من معدن بيتمغنط (حديد أو ستانلس مخصوص). حطّ عليه حلّة إزاز أو ألومنيوم رفيع، ومش هتسخن.</p>
       </section>
 
@@ -4268,7 +4297,7 @@
 <footer class="cl-foot">© Comnt Academy · Learn with your hands, not just your eyes.</footer>
 
 <script src="comnt/comnt-icons.js?v=1"></script>
-<script src="comnt/comnt-lesson.js?v=7"></script>
+<script src="comnt/comnt-lesson.js?v=8"></script>
 <script src="comnt/comnt-nav.js?v=5"></script>
 <script src="labs/circuit-engine.js?v=4"></script>
 <script src="labs/circuit-draw.js?v=6"></script>

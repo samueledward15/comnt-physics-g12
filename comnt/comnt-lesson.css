@@ -437,3 +437,22 @@ html.cl-focus .cl-top { display: none; }
 @media (max-width: 640px) { .cl-irl-pic .ci-spot { width: 50px; height: 50px; } }
 [data-kit="physics"] .cl-irl-pic i { display: inline-block; background: #FFF6E8; border-radius: 18px; padding: 6px; }
 .cl-lab svg.ci { display: inline-block; width: 1.15em; height: 1.15em; max-height: none; background: none; border-radius: 0; }
+
+/* Real-world photos: <div class="cl-photos"><figure class="cl-photo"><img …><figcaption class="ar">…<small class="cl-credit">…</small></figcaption></figure></div> */
+.cl-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+.cl-photo { margin: 0; border-radius: 16px; overflow: hidden; background: rgba(201,230,255,.08); border: 2px solid rgba(201,230,255,.22); display: flex; flex-direction: column; }
+.cl-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: rgba(201,230,255,.12); }
+.cl-photo figcaption { padding: 8px 10px 9px; font-size: 13.5px; line-height: 1.55; color: #C9E6FF; }
+.cl-photo figcaption b { color: #EFD349; }
+.cl-credit { display: block; margin-top: 4px; font-size: 10.5px; opacity: .62; direction: ltr; text-align: left; font-family: 'DM Sans', sans-serif; }
+.cl-photos--one { grid-template-columns: minmax(0, 420px); justify-content: center; }
+/* Lab guide: a picture of the lab with numbered spots and the same numbers in a list */
+.cl-guide { margin: 6px 0 10px; }
+.cl-guide-pic { position: relative; max-width: 400px; margin: 0 auto; border-radius: 16px; overflow: hidden; border: 2px solid rgba(201,230,255,.25); }
+.cl-guide-pic img { display: block; width: 100%; height: auto; }
+.cl-guide-pic b { position: absolute; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; background: #EFD349; color: #013869; border: 2.5px solid #013869; font: 800 14px/21px 'DM Sans', sans-serif; text-align: center; }
+.cl-guide ol { list-style: none; counter-reset: g; padding: 0; margin: 10px 0 0; display: grid; gap: 7px; }
+.cl-guide li { counter-increment: g; position: relative; padding-inline-start: 34px; font-size: 14.5px; line-height: 1.6; }
+.cl-guide li::before { content: counter(g); position: absolute; inset-inline-start: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: #EFD349; color: #013869; font: 800 13px/24px 'DM Sans', sans-serif; text-align: center; }
+.cl-photos--one img { max-height: 210px; }
+@media (max-width: 640px) { .cl-photo figcaption { font-size: 12.5px; } .cl-photos--one img { max-height: 180px; } }
