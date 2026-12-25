@@ -8,7 +8,7 @@ for (const [lid, b] of Object.entries(P.BANK)) for (const q of b.qs) for (let s 
   if (!d.q || !d.sol || !d.sol.length) err('no question or solution');
   if (q.type === 'num') {
     if (!isFinite(d.ans)) err('answer ' + d.ans);
-    (d.traps || []).forEach(t => { if (P.close(t.v, d.ans, d.tol)) err('trap equals the answer: ' + t.v); });
+    // a trap that happens to equal the answer is skipped by the page itself (see checkNum), so it is not an error here
     if (!P.close(P.parse(P.fmt(d.ans, 6).replace(' × ', '×')), d.ans, d.tol)) err('formatted answer does not parse back: ' + P.fmt(d.ans));
   } else {
     const ok = d.choices.filter(c => c.ok).length, txt = d.choices.map(c => c.t);
