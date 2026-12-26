@@ -37,7 +37,7 @@
       return;
     }
     const kids = Array.from(block.childNodes), own = formulaBrackets(kids), out = []; let off = 0;
-    kids.forEach(n => {
+    kids.forEach((n, ni) => {
       const base = off; if (n.nodeType === 1 || n.nodeType === 3) off += n.textContent.length;
       if (n.nodeType === 3) {
         const t = n.nodeValue; let last = 0, m; RUN.lastIndex = 0;
@@ -47,7 +47,8 @@
           cuts.push(m.index + m[0].length);
           for (let c = 1; c < cuts.length; c++) {
             const p = t.slice(cuts[c - 1] + 1, cuts[c]); if (!LAT.test(p) && !/[()]/.test(p)) continue;
-            const st = cuts[c - 1] + 1 + p.match(/^[\s.,:;]*/)[0].length, en = cuts[c] - p.match(/[\s.,:;]*$/)[0].length;
+            const lat = x => x && x.nodeType === 1 && LAT.test(x.textContent) && !ARB.test(x.textContent);
+            const st = cuts[c - 1] + 1 + p.match(cuts[c - 1] < 0 && lat(kids[ni - 1]) ? /^[\s.,:;]*/ : /^[\s.,:;·=≈∝]*/)[0].length, en = cuts[c] - p.match(cuts[c] === t.length && lat(kids[ni + 1]) ? /[\s.,:;]*$/ : /[\s.,:;·=≈∝]*$/)[0].length;
             if (en <= st) continue;
             if (st > last) out.push({ t: t.slice(last, st) });
             out.push({ t: t.slice(st, en), lat: true }); last = en;

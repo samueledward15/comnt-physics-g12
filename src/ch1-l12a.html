@@ -127,7 +127,7 @@
           <tr><td>V across each lamp</td><td>decreases</td><td>no change</td></tr>
           <tr><td>Power of each lamp</td><td>decreases</td><td>no change</td></tr>
           <tr><td>Total power</td><td>decreases</td><td>increases</td></tr></table></div>
-        <p class="ar cl-muted">ده بشرط إن مقاومة المصدر الداخلية مهملة. في درس 1-3 هنشوف إيه اللي بيحصل لما ما تبقاش مهملة.</p>
+        <p class="ar cl-muted">بنفرض هنا إن مقاومة اللمبة <strong>ثابتة</strong>، زي الكتاب. وده بشرط إن مقاومة المصدر الداخلية مهملة. في درس 1-3 هنشوف إيه اللي بيحصل لما ما تبقاش مهملة.</p>
       </section>
 
       <section data-step="concept" data-title="Series vs parallel">
@@ -168,6 +168,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>(i) 6 Ω ∥ (6 + 12 + 8 + 4 = 30 Ω) → 6 × 30 / 36 = <b>5 Ω</b> → (b). (ii) (4 + 8 = 12 Ω) ∥ (6 + 6 + 12 = 24 Ω) → 12 × 24 / 36 = <b>8 Ω</b> → (c).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Lamps A and B are in parallel on a battery (r = 0). You unscrew lamp B. Lamp A becomes:</p>
+          <div class="cl-opts"><button class="cl-opt">brighter, it now gets all the current</button><button class="cl-opt" data-right>exactly the same</button><button class="cl-opt">dimmer</button></div>
+          <div class="cl-why ar">A لسه متوصلة على نفس البطارية، فالجهد عليها ما اتغيرش، ولا تيارها ولا إضاءتها. اللي قل هو <strong>تيار البطارية</strong>. البطارية مش بتطلّع كمية تيار ثابتة وتوزعها.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · the wiring in your home</h2>
         <p class="ar">كل بريزة في بيتك متوصلة <strong>توازي</strong> على 220 V. علشان كده كل جهاز بياخد الجهد كامل، وتقدر تطفي أي حاجة لوحدها. بس كل ما تشغّل أجهزة أكتر، R′ تقل والتيار الكلي يزيد. ولو زاد عن الحد، المصهر أو القاطع بيفصل علشان السلك الرئيسي ما يسخنش.</p>
@@ -175,6 +184,16 @@
           <figure class="cl-photo"><img src="photos/ch1/breaker-box.webp" width="500" height="432" alt="A home distribution board with a row of circuit breakers, and an electricity meter below it" loading="lazy">
             <figcaption class="ar"><b>لوحة الكهربا في البيت:</b> كل قاطع (السكاكين اللي في الصف) بيحمي دايرة متوصلة توازي: النور، البرايز، التكييف. وتحتها عداد الكهربا بيعدّ الطاقة بالكيلووات ساعة.<small class="cl-credit">Pfnicholls · CC BY-SA 4.0 · Commons</small></figcaption></figure>
         </div>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: staying safe">
+        <h2>Physics IRL · the wire that saves you</h2>
+        <p class="ar"><strong>القاطع</strong> متوصل توالي على السلك اللي داخل البيت: التيار يزيد عن الحد، يفصل الدايرة كلها. و<strong>السلك الأرضي</strong> متوصل بجسم الجهاز المعدن: لو سلك الكهربا لمس الجسم، التيار يلاقي طريق مقاومته صغيرة جدًا للأرض، فيكبر فجأة والقاطع يفصل قبل ما حد يلمس الجهاز.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo cl-photo--wide"><img src="photos/ch1/earthed-socket.webp" width="720" height="309" alt="An earthed plug with two round pins and a metal earth strip, beside its socket with two earth clips" loading="lazy">
+            <figcaption class="ar"><b>فيشة وبريزة بأرضي:</b> الحتتين المعدن فوق وتحت في البريزة هما الأرضي، وبيلمسوا الشريط المعدن اللي في الفيشة.<small class="cl-credit">Chameleon, bran, Plugwash · Public domain · Commons</small></figcaption></figure>
+        </div>
+        <p class="ar cl-muted">أي شغل في كهربا البيت يعمله كهربائي، والقاطع العمومي مفصول.</p>
       </section>
 
       <section data-step="khamseena">
@@ -204,6 +223,22 @@
         <div class="cl-wrongright">
           <div class="ar"><b>✗ الفخ</b>«كل ما أزوّد لمبات توازي، اللمبات القديمة تضلّم.»</div>
           <div class="ar"><b>✓ الصح</b>لو مقاومة المصدر الداخلية مهملة، كل لمبة توازي عليها نفس الجهد، فإضاءتها <strong>ما بتتغيرش</strong>. اللي بيزيد هو التيار الكلي والقدرة الكلية. أما في التوالي، فكل لمبة جديدة بتضلّم الكل.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: is current used up?">
+        <h2>Exam trap! · is current used up?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«التيار بيخلص شوية في اللمبة الأولى، فاللمبة اللي بعدها تاخد أقل.»</div>
+          <div class="ar"><b>✓ الصح</b>التيار <strong>نفسه</strong> قبل اللمبة وبعدها. اللي بيتحول لضوء وحرارة هو <strong>الطاقة</strong>، مش الشحنات. حط أميتر قبل اللمبة وأميتر بعدها: نفس القراءة.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: the first lamp">
+        <h2>Exam trap! · which lamp comes first?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«في التوالي، أول لمبة بعد القطب الموجب بتنوّر أكتر.»</div>
+          <div class="ar"><b>✓ الصح</b>لمبات متطابقة في التوالي بتنوّر <strong>زي بعض بالظبط</strong>، مهما كان ترتيبها: نفس التيار ونفس المقاومة، يبقى نفس <bdi>P = I²R</bdi>. بدّل أماكنهم، ومفيش حاجة هتتغير.</div>
         </div>
       </section>
 

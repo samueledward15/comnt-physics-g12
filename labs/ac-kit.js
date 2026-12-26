@@ -8,7 +8,11 @@
   'use strict';
   const NS = 'http://www.w3.org/2000/svg', AC = window.ComntAC, W = 420;
   const COL = { navy: '#013869', sky: '#C9E6FF', yel: '#EFD349', cur: '#FF8A7A', mint: '#7FE0A8', red: '#D82B35', org: '#F5A35C', dim: 'rgba(201,230,255,.35)', line: 'rgba(201,230,255,.55)' };
-  const el = (tag, attrs, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+  // text with "R_g"-style subscripts → real subscripts (tspans); everything else as plain text
+  const SUB = /_([A-Za-z0-9]+|\{[^}]+\})/g;
+  const el = (tag, attrs, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (text != null) { text = String(text); if (tag === 'text' && SUB.test(text)) { SUB.lastIndex = 0; let i = 0, m; while ((m = SUB.exec(text))) { if (m.index > i) e.appendChild(document.createTextNode(text.slice(i, m.index))); const t = document.createElementNS(NS, 'tspan'); t.setAttribute('font-size', '72%'); t.setAttribute('dy', '.28em'); t.textContent = m[1].replace(/[{}]/g, ''); e.appendChild(t); const back = document.createElementNS(NS, 'tspan'); back.setAttribute('dy', '-.28em'); back.textContent = '\u200b'; e.appendChild(back); i = m.index + m[0].length; } if (i < text.length) e.appendChild(document.createTextNode(text.slice(i))); } else e.textContent = text; }
+    if (parent) parent.appendChild(e); return e; };
   const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const arrow = (g, x, y, ang, col, s) => { s = s || 9; const c = Math.cos(ang), sn = Math.sin(ang); el('path', { d: `M${x + c * s} ${y + sn * s}L${x - c * s * .6 - sn * s * .6} ${y - sn * s * .6 + c * s * .6}L${x - c * s * .6 + sn * s * .6} ${y - sn * s * .6 - c * s * .6}Z`, fill: col }, g); };
   const vec = (g, x0, y0, x1, y1, col, w, lab, lx, ly) => { const L = Math.hypot(x1 - x0, y1 - y0); if (L < 3) return; const a = Math.atan2(y1 - y0, x1 - x0);
@@ -44,7 +48,7 @@
       for (let i = 0; i <= IMAX + 1e-9; i += 0.5) { const a = scaleAng(i) * Math.PI / 180, big = Math.abs(i - Math.round(i)) < 1e-6;
         el('line', { x1: PX + (RS - (big ? 10 : 6)) * Math.cos(a), y1: PY + (RS - (big ? 10 : 6)) * Math.sin(a), x2: PX + RS * Math.cos(a), y2: PY + RS * Math.sin(a), stroke: COL.sky, 'stroke-width': big ? 2 : 1.4 }, svg);
         if (big) el('text', { x: PX + (RS + 12) * Math.cos(a), y: PY + (RS + 12) * Math.sin(a) + 4, class: 'fk-lab fk-lab--s', fill: COL.sky }, svg, String(i)); }
-      el('text', { x: PX, y: 30, class: 'fk-lab fk-lab--s', fill: COL.yel }, svg, 'A (effective)');
+      el('text', { x: 20, y: 27, class: 'fk-lab fk-lab--s', fill: COL.yel, style: 'text-anchor:start' }, svg, 'A (effective)');
       const shown = Math.max(-0.45, Math.min(IMAX * 1.05, heatI + drift * (drift >= 0 ? 1 : 1)));
       const pa = (shown >= 0 ? scaleAng(shown) : -150 - 25 * (-shown / 0.45)) * Math.PI / 180;
       el('line', { x1: PX, y1: PY, x2: PX + (RS - 4) * Math.cos(pa), y2: PY + (RS - 4) * Math.sin(pa), stroke: COL.yel, 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);

@@ -15,7 +15,7 @@
   if (!course) return;
   const BASE = course.dataset.assets || 'comnt/';
   // Dr. Mint: animated poses unless the reader asked for less motion (brand kit v1.2, still/ + live/)
-  const MINT = pose => `${BASE}mint/${document.documentElement.dataset.motion === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'live'}/${pose}.svg`;
+  const MINT = pose => `${BASE}mint/${document.documentElement.dataset.motion === 'off' ? 'still' : 'live'}/${pose}.svg`;
   const STORE = course.dataset.store || 'comnt:' + location.pathname;
 
   // ---------- Step names (Arabic / English) ----------
@@ -84,7 +84,7 @@
   function fixBidi(block) {
     if (block.closest('.cl-formula') && !block.matches('.cl-formula small, .cl-formula small *')) return;
     const nodes = Array.from(block.childNodes), own = formulaBrackets(nodes), out = []; let off = 0;
-    nodes.forEach(n => {
+    nodes.forEach((n, ni) => {
       const base = off; if (n.nodeType === 1 || n.nodeType === 3) off += n.textContent.length;
       if (n.nodeType === 3) {
         const t = n.nodeValue; let last = 0; RUN.lastIndex = 0; let m;
@@ -94,7 +94,8 @@
           cuts.push(m.index + m[0].length);
           for (let c = 1; c < cuts.length; c++) {
             const p = t.slice(cuts[c - 1] + 1, cuts[c]); if (!LAT.test(p) && !/[()]/.test(p)) continue;
-            const st = cuts[c - 1] + 1 + p.match(/^[\s.,:;]*/)[0].length, en = cuts[c] - p.match(/[\s.,:;]*$/)[0].length;
+            const lat = x => x && x.nodeType === 1 && LAT.test(x.textContent) && !ARB.test(x.textContent);
+            const st = cuts[c - 1] + 1 + p.match(cuts[c - 1] < 0 && lat(nodes[ni - 1]) ? /^[\s.,:;]*/ : /^[\s.,:;·=≈∝]*/)[0].length, en = cuts[c] - p.match(cuts[c] === t.length && lat(nodes[ni + 1]) ? /[\s.,:;]*$/ : /[\s.,:;·=≈∝]*$/)[0].length;
             if (en <= st) continue;
             if (st > last) out.push({ t: t.slice(last, st) });
             out.push({ t: t.slice(st, en), lat: true }); last = en;
@@ -145,6 +146,24 @@
     m.append(img, b);
   });
 
+  // A small Dr. Mint face in the corner of the steps where he reacts (brand: think = question, glare = exam trap, tea = tea break, happy = summary)
+  const FACE = { predict: 'think', trap: 'glare', khamseena: 'tea', summary: 'happy' };
+  $$('section[data-step]', course).forEach(sec => {
+    const f = FACE[sec.dataset.step]; if (!f || $('.cl-mint', sec)) return;
+    const i = new Image(); i.src = MINT('face-' + f); i.alt = ''; i.width = i.height = 84; i.loading = 'lazy'; i.className = 'cl-face'; sec.appendChild(i);
+  });
+
+  // Motion switch in the header
+  $$('[data-cl-motion]').forEach(b => {
+    const on = () => document.documentElement.dataset.motion !== 'off';
+    const paint = () => { b.innerHTML = on() ? '<svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>'; b.title = on() ? 'Stop the motion' : 'Start the motion'; b.setAttribute('aria-pressed', on()); };
+    paint();
+    b.addEventListener('click', () => {
+      const v = on() ? 'off' : 'on'; document.documentElement.dataset.motion = v; try { localStorage.setItem('comnt:motion', v); } catch (e) { /* private mode */ }
+      $$('img[src*="mint/live/"], img[src*="mint/still/"]').forEach(i => { i.src = i.src.replace(/mint\/(live|still)\//, `mint/${v === 'off' ? 'still' : 'live'}/`); }); paint();
+    });
+  });
+
   // Tap to hear: <span class="cl-term" data-say="Electric current">…</span>
   document.addEventListener('click', e => {
     const t = e.target.closest('.cl-term'); if (!t || !('speechSynthesis' in window)) return;
@@ -156,6 +175,7 @@
   $$('.cl-opts').forEach(o => $$('.cl-opt', o).forEach((b, i) => {
     if (b.tagName !== 'BUTTON') return;
     b.type = 'button';
+    if (!$('.cl-letter', b) && $('sub, sup, b, i, bdi, span', b)) b.innerHTML = `<span>${b.innerHTML}</span>`;   // one text block: V<sub>B</sub> / 2r must not split into flex items
     if (!$('.cl-letter', b)) b.insertAdjacentHTML('afterbegin', `<span class="cl-letter">${(AR ? 'أبجد' : 'ABCD')[i] || i + 1}</span>`);
   }));
 
@@ -215,7 +235,8 @@
       S[key] = Math.max(S[key] || 0, right); save();
       qs.forEach(q => { q.hidden = true; }); nextBtn.hidden = true;
       score.hidden = false;
-      score.innerHTML = `<span>${T.score}</span><b>${right} / ${qs.length}</b><span>· ${T.best}: ${S[key]}</span><button type="button" class="cl-btn cl-btn--ghost" data-retry>${T.retry}</button>`;
+      const face = right === qs.length ? 'starry' : right >= qs.length * .6 ? 'laugh' : 'think';
+      score.innerHTML = `<img src="${MINT('face-' + face)}" alt="" width="92" height="92"><span>${T.score}</span><b>${right} / ${qs.length}</b><span>· ${T.best}: ${S[key]}</span><button type="button" class="cl-btn cl-btn--ghost" data-retry>${T.retry}</button>`;
     };
     quiz.addEventListener('click', e => {
       const h = e.target.closest('.cl-hint'); if (h) { h.nextElementSibling.classList.toggle('is-open'); return; }
@@ -319,7 +340,7 @@
     hubUrl: course.dataset.hub || 'https://comnt.samueledward.com/',
     fabIcon: 'icons/icon-192.png',
     mountAfter: '.cl-top',
-    home: { eyebrow: course.dataset.eyebrow || '', title: course.dataset.title || '', lead: course.dataset.lead || '', foldersTitle: course.dataset.foldersTitle || (AR ? 'اختار هتذاكر إيه' : 'Pick what to study'), art: '#cl-home-art' },
+    home: { eyebrow: course.dataset.eyebrow || '', title: course.dataset.title || '', lead: course.dataset.lead || '', foldersTitle: course.dataset.foldersTitle || (AR ? 'اختار هتذاكر إيه' : 'Pick what to study'), art: '#cl-home-art', toolsTitle: course.dataset.toolsTitle || '' },
     folders,
     units: units.map(u => ({ id: u.dataset.id || u.id, container: '#' + u.id, steps: ':scope > section[data-step]', title: u.dataset.title || '', num: u.dataset.num || '', teaser: u.dataset.teaser || '' })),
     titles,
@@ -329,12 +350,12 @@
   };
 
   // One step = one screen: on wide screens a tall step flows into two columns; if it is still
-  // a little too tall (small phones, short laptops) it is scaled down slightly (never below 82%).
+  // a little too tall (small phones, short laptops) it is scaled down slightly (never below 79%).
   const roomFor = sec => { const bar = document.getElementById('cn-bar'); return innerHeight - (bar ? bar.offsetHeight : 0) - (sec.getBoundingClientRect().top + scrollY) - 10; };
   function shrink(sec) {
     sec.style.zoom = '';
     const h = sec.getBoundingClientRect().height, room = roomFor(sec);
-    if (h > room) sec.style.zoom = Math.max(0.82, room / h).toFixed(3);
+    if (h > room) sec.style.zoom = Math.max(0.79, room / h).toFixed(3);
   }
   function fitStep(sec) {
     sec.classList.remove('cl-cols'); sec.style.zoom = '';

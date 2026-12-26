@@ -112,6 +112,13 @@
         <p class="ar">زوّد S: R′ تكبر، فالتيار يقل، فالجهد على R الثابتة يقل، والجهد على S <strong>يزيد</strong> (لأن الجمع ثابت = 12 V). أما V₂ اللي على المصدر فـ <strong>ثابت</strong>، لأن مقاومة المصدر الداخلية مهملة <span class="en">(p. 57)</span>.</p>
       </section>
 
+      <section data-step="concept" data-title="The potential divider">
+        <h2>The potential divider</h2>
+        <div data-ek="circuit" data-c="vrheo"></div>
+        <div class="cl-formula">V<sub>S</sub> = V<sub>B</sub> × S / (R + S)<small>two resistors in series share V in the ratio of their resistances (r = 0)</small></div>
+        <p class="ar">نفس الدايرة ليها اسم مشهور: <strong>مقسّم الجهد</strong>. حرّك S وانت بتختار الجهد اللي عايزه، من صفر لحد قرب جهد البطارية. كده بيشتغل زرار الصوت وحسّاس النور.</p>
+      </section>
+
       <section data-step="explore" data-title="Bright or dim? Lab">
         <h2>Explore · Bright or dim?</h2>
         <p class="ar">اللمبة x متوصلة توالي مع الريوستات S، واللمبة y لوحدها على المصدر. قبل ما تحرّك S، توقّع: إيه اللي هيحصل لكل لمبة؟ وبعدين جرّب.</p>
@@ -161,7 +168,7 @@
           <div><b>Same I (series)</b><span class="ar">استخدم <span class="en">P = I² R</span><br><span class="en">P₁ / P₂ = R₁ / R₂</span><br>المقاومة الأكبر بتستهلك أكتر</span></div>
           <div><b>Same V (parallel)</b><span class="ar">استخدم <span class="en">P = V² / R</span><br><span class="en">P₁ / P₂ = R₂ / R₁</span><br>المقاومة الأصغر بتستهلك أكتر</span></div>
         </div>
-        <p class="ar">وإضاءة اللمبة بتعتمد على <strong>القدرة</strong> اللي بتستهلكها، مش على مقاومتها لوحدها: زوّد الجهد أو التيار فيها تنوّر أكتر، قللهم تضلّم، ولو بقوا صفر تطفي.</p>
+        <p class="ar">وإضاءة اللمبة بتعتمد على <strong>القدرة</strong> اللي بتستهلكها، مش على مقاومتها لوحدها: زوّد الجهد أو التيار فيها تنوّر أكتر، قللهم تضلّم، ولو بقوا صفر تطفي. (بنفرض إن مقاومة اللمبة ثابتة.)</p>
       </section>
 
       <section data-step="example" data-title="Example: three bulbs">
@@ -200,6 +207,15 @@
         <h2>Test yourself <span class="cl-muted" style="font-size:.6em">p. 63 (3)</span></h2>
         <p>Bulb y is in <b>parallel</b> with a variable resistor S, and this pair is in <b>series</b> with bulb x and a battery. S is increased. Bulb x / bulb y: (a) increases / increases (b) increases / decreases (c) decreases / increases (d) decreases / decreases</p>
         <details class="cl-reveal"><summary>Show the answer</summary><p>S ↑ → the parallel pair's resistance ↑ → total R ↑ → the total current ↓ → <b>x dims</b>. The pair now takes a bigger share of the voltage → <b>y brightens</b> → (c).</p></details>
+      </section>
+
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Three identical lamps: x is in series with a pair, y and z, which are in parallel (r = 0). Lamp y burns out. Lamp z becomes:</p>
+          <div class="cl-opts"><button class="cl-opt">dimmer, because less current leaves the battery</button><button class="cl-opt" data-right>brighter</button><button class="cl-opt">exactly the same</button></div>
+          <div class="cl-why ar">التيار الكلي فعلًا قل، بس بقى كله بيعدّي في z بدل نصه. قبل: z عليها <bdi>⅓ V<sub>B</sub></bdi>، وبعد: <bdi>½ V<sub>B</sub></bdi>. يبقى z <strong>تنوّر أكتر</strong>، و x تضلّم.</div>
+        </div>
       </section>
 
       <section data-step="irl">

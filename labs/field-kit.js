@@ -503,7 +503,7 @@
       el('text', { x: sx(zr), y: sy(0) + 6, class: 'fk-lab fk-pole', fill: COL.yel }, svg, dir > 0 ? 'N' : 'S');
       el('text', { x: sx(zl), y: sy(0) + 6, class: 'fk-lab fk-pole', fill: COL.yel }, svg, dir > 0 ? 'S' : 'N');
       // the two faces, as seen from the left and from the right
-      [['seen from the left', 105, false], ['seen from the right', 315, true]].forEach(([t, X, right]) => {
+      [['from the left', 105, false], ['from the right', 315, true]].forEach(([t, X, right]) => {
         const ccw = (dir > 0) === right, Y = 40, R = 26;   // field points at the viewer → anticlockwise → N
         el('circle', { cx: X, cy: Y, r: R, fill: 'none', stroke: COL.cur, 'stroke-width': 3.5 }, face);
         for (const t2 of [Math.PI / 4, 5 * Math.PI / 4]) { const px = X + R * Math.cos(t2), py = Y - R * Math.sin(t2), d2 = ccw ? 1 : -1; arrowHead(face, px, py, Math.atan2(-Math.cos(t2) * d2, -Math.sin(t2) * d2), COL.cur, 8); }
@@ -579,7 +579,7 @@
     function drawAngle() {
       svg.innerHTML = ''; const cx = 210, cy = 112, len = 150, t = th * Math.PI / 180;
       for (let i = 0; i < 6; i++) { const Y = 18 + i * 40; el('line', { x1: 10, y1: Y, x2: W - 12, y2: Y, stroke: COL.line, 'stroke-width': 1.6 }, svg); arrowHead(svg, sB > 0 ? W - 12 : 10, Y, sB > 0 ? 0 : Math.PI, COL.line, 7); }
-      el('text', { x: sB > 0 ? W - 22 : 22, y: 12, class: 'fk-lab', fill: COL.sky, 'text-anchor': sB > 0 ? 'end' : 'start' }, svg, sB > 0 ? 'B →' : '← B');
+      el('text', { x: sB > 0 ? W - 22 : 22, y: 17, class: 'fk-lab', fill: COL.sky, 'text-anchor': sB > 0 ? 'end' : 'start' }, svg, sB > 0 ? 'B →' : '← B');
       const ux = Math.cos(t) * sI, uy = -Math.sin(t) * sI, x1 = cx - len / 2 * Math.cos(t), y1 = cy + len / 2 * Math.sin(t), x2 = cx + len / 2 * Math.cos(t), y2 = cy - len / 2 * Math.sin(t);
       el('line', { x1, y1, x2, y2, stroke: COL.cur, 'stroke-width': 6, 'stroke-linecap': 'round' }, svg);
       for (const k of [-.3, .3]) { const px = cx + ux * len * k, py = cy + uy * len * k; arrowHead(svg, px + ux * 6, py + uy * 6, Math.atan2(uy, ux), COL.yel, 10); }
@@ -633,7 +633,7 @@
     function draw() {
       svg.innerHTML = ''; const cx = 210, cy = 118, hw = 78, t = th * Math.PI / 180;
       for (let i = 0; i < 6; i++) { const Y = 16 + i * 41; el('line', { x1: 10, y1: Y, x2: W - 12, y2: Y, stroke: COL.line, 'stroke-width': 1.5 }, svg); arrowHead(svg, W - 12, Y, 0, COL.line, 7); }
-      el('text', { x: W - 24, y: 11, class: 'fk-lab', fill: COL.sky, 'text-anchor': 'end' }, svg, 'B →');
+      el('text', { x: W - 24, y: 17, class: 'fk-lab', fill: COL.sky, 'text-anchor': 'end' }, svg, 'B →');
       const nx = Math.cos(t), ny = Math.sin(t), px = -ny, py = nx;                      // normal and the coil's edge-on direction (math axes)
       const A_ = [cx + hw * px, cy - hw * py], B_ = [cx - hw * px, cy + hw * py];
       el('line', { x1: A_[0], y1: A_[1], x2: B_[0], y2: B_[1], stroke: COL.cur, 'stroke-width': 7, 'stroke-linecap': 'round' }, svg);
@@ -722,8 +722,8 @@
       for (let i = 0; i <= 40; i++) { const f = i / 40, big = i % 10 === 0, mid = i % 5 === 0, [x1, y1] = at(f, R - 8), [x2, y2] = at(f, R + (big ? 8 : mid ? 4 : 1)); el('line', { x1, y1, x2, y2, stroke: COL.sky, 'stroke-width': big ? 2.6 : mid ? 1.8 : 1.1, 'stroke-linecap': 'round' }, svg); }
       ticks.forEach(([f, t]) => { const [x, y] = at(f, R + 21); el('text', { x, y: y + 4, class: 'fk-lab', fill: COL.sky, style: 'font-size:12.5px' }, svg, t); });
       if (unit) el('text', { x: PX - R + 2, y: PY + 2, class: 'fk-lab', fill: COL.sky, 'text-anchor': 'start', style: 'font-size:18px;opacity:.9' }, svg, unit);
-      if (ohmTicks) { const r2 = R - 34; el('path', { d: `M${at(0, r2)[0]} ${at(0, r2)[1]}A${r2} ${r2} 0 0 1 ${at(1, r2)[0]} ${at(1, r2)[1]}`, fill: 'none', stroke: COL.yel, 'stroke-width': 2 }, svg);
-        ohmTicks.forEach(([f, t]) => { const [x1, y1] = at(f, r2), [x2, y2] = at(f, r2 - 8), [x, y] = at(f, r2 - 20); el('line', { x1, y1, x2, y2, stroke: COL.yel, 'stroke-width': 2 }, svg); el('text', { x, y: y + 4, class: 'fk-lab fk-lab--s', fill: COL.yel }, svg, t); }); }
+      if (ohmTicks) { const r2 = R - 25; el('path', { d: `M${at(0, r2)[0]} ${at(0, r2)[1]}A${r2} ${r2} 0 0 1 ${at(1, r2)[0]} ${at(1, r2)[1]}`, fill: 'none', stroke: COL.yel, 'stroke-width': 2 }, svg);
+        ohmTicks.forEach(([f, t]) => { const [x1, y1] = at(f, r2), [x2, y2] = at(f, r2 - 8), [x, y] = at(f, r2 - 18); el('line', { x1, y1, x2, y2, stroke: COL.yel, 'stroke-width': 2 }, svg); el('text', { x, y: y + 4, class: 'fk-lab fk-lab--s', fill: COL.yel, style: 'font-size:10.5px' }, svg, t); }); }
       const f = Math.max(-0.03, Math.min(1.03, frac)), [x, y] = at(f, R - 2), [tx, ty] = at(f, -20), nc = over ? COL.cur : COL.yel;
       el('line', { x1: tx, y1: ty, x2: x, y2: y, stroke: nc, 'stroke-width': 3.2, 'stroke-linecap': 'round' }, svg);
       el('circle', { cx: tx, cy: ty, r: 4.5, fill: nc }, svg);

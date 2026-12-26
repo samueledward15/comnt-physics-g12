@@ -94,7 +94,8 @@
         line(f.at(mid - h), m); line(pl, f.at(mid + h));
         line([m[0] + f.nx * 10, m[1] + f.ny * 10], [m[0] - f.nx * 10, m[1] - f.ny * 10], COL.part, 6);
         line([pl[0] + f.nx * 20, pl[1] + f.ny * 20], [pl[0] - f.nx * 20, pl[1] - f.ny * 20], COL.part, 2.6);
-        const s = f.at(mid + 12, -22);
+        const s = f.at(mid + 13, p.side === '-' ? -19 : 19);   // on the side the label is not on
+        placed.push({ x: s[0] - 7, y: s[1] - 8, w: 14, h: 16 });
         el('text', { x: s[0], y: s[1] + 5, fill: COL.yel, 'font-size': FS(15), 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'DM Sans' }, g, '+');
       } else if (t === 'switch') {
         const s = f.at(mid - h), e = f.at(mid + h);
@@ -257,7 +258,8 @@
         Object.keys(result.nodes).forEach(k => { const r = find(k); if (!(r in pick) || named.includes(k)) pick[r] = k; });
         Object.values(pick).forEach(k => {
           const [x, y] = k.split(',').map(Number);
-          chip([x * U + 24, y * U - 16], 0, 0, C.fmt(result.nodes[k], 'V'), COL.mint, true);
+          const off = opts.chipAt && opts.chipAt[k] || [24, -16];
+          chip([x * U + off[0], y * U + off[1]], 0, 0, C.fmt(result.nodes[k], 'V'), COL.mint, true);
         });
       }
       if (result.shorted) warn('Short circuit! The battery gives a huge current');

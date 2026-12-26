@@ -375,7 +375,7 @@
       <div class="bd-read bd-goal${win ? ' is-win' : ''}"><b>${win ? 'Solved ✓' : 'Now'}</b><span>${read}</span></div>
       ${game.won ? `<p class="bd-stars" role="img" aria-label="${game.stars} of 3 stars">${starsHtml(game.stars)}</p><p class="ar bd-small">نجمة للحل · نجمة لو من غير تلميح · نجمة لو بأقل عدد قطع (${lv.par}).</p>` : ''}
       ${game.showHint ? `<p class="ar bd-hint">${lv.hint}</p>` : ''}
-      <div class="bd-acts">${game.showHint || game.won ? '' : '<button type="button" data-g="hint">Hint · تلميح</button>'}<button type="button" data-g="reset">Start again</button>${game.won ? (last ? '<span class="ar bd-small">خلّصت كل المستويات 🎉</span>' : '<button type="button" data-g="next" class="bd-next">Next level →</button>') : ''}</div>`;
+      <div class="bd-acts">${game.showHint || game.won ? '' : '<button type="button" data-g="hint">Hint · تلميح</button>'}<button type="button" data-g="reset">Start again</button>${game.won ? (last ? '<span class="ar bd-small">خلّصت كل المستويات</span>' : '<button type="button" data-g="next" class="bd-next">Next level →</button>') : ''}</div>`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-g]'); if (!b || !game) return;
@@ -383,6 +383,8 @@
     if (b.dataset.g === 'reset') gameLoad(game.i, true);
     if (b.dataset.g === 'next') gameLoad(game.i + 1);
   });
+
+  addEventListener('hashchange', () => { if (/^#(g|p=|c=)/.test(location.hash)) location.reload(); });
 
   // ---------- start ----------
   function start() {

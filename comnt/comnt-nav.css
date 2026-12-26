@@ -138,7 +138,6 @@ html.cn-has-bar #cn-fab { bottom: calc(var(--cn-bar-h) + 30px + env(safe-area-in
   .cn-row { padding: 12px; gap: 12px; }
   .cn-num { min-width: 46px; height: 46px; font-size: 15px; }
 }
-@media (prefers-reduced-motion: reduce) { .cn-folder, .cn-row, #cn-fab, .cn-progress i { transition: none; } .cn-sheet__box { animation: none; } }
 
 /* Study mode: compact header so a step fits one screen */
 .cn-stephead__t { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
@@ -161,3 +160,16 @@ html.cn-has-bar #cn-fab { bottom: calc(var(--cn-bar-h) + 30px + env(safe-area-in
 /* icons from comnt-icons.js */
 .cn-folder__icon .ci-spot { width: 38px; height: 38px; } .cn-num .ci-spot { width: 36px; height: 36px; } .cn-folder--soon .ci-spot { opacity: .75; }
 @media (max-width: 640px) { .cn-folder__icon .ci-spot, .cn-num .ci-spot { width: 32px; height: 32px; } }
+
+/* Home: chapters two by two, then the practice tools in one row */
+.cn-folders:has(.cn-folder--tool) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cn-folders:has(.cn-folder--tool) > .cn-folder--big { grid-column: span 3; }
+.cn-folders > .cn-folder--tool { grid-column: span 2; order: 2; }
+.cn-folders > .cn-h2--tools { grid-column: 1 / -1; order: 1; margin: 14px 0 0; }
+@media (max-width: 640px) {
+  .cn-folders:has(.cn-folder--tool) { grid-template-columns: 1fr 1fr; }
+  .cn-folders:has(.cn-folder--tool) > .cn-folder--big { grid-column: 1 / -1; }
+  .cn-folders > .cn-folder--tool { grid-column: span 1; }
+  .cn-folders > .cn-folder--tool:nth-last-child(1 of .cn-folder--tool) { grid-column: 1 / -1; min-height: 0; }
+}
+.cn-folder__icon .ci-spot { width: 40px; height: 40px; }

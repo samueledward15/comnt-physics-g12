@@ -243,7 +243,7 @@
         { id: 'R3', type: 'resistor', a: [3.4, 0], b: [3.4, 1.2], R: 10, label: '10 Ω' },
         { id: 'R4', type: 'resistor', a: [3.4, 1.2], b: [3.4, 2.4], R: 10, label: '10 Ω' },
         { id: 'R5', type: 'resistor', a: [1, 1.2], b: [3.4, 1.2], R: 20, label: '20 Ω' }],
-      points: [['x', [1, 1.2], -16, -10], ['y', [3.4, 1.2], 16, -10]],
+      points: [['x', [1, 1.2], 14, -11], ['y', [3.4, 1.2], -14, -11]], chipAt: { '1,1.2': [30, 20], '3.4,1.2': [-30, 20] },
       read: r => `V<sub>x</sub> = ${f(r.nodes['1,1.2'] , 'V')} · V<sub>y</sub> = ${f(r.nodes['3.4,1.2'], 'V')} → I in 20 Ω = <b>${f(Math.abs(r.parts.R5.I), 'A')}</b><br>R′ = 30 / ${f(r.parts.B.I, 'A')} = <b>${+(30 / r.parts.B.I).toFixed(2)} Ω</b>`,
     },
     // a switch across a resistor (p. 51 case 4): closed → that resistor carries no current

@@ -40,7 +40,7 @@
     const controls = (n.dataset.controls || def.controls || '').split(',').filter(Boolean);
     const read = h('<div class="ek-read" hidden></div>');
     const bar = h('<div class="ek-bar"></div>');
-    const opts = Object.assign({ flow: n.dataset.flow || def.flow || 'conv', arrows: (n.dataset.arrows || def.arrows || '').split(',').filter(Boolean), nodeV: n.hasAttribute('data-nodev') || !!def.nodeV, batteryState: true, ground: def.ground, points: def.points }, def.opts || {});
+    const opts = Object.assign({ flow: n.dataset.flow || def.flow || 'conv', arrows: (n.dataset.arrows || def.arrows || '').split(',').filter(Boolean), nodeV: n.hasAttribute('data-nodev') || !!def.nodeV, batteryState: true, ground: def.ground, points: def.points, chipAt: def.chipAt }, def.opts || {});
     opts.onChange = (r, v) => { if (def.read) { read.hidden = false; read.innerHTML = def.read(r, v, fmt); if (def.ok) read.classList.toggle('is-ok', !!def.ok(r, v)); } };
     const v = C.view(svg, def.parts(), opts);
     n._view = v;

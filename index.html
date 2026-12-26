@@ -14,12 +14,16 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Comnt Physics">
+  <script>
+    // Dr. Mint moves unless the device asks for less motion; the header button overrides it
+    try { document.documentElement.dataset.motion = localStorage.getItem('comnt:motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on'); } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="comnt/comnt-lesson.css?v=8">
-  <link rel="stylesheet" href="comnt/comnt-nav.css?v=5">
-  <link rel="stylesheet" href="labs/elec-kit.css?v=7">
+  <link rel="stylesheet" href="comnt/comnt-lesson.css?v=9">
+  <link rel="stylesheet" href="comnt/comnt-nav.css?v=6">
+  <link rel="stylesheet" href="labs/elec-kit.css?v=8">
   <link rel="stylesheet" href="labs/field-kit.css?v=4">
 </head>
 <body data-kit="physics">
@@ -32,6 +36,7 @@
     </a>
     <span class="cl-app">Physics G12</span>
     <span class="cl-spacer"></span>
+    <button class="cl-iconbtn" type="button" data-cl-motion aria-label="Turn Dr. Mint's motion on or off"></button>
     <button class="cl-iconbtn" type="button" data-cl-fullscreen aria-label="Full screen">
       <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
     </button>
@@ -43,6 +48,7 @@
       data-eyebrow="Thanaweya Amma · Languages · Unit One"
       data-lead="Dynamic electricity and electromagnetism, one step at a time. Explained in Egyptian Arabic, with labs you move yourself and exam-style questions."
       data-folders-title="Pick a chapter"
+      data-tools-title="Practise and play"
       data-store="comnt:physics-g12"
       data-hub="https://comnt.samueledward.com/">
 
@@ -249,6 +255,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>Q = I t = 2 × 4 = 8 C → V = W / Q = 80 / 8 = 10 V → V<sub>y</sub> = 3 − 10 = <b>−7 V</b> <span class="ar">(التيار رايح من x لـ y، يعني x أعلى).</span></p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A switch is opened right beside the + terminal of the battery. In the wire on the far side of the lamp, the current:</p>
+          <div class="cl-opts"><button class="cl-opt">keeps flowing until the charges run out</button><button class="cl-opt" data-right>stops at the same moment as everywhere else</button><button class="cl-opt">stops a little later than near the switch</button></div>
+          <div class="cl-why ar">السلك كله مليان شحنات بتتحرك مع بعض. لما الطريق يتقطع في أي حتة، الحركة كلها <strong>تقف في نفس اللحظة</strong>، مش عند المفتاح بس.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · what "1.5 V" means</h2>
         <p class="ar">مكتوب على حجر الريموت <b>1.5 V</b>، يعني بيدي <b>1.5 J</b> لكل كولوم بيلف في الدائرة. شاحن الموبايل <b>5 V</b>، وبطارية العربية <b>12 V</b> يعني 12 J لكل كولوم. بس خلي بالك: 8 أحجار ريموت ورا بعض بيدّوا 12 V برضه، ومع ذلك ما يقدروش يدوّروا العربية. السر في <strong>المقاومة الداخلية</strong> للبطارية، وده اللي هنعرفه في درس 1-3.</p>
@@ -346,6 +361,11 @@
             <p>A constant current of 0.5 A flows for 10 s. On the I–t graph, the area under the line equals:</p>
             <div class="cl-opts"><button class="cl-opt">0.05 C</button><button class="cl-opt">20 C</button><button class="cl-opt" data-right>5 C</button><button class="cl-opt">5 A</button></div>
             <div class="cl-why ar">المساحة = I × t = 0.5 × 10 = 5 C، وده الشحنة اللي عدّت.</div>
+          </div>
+          <div class="cl-q">
+            <p>Which sentence is correct for a glowing lamp?</p>
+            <div class="cl-opts"><button class="cl-opt">Voltage flows through the lamp</button><button class="cl-opt" data-right>Current flows through it; the voltage is across it</button><button class="cl-opt">Current is used up inside it</button></div>
+            <div class="cl-why ar">التيار هو اللي <strong>بيعدّي</strong> جوّه اللمبة. أما الجهد فهو <strong>فرق</strong> بين طرفيها، ومش بيمشي في حتة. والتيار اللي خارج منها هو نفسه اللي داخل.</div>
           </div>
           <div class="cl-q">
             <p>A voltmeter is connected to a lamp:</p>
@@ -636,6 +656,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>R₂ = 6 × (1.5 / 4.5) × 4 = <b>8 Ω</b> → (c).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Two copper wires have the same length. One is thick and one is thin. Each is connected alone across the same battery (r = 0). Which one uses more power?</p>
+          <div class="cl-opts"><button class="cl-opt" data-right>the thick wire</button><button class="cl-opt">the thin wire</button><button class="cl-opt">both the same, they are both copper</button></div>
+          <div class="cl-why ar">الجهد واحد، يبقى نستخدم <bdi>P = V² / R</bdi>. السلك التخين مقاومته <strong>أقل</strong>، فتياره أكبر وقدرته أكبر. لو كان التيار هو اللي ثابت، كانت الإجابة اتعكست: <bdi>P = I²R</bdi>.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · cables, heaters and dimmers</h2>
         <p class="ar">كابلات الكهربا من <strong>النحاس</strong> عشان ρ<sub>e</sub> بتاعته صغيرة، فالطاقة اللي بتضيع حرارة في الكابل قليلة. أما سلك السخان والمكواة فمعمول من سبيكة مقاومتها النوعية <strong>كبيرة</strong>، علشان حتة صغيرة منه تدّي المقاومة المطلوبة، وكمان بيستحمل الحرارة العالية من غير ما يدوب. وزرار الصوت في الراديو القديم كان ريوستات: بيغيّر طول السلك اللي التيار بيعدّي فيه. (مفاتيح الإضاءة اللي بتتلف النهارده أغلبها إلكترونية.)</p>
@@ -645,10 +674,32 @@
         </div>
       </section>
 
+      <section data-step="irl" data-title="Physics IRL: the electricity bill">
+        <h2>Physics IRL · what you pay for</h2>
+        <p class="ar">عدّاد البيت بيحسب <strong>الطاقة</strong>، مش القدرة. ووحدته هي الكيلووات ساعة: طاقة جهاز قدرته <bdi>1 kW</bdi> اشتغل ساعة كاملة.</p>
+        <div class="cl-formula">W = P × t<small>1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J</small></div>
+        <p class="ar">سخان <bdi>2000 W</bdi> لمدة 3 ساعات = <bdi>2 × 3 = 6 kWh</bdi>. ولمبة LED <bdi>10 W</bdi> نفس المدة = <bdi>0.01 × 3 = 0.03 kWh</bdi>. يعني السخان صرف قدها <strong>200 مرة</strong>.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch1/energy-meter.webp" width="720" height="540" alt="An old electricity meter with five black dials, one red dial and the letters kWh" loading="lazy">
+            <figcaption class="ar"><b>عدّاد كهربا قديم:</b> كل عقرب خانة (آحاد، عشرات، مئات)، والقراءة بالـ <bdi>kWh</bdi>. القرص اللي تحت بيلف أسرع كل ما القدرة تزيد.<small class="cl-credit">Mike1024 · Public domain · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
       <section data-step="khamseena">
         <h2>Tea break</h2>
         <div class="cl-khamseena">
           <p class="ar">الفضة أحسن موصل في الجدول، يبقى ليه كابلاتنا مش فضة؟ لأن تمنها أغلى من النحاس بأكتر من 100 مرة، والفرق في المقاومة النوعية بينهم صغير جدًا (1.59 قصاد 1.7). عشان كده الفضة بتتحط بس في حتت صغيرة بتفرق، زي نقط التلامس في بعض الأجهزة.</p>
+        </div>
+      </section>
+
+      <section data-step="khamseena" data-title="Tea break: zero resistance">
+        <h2>Tea break · zero resistance</h2>
+        <div class="cl-khamseena">
+          <p class="ar">سنة 1911، العالم الهولندي أونس برّد الزئبق لحوالي <bdi>−269 °C</bdi>، ففجأة مقاومته بقت <strong>صفر</strong>! المواد دي اسمها superconductors. ملفات أجهزة الرنين المغناطيسي في المستشفيات معمولة منها، علشان تشيل تيار ضخم من غير ما تسخن.</p>
+        </div>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch1/superconductor.webp" width="720" height="406" alt="A small black magnet floating in the air above a cold superconducting disc" loading="lazy">
+            <figcaption class="ar"><b>مغناطيس طاير بجد:</b> القرص اللي تحت superconductor متبرّد بالنيتروجين السائل، فبيزقّ المغناطيس لفوق.<small class="cl-credit">Mai-Linh Doan · CC BY-SA 3.0 · Commons</small></figcaption></figure>
         </div>
       </section>
 
@@ -872,7 +923,7 @@
           <tr><td>V across each lamp</td><td>decreases</td><td>no change</td></tr>
           <tr><td>Power of each lamp</td><td>decreases</td><td>no change</td></tr>
           <tr><td>Total power</td><td>decreases</td><td>increases</td></tr></table></div>
-        <p class="ar cl-muted">ده بشرط إن مقاومة المصدر الداخلية مهملة. في درس 1-3 هنشوف إيه اللي بيحصل لما ما تبقاش مهملة.</p>
+        <p class="ar cl-muted">بنفرض هنا إن مقاومة اللمبة <strong>ثابتة</strong>، زي الكتاب. وده بشرط إن مقاومة المصدر الداخلية مهملة. في درس 1-3 هنشوف إيه اللي بيحصل لما ما تبقاش مهملة.</p>
       </section>
 
       <section data-step="concept" data-title="Series vs parallel">
@@ -913,6 +964,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>(i) 6 Ω ∥ (6 + 12 + 8 + 4 = 30 Ω) → 6 × 30 / 36 = <b>5 Ω</b> → (b). (ii) (4 + 8 = 12 Ω) ∥ (6 + 6 + 12 = 24 Ω) → 12 × 24 / 36 = <b>8 Ω</b> → (c).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Lamps A and B are in parallel on a battery (r = 0). You unscrew lamp B. Lamp A becomes:</p>
+          <div class="cl-opts"><button class="cl-opt">brighter, it now gets all the current</button><button class="cl-opt" data-right>exactly the same</button><button class="cl-opt">dimmer</button></div>
+          <div class="cl-why ar">A لسه متوصلة على نفس البطارية، فالجهد عليها ما اتغيرش، ولا تيارها ولا إضاءتها. اللي قل هو <strong>تيار البطارية</strong>. البطارية مش بتطلّع كمية تيار ثابتة وتوزعها.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · the wiring in your home</h2>
         <p class="ar">كل بريزة في بيتك متوصلة <strong>توازي</strong> على 220 V. علشان كده كل جهاز بياخد الجهد كامل، وتقدر تطفي أي حاجة لوحدها. بس كل ما تشغّل أجهزة أكتر، R′ تقل والتيار الكلي يزيد. ولو زاد عن الحد، المصهر أو القاطع بيفصل علشان السلك الرئيسي ما يسخنش.</p>
@@ -920,6 +980,16 @@
           <figure class="cl-photo"><img src="photos/ch1/breaker-box.webp" width="500" height="432" alt="A home distribution board with a row of circuit breakers, and an electricity meter below it" loading="lazy">
             <figcaption class="ar"><b>لوحة الكهربا في البيت:</b> كل قاطع (السكاكين اللي في الصف) بيحمي دايرة متوصلة توازي: النور، البرايز، التكييف. وتحتها عداد الكهربا بيعدّ الطاقة بالكيلووات ساعة.<small class="cl-credit">Pfnicholls · CC BY-SA 4.0 · Commons</small></figcaption></figure>
         </div>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: staying safe">
+        <h2>Physics IRL · the wire that saves you</h2>
+        <p class="ar"><strong>القاطع</strong> متوصل توالي على السلك اللي داخل البيت: التيار يزيد عن الحد، يفصل الدايرة كلها. و<strong>السلك الأرضي</strong> متوصل بجسم الجهاز المعدن: لو سلك الكهربا لمس الجسم، التيار يلاقي طريق مقاومته صغيرة جدًا للأرض، فيكبر فجأة والقاطع يفصل قبل ما حد يلمس الجهاز.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo cl-photo--wide"><img src="photos/ch1/earthed-socket.webp" width="720" height="309" alt="An earthed plug with two round pins and a metal earth strip, beside its socket with two earth clips" loading="lazy">
+            <figcaption class="ar"><b>فيشة وبريزة بأرضي:</b> الحتتين المعدن فوق وتحت في البريزة هما الأرضي، وبيلمسوا الشريط المعدن اللي في الفيشة.<small class="cl-credit">Chameleon, bran, Plugwash · Public domain · Commons</small></figcaption></figure>
+        </div>
+        <p class="ar cl-muted">أي شغل في كهربا البيت يعمله كهربائي، والقاطع العمومي مفصول.</p>
       </section>
 
       <section data-step="khamseena">
@@ -949,6 +1019,22 @@
         <div class="cl-wrongright">
           <div class="ar"><b>✗ الفخ</b>«كل ما أزوّد لمبات توازي، اللمبات القديمة تضلّم.»</div>
           <div class="ar"><b>✓ الصح</b>لو مقاومة المصدر الداخلية مهملة، كل لمبة توازي عليها نفس الجهد، فإضاءتها <strong>ما بتتغيرش</strong>. اللي بيزيد هو التيار الكلي والقدرة الكلية. أما في التوالي، فكل لمبة جديدة بتضلّم الكل.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: is current used up?">
+        <h2>Exam trap! · is current used up?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«التيار بيخلص شوية في اللمبة الأولى، فاللمبة اللي بعدها تاخد أقل.»</div>
+          <div class="ar"><b>✓ الصح</b>التيار <strong>نفسه</strong> قبل اللمبة وبعدها. اللي بيتحول لضوء وحرارة هو <strong>الطاقة</strong>، مش الشحنات. حط أميتر قبل اللمبة وأميتر بعدها: نفس القراءة.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: the first lamp">
+        <h2>Exam trap! · which lamp comes first?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«في التوالي، أول لمبة بعد القطب الموجب بتنوّر أكتر.»</div>
+          <div class="ar"><b>✓ الصح</b>لمبات متطابقة في التوالي بتنوّر <strong>زي بعض بالظبط</strong>، مهما كان ترتيبها: نفس التيار ونفس المقاومة، يبقى نفس <bdi>P = I²R</bdi>. بدّل أماكنهم، ومفيش حاجة هتتغير.</div>
         </div>
       </section>
 
@@ -1131,6 +1217,13 @@
         <p class="ar">زوّد S: R′ تكبر، فالتيار يقل، فالجهد على R الثابتة يقل، والجهد على S <strong>يزيد</strong> (لأن الجمع ثابت = 12 V). أما V₂ اللي على المصدر فـ <strong>ثابت</strong>، لأن مقاومة المصدر الداخلية مهملة <span class="en">(p. 57)</span>.</p>
       </section>
 
+      <section data-step="concept" data-title="The potential divider">
+        <h2>The potential divider</h2>
+        <div data-ek="circuit" data-c="vrheo"></div>
+        <div class="cl-formula">V<sub>S</sub> = V<sub>B</sub> × S / (R + S)<small>two resistors in series share V in the ratio of their resistances (r = 0)</small></div>
+        <p class="ar">نفس الدايرة ليها اسم مشهور: <strong>مقسّم الجهد</strong>. حرّك S وانت بتختار الجهد اللي عايزه، من صفر لحد قرب جهد البطارية. كده بيشتغل زرار الصوت وحسّاس النور.</p>
+      </section>
+
       <section data-step="explore" data-title="Bright or dim? Lab">
         <h2>Explore · Bright or dim?</h2>
         <p class="ar">اللمبة x متوصلة توالي مع الريوستات S، واللمبة y لوحدها على المصدر. قبل ما تحرّك S، توقّع: إيه اللي هيحصل لكل لمبة؟ وبعدين جرّب.</p>
@@ -1180,7 +1273,7 @@
           <div><b>Same I (series)</b><span class="ar">استخدم <span class="en">P = I² R</span><br><span class="en">P₁ / P₂ = R₁ / R₂</span><br>المقاومة الأكبر بتستهلك أكتر</span></div>
           <div><b>Same V (parallel)</b><span class="ar">استخدم <span class="en">P = V² / R</span><br><span class="en">P₁ / P₂ = R₂ / R₁</span><br>المقاومة الأصغر بتستهلك أكتر</span></div>
         </div>
-        <p class="ar">وإضاءة اللمبة بتعتمد على <strong>القدرة</strong> اللي بتستهلكها، مش على مقاومتها لوحدها: زوّد الجهد أو التيار فيها تنوّر أكتر، قللهم تضلّم، ولو بقوا صفر تطفي.</p>
+        <p class="ar">وإضاءة اللمبة بتعتمد على <strong>القدرة</strong> اللي بتستهلكها، مش على مقاومتها لوحدها: زوّد الجهد أو التيار فيها تنوّر أكتر، قللهم تضلّم، ولو بقوا صفر تطفي. (بنفرض إن مقاومة اللمبة ثابتة.)</p>
       </section>
 
       <section data-step="example" data-title="Example: three bulbs">
@@ -1219,6 +1312,15 @@
         <h2>Test yourself <span class="cl-muted" style="font-size:.6em">p. 63 (3)</span></h2>
         <p>Bulb y is in <b>parallel</b> with a variable resistor S, and this pair is in <b>series</b> with bulb x and a battery. S is increased. Bulb x / bulb y: (a) increases / increases (b) increases / decreases (c) decreases / increases (d) decreases / decreases</p>
         <details class="cl-reveal"><summary>Show the answer</summary><p>S ↑ → the parallel pair's resistance ↑ → total R ↑ → the total current ↓ → <b>x dims</b>. The pair now takes a bigger share of the voltage → <b>y brightens</b> → (c).</p></details>
+      </section>
+
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Three identical lamps: x is in series with a pair, y and z, which are in parallel (r = 0). Lamp y burns out. Lamp z becomes:</p>
+          <div class="cl-opts"><button class="cl-opt">dimmer, because less current leaves the battery</button><button class="cl-opt" data-right>brighter</button><button class="cl-opt">exactly the same</button></div>
+          <div class="cl-why ar">التيار الكلي فعلًا قل، بس بقى كله بيعدّي في z بدل نصه. قبل: z عليها <bdi>⅓ V<sub>B</sub></bdi>، وبعد: <bdi>½ V<sub>B</sub></bdi>. يبقى z <strong>تنوّر أكتر</strong>، و x تضلّم.</div>
+        </div>
       </section>
 
       <section data-step="irl">
@@ -1513,6 +1615,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>I = (6V<sub>B</sub> − V<sub>B</sub>)/(3r + 2r) = V<sub>B</sub>/r. The small battery is charged: V<sub>1</sub> = V<sub>B</sub> + Ir = 2V<sub>B</sub>. The big one discharges: V<sub>2</sub> = 6V<sub>B</sub> − Ir = 5V<sub>B</sub> → ratio = <b>0.4</b> → (c).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A battery with r ≠ 0 lights one lamp. You add a second identical lamp in parallel. The terminal voltage of the battery:</p>
+          <div class="cl-opts"><button class="cl-opt">rises, there are two lamps now</button><button class="cl-opt" data-right>falls a little</button><button class="cl-opt">stays equal to the emf</button></div>
+          <div class="cl-why ar">لمبة زيادة توازي ← R′ تقل ← التيار الكلي يزيد ← <bdi>I r</bdi> تزيد ← <bdi>V = V<sub>B</sub> − I r</bdi> <strong>تقل</strong>. علشان كده نور البيت بيهتز لحظة لما جهاز كبير يشتغل.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · old phone batteries</h2>
         <p class="ar">بطارية الموبايل لما تقدم، مقاومتها الداخلية r بتزيد. ولما الموبايل يسحب تيار كبير فجأة (كاميرا أو لعبة)، <span class="en">I r</span> بتكبر، فجهد الأطراف <span class="en">V = V<sub>B</sub> − I r</span> بينزل تحت الحد اللي الموبايل محتاجه، فيقفل لوحده وهو لسه مكتوب 20%. وفي البرد r بتزيد أكتر.</p>
@@ -1549,6 +1660,14 @@
         <div class="cl-wrongright">
           <div class="ar"><b>✗ الفخ</b>«في العمودين المتعاكسين، استخدم <span class="en">V = V<sub>B</sub> − I r</span> للاتنين.»</div>
           <div class="ar"><b>✓ الصح</b>العمود الأصغر بيتشحن، والتيار بيدخله من الـ + بتاعه، فـ <span class="en">V = V<sub>B</sub> + I r</span>. في المثال جهد أطرافه طلع 13 V، أكبر من قوته الدافعة 12 V.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: a battery is not a current source">
+        <h2>Exam trap! · does a battery give a fixed current?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«البطارية دي بتطلّع 2 A، يبقى هتطلّع 2 A في أي دايرة.»</div>
+          <div class="ar"><b>✓ الصح</b>الثابت في البطارية هو <strong>V<sub>B</sub> و r</strong>. أما التيار فالدايرة كلها هي اللي بتحدده: <bdi>I = V<sub>B</sub> / (R + r)</bdi>. غيّر R، والتيار يتغير.</div>
         </div>
       </section>
 
@@ -1784,6 +1903,15 @@
         <p>A <b>20 V</b> battery (r = 0) feeds a <b>10 Ω</b> resistor carrying current I. At the next junction a <b>5 Ω</b> branch, coming back from the battery's other side, also carries I, so <b>2I</b> leaves the junction. I = (a) 1/3 A (b) 4/5 A (c) 4/3 A (d) 4 A</p>
         <details class="cl-reveal"><summary>Show the answer</summary><p>The loop battery → 10 Ω → 5 Ω → battery: ΣV<sub>B</sub> = ΣIR → 20 = 10I + 5I → I = <b>4/3 A</b> → (c).</p></details>
         <p class="ar" style="margin-top:10px">باقي أسئلة صفحة 87 معتمدة على رسومات، وهنحلّها مع بعض في الحصة على الرسمة نفسها.</p>
+      </section>
+
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Two identical batteries are joined + to + and − to −, and nothing else is connected. The current between them is:</p>
+          <div class="cl-opts"><button class="cl-opt">very large, it is a short circuit</button><button class="cl-opt" data-right>zero</button><button class="cl-opt">equal to 2V<sub>B</sub> / 2r</button></div>
+          <div class="cl-why ar">لفّ في الحلقة: بتعدّي أول بطارية من − لـ + (<bdi>+V<sub>B</sub></bdi>)، والتانية من + لـ − (<bdi>−V<sub>B</sub></bdi>). المجموع <strong>صفر</strong>، يبقى <bdi>ΣI R = 0</bdi> ومفيش تيار. لو وصّلت + مع −، ساعتها يبقى شورت خطر.</div>
+        </div>
       </section>
 
       <section data-step="irl">
@@ -8155,11 +8283,9 @@
       <section data-step="irl" data-title="Physics IRL: tuning a radio">
         <h2>Physics IRL · the knob that picks a station</h2>
         <p class="ar">مؤشر الراديو مكتوب عليه ترددات المحطات: <bdi>FM</bdi> بالميجاهرتز، و<bdi>AM</bdi> بالكيلوهرتز. الزرار اللي بتلفه متوصّل بمكثف متغيّر، فبيغيّر C وبالتالي تردد الرنين. وأبسط راديو في الدنيا (<b>راديو الكريستال</b>) مفيهوش غير ملف ومكثف متغيّر وسماعة، ومن غير بطارية خالص! الطاقة جاية من الموجة نفسها.</p>
-        <div class="cl-photos cl-photos--one">
+        <div class="cl-photos">
           <figure class="cl-photo cl-photo--wide"><img src="photos/ch4/radio-dial.webp" width="720" height="192" alt="The dial of a portable radio with an FM scale from 87 to 108 and an AM scale from 53 to 160 times 10 kilocycles, and a red pointer" loading="lazy">
             <figcaption class="ar"><b>مؤشر راديو:</b> الخط الأحمر بيتحرك لما بتغيّر C، ويقف عند التردد اللي الدايرة في رنين معاه.<small class="cl-credit">Joe Haupt · CC BY-SA 2.0 · Commons</small></figcaption></figure>
-        </div>
-        <div class="cl-photos cl-photos--one" style="margin-top:10px">
           <figure class="cl-photo"><img src="photos/ch4/crystal-radio.webp" width="720" height="460" alt="A home-built crystal radio: a large ring coil wound with blue wire, a variable capacitor with a knob, and an earphone lead" loading="lazy" style="max-height:170px;object-fit:cover">
             <figcaption class="ar"><b>راديو كريستال:</b> الحلقة الزرقا ملف كبير، وجنبه مكثف متغيّر بزرار. دول دايرة التوليف كلها.<small class="cl-credit">Eparrab · CC BY 4.0 · Commons</small></figcaption></figure>
         </div>
@@ -8261,20 +8387,20 @@
 
 <footer class="cl-foot">© Comnt Academy · Learn with your hands, not just your eyes.</footer>
 
-<script src="comnt/comnt-icons.js?v=1"></script>
-<script src="comnt/comnt-lesson.js?v=10"></script>
-<script src="comnt/comnt-nav.js?v=5"></script>
+<script src="comnt/comnt-icons.js?v=9"></script>
+<script src="comnt/comnt-lesson.js?v=11"></script>
+<script src="comnt/comnt-nav.js?v=6"></script>
 <script src="labs/circuit-engine.js?v=4"></script>
-<script src="labs/circuit-draw.js?v=6"></script>
-<script src="labs/ch1-data.js?v=9"></script>
-<script src="labs/elec-kit.js?v=8"></script>
+<script src="labs/circuit-draw.js?v=7"></script>
+<script src="labs/ch1-data.js?v=10"></script>
+<script src="labs/elec-kit.js?v=9"></script>
 <script src="labs/field-engine.js?v=3"></script>
 <script src="labs/ch2-data.js?v=4"></script>
-<script src="labs/field-kit.js?v=7"></script>
+<script src="labs/field-kit.js?v=8"></script>
 <script src="labs/induction-engine.js?v=1"></script>
 <script src="labs/induction-kit.js?v=8"></script>
 <script src="labs/ac-engine.js?v=1"></script>
-<script src="labs/ac-kit.js?v=4"></script>
+<script src="labs/ac-kit.js?v=5"></script>
 <script src="comnt/comnt-bidi.js?v=2"></script>
 </body>
 </html>

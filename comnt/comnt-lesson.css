@@ -20,7 +20,7 @@
   --cl-latin: "DM Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
 }
 [data-kit="physics"] {
-  --k-bg: #FFF6E8; --k-ink: #013869; --k-muted: #3E5C82; --k-line: #013869;
+  --k-bg: #FFFBF3; --k-ink: #013869; --k-muted: #3E5C82; --k-line: #013869;
   --k-board: #013869; --k-board-ink: #FFFFFF; --k-board-muted: #C9E6FF; --k-board-line: #013869; --k-grid: rgba(255, 255, 255, .07);
   --k-accent: #EFD349; --k-accent-ink: #013869; --k-accent-text: #013869; --k-soft: #C9E6FF; --k-card: #FFFFFF;
   --k-head: #013869; --k-head-ink: #FFFFFF;
@@ -59,7 +59,6 @@ p { margin: 0 0 .7em; }
 :focus-visible { outline: 3px solid var(--k-line); outline-offset: 3px; border-radius: 6px; }
 .en, [lang="en"] { font-family: var(--cl-latin); unicode-bidi: isolate; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* ---------- Header ---------- */
 .cl-top { position: sticky; top: 0; z-index: 30; background: var(--k-head); color: var(--k-head-ink); border-bottom: 3px solid var(--k-line); }
@@ -105,7 +104,7 @@ section[data-step] ul, section[data-step] ol { padding-inline-start: 22px; }
 [data-kit="physics"] [data-step="hook"] h1 { font-family: var(--cl-poster); font-weight: 400; }
 .cl-question { background: var(--pen-formula); color: var(--pen-formula-ink); border: 3px solid var(--k-board-line); border-radius: 22px; padding: 16px 20px; font-weight: 700; font-size: 18.5px; }
 [data-kit="physics"] .cl-question { border-color: var(--pen-formula); }
-.cl-question b:first-child { display: block; font: 800 15px/1.4 var(--cl-head); margin-bottom: 4px; }
+.cl-question > b:first-child { display: block; font: 800 15px/1.4 var(--cl-head); margin-bottom: 4px; }
 
 /* Dr. Mint with a speech bubble */
 .cl-mint { display: flex; align-items: flex-end; gap: 12px; margin: 8px 0 16px; }
@@ -199,7 +198,7 @@ details.cl-reveal > :not(summary) { padding: 0 16px 14px; }
 .cl-wrongright > div { border: 2.5px solid var(--k-board-line); border-radius: 18px; padding: 12px 14px; color: #22375C; }
 .cl-wrongright > div:first-child { background: var(--pen-warn); }
 .cl-wrongright > div:last-child { background: var(--pen-check); color: #FFFFFF; }
-.cl-wrongright b { display: block; font: 800 14px/1.4 var(--cl-head); margin-bottom: 4px; }
+.cl-wrongright > div > b:first-child { display: block; font: 800 14px/1.4 var(--cl-head); margin-bottom: 4px; }
 @media (max-width: 560px) { .cl-wrongright { grid-template-columns: 1fr; } }
 .cl-summary { list-style: none; padding: 0 !important; display: grid; gap: 8px; }
 .cl-summary li { padding: 10px 14px; border-radius: 16px; background: var(--k-soft); color: #22375C; border-inline-start: 6px solid var(--k-accent); }
@@ -437,6 +436,82 @@ html.cl-focus .cl-top { display: none; }
 @media (max-width: 640px) { .cl-irl-pic .ci-spot { width: 50px; height: 50px; } }
 [data-kit="physics"] .cl-irl-pic i { display: inline-block; background: #FFF6E8; border-radius: 18px; padding: 6px; }
 .cl-lab svg.ci { display: inline-block; width: 1.15em; height: 1.15em; max-height: none; background: none; border-radius: 0; }
+
+/* ============================================================
+   Physics boards, polish of Dec 2026 (brand 1.1).
+   Yellow is for formulas and answers only; every other box is a soft tint with its pen colour on the edge.
+   ============================================================ */
+[data-kit="physics"] { --t-warn: #FFE4DE; --t-check: #DDF7E7; --t-trap: #FFEBD6; --k-soft: #C9E6FF; }
+[data-kit="physics"] .cl-warn, [data-kit="physics"] .cl-check, [data-kit="physics"] .cl-trapbox { border-width: 3px; }
+[data-kit="physics"] .cl-warn { background: var(--t-warn); border-color: var(--pen-warn); }
+[data-kit="physics"] .cl-check { background: var(--t-check); border-color: var(--pen-check); }
+[data-kit="physics"] .cl-trapbox { background: var(--t-trap); border-color: var(--pen-trap); }
+[data-kit="physics"] .cl-wrongright > div { border-width: 3px; color: #013869; }
+[data-kit="physics"] .cl-wrongright > div:first-child { background: var(--t-warn); border-color: var(--pen-warn); }
+[data-kit="physics"] .cl-wrongright > div:last-child { background: var(--t-check); border-color: var(--pen-check); }
+[data-kit="physics"] .cl-wrongright > div > b:first-child { width: fit-content; padding: 4px 12px; border-radius: 999px; background: var(--pen-warn); margin-bottom: 8px; }
+[data-kit="physics"] .cl-wrongright > div:last-child > b:first-child { background: var(--pen-check); }
+/* the question is sky; its answer in the summary is yellow */
+[data-kit="physics"] [data-step="hook"] .cl-question { background: var(--k-soft); border-color: var(--k-soft); color: #013869; }
+/* step tags: yellow to learn, sky to do and watch, cream for the tea break, orange for the trap */
+[data-kit="physics"] :is([data-step="predict"], [data-step="explore"], [data-step="irl"], [data-step="video"], [data-step="comment"]) > .cl-tag { background: var(--k-soft); border-color: var(--k-soft); }
+[data-kit="physics"] [data-step="khamseena"] > .cl-tag { background: #F3EAD7; border-color: #F3EAD7; }
+[data-kit="physics"] [data-step="trap"] > .cl-tag { border-color: var(--pen-trap); }
+/* answers: dark text on every state, one clear ring */
+[data-kit="physics"] .cl-opt { color: #013869; border-width: 3px; }
+[data-kit="physics"] .cl-opt.is-right { background: var(--pen-check); border-color: var(--pen-check); color: #013869; }
+[data-kit="physics"] .cl-opt.is-right .cl-letter { border-color: #013869; background: #FFFFFF; }
+[data-kit="physics"] .cl-opt.is-wrong { background: var(--t-warn); border-color: var(--pen-warn); }
+[data-kit="physics"] .cl-opt.is-picked { outline: 0; }
+[data-kit="physics"] .cl-why { border: 0; }
+/* summary */
+.cl-question + .cl-summary { margin-top: 14px; }
+[data-kit="physics"] .cl-summary li { border: 0; }
+details.cl-reveal > :not(summary) { padding-bottom: 8px; margin-bottom: 0; } details.cl-reveal > :last-child:not(summary) { padding-bottom: 14px; }
+/* wide screens: goal, step and summary cards use the whole board */
+section[data-step] :is(.cl-goals, .cl-steps, .cl-summary) > li { max-width: none; }
+/* the first step label sits above its card: keep it inside its own column */
+@media (min-width: 900px) { section.cl-cols > .cl-steps { padding-top: 14px !important; } }
+
+/* ---------- Dr. Mint: what he says sits level with his mouth, whatever its length ---------- */
+.cl-mint { --mh: 168px; align-items: center; gap: 20px; margin: 6px 0 14px; }
+.cl-mint img, [data-step="hook"] .cl-mint img, [data-step="comment"] .cl-mint img { height: var(--mh); width: auto; }
+.cl-mint .cl-bubble { margin-bottom: calc(var(--mh) * .2); padding: 12px 18px; font-size: 17px; line-height: 1.75; border-radius: 24px; max-width: 44ch; }
+.cl-mint.ar .cl-bubble { font-weight: 500; }
+.cl-mint .cl-bubble::after, [dir="rtl"] .cl-mint .cl-bubble::after { inset: auto; top: 50%; bottom: auto; left: -13px; right: auto; width: 15px; height: 22px; margin-top: -11px; border: 0; background: #FFFFFF; transform: none; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+.cl-mint.ar .cl-bubble::after { left: auto; right: -13px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (max-width: 640px) { .cl-mint { --mh: 124px; gap: 16px; } .cl-mint .cl-bubble { font-size: 15px; line-height: 1.7; padding: 10px 14px; } }
+/* wide screens: the question on the left, Dr. Mint on the right edge */
+@media (min-width: 900px) {
+  section[data-step="hook"] { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 36px; align-items: start; }
+  section[data-step="hook"] > * { grid-column: 1; }
+  section[data-step="hook"] > .cl-tag { justify-self: start; }
+  section[data-step="hook"] > .cl-mint { --mh: 236px; grid-column: 2; grid-row: 1 / span 7; align-self: center; margin: 0; }
+}
+/* his small face reacts in the corner of the step */
+.cl-face { position: absolute; top: 12px; inset-inline-end: 16px; width: 76px; height: 76px; object-fit: contain; pointer-events: none; }
+section:has(> .cl-face) > h2 { padding-inline-end: 84px; }
+@media (max-width: 640px) { .cl-face { width: 60px; height: 60px; top: 8px; inset-inline-end: 10px; } section:has(> .cl-face) > h2 { padding-inline-end: 62px; } }
+.cl-score img { width: 92px; height: 92px; margin: -8px 0; object-fit: contain; }
+
+/* ---------- One edge for everything ----------
+   Arabic starts from the right edge of the board, the same edge the boxes and labs end on. */
+section[data-step] p.ar, section[data-step] .ar > p, details.cl-howto.ar li { margin-left: auto; }
+.cl-khamseena { direction: rtl; gap: 22px; }
+.cl-khamseena svg { width: 84px; height: 104px; }
+.cl-khamseena p.ar { margin: 0; font-size: 1.05em; }
+@media (max-width: 640px) { .cl-khamseena { gap: 14px; } .cl-khamseena svg { width: 60px; height: 74px; } }
+@media (min-width: 900px) { section[data-step="khamseena"] .cl-khamseena { padding: 8px 0 4px; } }
+
+/* a formula inside Arabic text moves to the next line whole */
+.ar bdi, .ar .cl-ltr { display: inline-block; max-width: 100%; }
+
+/* one frame round a lab, not two */
+.cl-lab[data-fs]:not(:fullscreen):not(.cl-focus) { padding: 0; border: 0; background: none; }
+.cl-lab[data-fs]:not(:fullscreen):not(.cl-focus) > .ek-board { margin: 0; padding-top: 52px; }
+
+/* motion switch */
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; }
 
 /* Real-world photos: <div class="cl-photos"><figure class="cl-photo"><img …><figcaption class="ar">…<small class="cl-credit">…</small></figcaption></figure></div> */
 .cl-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }

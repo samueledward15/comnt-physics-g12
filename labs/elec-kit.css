@@ -66,9 +66,16 @@ body.ek-noscroll { overflow: hidden; }
 @media (min-width: 900px) { .ek-lamps svg { max-height: 36vh; } }
 
 /* link to the Circuit Builder (end of every Ch 1 lesson) */
-.ek-open { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; margin-top: 14px; padding: 10px 14px; border-radius: 14px; background: var(--cl-yellow, #EFD349); color: #013869; text-decoration: none; border: 3px solid #013869; }
-.ek-open > span { grid-row: span 2; font-size: 26px; }
+.ek-open { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; margin-top: 14px; padding: 10px 14px; border-radius: 14px; background: #FFFFFF; color: #013869; text-decoration: none; border: 3px solid #C9E6FF; }
+.ek-open { grid-template-columns: 44px 1fr; }
+.ek-open > span { grid-row: span 2; display: grid; place-items: center; width: 44px; }
+.ek-open:hover { background: #C9E6FF; }
 .ek-open b { font-size: 16px; }
 .ek-open small { font-size: 13.5px; text-align: start; }
 .ek-board svg.ci, .ek-bar svg.ci { display: inline-block; width: 1.15em; height: 1.15em; max-height: none; }
 .ek-open .ci-spot { width: 40px; height: 40px; display: block; }
+@media (min-width: 900px) {
+  .ek-open { display: inline-grid; width: calc((100% - 44px) / 3); margin-inline-end: 12px; vertical-align: top; min-height: 92px; }
+  .ek-open:last-of-type { margin-inline-end: 0; }
+}
+.ek-read bdi { display: inline-block; max-width: 100%; }   /* a formula inside an Arabic note moves to the next line whole */
