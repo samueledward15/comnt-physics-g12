@@ -92,6 +92,20 @@
 
     #bd-toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: .25s; pointer-events: none; z-index: 9; }
     #bd-toast.on { opacity: 1; transform: translate(-50%, 0); }
+    /* Make it glow */
+    .bd-tool { position: relative; }
+    .bd-left { position: absolute; top: 3px; right: 5px; font-style: normal; font-size: 11px; font-weight: 800; color: #9A7B00; }
+    .bd-tool[aria-pressed=true] .bd-left { color: var(--yel); }
+    .bd-tool--out { opacity: .45; }
+    .bd-game { border-color: var(--yel); background: #FFFCEB; }
+    .bd-gtop small { color: #4A6B8A; font-weight: 700; font-size: 12px; }
+    .bd-gtop h3 { margin: 0 0 6px !important; }
+    .bd-goal { margin-top: 8px; }
+    .bd-goal.is-win span { background: #DDF6E7; color: var(--green); }
+    .bd-stars { margin: 6px 0 0 !important; display: flex; gap: 4px; }
+    .bd-hint { margin-top: 8px !important; background: #fff; border: 2px dashed var(--org); border-radius: 12px; padding: 8px 10px; }
+    .bd-acts .bd-next { background: var(--yel); }
+    #bd-toast { z-index: 9; }
     :focus-visible { outline: 3px solid var(--yel); outline-offset: 2px; }
   </style>
 </head>
@@ -152,7 +166,8 @@
 <script src="comnt/comnt-icons.js?v=1"></script>
 <script src="labs/circuit-engine.js?v=4"></script>
 <script src="labs/circuit-draw.js?v=6"></script>
-<script src="labs/builder.js?v=3"></script>
+<script src="labs/glow-levels.js?v=1"></script>
+<script src="labs/builder.js?v=4"></script>
 <script src="comnt/comnt-bidi.js?v=2"></script>
 </body>
 </html>

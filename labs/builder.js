@@ -49,6 +49,7 @@
 
   // ---------- state ----------
   let parts = [], tool = 'resistor', sel = null, probe = [], view = null, result = null;
+  let game = null;                                   // Make it glow: { lv, i, hint, won }
   let undo = [], redo = [];
   const opt = { flow: 'conv', nodeV: false, values: true };
   const k = p => p[0] + ',' + p[1];
@@ -76,7 +77,7 @@
       .filter(p => inGrid(p.a) && inGrid(p.b) && Math.abs(p.a[0] - p.b[0]) + Math.abs(p.a[1] - p.b[1]) === 1);
   }
   const inGrid = q => q[0] >= 0 && q[0] <= GX && q[1] >= 0 && q[1] <= GY && Number.isInteger(q[0]) && Number.isInteger(q[1]);
-  function save() { try { localStorage.setItem('comnt:builder', JSON.stringify(clean())); } catch (e) { } }
+  function save() { if (game) return; try { localStorage.setItem('comnt:builder', JSON.stringify(clean())); } catch (e) { } }
 
   // ---------- render ----------
   function render() { board(); panel(); mint(); save(); }
@@ -133,15 +134,20 @@
     }
     const ed = nearEdge(e); if (!ed) { sel = null; render(); return; }
     const old = find(ed.a, ed.b);
-    if (tool === 'erase') { if (old) { snapshot(); parts.splice(parts.indexOf(old), 1); render(); } return; }
+    if (tool === 'erase') { if (old && old.lock) { toast('This part belongs to the puzzle'); return; } if (old) { snapshot(); parts.splice(parts.indexOf(old), 1); render(); } return; }
     if (old) {
       if (old.type === 'switch' && old === sel) { snapshot(); old.closed = !old.closed; }
       sel = old; render(); return;
     }
     if (tool === 'select') { sel = null; render(); return; }
-    snapshot();
-    const p = P(tool, ed.a, ed.b); parts.push(p);
-    sel = tool === 'wire' ? null : p; render();
+    let p;
+    if (tool[0] === 'g') {                               // a part from the puzzle's tray
+      const it = game.lv.tray[+tool.slice(1)];
+      if (parts.filter(q => q.src === tool).length >= it.n) { toast('None left · erase one to move it'); return; }
+      snapshot(); p = P(it.type, ed.a, ed.b, Object.assign({}, it.vals, { src: tool }));
+    } else { snapshot(); p = P(tool, ed.a, ed.b); }
+    parts.push(p);
+    sel = tool === 'wire' ? null : p; render(); if (game) gameTray();
   });
 
   // ---------- side panel: the selected part / the probe ----------
@@ -170,30 +176,33 @@
       return;
     }
     if (!sel) {
+      if (tool[0] === 'g') { const it = game.lv.tray[+tool.slice(1)]; box.innerHTML = `<h3>${T[it.type].name}</h3><p class="ar">دوس على الخط بين أي نقطتين علشان تحطها.${it.edit ? ' وبعد ما تحطها، اختارها وغيّر قيمتها.' : ''}</p>`; return; }
       const tip = { select: 'دوس على أي قطعة علشان تعدّلها.', erase: 'دوس على أي قطعة علشان تمسحها.', wire: 'دوس على الخط بين نقطتين يتحط سلك.' }[tool];
       box.innerHTML = `<h3>${tool in T ? T[tool].name : tool === 'erase' ? 'Eraser' : 'Edit'}</h3><p class="ar">${tip || `دوس على الخط بين أي نقطتين علشان تحط <bdi>${T[tool].name}</bdi>.`}</p>`;
       return;
     }
     const p = sel, r = result && result.ok ? result.parts[p.id] : null;
+    const canEdit = !game || (p.src && game.lv.tray[+p.src.slice(1)].edit);
     const h = document.createElement('div');
     h.innerHTML = `<h3>${T[p.type].name} <small>${p.id.replace(/(\d+)$/, '<sub>$1</sub>')}</small></h3>`;
     box.appendChild(h);
-    if (p.type === 'battery') { box.appendChild(field('emf', 'V', p.emf, 0, 24, 0.5, v => p.emf = v)); box.appendChild(field('r', 'Ω', p.r, 0, 5, 0.1, v => p.r = v)); }
-    if (p.type === 'resistor') box.appendChild(field('R', 'Ω', p.R, 0.5, 60, 0.5, v => p.R = v));
-    if (p.type === 'lamp') { box.appendChild(field('R', 'Ω', p.R, 1, 60, 1, v => p.R = v)); box.appendChild(field('Rated P', 'W', p.P0, 0.5, 24, 0.5, v => p.P0 = v)); }
-    if (p.type === 'rheostat') box.appendChild(field('R', 'Ω', p.R, 0, p.max, 1, v => p.R = Math.min(v, p.max)));
+    if (canEdit && p.type === 'battery') { box.appendChild(field('emf', 'V', p.emf, 0, 24, 0.5, v => p.emf = v)); box.appendChild(field('r', 'Ω', p.r, 0, 5, 0.1, v => p.r = v)); }
+    if (canEdit && p.type === 'resistor') box.appendChild(field('R', 'Ω', p.R, 0.5, 60, 0.5, v => p.R = v));
+    if (canEdit && p.type === 'lamp') { box.appendChild(field('R', 'Ω', p.R, 1, 60, 1, v => p.R = v)); box.appendChild(field('Rated P', 'W', p.P0, 0.5, 24, 0.5, v => p.P0 = v)); }
+    if (canEdit && p.type === 'rheostat') box.appendChild(field('R', 'Ω', p.R, 0, p.max, 1, v => p.R = Math.min(v, p.max)));
     const rd = document.createElement('div'); rd.id = 'bd-reads'; box.appendChild(rd); reads();
     const act = document.createElement('div'); act.className = 'bd-acts';
 
     if (p.type === 'switch') act.innerHTML += `<button type="button" data-a="toggle">${p.closed ? 'Open it' : 'Close it'}</button>`;
-    if (p.type === 'battery') act.innerHTML += `<button type="button" data-a="flip">Flip + / −</button>`;
-    act.innerHTML += `<button type="button" data-a="del" class="bd-del">Delete</button>`;
+    if (p.type === 'battery' && !game) act.innerHTML += `<button type="button" data-a="flip">Flip + / −</button>`;
+    if (!p.lock) act.innerHTML += `<button type="button" data-a="del" class="bd-del">Delete</button>`;
+    else act.innerHTML += `<span class="ar bd-small">القطعة دي جزء من اللغز، مش هتتشال.</span>`;
     act.addEventListener('click', e => {
       const a = e.target.dataset.a; if (!a) return; snapshot();
       if (a === 'toggle') p.closed = !p.closed;
       if (a === 'flip') [p.a, p.b] = [p.b, p.a];
       if (a === 'del') { parts.splice(parts.indexOf(p), 1); sel = null; }
-      render();
+      render(); if (game) gameTray();
     });
     box.appendChild(act);
   }
@@ -259,20 +268,22 @@
       }
     }
     $('#bd-mint').innerHTML = out.slice(0, 3).join('');
+    if (game) gameCheck();
   }
 
   // ---------- toolbar, tray, view options ----------
-  document.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => {
+  function pick(b) {
     tool = b.dataset.tool; if (tool !== 'probe') probe = []; if (tool !== 'select') sel = null;
     document.querySelectorAll('[data-tool]').forEach(x => x.setAttribute('aria-pressed', x === b));
     render();
-  }));
+  }
+  document.querySelector('.bd-tray').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) pick(b); });
   $('#bd-undo').addEventListener('click', () => { if (!undo.length) return; redo.push(JSON.stringify(clean())); restore(undo.pop()); });
   $('#bd-redo').addEventListener('click', () => { if (!redo.length) return; undo.push(JSON.stringify(clean())); restore(redo.pop()); });
-  $('#bd-clear').addEventListener('click', () => { if (!parts.length) return; snapshot(); parts = []; sel = null; probe = []; render(); toast('Board cleared · Undo brings it back'); });
+  $('#bd-clear').addEventListener('click', () => { if (game) { gameLoad(game.i, true); return; } if (!parts.length) return; snapshot(); parts = []; sel = null; probe = []; render(); toast('Board cleared · Undo brings it back'); });
   const pre = $('#bd-presets');
   pre.innerHTML = '<option value="">Presets…</option>' + Object.entries(PRESETS).map(([id, q]) => `<option value="${id}">${q.t} · ${q.ar}</option>`).join('');
-  pre.addEventListener('change', () => { if (!pre.value) return; load(pre.value); pre.value = ''; });
+  pre.addEventListener('change', () => { if (!pre.value) return; if (game) { gameLoad(+pre.value); return; } load(pre.value); pre.value = ''; });
   function load(id) { if (parts.length) snapshot(); parts = PRESETS[id].parts(); sel = null; probe = []; render(); }
   $('#bd-share').addEventListener('click', async () => {
     const url = location.href.split('#')[0] + '#c=' + encode();
@@ -293,9 +304,90 @@
   });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const keep = sel; render(); sel = keep; }, 150); });
 
+  // ---------- Make it glow: puzzles on the same board (#g, #g=<level id>, #g=<lesson id>) ----------
+  const GKEY = 'comnt:g12:glow';
+  const gBest = () => { try { return JSON.parse(localStorage.getItem(GKEY) || '{}') || {}; } catch (e) { return {}; } };
+  const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+  const STAR = on => `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on ? '#EFD349' : 'none'}" stroke="${on ? '#C99A00' : '#B8C7D6'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const starsHtml = n => [0, 1, 2].map(i => STAR(i < n)).join('');
+  function gameStart(id) {
+    const L = window.ComntGlow, best = gBest();
+    document.body.classList.add('bd--game');
+    $('.bd-top h1').textContent = 'Make it glow';
+    $('#bd-share').style.display = 'none';
+    $('#bd-clear').title = 'Start the level again'; $('#bd-clear').setAttribute('aria-label', 'Start the level again');
+    document.querySelectorAll('.bd-tray [data-tool]').forEach(b => { if (b.dataset.tool in T && b.dataset.tool !== 'wire') b.style.display = 'none'; });
+    const card = document.createElement('div'); card.className = 'bd-card bd-game'; card.id = 'bd-game';
+    const place = () => { if (innerWidth < 900) $('.bd-stage').before(card); else $('.bd-side').prepend(card); };
+    place(); addEventListener('resize', place);
+    let i = L.findIndex(l => l.id === id);
+    if (i < 0) i = L.findIndex(l => l.lesson === id);
+    if (i < 0) i = Math.max(0, L.findIndex(l => !best[l.id]));
+    gameLoad(i);
+  }
+  function gameLoad(i, again) {
+    const L = window.ComntGlow, lv = L[i];
+    const h = !!(again && game && game.i === i && game.hint);
+    game = { lv, i, hint: h, showHint: h, won: false };
+    parts = lv.parts().map(p => Object.assign(p, { lock: true })).concat(lv.start ? lv.start() : []);
+    undo = []; redo = []; sel = null; probe = [];
+    history.replaceState(null, '', location.pathname + '#g=' + lv.id);
+    const best = gBest();
+    pre.innerHTML = L.map((l, j) => `<option value="${j}"${j === i ? ' selected' : ''}>${j + 1}. ${l.t}${best[l.id] ? ' ' + stars(best[l.id]) : ''}</option>`).join('');
+    gameTray();
+    const first = document.querySelector('.bd-tray [data-tool^="g"]'); if (first) pick(first); else render();
+  }
+  function gameTray() {
+    const tray = $('.bd-tray'), lv = game.lv;
+    tray.querySelectorAll('[data-tool^="g"]').forEach(b => b.remove());
+    const wire = tray.querySelector('[data-tool="wire"]');
+    lv.tray.slice().reverse().forEach((it, r) => {
+      const j = lv.tray.length - 1 - r, key = 'g' + j, left = it.n - parts.filter(q => q.src === key).length;
+      const b = tray.querySelector(`[data-tool="${it.type}"]`).cloneNode(true);
+      b.style.display = ''; b.dataset.tool = key; b.setAttribute('aria-pressed', tool === key);
+      const v = it.vals || {}, lab = it.type === 'resistor' ? v.R + ' Ω' : it.type === 'lamp' ? v.R + ' Ω · ' + v.P0 + ' W' : T[it.type].name;
+      b.lastChild.textContent = lab;
+      const n = document.createElement('i'); n.className = 'bd-left'; n.textContent = '×' + left; b.appendChild(n);
+      if (!left) b.classList.add('bd-tool--out');
+      wire.after(b);
+    });
+  }
+  function gameS(list, res) {
+    if (!res || !res.ok || res.shorted) return null;
+    return { r: res, t: tag => res.parts[list.find(p => p.tag === tag).id], of: type => list.filter(p => p.type === type).map(p => res.parts[p.id]),
+      sw: closed => { const l2 = list.map(p => p.type === 'switch' ? Object.assign({}, p, { closed }) : p); return gameS(l2, C.solve(l2)); } };
+  }
+  function gameCheck() {
+    const lv = game.lv, S = gameS(clean(), result);
+    let win = false, read = '—';
+    try { if (S) { win = !!lv.check(S); read = lv.show(S); } } catch (e) { win = false; }
+    if (win && !game.won) {
+      game.won = true;
+      const used = parts.filter(p => !p.lock && p.type !== 'wire').length;
+      game.stars = 1 + (game.hint ? 0 : 1) + (used <= lv.par ? 1 : 0);
+      const best = gBest(); if (!best[lv.id] || best[lv.id] < game.stars) { best[lv.id] = game.stars; try { localStorage.setItem(GKEY, JSON.stringify(best)); } catch (e) { } }
+      pre.options[game.i].textContent = `${game.i + 1}. ${lv.t} ${stars(best[lv.id])}`;
+      toast(`Solved · ${game.stars} / 3 stars`);
+    }
+    const L = window.ComntGlow, last = game.i === L.length - 1;
+    $('#bd-game').innerHTML = `<div class="bd-gtop"><small>Level ${game.i + 1} / ${L.length}</small><h3>${lv.t}</h3></div>
+      <p class="ar">${lv.goal}</p>
+      <div class="bd-read bd-goal${win ? ' is-win' : ''}"><b>${win ? 'Solved ✓' : 'Now'}</b><span>${read}</span></div>
+      ${game.won ? `<p class="bd-stars" role="img" aria-label="${game.stars} of 3 stars">${starsHtml(game.stars)}</p><p class="ar bd-small">نجمة للحل · نجمة لو من غير تلميح · نجمة لو بأقل عدد قطع (${lv.par}).</p>` : ''}
+      ${game.showHint ? `<p class="ar bd-hint">${lv.hint}</p>` : ''}
+      <div class="bd-acts">${game.showHint || game.won ? '' : '<button type="button" data-g="hint">Hint · تلميح</button>'}<button type="button" data-g="reset">Start again</button>${game.won ? (last ? '<span class="ar bd-small">خلّصت كل المستويات 🎉</span>' : '<button type="button" data-g="next" class="bd-next">Next level →</button>') : ''}</div>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-g]'); if (!b || !game) return;
+    if (b.dataset.g === 'hint') { game.hint = true; game.showHint = true; gameCheck(); }
+    if (b.dataset.g === 'reset') gameLoad(game.i, true);
+    if (b.dataset.g === 'next') gameLoad(game.i + 1);
+  });
+
   // ---------- start ----------
   function start() {
-    const h = location.hash.slice(1), m = /^c=(.+)$/.exec(h), pm = /^p=(\w+)$/.exec(h);
+    const h = location.hash.slice(1), m = /^c=(.+)$/.exec(h), pm = /^p=(\w+)$/.exec(h), gm = /^g(?:=(\w+))?$/.exec(h);
+    if (gm && window.ComntGlow) { syncOpts(); gameStart(gm[1]); return; }
     try {
       if (m) { parts = decode(m[1]); history.replaceState(null, '', location.pathname); }
       else if (pm && PRESETS[pm[1]]) parts = PRESETS[pm[1]].parts();
