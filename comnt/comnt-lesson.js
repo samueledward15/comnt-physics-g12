@@ -14,8 +14,9 @@
   const course = $('#course');
   if (!course) return;
   const BASE = course.dataset.assets || 'comnt/';
-  // Dr. Mint: animated poses unless the reader asked for less motion (brand kit v1.2, still/ + live/)
-  const MINT = pose => `${BASE}mint/${document.documentElement.dataset.motion === 'off' ? 'still' : 'live'}/${pose}.svg`;
+  // Dr. Mint moves unless motion is off (the device setting, or the reader's own choice on the home page)
+  const still = () => document.documentElement.dataset.motion ? document.documentElement.dataset.motion === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MINT = pose => `${BASE}mint/${still() ? 'still' : 'live'}/${pose}.svg`;
   const STORE = course.dataset.store || 'comnt:' + location.pathname;
 
   // ---------- Step names (Arabic / English) ----------
@@ -126,6 +127,9 @@
   // (html[lang=ar] is the page itself, not an Arabic block: skip it when looking for an Arabic parent)
   $$('.ar, [lang="ar"]', course).forEach(el => { if (!el.parentElement.closest('.ar, [lang="ar"]:not(html)')) fixBidi(el); });
 
+  // a formula (not a plain English word) moves to the next line whole
+  $$('.ar bdi, .ar .cl-ltr', course).forEach(e => { if (/[=×√≈]/.test(e.textContent) && !e.parentElement.closest('.cl-eq')) e.classList.add('cl-eq'); });
+
   // Lab instructions fold away on phones so the lab fits the screen
   $$('section[data-step="explore"]', course).forEach(sec => {
     const ps = $$(':scope > p, :scope > .cl-guide', sec); if (!ps.length) return;
@@ -151,17 +155,6 @@
   $$('section[data-step]', course).forEach(sec => {
     const f = FACE[sec.dataset.step]; if (!f || $('.cl-mint', sec)) return;
     const i = new Image(); i.src = MINT('face-' + f); i.alt = ''; i.width = i.height = 84; i.loading = 'lazy'; i.className = 'cl-face'; sec.appendChild(i);
-  });
-
-  // Motion switch in the header
-  $$('[data-cl-motion]').forEach(b => {
-    const on = () => document.documentElement.dataset.motion !== 'off';
-    const paint = () => { b.innerHTML = on() ? '<svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>'; b.title = on() ? 'Stop the motion' : 'Start the motion'; b.setAttribute('aria-pressed', on()); };
-    paint();
-    b.addEventListener('click', () => {
-      const v = on() ? 'off' : 'on'; document.documentElement.dataset.motion = v; try { localStorage.setItem('comnt:motion', v); } catch (e) { /* private mode */ }
-      $$('img[src*="mint/live/"], img[src*="mint/still/"]').forEach(i => { i.src = i.src.replace(/mint\/(live|still)\//, `mint/${v === 'off' ? 'still' : 'live'}/`); }); paint();
-    });
   });
 
   // Tap to hear: <span class="cl-term" data-say="Electric current">…</span>
@@ -344,7 +337,7 @@
     folders,
     units: units.map(u => ({ id: u.dataset.id || u.id, container: '#' + u.id, steps: ':scope > section[data-step]', title: u.dataset.title || '', num: u.dataset.num || '', teaser: u.dataset.teaser || '' })),
     titles,
-    text: AR ? {} : { home: 'Home', resume: 'Continue where you stopped', index: 'Contents', prev: 'Back', next: 'Next', nextUnit: 'Next lesson', backTo: 'Back to', done: 'Done', soon: 'Soon', close: 'Close', of: 'of', hub: 'All Comnt apps', steps: 'Step' },
+    text: AR ? {} : { home: 'Home', motionOn: 'Turn motion on', motionOff: 'Turn motion off', resume: 'Continue where you stopped', index: 'Contents', prev: 'Back', next: 'Next', nextUnit: 'Next lesson', backTo: 'Back to', done: 'Done', soon: 'Soon', close: 'Close', of: 'of', hub: 'All Comnt apps', steps: 'Step' },
     // Labs can listen for this to start/redraw only when their step is on screen
     onShow: (u, s) => { document.dispatchEvent(new CustomEvent('comnt:step', { detail: { unit: u.id, step: s && s.id } })); if (s && s.el) fitStep(s.el); },
   };

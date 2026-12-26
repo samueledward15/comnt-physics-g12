@@ -483,7 +483,7 @@ section[data-step] :is(.cl-goals, .cl-steps, .cl-summary) > li { max-width: none
 @media (max-width: 640px) { .cl-mint { --mh: 124px; gap: 16px; } .cl-mint .cl-bubble { font-size: 15px; line-height: 1.7; padding: 10px 14px; } }
 /* wide screens: the question on the left, Dr. Mint on the right edge */
 @media (min-width: 900px) {
-  section[data-step="hook"] { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 36px; align-items: start; }
+  section[data-step="hook"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
   section[data-step="hook"] > * { grid-column: 1; }
   section[data-step="hook"] > .cl-tag { justify-self: start; }
   section[data-step="hook"] > .cl-mint { --mh: 236px; grid-column: 2; grid-row: 1 / span 7; align-self: center; margin: 0; }
@@ -504,13 +504,14 @@ section[data-step] p.ar, section[data-step] .ar > p, details.cl-howto.ar li { ma
 @media (min-width: 900px) { section[data-step="khamseena"] .cl-khamseena { padding: 8px 0 4px; } }
 
 /* a formula inside Arabic text moves to the next line whole */
-.ar bdi, .ar .cl-ltr { display: inline-block; max-width: 100%; }
+.ar .cl-eq { display: inline-block; max-width: 100%; }
 
 /* one frame round a lab, not two */
 .cl-lab[data-fs]:not(:fullscreen):not(.cl-focus) { padding: 0; border: 0; background: none; }
 .cl-lab[data-fs]:not(:fullscreen):not(.cl-focus) > .ek-board { margin: 0; padding-top: 52px; }
 
-/* motion switch */
+/* motion follows the switch on the home page, else the device */
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="on"]) *, html:not([data-motion="on"]) *::before, html:not([data-motion="on"]) *::after { animation: none !important; transition: none !important; } }
 html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; }
 
 /* Real-world photos: <div class="cl-photos"><figure class="cl-photo"><img …><figcaption class="ar">…<small class="cl-credit">…</small></figcaption></figure></div> */

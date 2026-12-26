@@ -8,13 +8,9 @@
   <meta name="theme-color" content="#013869">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-  <script>
-    // Dr. Mint moves unless the device asks for less motion; the header button overrides it
-    try { document.documentElement.dataset.motion = localStorage.getItem('comnt:motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on'); } catch (e) {}
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root { --navy:#013869; --yel:#EFD349; --sky:#C9E6FF; --red:#D82B35; --green:#2C9B5E; --cur:#FF8A7A; --mint:#7FE0A8; --org:#FFA94D; --paper:#FFF8EC; --line:#DCE9F5; }
     * { box-sizing: border-box; }
@@ -69,8 +65,8 @@
     /* side */
     .bd-side { display: grid; gap: 10px; }
     #bd-mint { display: grid; gap: 6px; }
-    .bd-m { margin: 0; padding: 10px 12px 10px 60px; border-radius: 14px; font-family: 'IBM Plex Sans Arabic', sans-serif; direction: rtl; text-align: right; font-size: 14.5px; line-height: 1.7; min-height: 62px; position: relative; background: #fff; border: 2px solid var(--line); }
-    .bd-m::after { content: ''; position: absolute; left: 8px; top: 8px; width: 44px; height: 44px; background: url(comnt/mint/still/face-talk.svg) center / contain no-repeat; }
+    .bd-m { margin: 0; padding: 10px 12px 10px 44px; border-radius: 14px; font-family: 'IBM Plex Sans Arabic', sans-serif; direction: rtl; text-align: right; font-size: 14.5px; line-height: 1.7; position: relative; background: #fff; border: 2px solid var(--line); }
+    .bd-m::after { content: ''; position: absolute; left: 10px; top: 10px; width: 26px; height: 26px; background: url(comnt/mint/explain.svg) center / contain no-repeat; }
     .bd-m--warn { border-color: var(--org); background: #FFF3E6; }
     .bd-m--ok { border-color: var(--mint); background: #EEFBF3; }
     .bd-m--info { border-color: var(--sky); background: #F2F8FE; }
@@ -112,6 +108,8 @@
     #bd-toast { z-index: 9; }
     :focus-visible { outline: 3px solid var(--yel); outline-offset: 2px; }
   </style>
+  <link rel="stylesheet" href="comnt/comnt-tools.css?v=1">
+  <script>try { const m = localStorage.getItem('comnt-motion'); if (m) document.documentElement.dataset.motion = m; } catch (e) {}</script>
 </head>
 <body>
 <header class="bd-top">
@@ -167,7 +165,7 @@
 </main>
 <div id="bd-toast" role="status"></div>
 
-<script src="comnt/comnt-icons.js?v=9"></script>
+<script src="comnt/comnt-icons.js?v=2"></script>
 <script src="labs/circuit-engine.js?v=4"></script>
 <script src="labs/circuit-draw.js?v=7"></script>
 <script src="labs/glow-levels.js?v=1"></script>
