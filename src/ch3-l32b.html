@@ -87,7 +87,7 @@
         <h2>Wire, hollow coil, iron core</h2>
         <div class="cl-table"><table>
           <tr><th></th><th>straight wire</th><th>hollow coil</th><th>coil + iron core</th></tr>
-          <tr><td>self induction</td><td>none: the wire does not cut its own flux</td><td>yes</td><td>much bigger (iron concentrates the flux)</td></tr>
+          <tr><td>self induction</td><td>almost none: the wire does not cut its own flux</td><td>yes</td><td>much bigger (iron concentrates the flux)</td></tr>
           <tr><td>current grows / dies</td><td>fastest</td><td>slower</td><td><b>slowest</b></td></tr>
         </table></div>
         <div class="cl-check"><b>Standard resistors</b> are wound with the wire <b>doubled back</b> on itself (bifilar). The current goes one way in a turn and the opposite way in the next, so their fields cancel and the resistor has almost no self induction.</div>
@@ -145,6 +145,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>L ∝ N² / ℓ → 2² / 2 = <b>double</b> → (b).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Two identical lamps are on one battery: lamp 1 in series with a big coil, lamp 2 in series with a resistor equal to the coil’s resistance. When the switch closes:</p>
+          <div class="cl-opts"><button class="cl-opt">both light together</button><button class="cl-opt" data-right>lamp 2 lights first, then lamp 1 reaches the same brightness</button><button class="cl-opt">lamp 1 never lights</button></div>
+          <div class="cl-why ar">الملف بيولّد back emf بتأخّر التيار، فلمبته <strong>بتتأخر</strong>. ولما التيار يثبت، الـ emf المستحثة تختفي، ويفضل بس المقاومة، وهي متساوية.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: the fluorescent lamp">
         <h2>Physics IRL · the fluorescent tube's choke</h2>
         <div class="cl-photos cl-photos--one">
@@ -154,6 +163,15 @@
         <div class="cl-photos cl-photos--one">
           <figure class="cl-photo"><img src="photos/ch3/ballasts.webp" width="640" height="539" alt="Three magnetic ballasts for fluorescent lamps; the small one shows a copper coil on a laminated iron core" loading="lazy" style="object-fit:contain;background:#eee">
             <figcaption class="ar"><b>الـ "شوك" (الملف الخانق) من جوّه:</b> ملف كبير على قلب حديد مقطّع شرايح، يعني <bdi>L</bdi> كبيرة جدًا. لما الستارتر يفصل التيار فجأة، الملف بيولّد <bdi>forward emf</bdi> عالية تولّع اللمبة، زي النيون في المعمل بالظبط.<small class="cl-credit">Wikimedia Commons user · CC BY 2.5 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: the spark in a car engine">
+        <h2>Physics IRL · from 12 V to a spark</h2>
+        <p class="ar">بطارية العربية <bdi>12 V</bdi>، والشرارة اللي بتولّع البنزين محتاجة آلاف الفولتات. الحل: تيار بيعدّي في ملف وبعدين <strong>يتقطع فجأة</strong> ← forward emf بمئات الفولتات في الملف الأول، وملف تاني لفاته أكتر بكتير بيوصّلها لعشرات الآلاف. ده بيتكرر عشرات المرات في الثانية.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/ignition-coil.webp" width="720" height="549" alt="A car ignition coil module with four black rubber connectors beside a ruler" loading="lazy">
+            <figcaption class="ar"><b>موبينة عربية:</b> أربع ملفات في علبة واحدة، وكل خرطوم أسود بينزل على بوجيه.<small class="cl-credit">Cschirp · CC BY-SA 3.0 · Commons</small></figcaption></figure>
         </div>
       </section>
 

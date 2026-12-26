@@ -256,7 +256,7 @@
         <h2>Checkpoint · no calculator</h2>
         <div class="cl-predict">
           <p>A switch is opened right beside the + terminal of the battery. In the wire on the far side of the lamp, the current:</p>
-          <div class="cl-opts"><button class="cl-opt">keeps flowing until the charges run out</button><button class="cl-opt" data-right>stops at the same moment as everywhere else</button><button class="cl-opt">stops a little later than near the switch</button></div>
+          <div class="cl-opts"><button class="cl-opt" data-right>stops at the same moment as everywhere else</button><button class="cl-opt">keeps flowing until the charges run out</button><button class="cl-opt">stops a little later than near the switch</button></div>
           <div class="cl-why ar">السلك كله مليان شحنات بتتحرك مع بعض. لما الطريق يتقطع في أي حتة، الحركة كلها <strong>تقف في نفس اللحظة</strong>، مش عند المفتاح بس.</div>
         </div>
       </section>
@@ -657,7 +657,7 @@
         <h2>Checkpoint · no calculator</h2>
         <div class="cl-predict">
           <p>Two copper wires have the same length. One is thick and one is thin. Each is connected alone across the same battery (r = 0). Which one uses more power?</p>
-          <div class="cl-opts"><button class="cl-opt" data-right>the thick wire</button><button class="cl-opt">the thin wire</button><button class="cl-opt">both the same, they are both copper</button></div>
+          <div class="cl-opts"><button class="cl-opt">the thin wire</button><button class="cl-opt">both the same, they are both copper</button><button class="cl-opt" data-right>the thick wire</button></div>
           <div class="cl-why ar">الجهد واحد، يبقى نستخدم <bdi>P = V² / R</bdi>. السلك التخين مقاومته <strong>أقل</strong>، فتياره أكبر وقدرته أكبر. لو كان التيار هو اللي ثابت، كانت الإجابة اتعكست: <bdi>P = I²R</bdi>.</div>
         </div>
       </section>
@@ -1315,7 +1315,7 @@
         <h2>Checkpoint · no calculator</h2>
         <div class="cl-predict">
           <p>Three identical lamps: x is in series with a pair, y and z, which are in parallel (r = 0). Lamp y burns out. Lamp z becomes:</p>
-          <div class="cl-opts"><button class="cl-opt">dimmer, because less current leaves the battery</button><button class="cl-opt" data-right>brighter</button><button class="cl-opt">exactly the same</button></div>
+          <div class="cl-opts"><button class="cl-opt" data-right>brighter</button><button class="cl-opt">dimmer, because less current leaves the battery</button><button class="cl-opt">exactly the same</button></div>
           <div class="cl-why ar">التيار الكلي فعلًا قل، بس بقى كله بيعدّي في z بدل نصه. قبل: z عليها <bdi>⅓ V<sub>B</sub></bdi>، وبعد: <bdi>½ V<sub>B</sub></bdi>. يبقى z <strong>تنوّر أكتر</strong>، و x تضلّم.</div>
         </div>
       </section>
@@ -1616,7 +1616,7 @@
         <h2>Checkpoint · no calculator</h2>
         <div class="cl-predict">
           <p>A battery with r ≠ 0 lights one lamp. You add a second identical lamp in parallel. The terminal voltage of the battery:</p>
-          <div class="cl-opts"><button class="cl-opt">rises, there are two lamps now</button><button class="cl-opt" data-right>falls a little</button><button class="cl-opt">stays equal to the emf</button></div>
+          <div class="cl-opts"><button class="cl-opt">rises, there are two lamps now</button><button class="cl-opt">stays equal to the emf</button><button class="cl-opt" data-right>falls a little</button></div>
           <div class="cl-why ar">لمبة زيادة توازي ← R′ تقل ← التيار الكلي يزيد ← <bdi>I r</bdi> تزيد ← <bdi>V = V<sub>B</sub> − I r</bdi> <strong>تقل</strong>. علشان كده نور البيت بيهتز لحظة لما جهاز كبير يشتغل.</div>
         </div>
       </section>
@@ -1906,7 +1906,7 @@
         <h2>Checkpoint · no calculator</h2>
         <div class="cl-predict">
           <p>Two identical batteries are joined + to + and − to −, and nothing else is connected. The current between them is:</p>
-          <div class="cl-opts"><button class="cl-opt">very large, it is a short circuit</button><button class="cl-opt" data-right>zero</button><button class="cl-opt">equal to 2V<sub>B</sub> / 2r</button></div>
+          <div class="cl-opts"><button class="cl-opt" data-right>zero</button><button class="cl-opt">very large, it is a short circuit</button><button class="cl-opt">equal to 2V<sub>B</sub> / 2r</button></div>
           <div class="cl-why ar">لفّ في الحلقة: بتعدّي أول بطارية من − لـ + (<bdi>+V<sub>B</sub></bdi>)، والتانية من + لـ − (<bdi>−V<sub>B</sub></bdi>). المجموع <strong>صفر</strong>، يبقى <bdi>ΣI R = 0</bdi> ومفيش تيار. لو وصّلت + مع −، ساعتها يبقى شورت خطر.</div>
         </div>
       </section>
@@ -2241,9 +2241,18 @@
         </details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>You move twice as far from a long straight wire, and its current is doubled. The field where you stand now is:</p>
+          <div class="cl-opts"><button class="cl-opt">four times bigger</button><button class="cl-opt" data-right>the same as before</button><button class="cl-opt">a quarter of it</button></div>
+          <div class="cl-why ar"><bdi>B ∝ I / d</bdi>: التيار اتضرب في 2، والمسافة اتضربت في 2 ← النسبة <strong>ما اتغيرتش</strong>.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · power lines</h2>
-        <p class="ar">كابل ضغط عالي ممكن يشيل حوالي <span class="en">1000 A</span>. على بعد <span class="en">20 m</span>: <span class="en">B = 2 × 10⁻⁷ × 1000 / 20 = 10⁻⁵ T</span>، يعني حوالي تلت مجال الأرض. ولو قرّبت لـ <span class="en">2 m</span> بيبقى 10 أضعاف. عشان <span class="en">B ∝ 1/d</span>، البُعد هو أسهل حماية.</p>
+        <p class="ar">كابل ضغط عالي ممكن يشيل حوالي <span class="en">1000 A</span>. على بعد <span class="en">20 m</span>: <span class="en">B = 2 × 10⁻⁷ × 1000 / 20 = 10⁻⁵ T</span>، يعني حوالي ربع مجال الأرض في مصر. ولو قرّبت لـ <span class="en">2 m</span> بيبقى 10 أضعاف. عشان <span class="en">B ∝ 1/d</span>، البُعد هو أسهل حماية.</p>
         <div class="cl-photos cl-photos--one">
           <figure class="cl-photo"><img src="photos/ch3/egypt-power-line.webp" width="720" height="540" alt="High-voltage power lines on steel towers crossing a new district near the Giza pyramids" loading="lazy">
             <figcaption class="ar"><b>خطوط الضغط العالي:</b> التيار فيها كبير، بس الأبراج عالية والمسافة d كبيرة، فالمجال عند الأرض ضعيف.<small class="cl-credit">KaiAbuSir · CC BY-SA 3.0 · Commons</small></figcaption></figure>
@@ -2278,6 +2287,14 @@
         <div class="cl-wrongright">
           <div class="ar"><b>✗ الفخ</b>«مكتوب اتجاه حركة <strong>الإلكترونات</strong>، فهطبّق قاعدة اليد اليمنى عليه على طول»</div>
           <div class="ar"><b>✓ الصح</b>القاعدة بتشتغل على <strong>التيار الاصطلاحي</strong>، وده <strong>عكس</strong> حركة الإلكترونات. اعكس الاتجاه الأول، وبعدين طبّق القاعدة. ونفس الحكاية مع <span class="en">⊙</span>: ده اتجاه <strong>التيار</strong> طالع من الورقة، مش اتجاه المجال.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: what does the field look like?">
+        <h2>Exam trap! · what does the field look like?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«مجال السلك خارج منه لبرّه زي أشعة الشمس، أو ماشي جنبه مع التيار.»</div>
+          <div class="ar"><b>✓ الصح</b>خطوط المجال <strong>دواير حوالين السلك</strong>، في مستوى عمودي عليه. البوصلة جنب السلك بتقف على المماس: لا بتشاور على السلك، ولا بتبعد عنه.</div>
         </div>
       </section>
 
@@ -2512,6 +2529,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>I₁ / d = I₂ / 2d → I₁ / I₂ = <b>1/2</b>.</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Two parallel wires carry equal currents in the same direction. You reverse one of them. The field at the midpoint:</p>
+          <div class="cl-opts"><button class="cl-opt">stays zero</button><button class="cl-opt">goes from its largest value to zero</button><button class="cl-opt" data-right>goes from zero to twice the field of one wire</button></div>
+          <div class="cl-why ar">في نفس الاتجاه: المجالين في النص عكس بعض، فالمجموع صفر. لما تعكس واحد، المجالين بقوا في <strong>نفس الاتجاه</strong> وبيتجمعوا: <bdi>2B₁</bdi>.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · the charger cable</h2>
         <p class="ar">جوّه الكابل سلكين: واحد رايح وواحد راجع، يعني <b>نفس التيار وعكس بعض</b>، والمسافة بينهم صغيرة جدًا. برّه الكابل، البوصلة تقريبًا على نفس البُعد من الاتنين، فالمجالين تقريبًا متساويين وعكس بعض، وبيطرحوا ← <span class="en">B<sub>t</sub> = |B₁ − B₂| ≈ 0</span>.</p>
@@ -2521,10 +2547,19 @@
         </div>
       </section>
 
+      <section data-step="irl" data-title="Physics IRL: the clamp meter">
+        <h2>Physics IRL · measuring a current without touching it</h2>
+        <p class="ar">الكهربائي بيقفل الفك الأصفر حوالين <strong>سلك واحد</strong>، من غير ما يقطعه ولا يلمس النحاس، والجهاز بيقيس المجال حوالين السلك ويحوّله لأمبير. ولو قفل الفك على السلكين مع بعض (الرايح والراجع)، هيقرا <strong>صفر</strong>! وإنت دلوقتي عارف ليه.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch2/clamp-meter.webp" width="640" height="337" alt="A red clamp meter with a yellow jaw that opens to go around a wire" loading="lazy">
+            <figcaption class="ar"><b>أميتر كمّاشة:</b> الفك الأصفر بيفتح ويقفل حوالين السلك، ومكتوب عليه أقصى تيار <bdi>400 A</bdi>.<small class="cl-credit">E dog95 · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
       <section data-step="khamseena">
         <h2>Tea break</h2>
         <div class="cl-khamseena">
-          <p class="ar">أمبير سمع عن تجربة أورستد، وفي خلال أسابيع قليلة كان عامل تجاربه على سلكين جنب بعض. اكتشف إن السلكين <b>بيشدّوا</b> بعض لو التيار في نفس الاتجاه، و<b>بيزقّوا</b> بعض لو عكس بعض. ودي هنقابلها في درس 2-3.</p>
+          <p class="ar">أمبير سمع عن تجربة أورستد، وفي خلال حوالي أسبوع كان عامل تجاربه على سلكين جنب بعض. اكتشف إن السلكين <b>بيشدّوا</b> بعض لو التيار في نفس الاتجاه، و<b>بيزقّوا</b> بعض لو عكس بعض. ودي هنقابلها في درس 2-3.</p>
         </div>
       </section>
 
@@ -2870,6 +2905,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>B<sub>ring</sub> = μ(¾)(4) / (2 × 0.05π) = 1.2 × 10⁻⁵ T ⊗ → the wire must give ⊙ at X: 2 × 10⁻⁷ I / 0.2 = 1.2 × 10⁻⁵ → I = <b>12 A</b>. Out of the page on its right side → current <b>downwards, a → b</b> → (a).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Two loops share the same centre. The outer one has twice the radius and carries twice the current. Its field at the centre, compared with the inner one, is:</p>
+          <div class="cl-opts"><button class="cl-opt">twice as big</button><button class="cl-opt" data-right>the same</button><button class="cl-opt">half as big</button></div>
+          <div class="cl-why ar"><bdi>B = μI / 2r</bdi>: التيار ضعف ونصف القطر ضعف ← <strong>نفس المجال</strong>. ولو التيارين عكس بعض، المركز يبقى نقطة تعادل.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · the speaker</h2>
         <p class="ar">جوّه أي سماعة ملف صغير لازق في الكُرتونة (<span class="en">cone</span>)، وقدامه مغناطيس ثابت. الأغنية بتوصل تيار بيتغير، فالملف بيبقى مغناطيس وشّه بيتقلب <span class="en">N</span> و<span class="en">S</span> آلاف المرات في الثانية. يتشد ويتزق، والكرتونة تهز الهوا، وتسمع الصوت.</p>
@@ -3030,7 +3074,7 @@
 
       <section data-step="concept" data-title="B inside a solenoid">
         <h2>B at the middle of the axis</h2>
-        <div class="cl-formula">B = μ N I / ℓ = μ n I<small>ℓ = length of the solenoid · n = N / ℓ = number of turns per unit length (turn/m)</small></div>
+        <div class="cl-formula">B = μ N I / ℓ = μ n I<small>ℓ = length of the solenoid (much longer than its radius) · n = N / ℓ = number of turns per unit length (turn/m)</small></div>
         <div class="cl-table"><table>
           <tr><th>factor</th><th>relation</th><th>graph slope</th></tr>
           <tr><td>number of turns N</td><td>B ∝ N</td><td>B–N: μI / ℓ</td></tr>
@@ -3143,12 +3187,30 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>B<sub>c</sub> / B<sub>s</sub> = ℓ / 2r = 10 → ℓ = <b>20 r</b> → (d).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Two identical solenoids are joined end to end into one long solenoid, with the same current. The field in its middle is about:</p>
+          <div class="cl-opts"><button class="cl-opt" data-right>the same</button><button class="cl-opt">twice as big, there are twice the turns</button><button class="cl-opt">half as big, it is twice as long</button></div>
+          <div class="cl-why ar">عدد اللفات اتضاعف، والطول اتضاعف كمان، يبقى <bdi>n = N / ℓ</bdi> ثابتة ← <bdi>B = μnI</bdi> <strong>ثابت</strong>.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · the scrap-yard crane</h2>
-        <p class="ar">الونش فيه ملف لولبي ضخم جوّاه <b>قلب حديد</b>. لما التيار يشتغل بيبقى مغناطيس قوي جدًا ويشيل العربية. ولما السواق يقطع التيار، المجال بيختفي والعربية بتقع. نفس الفكرة في جرس الباب، والصمامات الكهربية في الغسالة، وأجهزة الرنين المغناطيسي <span class="en">MRI</span>.</p>
+        <p class="ar">الونش فيه ملف لولبي ضخم جوّاه <b>قلب حديد</b>. لما التيار يشتغل بيبقى مغناطيس قوي جدًا ويشيل العربية. ولما السواق يقطع التيار، المجال بيختفي والعربية بتقع. نفس الفكرة في جرس الباب، والصمامات الكهربية في الغسالة.</p>
         <div class="cl-photos cl-photos--one">
           <figure class="cl-photo"><img src="photos/ch2/scrap-magnet.webp" width="720" height="626" alt="A crane lowering a large round electromagnet holding a tangle of scrap metal over a railway wagon" loading="lazy">
             <figcaption class="ar"><b>ونش مغناطيسي سنة 1942:</b> القرص الكبير ملف لولبي بقلب حديد. التيار شغال، فلازق فيه حديد خردة. يقطع التيار، يقع.<small class="cl-credit">Marjory Collins · Public domain · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: the MRI scanner">
+        <h2>Physics IRL · lying inside a solenoid</h2>
+        <p class="ar">جهاز الرنين المغناطيسي ملف لولبي ضخم، والمريض بينام <strong>جوّاه</strong>، في المكان اللي المجال فيه قوي ومنتظم. مجاله <bdi>1.5 T</bdi> أو <bdi>3 T</bdi>، يعني عشرات الآلاف من المرات قد مجال الأرض. ومفيهوش قلب حديد: القوة كلها من تيار ضخم في سلك superconductor.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch2/mri.webp" width="720" height="524" alt="An MRI scanner with its sliding table in a hospital room" loading="lazy">
+            <figcaption class="ar"><b>جهاز MRI:</b> الفتحة اللي في النص هي قلب الملف اللولبي. ممنوع أي حديد يدخل الأوضة، لأنه هيطير ناحيته.<small class="cl-credit">Jan Ainali · CC BY 3.0 · Commons</small></figcaption></figure>
         </div>
       </section>
 
@@ -3490,6 +3552,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>Q is opposite → <b>repels</b> P to the left · R is the same → <b>attracts</b> P down → the net force is <b>down-left</b> (direction C).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Wire 1 carries 10 A and a parallel wire 2 carries 1 A. The force of wire 1 on wire 2, compared with the force of wire 2 on wire 1, is:</p>
+          <div class="cl-opts"><button class="cl-opt">ten times bigger</button><button class="cl-opt">ten times smaller</button><button class="cl-opt" data-right>equal</button></div>
+          <div class="cl-why ar">فعل ورد فعل: القوتين <strong>متساويتين</strong> وعكس بعض دايمًا. القانون نفسه فيه <bdi>I₁ × I₂</bdi>، مش تيار واحد بس.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · cables that jump</h2>
         <p class="ar">في محطات الكهربا، لو حصل قِصَر وعدّى تيار ضخم جدًا، الكابلات المتوازية بتتشد ناحية بعض أو تتزق بعيد بقوة ممكن تكسر الحوامل. عشان كده بيتربطوا بدعامات قوية. ونفس القوة دي هي اللي اتعرّف بيها <span class="en">ampere</span> زمان: تيارين <span class="en">1 A</span> في سلكين بينهم <span class="en">1 m</span> بيعملوا <span class="en">2 × 10⁻⁷ N</span> على كل متر.</p>
@@ -3526,6 +3597,14 @@
         <div class="cl-wrongright">
           <div class="ar"><b>✗ الفخ</b>«السلك عامل زاوية <span class="en">30°</span> مع العمودي على المجال ← أعوّض <span class="en">sin 30°</span>»</div>
           <div class="ar"><b>✓ الصح</b>θ في <span class="en">F = BIℓ sin θ</span> هي الزاوية بين <strong>السلك</strong> و<strong>المجال</strong>. لو الزاوية مع العمودي <span class="en">30°</span>، يبقى <span class="en">θ = 60°</span>. ولو سلك على <strong>محور</strong> ملف لولبي أو دائري: موازي للمجال ← <span class="en">F = 0</span>.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: the direction of the force">
+        <h2>Exam trap! · does the force follow the field?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«القوة بتشد السلك في اتجاه المجال، ناحية القطب.»</div>
+          <div class="ar"><b>✓ الصح</b>القوة دايمًا <strong>عمودية</strong> على المجال وعلى السلك مع بعض. لو طلعت معاك القوة في اتجاه B، راجع إيدك الشمال: الإبهام ما ينفعش يبقى موازي للسبابة.</div>
         </div>
       </section>
 
@@ -3600,7 +3679,7 @@
         <span class="cl-num">2-3b</span>
         <h1>Torque on a Coil &amp; the Dipole Moment</h1>
         <div class="cl-mint ar" data-pose="wave">سلك واحد في مجال بيتزق. طب لو لفّينا السلك على شكل ملف مستطيل؟ ضلعين بيتزقّوا في اتجاهين <b>عكس بعض</b> ← الملف بيلف. ده الموتور وده الجلفانومتر.</div>
-        <div class="cl-question"><b>Lesson question</b>Why does the coil in a fan motor start turning the moment you switch it on, and why does the turning force change as it rotates?</div>
+        <div class="cl-question"><b>Lesson question</b>Why does the coil in a small battery fan start turning the moment you switch it on, and why does the turning force change as it rotates?</div>
       </section>
 
       <section data-step="goals">
@@ -3735,8 +3814,17 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>τ = B m<sub>d</sub> sin 90° → m<sub>d</sub> = 12 / 0.3 = <b>40 A·m²</b></p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A closed coil carries a current in a uniform field. The resultant force on the whole coil is:</p>
+          <div class="cl-opts"><button class="cl-opt">greatest when its plane is parallel to the field</button><button class="cl-opt" data-right>always zero</button><button class="cl-opt">greatest when its plane is perpendicular to the field</button></div>
+          <div class="cl-why ar">القوى على الضلعين متساوية وعكس بعض، فمحصلتهم <strong>صفر</strong> في أي وضع: الملف مش بيتزق من مكانه. اللي موجود <strong>عزم</strong> بيلفّه، وده اللي بيتغيّر مع الزاوية.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
-        <h2>Physics IRL · the motor in your fan</h2>
+        <h2>Physics IRL · the motor in a battery fan</h2>
         <p class="ar">جوّه أي موتور تيار مستمر ملف بين قطبين مغناطيس. التيار بيعمل عزم يلف الملف، ولما الملف يوصل للوضع اللي العزم فيه صفر، <b>عاكس التيار</b> (الكوميوتاتور) بيعكس التيار فيكمّل لفّ. ونفس العزم ده هو اللي بيحرّك إبرة الأميتر والفولتميتر القديمة (الدرس الجاي).</p>
         <div class="cl-photos cl-photos--one">
           <figure class="cl-photo"><img src="photos/ch3/toy-motor-parts.webp" width="720" height="521" alt="A small toy DC motor taken apart: the can, the rotor with copper coils and a commutator, and the end cap with two brushes" loading="lazy">
@@ -3747,7 +3835,7 @@
       <section data-step="khamseena">
         <h2>Tea break</h2>
         <div class="cl-khamseena">
-          <p class="ar">موتور العربية الكهربا أساسه نفس المعادلة اللي قدامك <span class="en">τ = BIAN sin θ</span>. المهندسين بيزوّدوا العزم بأكتر من ملف حوالين المحور، عشان دايمًا يكون فيه ملف قريب من أكبر عزم.</p>
+          <p class="ar">موتور العربية الكهربا أساسه نفس الفكرة اللي قدامك: عزم المجال على سلك فيه تيار، <span class="en">τ = BIAN sin θ</span>. المهندسين بيزوّدوا العزم بأكتر من ملف حوالين المحور، عشان دايمًا يكون فيه ملف قريب من أكبر عزم.</p>
         </div>
       </section>
 
@@ -4034,9 +4122,18 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>R<sub>s</sub>/(R<sub>g</sub> + R<sub>s</sub>) = 1/4 → 4R<sub>s</sub> = R<sub>g</sub> + R<sub>s</sub> → R<sub>s</sub>/R<sub>g</sub> = <b>1/3</b></p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>An ammeter is working in a circuit. Suddenly its shunt breaks (it becomes an open branch). The galvanometer coil inside:</p>
+          <div class="cl-opts"><button class="cl-opt">carries no current, so it is safe</button><button class="cl-opt">is not affected</button><button class="cl-opt" data-right>gets the whole current and may burn</button></div>
+          <div class="cl-why ar">الشنت كان شايل معظم التيار. لما فرعه اتقطع، التيار <strong>كله</strong> بيعدّي في الملف الرفيع. علشان كده الشنت لازم يتثبّت كويس.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · the meters on a dashboard</h2>
-        <p class="ar">عدادات كتير في العربيات القديمة والشواحن وتابلوهات الكهربا بإبرة، وجوّاها جلفانومتر بملف متحرك. ولأن تيار البطارية ممكن يوصل لمئات الأمبيرات، الأميتر بيبقى جواه <b>شنت</b> عبارة عن شريحة معدن تخينة مقاومتها صغيرة جدًا.</p>
+        <p class="ar">عدادات في بعض العربيات القديمة والشواحن وتابلوهات الكهربا بإبرة، وجوّاها جلفانومتر بملف متحرك. ولأن تيار البطارية ممكن يوصل لمئات الأمبيرات، الأميتر بيبقى جواه <b>شنت</b> عبارة عن شريحة معدن تخينة مقاومتها صغيرة جدًا.</p>
         <div class="cl-photos">
           <figure class="cl-photo"><img src="photos/ch2/school-galvanometer.webp" width="500" height="477" alt="A school laboratory galvanometer with zero in the middle of its scale and red and black terminals" loading="lazy">
             <figcaption class="ar"><b>جلفانومتر المعمل:</b> الصفر في النص، فالإبرة تقدر تلف يمين أو شمال حسب اتجاه التيار. ده اللي بنحوّله لأميتر بالشنت.<small class="cl-credit">Kvr.lohith · CC BY-SA 4.0 · Commons</small></figcaption></figure>
@@ -4348,6 +4445,15 @@
             <li>المهام.</li>
           </ol>
         </figure>
+      </section>
+
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>By mistake, a student connects a voltmeter in series with a lamp and a battery. What happens?</p>
+          <div class="cl-opts"><button class="cl-opt" data-right>the lamp goes dark and the voltmeter reads almost the full battery voltage</button><button class="cl-opt">the lamp burns out</button><button class="cl-opt">the lamp glows normally and the voltmeter reads zero</button></div>
+          <div class="cl-why ar">مقاومة الفولتميتر كبيرة جدًا ← التيار يكاد يبقى صفر ← اللمبة <strong>تطفي</strong>. ولأن الجهد بيتقسم حسب المقاومة، الفولتميتر بياخد الجهد كله تقريبًا.</div>
+        </div>
       </section>
 
       <section data-step="irl">
@@ -4670,6 +4776,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>A pole moving away → the opposite pole forms in front of it → <b>N</b>, which <b>attracts</b> the S pole and opposes its leaving → (a).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>You drop a strong magnet down a copper pipe, and an identical one beside the pipe. Copper is not magnetic. The one inside the pipe arrives:</p>
+          <div class="cl-opts"><button class="cl-opt">at the same time, copper is not magnetic</button><button class="cl-opt" data-right>much later</button><button class="cl-opt">earlier, the pipe pulls it</button></div>
+          <div class="cl-why ar">المغناطيس وهو نازل بيغيّر الفيض في كل حتة من الماسورة ← <strong>eddy currents</strong> ← مجالها بيقاوم الحركة (لنز) ← ينزل بالراحة. النحاس مش مغناطيسي، بس موصّل.</div>
+        </div>
+      </section>
+
       <section data-step="irl">
         <h2>Physics IRL · the induction cooker</h2>
         <div class="cl-photos">
@@ -4679,6 +4794,15 @@
             <figcaption class="ar"><b>البوتاجاز من جوّه:</b> ملف نحاس مسطّح تحت الإزاز، وجنبه دايرة إلكترونية بتغذّيه بتيار متردد سريع جدًا.<small class="cl-credit">Wdwd · CC BY-SA 3.0 · Commons</small></figcaption></figure>
         </div>
         <p class="ar">تحت الإزاز فيه ملف بيعدّي فيه تيار متردد بيغيّر اتجاهه آلاف المرات في الثانية. مجاله بيتغيّر بسرعة جدًا، فبيولّد <span class="en">eddy currents</span> جوّه <b>قاع الحلّة نفسه</b>، والتيارات دي هي اللي بتسخّن. عشان كده الإزاز يفضل شبه بارد، والحلّة لازم تكون من معدن بيتمغنط (حديد أو ستانلس مخصوص). حطّ عليه حلّة إزاز أو ألومنيوم رفيع، ومش هتسخن.</p>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: a brake that never touches">
+        <h2>Physics IRL · a brake that never touches</h2>
+        <p class="ar">القطر السريع بينزّل صف مغناطيسات كهربية قريب جدًا من القضيب، من غير ما يلمسه. القضيب معدن، والمغناطيس بيجري فوقه ← <strong>eddy currents</strong> في القضيب ← مجالها بيقاوم الحركة ← القطر يهدّي. مفيش تيل بيتاكل، بس كل ما القطر يبطّأ، الفرملة دي تضعف.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo cl-photo--wide"><img src="photos/ch3/eddy-brake.webp" width="720" height="330" alt="The underside of a moving high-speed train: a row of box-shaped electromagnets held just above the rail" loading="lazy">
+            <figcaption class="ar"><b>قطر ICE ألماني وهو ماشي:</b> صف المربعات الرمادي فوق القضيب على طول هو المغناطيسات الكهربية.<small class="cl-credit">Sebastian Terfloth · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -4939,13 +5063,22 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>slope = emf / v = 2 / 10 = 0.2 = Bℓ → B = 0.2 / 1 = <b>0.2 T</b> → (b).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A rod slides on two smooth rails joined by a resistor, in a magnetic field. You push it, then let go. The rod:</p>
+          <div class="cl-opts"><button class="cl-opt" data-right>slows down until it stops</button><button class="cl-opt">keeps moving at constant speed</button><button class="cl-opt">speeds up</button></div>
+          <div class="cl-why ar">طول ما بيتحرك فيه تيار، والتيار عليه قوة <strong>عكس الحركة</strong>. طاقة حركته بتتحول لحرارة في المقاومة لحد ما يقف. لو الدايرة مفتوحة: مفيش تيار ومفيش فرملة.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: meters and tethers">
         <h2>Physics IRL · a pipe that measures itself</h2>
         <div class="cl-photos">
           <figure class="cl-photo"><img src="photos/ch3/em-flowmeter.webp" width="581" height="600" alt="An electromagnetic flowmeter fitted between two pipe flanges" loading="lazy" style="object-fit:contain;background:#fff">
             <figcaption class="ar"><b>عدّاد مياه كهرومغناطيسي.</b> بيتركب في مواسير محطات المياه والصرف. فيه ملفين بيعملوا مجال عبر الماسورة، والمية (موصّل) بتجري زي السلك المتحرك، وطولها = قطر الماسورة. القطبين على الجنب بيقيسوا <bdi>emf = B d v</bdi>، فيعرف سرعة المية من غير ولا جزء متحرك.<small class="cl-credit">Teplokom · CC BY-SA 4.0 · Commons</small></figcaption></figure>
           <figure class="cl-photo"><img src="photos/ch3/tether-satellite.webp" width="500" height="512" alt="The Tethered Satellite System on its boom above the Space Shuttle payload bay" loading="lazy">
-            <figcaption class="ar"><b>القمر المربوط بسلك (1996).</b> سلك طوله حوالي 20 km بيجري مع المكوك بسرعة 7.8 km/s عبر مجال الأرض. <bdi>emf = Bℓv ≈ 5×10⁻⁵ × 2×10⁴ × 7.8×10³ ≈ 7800 V</bdi>.<small class="cl-credit">NASA · Public domain · Commons</small></figcaption></figure>
+            <figcaption class="ar"><b>القمر المربوط بسلك (1996).</b> سلك طوله حوالي 20 km بيجري مع المكوك بسرعة 7.8 km/s عبر مجال الأرض. <bdi>emf = Bℓv ≈ 5×10⁻⁵ × 2×10⁴ × 7.8×10³ ≈ 7800 V</bdi>. والمقاس فعلًا كان حوالي <bdi>3500 V</bdi>، لأن السلك والحركة والمجال ماكانوش متعامدين.<small class="cl-credit">NASA · Public domain · Commons</small></figcaption></figure>
         </div>
       </section>
 
@@ -5200,6 +5333,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>M = emf × Δt / ΔI = 6 × 0.2 / 4 = <b>0.3 H</b> → (a).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>The primary circuit is opened. At that moment, the current induced in the secondary flows:</p>
+          <div class="cl-opts"><button class="cl-opt">opposite to the primary current</button><button class="cl-opt">nowhere, the primary is off</button><button class="cl-opt" data-right>in the same direction as the primary current was</button></div>
+          <div class="cl-why ar">الفيض بيقل، فالثانوي بيحاول <strong>يعوّضه</strong>: تياره في نفس اتجاه تيار الابتدائي. دي الـ forward emf، ولحظة واحدة بس.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: wireless charging">
         <h2>Physics IRL · the wireless charger</h2>
         <div class="cl-photos">
@@ -5391,7 +5533,7 @@
         <h2>Wire, hollow coil, iron core</h2>
         <div class="cl-table"><table>
           <tr><th></th><th>straight wire</th><th>hollow coil</th><th>coil + iron core</th></tr>
-          <tr><td>self induction</td><td>none: the wire does not cut its own flux</td><td>yes</td><td>much bigger (iron concentrates the flux)</td></tr>
+          <tr><td>self induction</td><td>almost none: the wire does not cut its own flux</td><td>yes</td><td>much bigger (iron concentrates the flux)</td></tr>
           <tr><td>current grows / dies</td><td>fastest</td><td>slower</td><td><b>slowest</b></td></tr>
         </table></div>
         <div class="cl-check"><b>Standard resistors</b> are wound with the wire <b>doubled back</b> on itself (bifilar). The current goes one way in a turn and the opposite way in the next, so their fields cancel and the resistor has almost no self induction.</div>
@@ -5449,6 +5591,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>L ∝ N² / ℓ → 2² / 2 = <b>double</b> → (b).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>Two identical lamps are on one battery: lamp 1 in series with a big coil, lamp 2 in series with a resistor equal to the coil’s resistance. When the switch closes:</p>
+          <div class="cl-opts"><button class="cl-opt">both light together</button><button class="cl-opt" data-right>lamp 2 lights first, then lamp 1 reaches the same brightness</button><button class="cl-opt">lamp 1 never lights</button></div>
+          <div class="cl-why ar">الملف بيولّد back emf بتأخّر التيار، فلمبته <strong>بتتأخر</strong>. ولما التيار يثبت، الـ emf المستحثة تختفي، ويفضل بس المقاومة، وهي متساوية.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: the fluorescent lamp">
         <h2>Physics IRL · the fluorescent tube's choke</h2>
         <div class="cl-photos cl-photos--one">
@@ -5458,6 +5609,15 @@
         <div class="cl-photos cl-photos--one">
           <figure class="cl-photo"><img src="photos/ch3/ballasts.webp" width="640" height="539" alt="Three magnetic ballasts for fluorescent lamps; the small one shows a copper coil on a laminated iron core" loading="lazy" style="object-fit:contain;background:#eee">
             <figcaption class="ar"><b>الـ "شوك" (الملف الخانق) من جوّه:</b> ملف كبير على قلب حديد مقطّع شرايح، يعني <bdi>L</bdi> كبيرة جدًا. لما الستارتر يفصل التيار فجأة، الملف بيولّد <bdi>forward emf</bdi> عالية تولّع اللمبة، زي النيون في المعمل بالظبط.<small class="cl-credit">Wikimedia Commons user · CC BY 2.5 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: the spark in a car engine">
+        <h2>Physics IRL · from 12 V to a spark</h2>
+        <p class="ar">بطارية العربية <bdi>12 V</bdi>، والشرارة اللي بتولّع البنزين محتاجة آلاف الفولتات. الحل: تيار بيعدّي في ملف وبعدين <strong>يتقطع فجأة</strong> ← forward emf بمئات الفولتات في الملف الأول، وملف تاني لفاته أكتر بكتير بيوصّلها لعشرات الآلاف. ده بيتكرر عشرات المرات في الثانية.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/ignition-coil.webp" width="720" height="549" alt="A car ignition coil module with four black rubber connectors beside a ruler" loading="lazy">
+            <figcaption class="ar"><b>موبينة عربية:</b> أربع ملفات في علبة واحدة، وكل خرطوم أسود بينزل على بوجيه.<small class="cl-credit">Cschirp · CC BY-SA 3.0 · Commons</small></figcaption></figure>
         </div>
       </section>
 
@@ -5760,11 +5920,29 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>emf<sub>av</sub> = (2/π) emf<sub>max</sub>, and at 90° the emf = emf<sub>max</sub> → ratio = <b>2/π</b>.</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>The coil of a simple AC generator is turned twice as fast. What happens to the maximum emf and the frequency?</p>
+          <div class="cl-opts"><button class="cl-opt">only the frequency doubles</button><button class="cl-opt">only the maximum emf doubles</button><button class="cl-opt" data-right>both double</button></div>
+          <div class="cl-why ar"><bdi>f</bdi> هي عدد اللفات في الثانية، فبتتضاعف. و <bdi>emf<sub>max</sub> = NBA × 2πf</bdi>، فبتتضاعف <strong>هي كمان</strong>.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: the power station">
         <h2>Physics IRL · where your electricity is made</h2>
         <div class="cl-photos cl-photos--one">
           <figure class="cl-photo"><img src="photos/ch3/generator-hall.webp" width="590" height="465" alt="The generator hall of a hydroelectric dam, with large round generators in a row" loading="lazy">
             <figcaption class="ar"><b>صالة المولّدات في سد مائي (1942).</b> الدواير الكبيرة دي هي المولّدات من فوق. المية النازلة من السد بتلف توربينة تحت كل مولّد، والتوربينة بتلف المغناطيس جوّه الملفات. نفس فكرة السد العالي في أسوان: طاقة حركة المية ← طاقة كهربية.<small class="cl-credit">Alfred T. Palmer, 1942 · Public domain · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="irl" data-title="Physics IRL: the bicycle dynamo">
+        <h2>Physics IRL · a power station on a bicycle</h2>
+        <p class="ar">الراس السودا بتلمس الكاوتش وتلف معاه، وجوّه العلبة <strong>مغناطيس بيلف قدام ملف ثابت</strong>. كل ما تسرع، الـ emf تكبر والنور يقوى. وتقف في الإشارة؟ النور يطفي: مفيش تغيّر في الفيض. ولاحظ إن البدّال بيتقل لما تشغّله، دي فاتورة لنز.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/bicycle-dynamo.webp" width="720" height="379" alt="A small bottle-shaped dynamo pressing on a bicycle tyre, with the front lamp above it" loading="lazy">
+            <figcaption class="ar"><b>دينامو عجلة:</b> الزجاجة الفضي هي المولّد، والسلك طالع منها للفانوس. مفيش بطارية.<small class="cl-credit">Santeri Viinamäki · CC BY-SA 4.0 · Commons</small></figcaption></figure>
         </div>
       </section>
 
@@ -6020,6 +6198,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>max → half max = 90° → 150° = 60° in t₁. zero → effective = 0° → 45° → time = (45/60) t₁ = <b>¾ t₁</b> → (d).</p></details>
         <p style="margin-top:10px"><b>3)</b> <span class="cl-muted">(Test yourself p. 234)</span> An AC source of emf<sub>max</sub> = <b>300 V</b> lights a <b>60 W</b> lamp. Find I<sub>max</sub>.</p>
         <details class="cl-reveal"><summary>Show the answer</summary><p>emf<sub>eff</sub> = 0.707 × 300 = 212.1 V → I<sub>eff</sub> = 60 / 212.1 = 0.283 A → I<sub>max</sub> = 0.283 / 0.707 = <b>0.4 A</b>.</p></details>
+      </section>
+
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>The same heater carries 5 A of DC for a minute, then an AC of effective value 5 A for a minute. The heat produced is:</p>
+          <div class="cl-opts"><button class="cl-opt" data-right>the same</button><button class="cl-opt">more with DC, AC keeps passing through zero</button><button class="cl-opt">more with AC, its maximum is about 7 A</button></div>
+          <div class="cl-why ar">ده <strong>تعريف</strong> القيمة الفعّالة نفسه: قيمة التيار المستمر اللي بتدّي نفس الحرارة في نفس المقاومة ونفس الزمن.</div>
+        </div>
       </section>
 
       <section data-step="irl" data-title="Physics IRL: your phone charger">
@@ -6368,6 +6555,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>(a) η = slope = 45.6 / 57 = <b>80%</b>. (b) V<sub>s</sub> = V<sub>p</sub>/4 → η = V<sub>s</sub> I<sub>s</sub> / (V<sub>p</sub> I<sub>p</sub>) → 0.8 = (1/4)(2)/I<sub>p</sub> → I<sub>p</sub> = <b>0.625 A</b>.</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A transformer feeds one lamp. You add a second lamp in parallel on the secondary. The current in the primary:</p>
+          <div class="cl-opts"><button class="cl-opt">stays the same, nothing changed on its side</button><button class="cl-opt" data-right>increases</button><button class="cl-opt">decreases</button></div>
+          <div class="cl-why ar">الثانوي بقى بيطلّع قدرة أكبر، والقدرة دي لازم تيجي من مكان: الابتدائي بيسحب <strong>تيار أكبر</strong> من المصدر، وجهده ثابت.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: from the station to your socket">
         <h2>Physics IRL · the transformers on your street</h2>
         <p class="ar">الكهربا من محطة توليد في مصر بتتنقل على خطوط 500 و220 kV، وبعدين محطات المحوّلات بتنزّلها 66 kV ثم 11 kV جوّه المدن. وفي آخر الشارع فيه <b>محوّل توزيع</b> (كشك أو على عمود) بينزّل الـ 11 kV لـ 220 V اللي في بيتك. الزعانف اللي على جنب المحوّل دي مبردات زيت: الطاقة اللي بتضيع (الـ 2–3%) بتطلع حرارة.</p>
@@ -6382,7 +6578,7 @@
       <section data-step="khamseena">
         <h2>Tea break</h2>
         <div class="cl-khamseena">
-          <p class="ar">لو وقفت جنب محوّل كبير هتسمع <b>طنين</b> ثابت "همممم". ده سبب الفقد رقم 3 في الجدول: جزيئات الحديد المغناطيسية بتتهز مع كل تغيير في الفيض، فالقلب نفسه بيتمدد وينكمش شوية. والتيار في مصر 50 Hz، والقلب بيتمغنط مرتين في الدورة (شمال وجنوب)، فالصوت اللي بتسمعه ترده <b>100 Hz</b>!</p>
+          <p class="ar">لو وقفت جنب محوّل كبير هتسمع <b>طنين</b> ثابت "همممم". ده سبب الفقد رقم 3 في الجدول: جزيئات الحديد المغناطيسية بتتهز مع كل تغيير في الفيض، فالقلب نفسه بيتمدد وينكمش شوية. والتيار في مصر 50 Hz، والقلب بيتمغنط مرتين في الدورة (شمال وجنوب)، فالصوت اللي بتسمعه تردده <b>100 Hz</b>!</p>
         </div>
       </section>
 
@@ -6407,6 +6603,14 @@
         <div class="cl-wrongright">
           <div class="ar"><b>✗ الفخ</b>«<span class="en">I<sub>s</sub>/I<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub></span> زي الجهد»</div>
           <div class="ar"><b>✓ الصح</b>الجهد بيمشي <strong>مع</strong> عدد اللفات، والتيار <strong>عكسه</strong>: <span class="en">I<sub>s</sub>/I<sub>p</sub> = N<sub>p</sub>/N<sub>s</sub></span>. الملف اللي لفاته أكتر تياره أقل، وعشان كده سلكه بيبقى أرفع.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="Exam trap: V² / R on a power line">
+        <h2>Exam trap! · does a higher voltage waste more?</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الفقد = <bdi>V² / R</bdi>، يبقى لما نرفع الجهد لـ 500 kV الفقد يزيد جدًا.»</div>
+          <div class="ar"><b>✓ الصح</b>الـ V اللي في القانون ده هو الجهد <strong>الضايع على السلك</strong> نفسه (<bdi>IR</bdi>)، مش جهد الخط. استخدم <bdi>I²R</bdi>: الجهد يعلى ← التيار يقل ← الفقد يقل.</div>
         </div>
       </section>
 
@@ -6477,7 +6681,7 @@
       <section data-step="hook">
         <span class="cl-num">3-4b</span>
         <h1>The DC Motor</h1>
-        <div class="cl-mint ar" data-pose="wave">المروحة، الخلاط، شبابيك العربية، ألعاب الأطفال اللي بالبطارية… كلهم جوّاهم <b>موتور</b>. وهو نفس فكرة الجلفانومتر اللي خدناها في الفصل التاني، بس مع حتة صغيرة ذكية بتخليه يلف على طول بدل ما يقف.</div>
+        <div class="cl-mint ar" data-pose="wave">المروحة الصغيرة اللي بالبطارية، شبابيك العربية، المسّاحات، ألعاب الأطفال اللي بالبطارية… كلهم جوّاهم <b>موتور</b>. وهو نفس فكرة الجلفانومتر اللي خدناها في الفصل التاني، بس مع حتة صغيرة ذكية بتخليه يلف على طول بدل ما يقف.</div>
         <div class="cl-question"><b>Lesson question</b>A galvanometer's coil turns a little and stops. A motor's coil, built almost the same way, keeps turning. What makes the difference? And why does a motor burn if you jam it?</div>
       </section>
 
@@ -6571,7 +6775,7 @@
         <p class="ar">الملف وهو بيلف بيقطع خطوط الفيض، يعني هو نفسه بيشتغل <b>مولّد</b> صغير! الـ emf المستحثة دي (بقاعدة لنز) <b>عكس</b> جهد البطارية، فبتقلّل التيار وبتثبّت سرعة الدوران.</p>
         <div class="cl-formula">I = (V<sub>battery</sub> − emf<sub>back</sub>) / R<small>faster turning → bigger back emf → smaller current</small></div>
         <div class="cl-wrongright">
-          <div class="ar"><b>⚠ الموتور اتزنق</b>لو منعت الملف إنه يلف وهو متوصّل بالبطارية، الـ emf العكسية تختفي.</div>
+          <div class="ar"><b>الموتور اتزنق</b>لو منعت الملف إنه يلف وهو متوصّل بالبطارية، الـ emf العكسية تختفي.</div>
           <div class="ar"><b>← النتيجة</b>التيار يبقى <strong>كبير جدًا</strong> (<span class="en">V/R</span>)، والملف يسخن ويتحرق. عشان كده الموتور اللي بيتزنق في الخلاط أو المروحة بيطلع ريحة شياط.</div>
         </div>
       </section>
@@ -6599,9 +6803,18 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>The load slows the coil → it cuts the flux more slowly → the back emf falls → I = (V − emf<sub>back</sub>)/R rises. The motor draws more current to give more torque.</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A DC motor is spinning freely with no load. Its current is small because:</p>
+          <div class="cl-opts"><button class="cl-opt">its coil has a very large resistance</button><button class="cl-opt">the commutator blocks most of the current</button><button class="cl-opt" data-right>the back emf is almost equal to the battery voltage</button></div>
+          <div class="cl-why ar"><bdi>I = (V − emf<sub>back</sub>) / R</bdi>. وهو بيلف بسرعة، الـ back emf بتبقى <strong>قريبة من V</strong>، فالفرق صغير والتيار صغير. حمّله أو ازنقه، والتيار يعلى.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: motors everywhere">
         <h2>Physics IRL · count the motors around you</h2>
-        <p class="ar">بص حواليك: مروحة السقف، الغسالة، المكنسة، الشنيور، مساحات العربية، موتور ضبط المرايات، الهارد ديسك، وحتى الموبايل جواه موتور صغير جدًا للهزاز. الموتورات الصغيرة اللي بالبطارية (العربيات اللعب، فرشة الأسنان الكهربا، الدرونز الرخيصة) غالبًا <b>DC بفرش وcommutator</b> زي اللي في المعمل بالظبط. ولما تسمع الشنيور صوته بيتقل وهو بيخرّم في الحيطة، ده لأن السرعة قلت، فالـ emf العكسية قلت، والتيار زاد.</p>
+        <p class="ar">بص حواليك: المكنسة، الشنيور، مسّاحات العربية، وحتى هزّاز الموبايل. (الغسالة ومروحة السقف غالبًا AC.) الموتورات الصغيرة اللي بالبطارية (العربيات اللعب، فرشة الأسنان الكهربا، الدرونز الرخيصة) غالبًا <b>DC بفرش وcommutator</b> زي اللي في المعمل بالظبط. ولما تسمع الشنيور صوته بيتقل وهو بيخرّم في الحيطة، ده لأن السرعة قلت، فالـ emf العكسية قلت، والتيار زاد.</p>
         <div class="cl-photos cl-photos--one">
           <figure class="cl-photo"><img src="photos/ch3/dc-machine-cutaway.webp" width="720" height="352" alt="A large industrial DC motor cut open in a museum, showing the long armature with many slots and the commutator with its brushes" loading="lazy" style="aspect-ratio:auto;object-fit:contain">
             <figcaption class="ar"><b>موتور DC صناعي مقطوع في متحف:</b> العضو الدوّار الطويل فيه ملفات كتير جدًا، وعلى اليمين الـ commutator بقطعه الكتير والفرش حواليه.<small class="cl-credit">Christian Kral · CC BY 4.0 · Commons</small></figcaption></figure>
@@ -6866,6 +7079,15 @@
         <details class="cl-reveal"><summary>Test yourself p. 260: two resistors in series on an AC source</summary><p>The phase angle between the total voltage V and I, between V<sub>1</sub> and I, and between V<sub>2</sub> and I: all <b>zero</b>. In a circuit of resistors only, everything is in phase.</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>The pointer of a hot-wire ammeter has moved through half of its full-scale deflection. The current is:</p>
+          <div class="cl-opts"><button class="cl-opt" data-right>more than half of it</button><button class="cl-opt">half of the full-scale current</button><button class="cl-opt">less than half of it</button></div>
+          <div class="cl-why ar">الانحراف <bdi>∝ I²</bdi>. نص الانحراف معناه <bdi>I² = ½</bdi> من الأقصى، يعني <bdi>I ≈ 0.7</bdi> من الأقصى: <strong>أكتر من النص</strong>.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: heaters don't care">
         <h2>Physics IRL · the toaster, the kettle, the heater</h2>
         <p class="ar">التوستر والكاتل والدفاية والسخان كلهم <b>مقاومات</b>. بيشتغلوا على AC بنفس كفاءتهم على DC، لأن الحرارة مش فارق معاها اتجاه التيار. وده نفس سبب إن الأميتر الحراري بيقيس الاتنين. والقيمة الفعّالة (220 V عندنا) معناها: الجهد المستمر اللي يسخّن التوستر نفس السخونة.</p>
@@ -7127,6 +7349,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>X<sub>L</sub> ∝ f → 15/25 = f<sub>1</sub>/(f<sub>1</sub> + 20) → f<sub>1</sub> = 30 Hz → f<sub>2</sub> = <b>50 Hz</b> → (c).</p></details>
         <p style="margin-top:10px"><b>4)</b> <span class="cl-muted">(Test yourself p. 265)</span> A pure inductor is on a dynamo whose speed of rotation can be changed. How does the effective current change as the speed ω increases?</p>
         <details class="cl-reveal"><summary>Show the answer</summary><p>emf ∝ ω and X<sub>L</sub> ∝ ω → I = NBA/L: the graph of I against ω is a <b>horizontal line</b>.</p></details>
+      </section>
+
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A lamp is in series with a coil on an AC source. You slide an iron core into the coil. The lamp:</p>
+          <div class="cl-opts"><button class="cl-opt">gets brighter</button><button class="cl-opt">does not change</button><button class="cl-opt" data-right>gets dimmer</button></div>
+          <div class="cl-why ar">الحديد بيكبّر L ← <bdi>X<sub>L</sub> = 2πfL</bdi> تكبر ← التيار يقل ← اللمبة <strong>تضلّم</strong>. على DC مكانش هيحصل فرق بعد ما التيار يثبت.</div>
+        </div>
       </section>
 
       <section data-step="irl" data-title="Physics IRL: the speaker that splits the music">
@@ -7453,6 +7684,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>slope = 1/(2πC) → C = 1/(2π × 40 000) ≈ <b>4 μF</b>.</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A lamp is in series with a capacitor on an AC source. You add a second capacitor in parallel with the first. The lamp:</p>
+          <div class="cl-opts"><button class="cl-opt">gets dimmer</button><button class="cl-opt" data-right>gets brighter</button><button class="cl-opt">goes out</button></div>
+          <div class="cl-why ar">التوازي بيجمع السعات ← C أكبر ← <bdi>X<sub>C</sub> = 1/(2πfC)</bdi> أقل ← التيار أكبر ← اللمبة <strong>تنوّر أكتر</strong>.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: capacitors everywhere">
         <h2>Physics IRL · the tweeter, the flash, the fan</h2>
         <p class="ar">المكثف موجود في كل جهاز تقريبًا. في السماعة بيتحط قبل التويتر: الترددات العالية <bdi>X<sub>C</sub></bdi> بتاعتها صغيرة فبتعدّي، والغليظة بيمنعها (عكس الملف بالظبط). فلاش الكاميرا بيشحن مكثف ببطء ويفرّغه كله في لحظة. وفي المراوح والتكييفات والغسالات عندنا فيه "كاباستور" بيساعد الموتور يبدأ يلف. والراديو القديم كان بيغيّر المحطة بمكثف متغير.</p>
@@ -7741,9 +7981,18 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>X<sub>C</sub> = 1/(2π × 60 × 12×10⁻⁶) ≈ 221 Ω → Z = √(500² + 221²) ≈ <b>547 Ω</b> · tan θ = 221/500 → θ ≈ <b>23.8°</b> (V lags I).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>In a series RL circuit the frequency is raised step by step. The angle between the total voltage and the current:</p>
+          <div class="cl-opts"><button class="cl-opt" data-right>grows towards 90°</button><button class="cl-opt">shrinks towards 0°</button><button class="cl-opt">stays the same</button></div>
+          <div class="cl-why ar"><bdi>tan θ = X<sub>L</sub> / R</bdi>. التردد يزيد ← <bdi>X<sub>L</sub></bdi> تكبر و R ثابتة ← الدايرة بتقرّب من ملف نقي، وزاويته <strong>90°</strong>.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: the factory's capacitor box">
         <h2>Physics IRL · why factories install boxes of capacitors</h2>
-        <p class="ar">المصانع مليانة موتورات، وكل موتور ملف ← الدايرة كلها RL، والتيار <b>متأخر</b> عن الجهد بزاوية كبيرة. ده معناه إن الشبكة بتبعت تيار أكبر من اللازم عشان نفس القدرة (اللي بتتحسب من <bdi>I²R</bdi> بس)، وده فقد في الكابلات. الحل؟ يركّبوا <b>مكثفات</b>: المكثف بيعمل العكس (بيسبّق التيار)، فالزاوية الكلية تصغر. وشركات الكهربا بتغرّم المصنع لو الزاوية كبيرة!</p>
+        <p class="ar">المصانع مليانة موتورات، وكل موتور ملف ← الدايرة كلها RL، والتيار <b>متأخر</b> عن الجهد بزاوية كبيرة. ده معناه إن الشبكة بتبعت تيار أكبر من اللازم عشان نفس القدرة المفيدة، والتيار الزيادة ده فقد <bdi>I²R</bdi> في الكابلات. الحل؟ يركّبوا <b>مكثفات</b>: المكثف بيعمل العكس (بيسبّق التيار)، فالزاوية الكلية تصغر. وشركات الكهربا بتغرّم المصنع لو الزاوية كبيرة!</p>
         <div class="cl-photos cl-photos--one">
           <figure class="cl-photo"><img src="photos/ch4/capacitor-bank.webp" width="720" height="540" alt="An open electrical cabinet with a row of large cylindrical capacitors at the bottom, contactors and fuses above" loading="lazy">
             <figcaption class="ar"><b>دولاب "تحسين معامل القدرة" في مصنع:</b> الأسطوانات اللي تحت (رقم 5) مكثفات كبيرة، والكونتاكتورات (4) بتدخّلها وتطلّعها حسب عدد الموتورات اللي شغالة.<small class="cl-credit">Beuhri · Public domain · Commons</small></figcaption></figure>
@@ -7995,6 +8244,15 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>80 − 30 = 50 V = V → they are <b>a coil and a capacitor</b>.</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A series RLC circuit is capacitive. You raise the frequency a little. The current:</p>
+          <div class="cl-opts"><button class="cl-opt">decreases</button><button class="cl-opt">does not change</button><button class="cl-opt" data-right>increases</button></div>
+          <div class="cl-why ar">سعوية يعني <bdi>X<sub>C</sub> &gt; X<sub>L</sub></bdi>. زيادة التردد بتصغّر <bdi>X<sub>C</sub></bdi> وبتكبّر <bdi>X<sub>L</sub></bdi>، فالفرق بينهم يقل ← Z تقل ← التيار <strong>يزيد</strong>، وإحنا بنقرّب من الرنين.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: a meter for θ">
         <h2>Physics IRL · a meter that reads the phase angle</h2>
         <p class="ar">في محطات الكهربا والمصانع فيه جهاز اسمه <b>عداد معامل القدرة</b> (<span class="en">cos φ meter</span>). مؤشره بيقف في النص (صفر) لما الدايرة أومية، ويميل ناحية <b>IND</b> لما الدايرة حثية (الجهد سابق)، وناحية <b>CAP</b> لما تبقى سعوية (الجهد متأخر). يعني ده جدول الدرس بالظبط، معمول مؤشر! المهندس بيبص عليه ويقرر يدخّل مكثفات ولا يطلّعها.</p>
@@ -8176,7 +8434,7 @@
           <tr><td>L</td><td>f ∝ 1/√L</td><td>f against 1/√L: slope = 1/(2π√C)</td></tr>
           <tr><td>C</td><td>f ∝ 1/√C</td><td>f against 1/√C: slope = 1/(2π√L)</td></tr>
         </table></div>
-        <p class="ar" style="margin-top:6px">ولاحظ: <b>R مش بتأثر على تردد الرنين</b> (بتأثر على ارتفاع القمة بس).</p>
+        <p class="ar" style="margin-top:6px">ولاحظ: <b>R مش بتأثر على تردد الرنين</b> (بتأثر على ارتفاع القمة وحدّتها بس).</p>
       </section>
 
       <section data-step="example" data-title="Example: 16 mH and 4.9 μF">
@@ -8277,9 +8535,18 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>At resonance Z = R every time → <b>1 : 1</b>.</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A series RLC circuit is at resonance. You remove the coil and the capacitor (both ideal) and put a plain wire in their place. The current:</p>
+          <div class="cl-opts"><button class="cl-opt" data-right>stays the same</button><button class="cl-opt">increases</button><button class="cl-opt">falls to zero</button></div>
+          <div class="cl-why ar">عند الرنين الملف والمكثف بيلغوا بعض تمامًا، كأنهم <strong>سلك</strong>: <bdi>Z = R</bdi>. شيلهم أو سيبهم، التيار <bdi>V / R</bdi>.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: tuning a radio">
         <h2>Physics IRL · the knob that picks a station</h2>
-        <p class="ar">مؤشر الراديو مكتوب عليه ترددات المحطات: <bdi>FM</bdi> بالميجاهرتز، و<bdi>AM</bdi> بالكيلوهرتز. الزرار اللي بتلفه متوصّل بمكثف متغيّر، فبيغيّر C وبالتالي تردد الرنين. وأبسط راديو في الدنيا (<b>راديو الكريستال</b>) مفيهوش غير ملف ومكثف متغيّر وسماعة، ومن غير بطارية خالص! الطاقة جاية من الموجة نفسها.</p>
+        <p class="ar">مؤشر الراديو مكتوب عليه ترددات المحطات: <bdi>FM</bdi> بالميجاهرتز، و<bdi>AM</bdi> بالكيلوهرتز. الزرار اللي بتلفه متوصّل بمكثف متغيّر، فبيغيّر C وبالتالي تردد الرنين. وأبسط راديو في الدنيا (<b>راديو الكريستال</b>) مفيهوش غير ملف ومكثف متغيّر وبلورة (بتعمل شغل الدايود) وسماعة، ومن غير بطارية خالص! الطاقة جاية من الموجة نفسها.</p>
         <div class="cl-photos">
           <figure class="cl-photo cl-photo--wide"><img src="photos/ch4/radio-dial.webp" width="720" height="192" alt="The dial of a portable radio with an FM scale from 87 to 108 and an AM scale from 53 to 160 times 10 kilocycles, and a red pointer" loading="lazy">
             <figcaption class="ar"><b>مؤشر راديو:</b> الخط الأحمر بيتحرك لما بتغيّر C، ويقف عند التردد اللي الدايرة في رنين معاه.<small class="cl-credit">Joe Haupt · CC BY-SA 2.0 · Commons</small></figcaption></figure>
@@ -8288,10 +8555,19 @@
         </div>
       </section>
 
+      <section data-step="irl" data-title="Physics IRL: the card with no battery">
+        <h2>Physics IRL · the card with no battery</h2>
+        <p class="ar">كارت المترو أو كارت باب الشغل مفيهوش بطارية. جوّاه <strong>ملف</strong> حوالين الحافة، وشريحة صغيرة فيها <strong>مكثف</strong>: دايرة رنين مظبوطة على تردد جهاز القراءة (<bdi>13.56 MHz</bdi>). تقرّبه، التيار المستحث يكبر عند التردد ده بالذات، والشريحة تشتغل وترد.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch4/transit-card.webp" width="720" height="439" alt="The inside of a contactless transit card: a flat rectangular coil around the edge and a tiny chip" loading="lazy">
+            <figcaption class="ar"><b>كارت مواصلات من جوّه:</b> اللفات اللي حوالين الحافة هي الملف، والنقطة السودا الصغيرة تحت على الشمال هي الشريحة.<small class="cl-credit">Z22 · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
       <section data-step="khamseena">
         <h2>Tea break</h2>
         <div class="cl-khamseena">
-          <p class="ar">الدايرة المهتزة دي هي <b>قلب أي جهاز إرسال</b>: لو عوّضت الطاقة اللي بتضيع (بدفعة صغيرة كل دورة، زي ما بتزق المرجيحة في التوقيت الصح) هتفضل تهتز بتردد ثابت للأبد، وتطلّع موجات راديو من الإريال. ونفس الفكرة في ساعة الكوارتز وفي معالج موبايلك: كله "بيدق" على تردد دايرة رنين.</p>
+          <p class="ar">الدايرة المهتزة دي هي <b>قلب أي جهاز إرسال</b>: لو عوّضت الطاقة اللي بتضيع (بدفعة صغيرة كل دورة، زي ما بتزق المرجيحة في التوقيت الصح) هتفضل تهتز بتردد ثابت طول ما بتعوّضها، وتطلّع موجات راديو من الإريال. ونفس الفكرة في ساعة الكوارتز وفي معالج موبايلك: بلورة كوارتز صغيرة بتتهز على تردد رنينها، والجهاز كله "بيدق" عليها.</p>
         </div>
       </section>
 

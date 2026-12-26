@@ -4,7 +4,7 @@
       <section data-step="hook">
         <span class="cl-num">3-4b</span>
         <h1>The DC Motor</h1>
-        <div class="cl-mint ar" data-pose="wave">المروحة، الخلاط، شبابيك العربية، ألعاب الأطفال اللي بالبطارية… كلهم جوّاهم <b>موتور</b>. وهو نفس فكرة الجلفانومتر اللي خدناها في الفصل التاني، بس مع حتة صغيرة ذكية بتخليه يلف على طول بدل ما يقف.</div>
+        <div class="cl-mint ar" data-pose="wave">المروحة الصغيرة اللي بالبطارية، شبابيك العربية، المسّاحات، ألعاب الأطفال اللي بالبطارية… كلهم جوّاهم <b>موتور</b>. وهو نفس فكرة الجلفانومتر اللي خدناها في الفصل التاني، بس مع حتة صغيرة ذكية بتخليه يلف على طول بدل ما يقف.</div>
         <div class="cl-question"><b>Lesson question</b>A galvanometer's coil turns a little and stops. A motor's coil, built almost the same way, keeps turning. What makes the difference? And why does a motor burn if you jam it?</div>
       </section>
 
@@ -98,7 +98,7 @@
         <p class="ar">الملف وهو بيلف بيقطع خطوط الفيض، يعني هو نفسه بيشتغل <b>مولّد</b> صغير! الـ emf المستحثة دي (بقاعدة لنز) <b>عكس</b> جهد البطارية، فبتقلّل التيار وبتثبّت سرعة الدوران.</p>
         <div class="cl-formula">I = (V<sub>battery</sub> − emf<sub>back</sub>) / R<small>faster turning → bigger back emf → smaller current</small></div>
         <div class="cl-wrongright">
-          <div class="ar"><b>⚠ الموتور اتزنق</b>لو منعت الملف إنه يلف وهو متوصّل بالبطارية، الـ emf العكسية تختفي.</div>
+          <div class="ar"><b>الموتور اتزنق</b>لو منعت الملف إنه يلف وهو متوصّل بالبطارية، الـ emf العكسية تختفي.</div>
           <div class="ar"><b>← النتيجة</b>التيار يبقى <strong>كبير جدًا</strong> (<span class="en">V/R</span>)، والملف يسخن ويتحرق. عشان كده الموتور اللي بيتزنق في الخلاط أو المروحة بيطلع ريحة شياط.</div>
         </div>
       </section>
@@ -126,9 +126,18 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>The load slows the coil → it cuts the flux more slowly → the back emf falls → I = (V − emf<sub>back</sub>)/R rises. The motor draws more current to give more torque.</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A DC motor is spinning freely with no load. Its current is small because:</p>
+          <div class="cl-opts"><button class="cl-opt">its coil has a very large resistance</button><button class="cl-opt">the commutator blocks most of the current</button><button class="cl-opt" data-right>the back emf is almost equal to the battery voltage</button></div>
+          <div class="cl-why ar"><bdi>I = (V − emf<sub>back</sub>) / R</bdi>. وهو بيلف بسرعة، الـ back emf بتبقى <strong>قريبة من V</strong>، فالفرق صغير والتيار صغير. حمّله أو ازنقه، والتيار يعلى.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: motors everywhere">
         <h2>Physics IRL · count the motors around you</h2>
-        <p class="ar">بص حواليك: مروحة السقف، الغسالة، المكنسة، الشنيور، مساحات العربية، موتور ضبط المرايات، الهارد ديسك، وحتى الموبايل جواه موتور صغير جدًا للهزاز. الموتورات الصغيرة اللي بالبطارية (العربيات اللعب، فرشة الأسنان الكهربا، الدرونز الرخيصة) غالبًا <b>DC بفرش وcommutator</b> زي اللي في المعمل بالظبط. ولما تسمع الشنيور صوته بيتقل وهو بيخرّم في الحيطة، ده لأن السرعة قلت، فالـ emf العكسية قلت، والتيار زاد.</p>
+        <p class="ar">بص حواليك: المكنسة، الشنيور، مسّاحات العربية، وحتى هزّاز الموبايل. (الغسالة ومروحة السقف غالبًا AC.) الموتورات الصغيرة اللي بالبطارية (العربيات اللعب، فرشة الأسنان الكهربا، الدرونز الرخيصة) غالبًا <b>DC بفرش وcommutator</b> زي اللي في المعمل بالظبط. ولما تسمع الشنيور صوته بيتقل وهو بيخرّم في الحيطة، ده لأن السرعة قلت، فالـ emf العكسية قلت، والتيار زاد.</p>
         <div class="cl-photos cl-photos--one">
           <figure class="cl-photo"><img src="photos/ch3/dc-machine-cutaway.webp" width="720" height="352" alt="A large industrial DC motor cut open in a museum, showing the long armature with many slots and the commutator with its brushes" loading="lazy" style="aspect-ratio:auto;object-fit:contain">
             <figcaption class="ar"><b>موتور DC صناعي مقطوع في متحف:</b> العضو الدوّار الطويل فيه ملفات كتير جدًا، وعلى اليمين الـ commutator بقطعه الكتير والفرش حواليه.<small class="cl-credit">Christian Kral · CC BY 4.0 · Commons</small></figcaption></figure>

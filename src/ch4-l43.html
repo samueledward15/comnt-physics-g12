@@ -77,7 +77,7 @@
           <tr><td>L</td><td>f ∝ 1/√L</td><td>f against 1/√L: slope = 1/(2π√C)</td></tr>
           <tr><td>C</td><td>f ∝ 1/√C</td><td>f against 1/√C: slope = 1/(2π√L)</td></tr>
         </table></div>
-        <p class="ar" style="margin-top:6px">ولاحظ: <b>R مش بتأثر على تردد الرنين</b> (بتأثر على ارتفاع القمة بس).</p>
+        <p class="ar" style="margin-top:6px">ولاحظ: <b>R مش بتأثر على تردد الرنين</b> (بتأثر على ارتفاع القمة وحدّتها بس).</p>
       </section>
 
       <section data-step="example" data-title="Example: 16 mH and 4.9 μF">
@@ -178,9 +178,18 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>At resonance Z = R every time → <b>1 : 1</b>.</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>A series RLC circuit is at resonance. You remove the coil and the capacitor (both ideal) and put a plain wire in their place. The current:</p>
+          <div class="cl-opts"><button class="cl-opt" data-right>stays the same</button><button class="cl-opt">increases</button><button class="cl-opt">falls to zero</button></div>
+          <div class="cl-why ar">عند الرنين الملف والمكثف بيلغوا بعض تمامًا، كأنهم <strong>سلك</strong>: <bdi>Z = R</bdi>. شيلهم أو سيبهم، التيار <bdi>V / R</bdi>.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: tuning a radio">
         <h2>Physics IRL · the knob that picks a station</h2>
-        <p class="ar">مؤشر الراديو مكتوب عليه ترددات المحطات: <bdi>FM</bdi> بالميجاهرتز، و<bdi>AM</bdi> بالكيلوهرتز. الزرار اللي بتلفه متوصّل بمكثف متغيّر، فبيغيّر C وبالتالي تردد الرنين. وأبسط راديو في الدنيا (<b>راديو الكريستال</b>) مفيهوش غير ملف ومكثف متغيّر وسماعة، ومن غير بطارية خالص! الطاقة جاية من الموجة نفسها.</p>
+        <p class="ar">مؤشر الراديو مكتوب عليه ترددات المحطات: <bdi>FM</bdi> بالميجاهرتز، و<bdi>AM</bdi> بالكيلوهرتز. الزرار اللي بتلفه متوصّل بمكثف متغيّر، فبيغيّر C وبالتالي تردد الرنين. وأبسط راديو في الدنيا (<b>راديو الكريستال</b>) مفيهوش غير ملف ومكثف متغيّر وبلورة (بتعمل شغل الدايود) وسماعة، ومن غير بطارية خالص! الطاقة جاية من الموجة نفسها.</p>
         <div class="cl-photos">
           <figure class="cl-photo cl-photo--wide"><img src="photos/ch4/radio-dial.webp" width="720" height="192" alt="The dial of a portable radio with an FM scale from 87 to 108 and an AM scale from 53 to 160 times 10 kilocycles, and a red pointer" loading="lazy">
             <figcaption class="ar"><b>مؤشر راديو:</b> الخط الأحمر بيتحرك لما بتغيّر C، ويقف عند التردد اللي الدايرة في رنين معاه.<small class="cl-credit">Joe Haupt · CC BY-SA 2.0 · Commons</small></figcaption></figure>
@@ -189,10 +198,19 @@
         </div>
       </section>
 
+      <section data-step="irl" data-title="Physics IRL: the card with no battery">
+        <h2>Physics IRL · the card with no battery</h2>
+        <p class="ar">كارت المترو أو كارت باب الشغل مفيهوش بطارية. جوّاه <strong>ملف</strong> حوالين الحافة، وشريحة صغيرة فيها <strong>مكثف</strong>: دايرة رنين مظبوطة على تردد جهاز القراءة (<bdi>13.56 MHz</bdi>). تقرّبه، التيار المستحث يكبر عند التردد ده بالذات، والشريحة تشتغل وترد.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch4/transit-card.webp" width="720" height="439" alt="The inside of a contactless transit card: a flat rectangular coil around the edge and a tiny chip" loading="lazy">
+            <figcaption class="ar"><b>كارت مواصلات من جوّه:</b> اللفات اللي حوالين الحافة هي الملف، والنقطة السودا الصغيرة تحت على الشمال هي الشريحة.<small class="cl-credit">Z22 · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
       <section data-step="khamseena">
         <h2>Tea break</h2>
         <div class="cl-khamseena">
-          <p class="ar">الدايرة المهتزة دي هي <b>قلب أي جهاز إرسال</b>: لو عوّضت الطاقة اللي بتضيع (بدفعة صغيرة كل دورة، زي ما بتزق المرجيحة في التوقيت الصح) هتفضل تهتز بتردد ثابت للأبد، وتطلّع موجات راديو من الإريال. ونفس الفكرة في ساعة الكوارتز وفي معالج موبايلك: كله "بيدق" على تردد دايرة رنين.</p>
+          <p class="ar">الدايرة المهتزة دي هي <b>قلب أي جهاز إرسال</b>: لو عوّضت الطاقة اللي بتضيع (بدفعة صغيرة كل دورة، زي ما بتزق المرجيحة في التوقيت الصح) هتفضل تهتز بتردد ثابت طول ما بتعوّضها، وتطلّع موجات راديو من الإريال. ونفس الفكرة في ساعة الكوارتز وفي معالج موبايلك: بلورة كوارتز صغيرة بتتهز على تردد رنينها، والجهاز كله "بيدق" عليها.</p>
         </div>
       </section>
 

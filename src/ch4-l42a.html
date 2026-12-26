@@ -187,9 +187,18 @@
         <details class="cl-reveal"><summary>Show the answer</summary><p>X<sub>C</sub> = 1/(2π × 60 × 12×10⁻⁶) ≈ 221 Ω → Z = √(500² + 221²) ≈ <b>547 Ω</b> · tan θ = 221/500 → θ ≈ <b>23.8°</b> (V lags I).</p></details>
       </section>
 
+      <section data-step="predict" data-title="Checkpoint" data-tag="Checkpoint">
+        <h2>Checkpoint · no calculator</h2>
+        <div class="cl-predict">
+          <p>In a series RL circuit the frequency is raised step by step. The angle between the total voltage and the current:</p>
+          <div class="cl-opts"><button class="cl-opt" data-right>grows towards 90°</button><button class="cl-opt">shrinks towards 0°</button><button class="cl-opt">stays the same</button></div>
+          <div class="cl-why ar"><bdi>tan θ = X<sub>L</sub> / R</bdi>. التردد يزيد ← <bdi>X<sub>L</sub></bdi> تكبر و R ثابتة ← الدايرة بتقرّب من ملف نقي، وزاويته <strong>90°</strong>.</div>
+        </div>
+      </section>
+
       <section data-step="irl" data-title="Physics IRL: the factory's capacitor box">
         <h2>Physics IRL · why factories install boxes of capacitors</h2>
-        <p class="ar">المصانع مليانة موتورات، وكل موتور ملف ← الدايرة كلها RL، والتيار <b>متأخر</b> عن الجهد بزاوية كبيرة. ده معناه إن الشبكة بتبعت تيار أكبر من اللازم عشان نفس القدرة (اللي بتتحسب من <bdi>I²R</bdi> بس)، وده فقد في الكابلات. الحل؟ يركّبوا <b>مكثفات</b>: المكثف بيعمل العكس (بيسبّق التيار)، فالزاوية الكلية تصغر. وشركات الكهربا بتغرّم المصنع لو الزاوية كبيرة!</p>
+        <p class="ar">المصانع مليانة موتورات، وكل موتور ملف ← الدايرة كلها RL، والتيار <b>متأخر</b> عن الجهد بزاوية كبيرة. ده معناه إن الشبكة بتبعت تيار أكبر من اللازم عشان نفس القدرة المفيدة، والتيار الزيادة ده فقد <bdi>I²R</bdi> في الكابلات. الحل؟ يركّبوا <b>مكثفات</b>: المكثف بيعمل العكس (بيسبّق التيار)، فالزاوية الكلية تصغر. وشركات الكهربا بتغرّم المصنع لو الزاوية كبيرة!</p>
         <div class="cl-photos cl-photos--one">
           <figure class="cl-photo"><img src="photos/ch4/capacitor-bank.webp" width="720" height="540" alt="An open electrical cabinet with a row of large cylindrical capacitors at the bottom, contactors and fuses above" loading="lazy">
             <figcaption class="ar"><b>دولاب "تحسين معامل القدرة" في مصنع:</b> الأسطوانات اللي تحت (رقم 5) مكثفات كبيرة، والكونتاكتورات (4) بتدخّلها وتطلّعها حسب عدد الموتورات اللي شغالة.<small class="cl-credit">Beuhri · Public domain · Commons</small></figcaption></figure>

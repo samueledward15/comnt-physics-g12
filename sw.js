@@ -1,6 +1,6 @@
 // Comnt app service worker: the site is network-first (every update shows up at once),
 // with the cache as the offline fallback. Fonts are cache-first. Bump V only to wipe old caches.
-const V = 'comnt-g12-v46';
+const V = 'comnt-g12-v47';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'comnt/comnt-icons.js', 'comnt/comnt-lesson.css', 'comnt/comnt-lesson.js', 'comnt/comnt-nav.css', 'comnt/comnt-skin.css', 'comnt/comnt-tools.css', 'comnt/comnt-nav.js',
   'comnt/logo.svg', 'comnt/logo-reverse.svg', 'comnt/mint/live/wave.svg', 'comnt/mint/still/wave.svg', 'comnt/mint/live/explain.svg', 'comnt/mint/still/explain.svg', 'comnt/mint/live/tea.svg', 'comnt/mint/still/tea.svg', 'comnt/mint/live/think.svg', 'comnt/mint/still/think.svg', 'icons/icon-192.png', 'icons/favicon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

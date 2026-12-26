@@ -41,6 +41,7 @@ if __name__ == '__main__':
                     uid = re.search(r'ch\d-(\w+)\.html', f).group(1)
                     for h in steps(f, uid):
                         pg.evaluate('h => { location.hash = h }', h); pg.wait_for_timeout(170); r = pg.evaluate(JS)
+                        if any(x.startswith('TALL') for x in r): pg.wait_for_timeout(500); r = pg.evaluate(JS)  # a slow lab may still be drawing
                         if r: res[f'{h} {m}'] = r
             c.close()
         b.close()
