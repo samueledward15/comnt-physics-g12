@@ -457,3 +457,4 @@ html.cl-focus .cl-top { display: none; }
 .cl-photos--one img { max-height: 210px; }
 @media (max-width: 640px) { .cl-photo figcaption { font-size: 12.5px; } .cl-photos--one img { max-height: 180px; } }
 .cl-photo--wide img { aspect-ratio: auto; max-height: none !important; object-fit: contain; }
+section:has(.cl-guide) .ek-hint { display: none; }

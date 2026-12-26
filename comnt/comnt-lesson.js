@@ -126,7 +126,7 @@
   // Lab instructions fold away on phones so the lab fits the screen
   $$('section[data-step="explore"]', course).forEach(sec => {
     const ps = $$(':scope > p, :scope > .cl-guide', sec); if (!ps.length) return;
-    const d = document.createElement('details'); d.className = 'cl-howto'; if (innerWidth >= 900 && innerHeight >= 1000) d.open = true;
+    const d = document.createElement('details'); d.className = 'cl-howto'; if (innerWidth >= 900 && innerHeight >= 1000 && !$('.cl-guide', sec)) d.open = true;
     d.innerHTML = `<summary>${AR ? 'إزاي تستخدم المعمل؟' : 'How to use this lab'}</summary>`;
     const arab = ps.filter(p => p.tagName === 'P').every(p => p.classList.contains('ar')); if (arab) { d.classList.add('ar'); d.querySelector('summary').textContent = 'إزاي تستخدم المعمل؟'; }
     ps[0].before(d); ps.forEach(p => d.appendChild(p));

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="comnt/comnt-lesson.css?v=7">
+  <link rel="stylesheet" href="comnt/comnt-lesson.css?v=8">
   <link rel="stylesheet" href="comnt/comnt-nav.css?v=5">
   <link rel="stylesheet" href="labs/elec-kit.css?v=7">
   <link rel="stylesheet" href="labs/field-kit.css?v=4">
@@ -1912,6 +1912,15 @@
         </ul>
       </section>
 
+      <section data-step="irl" data-title="Seeing the field">
+        <h2>Physics IRL · Faraday's own iron filings</h2>
+        <p class="ar">ده لوح حقيقي عمله <b>مايكل فاراداي</b> بإيده حوالي سنة 1851: حط مغناطيسين تحت ورقة ورش برادة حديد، وثبّتها. كل حتة برادة بقت إبرة بوصلة صغيرة، فرسمت خطوط الفيض بنفسها. شايف إزاي بتزحم عند الأقطاب، وبتروح من مغناطيس للتاني؟</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch2/faraday-filings.webp" width="685" height="463" alt="Faraday's framed sheet of iron filings showing the field lines around two bar magnets placed end to end" loading="lazy">
+            <figcaption class="ar"><b>لوح فاراداي:</b> المستطيلين أماكن المغناطيسين. الخطوط اللي بتوصل بينهم معناها إن القطبين المتقابلين مختلفين: <bdi>N</bdi> قدام <bdi>S</bdi>.<small class="cl-credit">Michael Faraday, 1851–55 · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+        </div>
+      </section>
+
       <section data-step="concept" data-title="Flux density B & flux φ">
         <h2>Flux density B and magnetic flux φ<sub>m</sub></h2>
         <div data-fk="flux" data-b="0.05" data-a="0.3"></div>
@@ -1965,6 +1974,19 @@
         <h2>Explore · Oersted's experiment</h2>
         <div data-fk="oersted"></div>
         <p class="ar">شغّل التيار: الإبرة بتلف. اعكس التيار: بتلف الناحية التانية. وحط البوصلة <b>فوق</b> السلك بدل تحته: برضه بتلف عكس. يبقى التيار بيعمل مجال مغناطيسي ليه اتجاه.</p>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/oersted-lab.webp" width="720" height="618" alt="Oersted's experiment lab with its parts numbered" loading="lazy">
+            <b style="left:30%;top:12%">1</b><b style="left:52%;top:5%">2</b><b style="left:7%;top:66%">3</b><b style="left:28%;top:66%">4</b><b style="left:46%;top:66%">5</b><b style="left:1.5%;top:76%">6</b><b style="left:4%;top:84%">7</b></div>
+          <ol class="ar">
+            <li>البوصلة: الإبرة بتشاور على الشمال المغناطيسي لما مفيش تيار.</li>
+            <li>السلك فوق البوصلة، في اتجاه شمال–جنوب.</li>
+            <li>تشغيل/قطع التيار.</li>
+            <li>عكس اتجاه التيار: الإبرة تلف للناحية التانية.</li>
+            <li>حط البوصلة فوق السلك بدل تحته: الانحراف يتعكس.</li>
+            <li>شدة التيار I: كل ما تزيد الإبرة تلف أكتر.</li>
+            <li>القراءة: مجال السلك ومجال الأرض وزاوية لفة الإبرة.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="The field of a straight wire">
@@ -2026,6 +2048,18 @@
           <div data-fk="map" data-m="earthWire"></div>
         </div>
         <p class="ar">الإبرة بتشاور على <b>محصلة</b> المجالين. في ناحية المجالين بيتجمعوا، وفي الناحية التانية بيطرحوا. ولو اتساووا، الإبرة <b>تبطل تتأثر</b>.</p>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/compass-lab.webp" width="720" height="650" alt="The compass in two fields lab with its parts numbered" loading="lazy">
+            <b style="left:41%;top:25%">1</b><b style="left:73%;top:30%">2</b><b style="left:4%;top:27%">3</b><b style="left:1.5%;top:67.5%">4</b><b style="left:40%;top:71%">5</b><b style="left:4%;top:82%">6</b></div>
+          <ol class="ar">
+            <li>السلك وفيه تيار ⊙ أو ⊗ (دوس عليه يعكس).</li>
+            <li>البوصلة: اسحبها لأي مكان حوالين السلك.</li>
+            <li>خطوط المجال الكلي = مجال السلك + مجال الأرض.</li>
+            <li>شدة التيار I.</li>
+            <li>يوريك النقطة اللي المجال الكلي فيها صفر (نقطة التعادل).</li>
+            <li>القراءة: المجال الكلي عند البوصلة.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="example" data-title="Example: wire + external field">
@@ -2052,9 +2086,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="tower"></i></div>
         <h2>Physics IRL · power lines</h2>
         <p class="ar">كابل ضغط عالي ممكن يشيل حوالي <span class="en">1000 A</span>. على بعد <span class="en">20 m</span>: <span class="en">B = 2 × 10⁻⁷ × 1000 / 20 = 10⁻⁵ T</span>، يعني حوالي تلت مجال الأرض. ولو قرّبت لـ <span class="en">2 m</span> بيبقى 10 أضعاف. عشان <span class="en">B ∝ 1/d</span>، البُعد هو أسهل حماية.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/egypt-power-line.webp" width="720" height="540" alt="High-voltage power lines on steel towers crossing a new district near the Giza pyramids" loading="lazy">
+            <figcaption class="ar"><b>خطوط الضغط العالي:</b> التيار فيها كبير، بس الأبراج عالية والمسافة d كبيرة، فالمجال عند الأرض ضعيف.<small class="cl-credit">KaiAbuSir · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -2246,6 +2283,21 @@
           <div class="cl-lab__head">Wire Field Lab</div>
           <div data-fk="map" data-m="lab"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/wirefield-lab.webp" width="720" height="900" alt="The wire field lab with its parts numbered" loading="lazy">
+            <b style="left:19%;top:12%">1</b><b style="left:78%;top:12%">2</b><b style="left:54%;top:10%">3</b><b style="left:3%;top:36%">4</b><b style="left:1.5%;top:56%">5</b><b style="left:1.5%;top:61%">6</b><b style="left:40%;top:66%">7</b><b style="left:4%;top:73%">8</b><b style="left:4%;top:85%">9</b></div>
+          <ol class="ar">
+            <li>السلك الأول وتياره (دوس يعكس، واسحبه يمين وشمال).</li>
+            <li>السلك التاني.</li>
+            <li>النقطة P: المجال عندها مكتوب تحت.</li>
+            <li>جراف المجال على الخط اللي بيعدّي بالسلكين: لما يقطع الصفر يبقى فيه نقطة تعادل.</li>
+            <li>تيار السلك الأول.</li>
+            <li>تيار السلك التاني.</li>
+            <li>يوريك نقطة التعادل.</li>
+            <li>المهام: جرّبها بالترتيب.</li>
+            <li>القراءة.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="example" data-title="Example: three wires">
@@ -2305,9 +2357,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="plug"></i></div>
         <h2>Physics IRL · the charger cable</h2>
         <p class="ar">جوّه الكابل سلكين: واحد رايح وواحد راجع، يعني <b>نفس التيار وعكس بعض</b>، والمسافة بينهم صغيرة جدًا. برّه الكابل، البوصلة تقريبًا على نفس البُعد من الاتنين، فالمجالين تقريبًا متساويين وعكس بعض، وبيطرحوا ← <span class="en">B<sub>t</sub> = |B₁ − B₂| ≈ 0</span>.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch1/copper-wire.webp" width="500" height="450" alt="A two-core lamp cord with both copper conductors stripped" loading="lazy">
+            <figcaption class="ar"><b>سلك أباچورة:</b> جوّاه سلكين جنب بعض، واحد رايح وواحد راجع بنفس التيار. برّه الكابل مجالهم بيلغي بعض تقريبًا.<small class="cl-credit">Scott Ehardt · Public domain · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -2518,6 +2573,19 @@
         <h2>Explore · a ring fed at two points</h2>
         <div data-fk="ring"></div>
         <p class="ar">التيار بيتقسم على القوسين، والقوس الأطول مقاومته أكبر فبياخد تيار أقل. حرّك θ₁: لو السلك <b>منتظم</b> المجال عند المركز دايمًا <b>صفر</b>. جرّب «أتخن ٣ مرات» وشوف.</p>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/ring-lab.webp" width="720" height="685" alt="The ring fed at two points lab with its parts numbered" loading="lazy">
+            <b style="left:10%;top:28%">1</b><b style="left:66%;top:14%">2</b><b style="left:24%;top:40%">3</b><b style="left:54%;top:22%">4</b><b style="left:1.5%;top:68%">5</b><b style="left:24%;top:74%">6</b><b style="left:4%;top:84%">7</b></div>
+          <ol class="ar">
+            <li>التيار داخل الحلقة من النقطة a.</li>
+            <li>القوس الأول وتياره <bdi>I<sub>1</sub></bdi>.</li>
+            <li>القوس التاني وتياره <bdi>I<sub>2</sub></bdi>.</li>
+            <li>المركز c.</li>
+            <li>زاوية القوس الأول: حرّكها وشوف التيار بيتقسّم إزاي.</li>
+            <li>سلك منتظم، أو القوس الأول أتخن 3 مرات.</li>
+            <li>القراءة: مجال كل قوس عند المركز ومحصلتهم. في السلك المنتظم دايمًا صفر!</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="example" data-title="Example: a ring of two wires">
@@ -2565,6 +2633,21 @@
           <div class="cl-lab__head">Coil &amp; Wire Lab</div>
           <div data-fk="map" data-m="coilLab"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/coilwire-lab.webp" width="720" height="815" alt="The coil and wire lab with its parts numbered" loading="lazy">
+            <b style="left:68%;top:1%">1</b><b style="left:58%;top:30%">2</b><b style="left:47%;top:45%">3</b><b style="left:4%;top:10%">4</b><b style="left:1.5%;top:59%">5</b><b style="left:1.5%;top:64%">6</b><b style="left:40%;top:70%">7</b><b style="left:4%;top:77%">8</b><b style="left:4%;top:87%">9</b></div>
+          <ol class="ar">
+            <li>السلك المستقيم وتياره (دوس يعكس).</li>
+            <li>الملف الدائري وعدد لفاته وتياره (دوس يعكس).</li>
+            <li>المركز c: المطلوب المجال عنده.</li>
+            <li>النقط والعلامات: اتجاه المجال الكلي (⊙ طالع، ⊗ داخل).</li>
+            <li>تيار السلك.</li>
+            <li>تيار الملف.</li>
+            <li>يوريك فين المجال صفر.</li>
+            <li>المهام.</li>
+            <li>القراءة: المجال عند المركز.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="example" data-title="Example: a tangent wire">
@@ -2632,9 +2715,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="loudspeaker"></i></div>
         <h2>Physics IRL · the speaker</h2>
         <p class="ar">جوّه أي سماعة ملف صغير لازق في الكُرتونة (<span class="en">cone</span>)، وقدامه مغناطيس ثابت. الأغنية بتوصل تيار بيتغير، فالملف بيبقى مغناطيس وشّه بيتقلب <span class="en">N</span> و<span class="en">S</span> آلاف المرات في الثانية. يتشد ويتزق، والكرتونة تهز الهوا، وتسمع الصوت.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch2/voice-coil.webp" width="720" height="536" alt="The voice coil of a loudspeaker: many turns of fine copper wire wound on a thin cylinder" loading="lazy">
+            <figcaption class="ar"><b>ملف السماعة:</b> لفات نحاس رفيعة جدًا على أسطوانة خفيفة. بتدخل جوّه فتحة المغناطيس، وتتزق وتتشد مع تيار الصوت.<small class="cl-credit">Daniel Christensen · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -2769,6 +2855,21 @@
         <h2>Explore · the field of a solenoid</h2>
         <div data-fk="coil" data-mode="solenoid"></div>
         <p class="ar">جوّه: خطوط <b>متوازية ومنتظمة</b>. برّه: بتلف من <span class="en">N</span> لـ <span class="en">S</span> زي <b>المغناطيس المستقيم</b> بالظبط، وكل خط مسار مقفول. جرّب «Iron core».</p>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/solenoid-lab.webp" width="720" height="815" alt="The solenoid lab with its parts numbered" loading="lazy">
+            <b style="left:48%;top:4%">1</b><b style="left:25%;top:25%">2</b><b style="left:73%;top:25%">3</b><b style="left:10%;top:52%">4</b><b style="left:1.5%;top:68%">5</b><b style="left:1.5%;top:73%">6</b><b style="left:1.5%;top:77.5%">7</b><b style="left:32%;top:83%">8</b><b style="left:4%;top:91%">9</b></div>
+          <ol class="ar">
+            <li>الملف اللولبي: ⊙ و ⊗ اتجاه التيار في اللفات.</li>
+            <li>القطب الجنوبي S.</li>
+            <li>القطب الشمالي N.</li>
+            <li>بص على وش الملف: التيار مع عقارب الساعة = S، وعكسها = N.</li>
+            <li>عدد اللفات N.</li>
+            <li>شدة التيار I.</li>
+            <li>طول الملف ℓ.</li>
+            <li>عكس التيار، أو حط قلب حديد جوّه.</li>
+            <li>القراءة: <bdi>n = N/ℓ</bdi> و <bdi>B = μnI</bdi>.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="B inside a solenoid">
@@ -2887,9 +2988,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="crane"></i></div>
         <h2>Physics IRL · the scrap-yard crane</h2>
         <p class="ar">الونش فيه ملف لولبي ضخم جوّاه <b>قلب حديد</b>. لما التيار يشتغل بيبقى مغناطيس قوي جدًا ويشيل العربية. ولما السواق يقطع التيار، المجال بيختفي والعربية بتقع. نفس الفكرة في جرس الباب، والصمامات الكهربية في الغسالة، وأجهزة الرنين المغناطيسي <span class="en">MRI</span>.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch2/scrap-magnet.webp" width="720" height="626" alt="A crane lowering a large round electromagnet holding a tangle of scrap metal over a railway wagon" loading="lazy">
+            <figcaption class="ar"><b>ونش مغناطيسي سنة 1942:</b> القرص الكبير ملف لولبي بقلب حديد. التيار شغال، فلازق فيه حديد خردة. يقطع التيار، يقع.<small class="cl-credit">Marjory Collins · Public domain · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -3039,6 +3143,20 @@
       <section data-step="explore" data-title="F = BIℓ sin θ">
         <h2>Explore · turn the wire in the field</h2>
         <div data-fk="force" data-mode="angle" data-b="0.02" data-i="3" data-l="20" data-theta="30" data-graph></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/force-lab.webp" width="720" height="840" alt="The force on a wire lab with its parts numbered" loading="lazy">
+            <b style="left:92%;top:1%">1</b><b style="left:64%;top:22%">2</b><b style="left:10%;top:30%">3</b><b style="left:4%;top:48%">4</b><b style="left:1.5%;top:70%">5</b><b style="left:1.5%;top:74.5%">6</b><b style="left:32%;top:80%">7</b><b style="left:4%;top:88%">8</b></div>
+          <ol class="ar">
+            <li>المجال B (من الشمال لليمين).</li>
+            <li>السلك وزاويته θ مع المجال.</li>
+            <li>القوة: ⊙ طالعة من الصفحة أو ⊗ داخلة فيها (قاعدة فلمنج لليد الشمال).</li>
+            <li>جراف F مع θ: أكبر حاجة عند 90°، وصفر عند 0° و180°.</li>
+            <li>زاوية السلك θ.</li>
+            <li>شدة التيار I.</li>
+            <li>عكس التيار أو المجال: القوة تتعكس.</li>
+            <li>القراءة: <bdi>F = BIℓ sin θ</bdi> بالأرقام.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="F = BIℓ sin θ & the tesla">
@@ -3081,6 +3199,20 @@
       <section data-step="explore" data-title="Hang a wire in the air">
         <h2>Explore · hang a wire with a magnetic field <span class="cl-muted" style="font-size:.6em">p. 135</span></h2>
         <div data-fk="force" data-mode="hang" data-i="15" data-b="0.02" data-l="10" data-a="0.2"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/hang-lab.webp" width="720" height="723" alt="The hanging wire lab with its parts numbered" loading="lazy">
+            <b style="left:4%;top:1%">1</b><b style="left:62%;top:44%">2</b><b style="left:34%;top:40%">3</b><b style="left:56%;top:56%">4</b><b style="left:1.5%;top:59.5%">5</b><b style="left:1.5%;top:65%">6</b><b style="left:32%;top:71%">7</b><b style="left:4%;top:81%">8</b></div>
+          <ol class="ar">
+            <li>المجال ⊗ داخل في الصفحة.</li>
+            <li>السلك XY والتيار فيه.</li>
+            <li>القوة المغناطيسية F لفوق (أو لتحت).</li>
+            <li>الوزن <bdi>F<sub>g</sub></bdi> لتحت.</li>
+            <li>شدة التيار I.</li>
+            <li>كثافة الفيض B.</li>
+            <li>عكس التيار أو المجال.</li>
+            <li>القراءة: لما <bdi>BIℓ = mg</bdi> السلك يفضل معلّق في الهوا.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="example" data-title="Example: the floating wire">
@@ -3168,6 +3300,21 @@
           <div class="cl-lab__head">Parallel Wires Lab</div>
           <div data-fk="map" data-m="wiresLab"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/parallel-wires-lab.webp" width="720" height="678" alt="The parallel wires lab with its parts numbered" loading="lazy">
+            <b style="left:26%;top:41%">1</b><b style="left:50%;top:41%">2</b><b style="left:74%;top:41%">3</b><b style="left:40%;top:9%">4</b><b style="left:1.5%;top:48%">5</b><b style="left:1.5%;top:54%">6</b><b style="left:1.5%;top:60%">7</b><b style="left:4%;top:67%">8</b><b style="left:4%;top:84%">9</b></div>
+          <ol class="ar">
+            <li>السلك الأول (اسحبه، أو دوس يعكس التيار).</li>
+            <li>السلك الأوسط.</li>
+            <li>السلك التالت.</li>
+            <li>القوة لكل متر على كل سلك.</li>
+            <li>تيار السلك الأول.</li>
+            <li>تيار السلك الأوسط.</li>
+            <li>تيار السلك التالت.</li>
+            <li>المهام.</li>
+            <li>القراءة: المحصلة على السلك الأوسط.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="try" data-title="Try this: wires">
@@ -3188,9 +3335,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="cables"></i></div>
         <h2>Physics IRL · cables that jump</h2>
         <p class="ar">في محطات الكهربا، لو حصل قِصَر وعدّى تيار ضخم جدًا، الكابلات المتوازية بتتشد ناحية بعض أو تتزق بعيد بقوة ممكن تكسر الحوامل. عشان كده بيتربطوا بدعامات قوية. ونفس القوة دي هي اللي اتعرّف بيها <span class="en">ampere</span> زمان: تيارين <span class="en">1 A</span> في سلكين بينهم <span class="en">1 m</span> بيعملوا <span class="en">2 × 10⁻⁷ N</span> على كل متر.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch2/busbars.webp" width="720" height="538" alt="An aerial view of a high-voltage substation: long parallel metal busbars held up on many insulator posts" loading="lazy">
+            <figcaption class="ar"><b>قضبان التوصيل في محطة 230 kV:</b> قضبان معدن متوازية شايلة تيار كبير، ومتثبتة على عوازل كتير. الدعامات دي مهمتها تمنعها تتشد لبعض أو تتزق لو حصل قِصَر.<small class="cl-credit">Rsparks3 · CC0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -3403,6 +3553,20 @@
           <div class="cl-lab__head">Coil &amp; Torque Lab</div>
           <div data-fk="torque" data-b="0.5" data-i="1.2" data-a="50" data-n="100" data-theta="150" data-graph data-hint="0"></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/motor-coil-lab.webp" width="720" height="821" alt="The motor coil lab with its parts numbered" loading="lazy">
+            <b style="left:90%;top:1%">1</b><b style="left:60%;top:4%">2</b><b style="left:36%;top:40%">3</b><b style="left:30%;top:19%">4</b><b style="left:46%;top:47%">5</b><b style="left:1.5%;top:71.5%">6</b><b style="left:33%;top:77%">7</b><b style="left:4%;top:88%">8</b></div>
+          <ol class="ar">
+            <li>المجال B.</li>
+            <li>جانب الملف والتيار فيه ⊗، والقوة F عليه.</li>
+            <li>الجانب التاني ⊙ وقوته عكس الأولى: الاتنين بيعملوا ازدواج.</li>
+            <li>عزم ثنائي القطب <bdi>m<sub>d</sub></bdi>: عمودي على مستوى الملف.</li>
+            <li>جراف τ مع θ: أكبر حاجة عند 90°.</li>
+            <li>الزاوية θ بين <bdi>m<sub>d</sub></bdi> والمجال.</li>
+            <li>سيب الملف يلف لوحده: يقف لما <bdi>m<sub>d</sub></bdi> يبقى في اتجاه B.</li>
+            <li>القراءة: <bdi>τ = BIAN sin θ</bdi>.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="try" data-title="Try this: torque">
@@ -3416,9 +3580,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="fan"></i></div>
         <h2>Physics IRL · the motor in your fan</h2>
         <p class="ar">جوّه أي موتور تيار مستمر ملف بين قطبين مغناطيس. التيار بيعمل عزم يلف الملف، ولما الملف يوصل للوضع اللي العزم فيه صفر، <b>عاكس التيار</b> (الكوميوتاتور) بيعكس التيار فيكمّل لفّ. ونفس العزم ده هو اللي بيحرّك إبرة الأميتر والفولتميتر القديمة (الدرس الجاي).</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch3/toy-motor-parts.webp" width="720" height="521" alt="A small toy DC motor taken apart: the can, the rotor with copper coils and a commutator, and the end cap with two brushes" loading="lazy">
+            <figcaption class="ar"><b>موتور لعبة مفكوك:</b> الملفات النحاس هي اللي بيأثر عليها العزم، والعلبة جوّاها مغناطيسين، والفرش بتوصّل التيار للكوميوتاتور.<small class="cl-credit">Ilia Krivoruk · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -3685,6 +3852,20 @@
           <div class="cl-lab__head">Build-an-Ammeter Lab</div>
           <div data-fk="meter" data-mode="ammeter" data-rg="40" data-ig="0.1" data-tasks></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/ammeter-lab.webp" width="720" height="823" alt="The build-an-ammeter lab with its parts numbered" loading="lazy">
+            <b style="left:46%;top:3%">1</b><b style="left:57%;top:40%">2</b><b style="left:42%;top:36%">3</b><b style="left:8%;top:44%">4</b><b style="left:1.5%;top:64.5%">5</b><b style="left:1.5%;top:69.5%">6</b><b style="left:4%;top:76%">7</b><b style="left:4%;top:85%">8</b></div>
+          <ol class="ar">
+            <li>التدريج: حوّله بالمجزّئ لمدى أكبر.</li>
+            <li>الجلفانومتر G ومقاومته <bdi>R<sub>g</sub></bdi>.</li>
+            <li>التيار في الجلفانومتر <bdi>I<sub>g</sub></bdi>.</li>
+            <li>التيار الكلي I.</li>
+            <li>مقاومة المجزّئ (الشنت) <bdi>R<sub>s</sub></bdi>: صغّرها يعدّي فيها جزء أكبر.</li>
+            <li>التيار الكلي اللي بتقيسه.</li>
+            <li>القراءة: هل الإبرة في المدى ولا بتخبط في الآخر.</li>
+            <li>المهام.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="try" data-title="Try this: the ammeter">
@@ -3698,9 +3879,12 @@
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="car"></i></div>
         <h2>Physics IRL · the meters on a dashboard</h2>
         <p class="ar">عدادات كتير في العربيات القديمة والشواحن وتابلوهات الكهربا بإبرة، وجوّاها جلفانومتر بملف متحرك. ولأن تيار البطارية ممكن يوصل لمئات الأمبيرات، الأميتر بيبقى جواه <b>شنت</b> عبارة عن شريحة معدن تخينة مقاومتها صغيرة جدًا.</p>
+        <div class="cl-photos">
+          <figure class="cl-photo"><img src="photos/ch2/school-galvanometer.webp" width="500" height="477" alt="A school laboratory galvanometer with zero in the middle of its scale and red and black terminals" loading="lazy">
+            <figcaption class="ar"><b>جلفانومتر المعمل:</b> الصفر في النص، فالإبرة تقدر تلف يمين أو شمال حسب اتجاه التيار. ده اللي بنحوّله لأميتر بالشنت.<small class="cl-credit">Kvr.lohith · CC BY-SA 4.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -3915,6 +4099,21 @@
       <section data-step="explore" data-title="Use an ohmmeter">
         <h2>Explore · zero it, then measure</h2>
         <div data-fk="meter" data-mode="ohmmeter"></div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/ohmmeter-lab.webp" width="720" height="823" alt="The ohmmeter lab with its parts numbered" loading="lazy">
+            <b style="left:45%;top:1%">1</b><b style="left:8%;top:38%">2</b><b style="left:22%;top:52%">3</b><b style="left:46%;top:52%">4</b><b style="left:70%;top:37%">5</b><b style="left:1.5%;top:64.5%">6</b><b style="left:1.5%;top:69.5%">7</b><b style="left:18%;top:75%">8</b><b style="left:4%;top:85%">9</b></div>
+          <ol class="ar">
+            <li>التدريج: الأوم مقلوب (صفر على اليمين) ومش منتظم.</li>
+            <li>البطارية 1.5 V.</li>
+            <li>المقاومة الثابتة <bdi>R<sub>c</sub></bdi>.</li>
+            <li>المقاومة المتغيرة <bdi>R<sub>v</sub></bdi> لضبط الصفر.</li>
+            <li>الجلفانومتر.</li>
+            <li>قيمة <bdi>R<sub>v</sub></bdi>.</li>
+            <li>المقاومة المجهولة <bdi>R<sub>x</sub></bdi>.</li>
+            <li>لمّس الطرفين في بعض الأول (اضبط الصفر)، وبعدين وصّل <bdi>R<sub>x</sub></bdi>.</li>
+            <li>القراءة: <bdi>R′</bdi> والتيار وجزء التدريج.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="concept" data-title="Calibration">
@@ -3980,12 +4179,28 @@
           <div class="cl-lab__head">Meter Workshop · one galvanometer, three meters</div>
           <div data-fk="meter" data-modes="voltmeter,ohmmeter,ammeter" data-rg="50" data-ig="0.001" data-tasks></div>
         </div>
+        <figure class="cl-guide">
+          <div class="cl-guide-pic"><img src="photos/guides/meter-workshop.webp" width="720" height="885" alt="The meter workshop with its parts numbered" loading="lazy">
+            <b style="left:16%;top:1%">1</b><b style="left:44%;top:12%">2</b><b style="left:56%;top:46%">3</b><b style="left:1.5%;top:67%">4</b><b style="left:1.5%;top:71.5%">5</b><b style="left:4%;top:78%">6</b><b style="left:4%;top:87%">7</b></div>
+          <ol class="ar">
+            <li>اختار تحوّل الجلفانومتر لفولتميتر أو أوميتر أو أميتر.</li>
+            <li>التدريج.</li>
+            <li>الجلفانومتر ومقاومته.</li>
+            <li>مقاومة المضاعف <bdi>R<sub>m</sub></bdi> (أو الشنت أو <bdi>R<sub>v</sub></bdi> حسب الوضع).</li>
+            <li>الكمية اللي بتقيسها.</li>
+            <li>القراءة.</li>
+            <li>المهام.</li>
+          </ol>
+        </figure>
       </section>
 
       <section data-step="irl">
-        <div class="cl-irl-pic"><i data-ci="multimeter"></i></div>
         <h2>Physics IRL · the analog multimeter</h2>
         <p class="ar">الملتيميتر أبو إبرة اللي مع الكهربائي جوّاه جلفانومتر واحد بس، ومفتاح دوّار بيختار: شنتات مختلفة للأمبير، مضاعفات مختلفة للفولت، وبطارية للأوم. عشان كده قبل ما تقيس مقاومة لازم تلمّس الطرفين في بعض وتلف زرار «<span class="en">0 Ω ADJ</span>»: ده هو <span class="en">R<sub>v</sub></span> بالظبط.</p>
+        <div class="cl-photos cl-photos--one">
+          <figure class="cl-photo"><img src="photos/ch2/analog-multimeter.webp" width="720" height="560" alt="The dial of an analog multimeter with several scales; the ohm scale at the top runs from infinity on the left to zero on the right, with a zero-ohm adjust knob" loading="lazy">
+            <figcaption class="ar"><b>ملتيميتر أبو إبرة:</b> بص على أول تدريج فوق (Ω): الصفر على <b>اليمين</b> واللانهاية على الشمال، والأرقام بتزحم ناحية الشمال. والزرار المسنن على اليمين هو <bdi>0 Ω ADJ</bdi>.<small class="cl-credit">KZang · CC BY-SA 3.0 · Commons</small></figcaption></figure>
+        </div>
       </section>
 
       <section data-step="khamseena">
@@ -8016,7 +8231,7 @@
 <footer class="cl-foot">© Comnt Academy · Learn with your hands, not just your eyes.</footer>
 
 <script src="comnt/comnt-icons.js?v=1"></script>
-<script src="comnt/comnt-lesson.js?v=8"></script>
+<script src="comnt/comnt-lesson.js?v=9"></script>
 <script src="comnt/comnt-nav.js?v=5"></script>
 <script src="labs/circuit-engine.js?v=4"></script>
 <script src="labs/circuit-draw.js?v=6"></script>
