@@ -1,0 +1,31 @@
+/* Comnt look for the two full-page tools: builder.html and practice.html. Loads after the page's own styles. */
+:root { --paper: #FFFBF3 !important; --line: #013869 !important; --cream: #F3EAD7; --leaf: #7BB526; --bub: #AECBEA;
+  --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 32' preserveAspectRatio='none'%3E%3Cpath d='M0 33V22C34 20 62 14 78 1 78 10 84 18 92 21 122 20 150 12 166 2 166 12 174 20 180 22V33z'/%3E%3C/svg%3E"); }
+html { overflow-x: clip; }
+h1, h2, .bd-card h3, .pq-chap__h h3 { font-family: "Baloo Bhaijaan 2", "DM Sans", sans-serif; letter-spacing: -.01em; }
+.bd-top h1, .pq-head h1 { font-size: 20px; }
+
+/* builder */
+.bd-ibtn, .bd-bar select, .bd-tool, .bd-m, .bd-card { border-width: 2.5px; border-color: var(--navy); }
+.bd-tool { border-radius: 18px; } .bd-tool--util { background: #F0F7E1; } .bd-tool:hover:not([aria-pressed=true]) { background: var(--sky); }
+.bd-card, .bd-m { border-radius: 20px; } .bd-card h3 { font-size: 19px; } .bd-game { background: #fff; box-shadow: inset 0 9px 0 var(--yel); padding-top: 22px; }
+.bd-m { padding-left: 66px; min-height: 66px; } .bd-m::after { left: 10px; top: 7px; width: 46px; height: 48px; background-image: url(mint/live/face-wink.svg); }
+.bd-m--warn { background: var(--cream); } .bd-m--ok { background: #F0F7E1; } .bd-m--info { background: #fff; }
+.bd-read { border-top: 2px solid var(--cream); } .bd-hint { background: var(--cream); border-color: var(--navy); }
+.bd-acts button { border-radius: 999px; }
+
+/* practice */
+#pq { max-width: 860px; }
+.pq-hero { position: relative; isolation: isolate; border-radius: 0; margin: -14px calc(50% - 50vw) 10px; padding: 44px max(18px, calc(50vw - 412px)) 78px; padding-right: max(210px, calc(50vw - 200px)); background: var(--navy); }
+.pq-hero h2 { font-size: clamp(46px, 8vw, 88px); line-height: 1; color: #FFFBF3; } .pq-hero p { font-size: 17px; }
+.pq-hero::before { content: ""; position: absolute; z-index: -1; right: max(8px, calc(50vw - 430px)); bottom: 0; width: 210px; height: 250px; background: url(mint/live/think.svg) bottom / contain no-repeat; }
+html[data-motion="off"] .pq-hero::before { background-image: url(mint/still/think.svg); } html[data-motion="off"] .bd-m::after { background-image: url(mint/still/face-wink.svg); }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="on"]) .pq-hero::before { background-image: url(mint/still/think.svg); } html:not([data-motion="on"]) .bd-m::after { background-image: url(mint/still/face-wink.svg); } }
+.pq-hero::after { content: ""; position: absolute; inset: auto 0 -1px; height: 28px; background: var(--paper); -webkit-mask: var(--edge) 0 0 / 160px 28px repeat-x; mask: var(--edge) 0 0 / 160px 28px repeat-x; }
+.pq-chap { border-width: 3px; border-radius: 28px; padding: 20px; } .pq-chap__h h3 { font-size: 23px; line-height: 1.2; }
+.pq-row { border-width: 2.5px; border-radius: 20px; background: #fff; padding: 10px 14px 10px 10px; } .pq-row:hover { background: #F0F7E1; } .pq-row span { font-size: 16.5px; }
+.pq-choice { border-radius: 18px; } .pq-choice.is-ok { background: #7FE0A8; border-color: #7FE0A8; } .pq-choice.is-bad { background: var(--cream); border: 2.5px dashed var(--navy); } .pq-choice.is-bad i { background: var(--navy); }
+.pq-choice:disabled:not(.is-ok):not(.is-bad) { opacity: .75; }
+.pq-card { border-radius: 28px; padding: 20px; } .pq-end { border-width: 3px; border-radius: 28px; } .pq-end h2 { font-size: 44px; }
+.pq-fb.is-bad { border-color: var(--cream); } .pq-trap { background: var(--cream); box-shadow: inset 0 7px 0 #EF8575; padding-top: 16px; } .pq-fb.is-bad .pq-verdict b, .pq-trap b { color: var(--navy); }
+@media (max-width: 640px) { .pq-hero { padding: 28px 18px 180px; } .pq-hero::before { width: 150px; height: 178px; right: 14px; } .pq-chap { padding: 14px; } .pq-chap__h h3 { font-size: 20px; } }

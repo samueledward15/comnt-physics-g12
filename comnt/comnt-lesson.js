@@ -14,8 +14,9 @@
   const course = $('#course');
   if (!course) return;
   const BASE = course.dataset.assets || 'comnt/';
-  // Dr. Mint: animated poses unless the reader asked for less motion (brand kit v1.2, still/ + live/)
-  const MINT = pose => `${BASE}mint/${document.documentElement.dataset.motion === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'live'}/${pose}.svg`;
+  // Dr. Mint moves unless motion is off (the device setting, or the reader's own choice on the home page)
+  const still = () => document.documentElement.dataset.motion ? document.documentElement.dataset.motion === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MINT = pose => `${BASE}mint/${still() ? 'still' : 'live'}/${pose}.svg`;
   const STORE = course.dataset.store || 'comnt:' + location.pathname;
 
   // ---------- Step names (Arabic / English) ----------
@@ -323,7 +324,7 @@
     folders,
     units: units.map(u => ({ id: u.dataset.id || u.id, container: '#' + u.id, steps: ':scope > section[data-step]', title: u.dataset.title || '', num: u.dataset.num || '', teaser: u.dataset.teaser || '' })),
     titles,
-    text: AR ? {} : { home: 'Home', resume: 'Continue where you stopped', index: 'Contents', prev: 'Back', next: 'Next', nextUnit: 'Next lesson', backTo: 'Back to', done: 'Done', soon: 'Soon', close: 'Close', of: 'of', hub: 'All Comnt apps', steps: 'Step' },
+    text: AR ? {} : { home: 'Home', motionOn: 'Turn motion on', motionOff: 'Turn motion off', resume: 'Continue where you stopped', index: 'Contents', prev: 'Back', next: 'Next', nextUnit: 'Next lesson', backTo: 'Back to', done: 'Done', soon: 'Soon', close: 'Close', of: 'of', hub: 'All Comnt apps', steps: 'Step' },
     // Labs can listen for this to start/redraw only when their step is on screen
     onShow: (u, s) => { document.dispatchEvent(new CustomEvent('comnt:step', { detail: { unit: u.id, step: s && s.id } })); if (s && s.el) fitStep(s.el); },
   };

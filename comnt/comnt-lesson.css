@@ -105,7 +105,7 @@ section[data-step] ul, section[data-step] ol { padding-inline-start: 22px; }
 [data-kit="physics"] [data-step="hook"] h1 { font-family: var(--cl-poster); font-weight: 400; }
 .cl-question { background: var(--pen-formula); color: var(--pen-formula-ink); border: 3px solid var(--k-board-line); border-radius: 22px; padding: 16px 20px; font-weight: 700; font-size: 18.5px; }
 [data-kit="physics"] .cl-question { border-color: var(--pen-formula); }
-.cl-question b:first-child { display: block; font: 800 15px/1.4 var(--cl-head); margin-bottom: 4px; }
+.cl-question > b:first-child { display: block; font: 800 15px/1.4 var(--cl-head); margin-bottom: 4px; }
 
 /* Dr. Mint with a speech bubble */
 .cl-mint { display: flex; align-items: flex-end; gap: 12px; margin: 8px 0 16px; }
@@ -199,7 +199,7 @@ details.cl-reveal > :not(summary) { padding: 0 16px 14px; }
 .cl-wrongright > div { border: 2.5px solid var(--k-board-line); border-radius: 18px; padding: 12px 14px; color: #22375C; }
 .cl-wrongright > div:first-child { background: var(--pen-warn); }
 .cl-wrongright > div:last-child { background: var(--pen-check); color: #FFFFFF; }
-.cl-wrongright b { display: block; font: 800 14px/1.4 var(--cl-head); margin-bottom: 4px; }
+.cl-wrongright > div > b:first-child { display: block; font: 800 14px/1.4 var(--cl-head); margin-bottom: 4px; }
 @media (max-width: 560px) { .cl-wrongright { grid-template-columns: 1fr; } }
 .cl-summary { list-style: none; padding: 0 !important; display: grid; gap: 8px; }
 .cl-summary li { padding: 10px 14px; border-radius: 16px; background: var(--k-soft); color: #22375C; border-inline-start: 6px solid var(--k-accent); }
@@ -458,3 +458,42 @@ html.cl-focus .cl-top { display: none; }
 @media (max-width: 640px) { .cl-photo figcaption { font-size: 12.5px; } .cl-photos--one img { max-height: 180px; } }
 .cl-photo--wide img { aspect-ratio: auto; max-height: none !important; object-fit: contain; }
 section:has(.cl-guide) .ek-hint { display: none; }
+
+/* ============================================================
+   Physics boards, polish of Dec 2026 (brand 1.1).
+   Yellow is for formulas and answers only; every other box is a soft tint with its pen colour on the edge.
+   ============================================================ */
+[data-kit="physics"] { --t-warn: #FFE4DE; --t-check: #DDF7E7; --t-trap: #FFEBD6; --k-soft: #C9E6FF; }
+[data-kit="physics"] .cl-warn, [data-kit="physics"] .cl-check, [data-kit="physics"] .cl-trapbox { border-width: 3px; }
+[data-kit="physics"] .cl-warn { background: var(--t-warn); border-color: var(--pen-warn); }
+[data-kit="physics"] .cl-check { background: var(--t-check); border-color: var(--pen-check); }
+[data-kit="physics"] .cl-trapbox { background: var(--t-trap); border-color: var(--pen-trap); }
+[data-kit="physics"] .cl-wrongright > div { border-width: 3px; color: #013869; }
+[data-kit="physics"] .cl-wrongright > div:first-child { background: var(--t-warn); border-color: var(--pen-warn); }
+[data-kit="physics"] .cl-wrongright > div:last-child { background: var(--t-check); border-color: var(--pen-check); }
+[data-kit="physics"] .cl-wrongright > div > b:first-child { width: fit-content; padding: 4px 12px; border-radius: 999px; background: var(--pen-warn); margin-bottom: 8px; }
+[data-kit="physics"] .cl-wrongright > div:last-child > b:first-child { background: var(--pen-check); }
+/* the question is sky; its answer in the summary is yellow */
+[data-kit="physics"] [data-step="hook"] .cl-question { background: var(--k-soft); border-color: var(--k-soft); color: #013869; }
+/* step tags: yellow to learn, sky to do and watch, cream for the tea break, orange for the trap */
+[data-kit="physics"] :is([data-step="predict"], [data-step="explore"], [data-step="irl"], [data-step="video"], [data-step="comment"]) > .cl-tag { background: var(--k-soft); border-color: var(--k-soft); }
+[data-kit="physics"] [data-step="khamseena"] > .cl-tag { background: #F3EAD7; border-color: #F3EAD7; }
+[data-kit="physics"] [data-step="trap"] > .cl-tag { border-color: var(--pen-trap); }
+/* answers: dark text on every state, one clear ring */
+[data-kit="physics"] .cl-opt { color: #013869; border-width: 3px; }
+[data-kit="physics"] .cl-opt.is-right { background: var(--pen-check); border-color: var(--pen-check); color: #013869; }
+[data-kit="physics"] .cl-opt.is-right .cl-letter { border-color: #013869; background: #FFFFFF; }
+[data-kit="physics"] .cl-opt.is-wrong { background: var(--t-warn); border-color: var(--pen-warn); }
+[data-kit="physics"] .cl-opt.is-picked { outline: 0; }
+[data-kit="physics"] .cl-why { border: 0; }
+/* summary */
+.cl-question + .cl-summary { margin-top: 14px; }
+[data-kit="physics"] .cl-summary li { border: 0; }
+/* Dr. Mint: the 1.1 drawing is wider, so it can stand taller */
+.cl-mint img { height: 176px; width: 155px; object-fit: contain; }
+.cl-khamseena svg { width: 84px; height: 104px; }
+.cl-score img { width: 92px; height: 92px; margin: -8px 0; }
+@media (max-width: 640px) { .cl-mint { gap: 10px; } .cl-mint img { height: 128px; width: 113px; } }
+details.cl-reveal > :not(summary) { padding-bottom: 8px; margin-bottom: 0; } details.cl-reveal > :last-child:not(summary) { padding-bottom: 14px; }
+/* wide screens: goal, step and summary cards use the whole board */
+section[data-step] :is(.cl-goals, .cl-steps, .cl-summary) > li { max-width: none; }
